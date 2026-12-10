@@ -30,7 +30,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
     innovatis: {
       name: "innovatis",
       role: "tech lead · dados, ia e engenharia de produto",
-      period: "2025 — hoje",
+      period: "2025",
       note: "1º lugar no programa de reconhecimento interno da empresa (2025).",
     },
     sip: {
@@ -59,7 +59,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
     innovatis: {
       name: "innovatis",
       role: "tech lead · data, ai & product engineering",
-      period: "2025 — now",
+      period: "2025",
       note: "1st place in the company-wide recognition program (2025).",
     },
     sip: {
