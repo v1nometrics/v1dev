@@ -8,12 +8,12 @@ import type { Locale } from "@/i18n";
 export const nowItems: Record<Locale, string[]> = {
   "pt-BR": [
     "estudando economics with data science na universidad de alicante",
-    "desenvolvendo novos projetos para 2027",
+    "liderando o time da sip em novos projetos para 2027",
     "levando o timbr, meu notch audiófilo para macos, pelo beta aberto",
   ],
   en: [
     "studying economics with data science at the university of alicante",
-    "developing new projects for 2027",
+    "leading the sip team on new projects for 2027",
     "taking timbr, my audiophile notch for macos, through open beta",
   ],
 };
@@ -37,7 +37,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
     {
       period: "2026 — hoje",
       org: "sip · sistema de inteligência política",
-      role: "dados, ia e produto",
+      role: "líder do time · dados, ia e produto",
       note: "pipeline de comentários, central de pesquisas, coleta própria e relatórios",
       href: "/lab",
     },
@@ -83,7 +83,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
     {
       period: "2026 — now",
       org: "sip · political intelligence system",
-      role: "data, ai and product",
+      role: "team lead · data, ai and product",
       note: "comment pipeline, polling hub, in-house collection and reports",
       href: "/lab",
     },

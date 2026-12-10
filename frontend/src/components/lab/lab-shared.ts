@@ -35,7 +35,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
     },
     sip: {
       name: "sip",
-      role: "sistema de inteligência política · dados, ia e produto",
+      role: "líder do time · dados, ia e produto",
       period: "2026 — hoje",
     },
     academico: {
@@ -46,7 +46,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
     independente: {
       name: "independente",
       role: "produtos próprios e trabalho para clientes",
-      period: "2026",
+      period: "2024 — hoje",
     },
     colaboracao: {
       name: "colaborações",
@@ -64,7 +64,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
     },
     sip: {
       name: "sip",
-      role: "political intelligence system · data, ai & product",
+      role: "team lead · data, ai & product",
       period: "2026 — now",
     },
     academico: {
@@ -75,7 +75,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
     independente: {
       name: "independent",
       role: "my own products and client work",
-      period: "2026",
+      period: "2024 — now",
     },
     colaboracao: {
       name: "collaborations",

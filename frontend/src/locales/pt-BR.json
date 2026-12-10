@@ -72,7 +72,7 @@
     "bio": {
       "title": "quem sou",
       "content": "economista pela ufpb (2026) e mestrando em economics with data science pela universidad de alicante, na espanha.",
-      "contentMore": "na sip, construo sistemas de inteligência política: coleta própria de redes sociais, um pipeline de comentários que combina modelo especializado, contexto político e llm, e uma central de pesquisas eleitorais auditável. em 2025 fui tech lead na innovatis. mão na massa do começo ao fim: backend, apis, modelagem de dados, pipelines, ml em produção e infraestrutura em nuvem."
+      "contentMore": "na sip, lidero o time que constrói sistemas de inteligência política: coleta própria de redes sociais, um pipeline de comentários que combina modelo especializado, contexto político e llm, e uma central de pesquisas eleitorais auditável. em 2025 fui tech lead na innovatis. mão na massa do começo ao fim: backend, apis, modelagem de dados, pipelines, ml em produção e infraestrutura em nuvem."
     },
     "now": {
       "title": "agora"
