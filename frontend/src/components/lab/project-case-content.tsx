@@ -100,7 +100,9 @@ export function ProjectCaseContent({
           </dl>
 
           {meta.metrics.length > 0 ? (
-            <ul className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-px bg-border-subtle border border-border-subtle">
+            <ul
+              className={`mt-8 grid grid-cols-2 ${meta.metrics.length === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3"} gap-px bg-border-subtle border border-border-subtle`}
+            >
               {meta.metrics.map((m) => (
                 <li key={m.label} className="bg-bg-primary p-4">
                   <div className="text-xl font-medium tabular-nums leading-tight">
