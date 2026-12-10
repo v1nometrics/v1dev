@@ -1,39 +1,125 @@
 ---
-title: "Classificação de posicionamento em comentários"
+title: "Pipeline de comentários: modelo especializado, contexto político e LLM"
 group: "sip"
 org: "SIP · Sistema de Inteligência Política"
-role: "ml e engenharia de dados"
+role: "arquitetura, ml e engenharia de dados"
 status: "production"
 period: "2026 — hoje"
-order: 2
-stack: ["LLM", "OpenRouter", "PostgreSQL", "fila com lease", "TypeScript"]
-summary: "Classifica se um comentário apoia, ataca ou ignora quem foi mencionado, em vez de medir sentimento, com memória de correções e orçamento de LLM sob controle."
+order: 1
+stack: ["Python", "PyTorch", "BERTweet-pt (fine-tuned)", "MPNet", "UMAP", "Cloud Run Jobs", "PostgreSQL", "OpenRouter"]
+summary: "Workers Python que classificam comentários de redes sociais em cascata: um modelo especializado resolve quase tudo, o contexto político decide o que escalar, e a LLM só entra onde a ambiguidade paga o custo."
 metrics:
   - value: "1.210.360"
     label: "comentários classificados (jan–out 2026)"
-  - value: "39"
-    label: "lotes de 10 mil processados"
-  - value: "~9m40s"
-    label: "mediana de processamento por lote"
+  - value: "2,3%"
+    label: "dos comentários sobem para a LLM no sentimento"
+  - value: "35 ms"
+    label: "por comentário no modelo especializado"
+links:
+  - label: "post: llms não tornam pipelines obsoletos"
+    href: "/blog/llms-nao-tornam-pipelines-obsoletos"
 ---
 
-## Por que não sentimento
+## O problema
 
-Análise de sentimento mede o tom da frase, não o lado de quem escreve. "Que orgulho desse governo, kkk" pode ser ironia hostil com palavras positivas. Em política isso inverte o resultado. O que importa é a **posição**: o comentário apoia, ataca ou é neutro em relação a quem foi mencionado?
+Comentário político é o pior caso para um classificador genérico. "Corrupto desde sempre, mas pelo menos não é ele" tem tom negativo e é um voto de confiança em outra pessoa. Ironia, negação e vários alvos na mesma frase são a regra, não a exceção.
 
-## Como funciona
+Mandar tudo para uma LLM resolveria a demo e quebraria a operação: custo por volume, latência sob concorrência, saída que muda entre execuções e nenhuma forma de auditar um número antigo. O sistema precisava entregar os dados dentro de uma janela fixa, todo dia, para várias pessoas monitoradas e várias redes.
 
-1. **Cascata de três contextos**: o comentário é lido primeiro sozinho e, se for ambíguo, com mais contexto (a publicação e quem é o alvo). Só os casos difíceis gastam o contexto caro.
-2. **Política versionada**: as instruções de classificação têm versão, e cada rótulo guarda a versão que o gerou.
-3. **Memória de correções em dois níveis**: quando alguém corrige um rótulo, a correção vira exemplo, separada por classe, para não enviesar o modelo para a classe mais corrigida.
-4. **Modo sombra**: uma política nova roda em paralelo, sem publicar, até ser comparada com a atual.
-5. **Guarda de orçamento**: há um limite de gasto com LLM, e a fila para antes de estourar.
-6. **Fila com lease**: os workers reservam lotes com prazo; se um cair, o lote volta para a fila sem duplicar trabalho.
+A resposta foi um pipeline em camadas, onde cada peça faz o que faz melhor e tem um critério objetivo para continuar existindo. Escrevi sobre o raciocínio em [LLMs não tornam pipelines de machine learning obsoletos](/blog/llms-nao-tornam-pipelines-obsoletos); aqui está o sistema.
 
-<Callout type="warning" title="Correção não é acurácia">
-O número de correções mostra que existe revisão humana, não que o modelo acerta X%. Não publico uma acurácia que o processo não mede.
+## A cascata
+
+<Diagram caption="cada camada só passa adiante o que não consegue resolver">{`comentário + legenda
+  │  normalização · limite de 130 tokens
+  │  embeddings MPNet · 768 dimensões
+  ▼
+modelo especializado (BERTweet-pt V5)
+  │  resolve a maioria em ~35 ms
+  ▼
+refinamento
+  │  só baixa confiança ou heurística
+  ▼
+sinais políticos determinísticos
+  │  não alteram o sentimento
+  ▼
+router de stance (versionado)
+  │  menções, narrativas, ironia
+  ▼
+LLM + snapshot político
+  │  só os casos escalados
+  ▼
+label de produto · gate de promoção`}</Diagram>
+
+Sentimento linguístico, posicionamento (stance) e o label que aparece no produto são **três classificações separadas**, cada uma com versão e histórico próprios. Misturar as três seria mais simples e semanticamente errado.
+
+## O modelo especializado
+
+A base é um RoBERTa treinado em tweets em português. Ele entende gíria, emoji e o vocabulário político brasileiro, e roda em lote de 32 comentários.
+
+O V5 é um fine-tune com 5.334 exemplos, incluindo 413 refinamentos reais feitos pela LLM em produção: o modelo grande ensinou o pequeno (destilação). No conjunto de avaliação, contra o modelo base:
+
+| Métrica | Base | V5 |
+|---|---|---|
+| Acurácia | ~60% | 89,7% |
+| F1 negativo | ~70% | 91,5% |
+| F1 neutro | ~20% | 67,7% |
+| F1 positivo | ~65% | 90,3% |
+| Comentários que sobem para a LLM | ~33% (V3) | 2,3% |
+
+Sair de 8,1% (V4) para 2,3% de escalada cortou **71% das chamadas de LLM** no sentimento.
+
+<Callout type="decision" title="Champion e challenger">
+Treinar de novo não promove nada sozinho. No estudo seguinte, cinco challengers foram treinados e avaliados contra o V5 num gate de não regressão. O melhor deles ganhou no neutro, mas perdeu no positivo e no negativo, e nenhum passou. O V5 continua em produção até alguém vencê-lo por critério escrito antes do treino.
 </Callout>
 
-## Escala
+## Contexto político como dado, não como prompt solto
 
-De janeiro a outubro de 2026, a classificação central processou 1.210.360 comentários de várias fontes. Os 39 lotes de 10 mil tiveram mediana de cerca de 9min40s só de processamento.
+Cada pessoa monitorada tem uma configuração política: candidato, partido, coligação, aliados, adversários, pautas, narrativas favoráveis e adversas. O worker transforma isso num **snapshot canônico**: JSON com ordem estável, arrays deduplicados, limites de tamanho e um SHA-256. O resultado de cada classificação guarda o hash do contexto que o produziu.
+
+- **Aliado não é adversário.** As relações são tipadas, e atacar um adversário não vira apoio automático ao candidato sem evidência.
+- **Vários alvos por comentário.** A saída registra cada alvo, a posição em relação a ele e a evidência.
+- **Evidência literal.** Toda evidência citada pela LLM precisa ser um trecho exato do comentário; se não for, a resposta é rejeitada.
+- **Dado não é instrução.** O snapshot entra num bloco marcado como não confiável, e o prompt proíbe tratá-lo como comando (proteção contra prompt injection vinda dos próprios dados).
+- **Na dúvida, abstém.** `uncertain` é uma classe válida. Forçar uma inversão binária é pior do que admitir ambiguidade.
+
+## O router
+
+O router decide quem vai para a LLM. Ele é determinístico e versionado, e escala quando aparece menção a candidato, aliado, adversário, partido ou número; quando há pauta ou narrativa do contexto; quando o sentimento tem baixa confiança ou margem pequena; ou quando há negação, comparação ou ironia provável.
+
+Para medir o que ele deixa passar, uma **amostra exploratória de 2%** dos casos que seriam ignorados é escalada mesmo assim. A amostra usa um hash estável do conteúdo, da pessoa e da versão do router, e não sorteio: a mesma execução sempre escolhe os mesmos casos, e dá para estimar os falsos negativos do router.
+
+## Os workers
+
+O pipeline roda como workers Python em Cloud Run Jobs, disparados pelo backend com o escopo da execução (pessoa, plataforma, janela). O que fez diferença foi o desenho em volta do modelo:
+
+- **Caminho quente só enfileira.** A classificação principal grava e enfileira o trabalho de stance, sem esperar a LLM. Isso deixou o caminho principal de 4 a 5 vezes mais rápido.
+- **Um drain absorve a contenção.** Um job separado consome a fila a cada 15 minutos. Antes, cada execução abria as próprias chamadas ao provedor; sob concorrência, a latência mediana de uma chamada foi de ~5 s para ~64 s. Concentrar as chamadas num único consumidor resolveu sem trocar de modelo.
+- **Claim com `SKIP LOCKED` e lote adaptativo.** Dois workers nunca pegam o mesmo item, e o tamanho do lote se ajusta ao throughput observado e ao tempo que resta na execução.
+- **Retry tipado.** Erros que podem dar certo na segunda vez (JSON inválido, schema, resposta truncada) voltam para a fila com teto de tentativas. Erros determinísticos (evidência inválida, entrada inválida, autenticação) vão direto para dead letter.
+- **Orçamento fail-closed.** Há teto de chamadas, tokens e custo por execução e no total. Quando falta tempo ou orçamento, o item volta para a fila sem queimar tentativa.
+- **Idempotência por hash de entrada.** O hash cobre comentário, legenda, contexto, router, prompt e modelo. Retry e execução concorrente convergem na mesma linha (`ON CONFLICT`), e uma execução antiga nunca sobrescreve um contexto novo.
+- **Chamadas externas fora de transação.** A gravação é em lote, numa transação curta.
+- **Recuperação automática.** Um cron reconcilia coletas concluídas sem classificação, para que um reinício do backend não deixe ninguém sem dados.
+- **SLOs com alerta.** Taxa de falha acima de 2% em uma hora, backlog anômalo, job sem estado terminal ou dois jobs rodando para a mesma pessoa geram alerta.
+
+As imagens são publicadas pelo SHA do commit e promovidas pelo digest: canário, smoke isolado, amostra controlada e, só então, o job principal. O rollback é voltar ao digest anterior.
+
+## Tópicos por janela
+
+Os principais assuntos de uma semana não são os de um mês, e os de uma rede não são os de outra. A clusterização é um job separado e idempotente, com o mesmo worker em modo só de clusterização, escopado por pessoa, plataforma e período. Os embeddings passam por redução de dimensionalidade (UMAP) antes do agrupamento, e a qualidade dos grupos é medida por coesão e separação; grupos quase iguais são fundidos. Quando a amostra é pequena demais, o sistema cai para um comportamento determinístico em vez de inventar estrutura. A LLM só dá nome aos grupos que já foram formados.
+
+## Do resultado ao produto
+
+Um modelo novo não muda o que o cliente vê por ter sido implantado. A sequência é **shadow → canário → ativo**:
+
+1. Em shadow, a nova política classifica em paralelo e grava sem afetar nada.
+2. A promoção exige um **par explícito de versões** (modelo e política). Se uma das duas estiver ausente, o backend volta sozinho para o caminho legado.
+3. O label de produto segue uma cadeia de precedência fixa: correção manual de produto, depois memória de correções, depois o stance da versão promovida, e por fim o sentimento linguístico.
+4. A ativação exige um gold set rotulado por humanos e comparação com a versão anterior.
+
+A política em produção hoje é a `stance-policy-v6`, promovida depois de vencer a v5 no mesmo conjunto gold.
+
+<Callout type="warning" title="Correção não é acurácia">
+As correções humanas viram memória de correções, separada por classe para não enviesar o modelo para a classe mais corrigida. Mas o número de correções mostra que existe revisão, não que o modelo acerta X%. A acurácia de stance só é publicada com anotação humana independente.
+</Callout>

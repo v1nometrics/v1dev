@@ -1,39 +1,125 @@
 ---
-title: "Stance classification for social comments"
+title: "Comment pipeline: specialised model, political context and LLM"
 group: "sip"
 org: "SIP · political intelligence system"
-role: "ml and data engineering"
+role: "architecture, ml and data engineering"
 status: "production"
 period: "2026 — now"
-order: 2
-stack: ["LLM", "OpenRouter", "PostgreSQL", "leased queue", "TypeScript"]
-summary: "Classifies whether a comment supports, attacks or ignores the person mentioned, instead of measuring sentiment, with a correction memory and an LLM budget under control."
+order: 1
+stack: ["Python", "PyTorch", "BERTweet-pt (fine-tuned)", "MPNet", "UMAP", "Cloud Run Jobs", "PostgreSQL", "OpenRouter"]
+summary: "Python workers that classify social comments in a cascade: a specialised model handles almost everything, political context decides what to escalate, and the LLM only steps in where ambiguity pays for it."
 metrics:
   - value: "1,210,360"
     label: "comments classified (Jan–Oct 2026)"
-  - value: "39"
-    label: "batches of 10k processed"
-  - value: "~9m40s"
-    label: "median processing per batch"
+  - value: "2.3%"
+    label: "of comments escalate to the LLM for sentiment"
+  - value: "35 ms"
+    label: "per comment on the specialised model"
+links:
+  - label: "post: llms don't make pipelines obsolete"
+    href: "/en/blog/llms-nao-tornam-pipelines-obsoletos"
 ---
 
-## Why not sentiment
+## The problem
 
-Sentiment analysis measures the tone of a sentence, not the writer's side. "So proud of this government, lol" can be hostile irony with positive words. In politics that flips the result. What matters is **stance**: does the comment support, attack or stay neutral towards the person mentioned?
+Political comments are the worst case for a generic classifier. "Corrupt since forever, but at least it's not him" has a negative tone and is a vote of confidence in someone else. Irony, negation and several targets in one sentence are the rule, not the exception.
 
-## How it works
+Sending everything to an LLM would win the demo and break operations: cost per volume, latency under concurrency, output that changes between runs and no way to audit an old number. The system had to deliver within a fixed window, every day, for several monitored people across several networks.
 
-1. **Three-context cascade**: the comment is read alone first and, if ambiguous, with more context (the post and who the target is). Only hard cases spend the expensive context.
-2. **Versioned policy**: classification instructions are versioned, and every label stores the version that produced it.
-3. **Two-tier correction memory**: when someone corrects a label, the correction becomes an example, kept per class so the model does not drift towards the most-corrected class.
-4. **Shadow mode**: a new policy runs in parallel, unpublished, until it is compared with the current one.
-5. **Budget guard**: LLM spend has a ceiling, and the queue stops before it is reached.
-6. **Leased queue**: workers reserve batches with a deadline; if one dies, the batch returns to the queue without duplicate work.
+The answer was a layered pipeline where each piece does what it does best and has an objective reason to keep existing. I wrote about the reasoning in [LLMs don't make machine learning pipelines obsolete](/en/blog/llms-nao-tornam-pipelines-obsoletos); this is the system.
 
-<Callout type="warning" title="Corrections are not accuracy">
-The number of corrections shows there is human review, not that the model is right X% of the time. I do not publish an accuracy the process does not measure.
+## The cascade
+
+<Diagram caption="each layer only passes on what it cannot resolve">{`comment + caption
+  │  normalisation · 130-token limit
+  │  MPNet embeddings · 768 dimensions
+  ▼
+specialised model (BERTweet-pt V5)
+  │  resolves most in ~35 ms
+  ▼
+refinement
+  │  low confidence or heuristics only
+  ▼
+deterministic political signals
+  │  sentiment left untouched
+  ▼
+stance router (versioned)
+  │  mentions, narratives, irony
+  ▼
+LLM + political snapshot
+  │  escalated cases only
+  ▼
+product label · promotion gate`}</Diagram>
+
+Linguistic sentiment, stance and the label shown in the product are **three separate classifications**, each with its own version and history. Merging them would be simpler and semantically wrong.
+
+## The specialised model
+
+The base is a RoBERTa trained on Portuguese tweets. It understands slang, emoji and Brazilian political vocabulary, and runs in batches of 32 comments.
+
+V5 is a fine-tune on 5,334 examples, including 413 real refinements made by the LLM in production: the large model taught the small one (distillation). On the evaluation set, against the base model:
+
+| Metric | Base | V5 |
+|---|---|---|
+| Accuracy | ~60% | 89.7% |
+| Negative F1 | ~70% | 91.5% |
+| Neutral F1 | ~20% | 67.7% |
+| Positive F1 | ~65% | 90.3% |
+| Comments escalated to the LLM | ~33% (V3) | 2.3% |
+
+Going from 8.1% (V4) to 2.3% escalation cut **71% of LLM calls** for sentiment.
+
+<Callout type="decision" title="Champion and challenger">
+Retraining promotes nothing by itself. In the next study, five challengers were trained and evaluated against V5 on a no-regression gate. The best one won on neutral but lost on positive and negative, and none passed. V5 stays in production until something beats it on criteria written down before training.
 </Callout>
 
-## Scale
+## Political context as data, not a loose prompt
 
-From January to October 2026, central classification processed 1,210,360 comments from several sources. The 39 batches of 10k had a median of about 9m40s of processing time.
+Each monitored person has a political configuration: candidate, party, coalition, allies, opponents, policies, favourable and adverse narratives. The worker turns it into a **canonical snapshot**: JSON with stable ordering, deduplicated arrays, size limits and a SHA-256. Every classification stores the hash of the context that produced it.
+
+- **An ally is not an opponent.** Relations are typed, and attacking an opponent does not become automatic support for the candidate without evidence.
+- **Several targets per comment.** The output records each target, the stance towards it and the evidence.
+- **Literal evidence.** Every piece of evidence the LLM cites must be an exact span of the comment; otherwise the answer is rejected.
+- **Data is not instruction.** The snapshot goes into a block marked as untrusted, and the prompt forbids treating it as commands (prompt-injection protection from the data itself).
+- **When unsure, abstain.** `uncertain` is a valid class. Forcing a binary flip is worse than admitting ambiguity.
+
+## The router
+
+The router decides what goes to the LLM. It is deterministic and versioned, and escalates when there is a mention of the candidate, an ally, an opponent, a party or a ballot number; when a policy or narrative from the context appears; when sentiment has low confidence or a small margin; or when there is negation, comparison or likely irony.
+
+To measure what it lets through, a **2% exploration sample** of cases that would be skipped is escalated anyway. It uses a stable hash of content, person and router version, not a random draw: the same run always picks the same cases, and the router's false negatives can be estimated.
+
+## The workers
+
+The pipeline runs as Python workers on Cloud Run Jobs, dispatched by the backend with the run's scope (person, platform, window). What made the difference was the design around the model:
+
+- **The hot path only enqueues.** Main classification writes and enqueues stance work without waiting for the LLM. That made the main path 4 to 5 times faster.
+- **One drain absorbs contention.** A separate job consumes the queue every 15 minutes. Before, every run opened its own provider calls; under concurrency, median call latency went from ~5 s to ~64 s. Concentrating calls in a single consumer fixed it without changing models.
+- **`SKIP LOCKED` claims and adaptive batches.** Two workers never take the same item, and batch size adapts to observed throughput and the time left in the run.
+- **Typed retries.** Errors that might succeed the second time (invalid JSON, schema, truncated response) go back to the queue with an attempt ceiling. Deterministic errors (invalid evidence, invalid input, auth) go straight to dead letter.
+- **Fail-closed budget.** Calls, tokens and cost are capped per run and overall. When time or budget runs out, the item returns to the queue without burning an attempt.
+- **Idempotency by input hash.** The hash covers comment, caption, context, router, prompt and model. Retries and concurrent runs converge on the same row (`ON CONFLICT`), and an old run never overwrites a newer context.
+- **External calls outside transactions.** Writes happen in batches, inside a short transaction.
+- **Automatic recovery.** A cron reconciles finished collections that have no classification, so a backend restart never leaves anyone without data.
+- **SLOs with alerts.** A failure rate above 2% in an hour, an anomalous backlog, a job without a terminal state or two jobs running for the same person all raise an alert.
+
+Images are published by commit SHA and promoted by digest: canary, isolated smoke test, a controlled sample and only then the main job. Rollback means going back to the previous digest.
+
+## Topics by window
+
+A week's main topics are not a month's, and one network's are not another's. Clustering is a separate, idempotent job, using the same worker in a clustering-only mode, scoped by person, platform and period. Embeddings go through dimensionality reduction (UMAP) before grouping, and group quality is measured by cohesion and separation; near-identical groups are merged. When the sample is too small, the system falls back to deterministic behaviour instead of inventing structure. The LLM only names groups that have already formed.
+
+## From result to product
+
+Deploying a new model does not change what the client sees. The sequence is **shadow → canary → active**:
+
+1. In shadow, the new policy classifies in parallel and writes without affecting anything.
+2. Promotion requires an **explicit pair of versions** (model and policy). If either is missing, the backend falls back to the legacy path by itself.
+3. The product label follows a fixed precedence chain: manual product correction, then correction memory, then the promoted version's stance, and finally linguistic sentiment.
+4. Activation requires a human-labelled gold set and a comparison with the previous version.
+
+The policy in production today is `stance-policy-v6`, promoted after beating v5 on the same gold set.
+
+<Callout type="warning" title="Corrections are not accuracy">
+Human corrections become a correction memory, kept per class so the model does not drift towards the most-corrected class. But the number of corrections shows there is review, not that the model is right X% of the time. Stance accuracy is only published with independent human annotation.
+</Callout>
