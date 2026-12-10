@@ -1,0 +1,39 @@
+---
+title: "Stance classification for social comments"
+group: "sip"
+org: "SIP · political intelligence system"
+role: "ml and data engineering"
+status: "production"
+period: "2026 — now"
+order: 2
+stack: ["LLM", "OpenRouter", "PostgreSQL", "leased queue", "TypeScript"]
+summary: "Classifies whether a comment supports, attacks or ignores the person mentioned, instead of measuring sentiment, with a correction memory and an LLM budget under control."
+metrics:
+  - value: "1,210,360"
+    label: "comments classified (Jan–Oct 2026)"
+  - value: "39"
+    label: "batches of 10k processed"
+  - value: "~9m40s"
+    label: "median processing per batch"
+---
+
+## Why not sentiment
+
+Sentiment analysis measures the tone of a sentence, not the writer's side. "So proud of this government, lol" can be hostile irony with positive words. In politics that flips the result. What matters is **stance**: does the comment support, attack or stay neutral towards the person mentioned?
+
+## How it works
+
+1. **Three-context cascade**: the comment is read alone first and, if ambiguous, with more context (the post and who the target is). Only hard cases spend the expensive context.
+2. **Versioned policy**: classification instructions are versioned, and every label stores the version that produced it.
+3. **Two-tier correction memory**: when someone corrects a label, the correction becomes an example, kept per class so the model does not drift towards the most-corrected class.
+4. **Shadow mode**: a new policy runs in parallel, unpublished, until it is compared with the current one.
+5. **Budget guard**: LLM spend has a ceiling, and the queue stops before it is reached.
+6. **Leased queue**: workers reserve batches with a deadline; if one dies, the batch returns to the queue without duplicate work.
+
+<Callout type="warning" title="Corrections are not accuracy">
+The number of corrections shows there is human review, not that the model is right X% of the time. I do not publish an accuracy the process does not measure.
+</Callout>
+
+## Scale
+
+From January to October 2026, central classification processed 1,210,360 comments from several sources. The 39 batches of 10k had a median of about 9m40s of processing time.

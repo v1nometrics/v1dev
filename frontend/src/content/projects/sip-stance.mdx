@@ -1,0 +1,39 @@
+---
+title: "Classificação de posicionamento em comentários"
+group: "sip"
+org: "SIP · Sistema de Inteligência Política"
+role: "ml e engenharia de dados"
+status: "production"
+period: "2026 — hoje"
+order: 2
+stack: ["LLM", "OpenRouter", "PostgreSQL", "fila com lease", "TypeScript"]
+summary: "Classifica se um comentário apoia, ataca ou ignora quem foi mencionado, em vez de medir sentimento, com memória de correções e orçamento de LLM sob controle."
+metrics:
+  - value: "1.210.360"
+    label: "comentários classificados (jan–out 2026)"
+  - value: "39"
+    label: "lotes de 10 mil processados"
+  - value: "~9m40s"
+    label: "mediana de processamento por lote"
+---
+
+## Por que não sentimento
+
+Análise de sentimento mede o tom da frase, não o lado de quem escreve. "Que orgulho desse governo, kkk" pode ser ironia hostil com palavras positivas. Em política isso inverte o resultado. O que importa é a **posição**: o comentário apoia, ataca ou é neutro em relação a quem foi mencionado?
+
+## Como funciona
+
+1. **Cascata de três contextos**: o comentário é lido primeiro sozinho e, se for ambíguo, com mais contexto (a publicação e quem é o alvo). Só os casos difíceis gastam o contexto caro.
+2. **Política versionada**: as instruções de classificação têm versão, e cada rótulo guarda a versão que o gerou.
+3. **Memória de correções em dois níveis**: quando alguém corrige um rótulo, a correção vira exemplo, separada por classe, para não enviesar o modelo para a classe mais corrigida.
+4. **Modo sombra**: uma política nova roda em paralelo, sem publicar, até ser comparada com a atual.
+5. **Guarda de orçamento**: há um limite de gasto com LLM, e a fila para antes de estourar.
+6. **Fila com lease**: os workers reservam lotes com prazo; se um cair, o lote volta para a fila sem duplicar trabalho.
+
+<Callout type="warning" title="Correção não é acurácia">
+O número de correções mostra que existe revisão humana, não que o modelo acerta X%. Não publico uma acurácia que o processo não mede.
+</Callout>
+
+## Escala
+
+De janeiro a outubro de 2026, a classificação central processou 1.210.360 comentários de várias fontes. Os 39 lotes de 10 mil tiveram mediana de cerca de 9min40s só de processamento.

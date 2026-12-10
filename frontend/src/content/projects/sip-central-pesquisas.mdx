@@ -1,0 +1,55 @@
+---
+title: "Central de Pesquisas: agregação e projeção eleitoral auditáveis"
+group: "sip"
+org: "SIP · Sistema de Inteligência Política"
+role: "modelagem estatística e produto"
+status: "production"
+period: "2026 — hoje"
+order: 1
+stack: ["TypeScript", "NestJS", "Prisma", "PostgreSQL", "Monte Carlo", "React"]
+summary: "Agrega pesquisas eleitorais, estima o cenário de hoje e projeta o dia da eleição, mantendo as três perguntas separadas e cada simulação reproduzível."
+metrics:
+  - value: "3"
+    label: "estimandos que nunca se misturam"
+  - value: "20.000"
+    label: "sorteios por simulação"
+  - value: "IC80 · IC95"
+    label: "dos mesmos sorteios da mediana"
+---
+
+## O problema
+
+Pesquisa eleitoral é ruidosa: institutos diferentes, amostras diferentes, datas diferentes, perguntas ligeiramente diferentes. Para quem decide estratégia, uma média simples é perigosa, e um número único sem incerteza é pior ainda.
+
+## Três perguntas, três números
+
+O erro mais comum é responder uma pergunta com o número de outra. Por isso a central tem três estimandos que **não são intercambiáveis**:
+
+1. **Agregado ponderado**: o que as pesquisas recentes dizem, em média, com peso por qualidade.
+2. **Nowcast**: o cenário de hoje, se a eleição fosse agora.
+3. **Projeção para o dia da eleição**: o que esperar na data, com a incerteza do tempo que falta.
+
+Cada um tem a própria versão do modelo, e a interface diz qual está sendo mostrado.
+
+## Pesos e janelas
+
+- O peso de cada pesquisa é `min(n, 3000) / deff`: o tamanho amostral conta, mas com teto, e o efeito de desenho desconta amostras menos informativas do que parecem.
+- A janela do agregado é de 90 dias.
+- Os vieses de instituto ("house effects") são estimados numa janela de 365 dias, mas **só como diagnóstico**. O sistema nunca corrige uma pesquisa automaticamente por causa deles.
+
+<Callout type="decision" title="Diagnosticar, não corrigir">
+Corrigir house effect automaticamente parece rigoroso, mas esconde decisões editoriais dentro do modelo. Mostrar o viés e deixar a correção explícita mantém o número auditável.
+</Callout>
+
+## Simulação reproduzível
+
+A projeção sorteia 20.000 cenários de uma normal multivariada conjunta, o que preserva a correlação entre candidatos. A semente é determinística, derivada do próprio cenário (FNV-1a → mulberry32 → Box-Muller). Reconstruir a mesma projeção dá exatamente o mesmo resultado, e isso permite auditar qualquer número publicado.
+
+A mediana e os intervalos de 80% e 95% saem dos **mesmos sorteios**, então são coerentes entre si.
+
+## Regras editoriais no código
+
+- A probabilidade de estar à frente hoje **nunca** é chamada de "chance de vitória".
+- A elegibilidade eleitoral de cada nome é classificada antes de entrar no cenário.
+- Os resultados são expressos em votos válidos, com projeções de segundo turno separadas.
+- Há um protocolo de backtest para comparar as versões do modelo com resultados reais.

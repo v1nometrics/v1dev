@@ -1,0 +1,80 @@
+---
+title: "Tax-incentive efficiency in the Manaus Industrial Pole"
+group: "academico"
+org: "UFPB · economics"
+role: "author · advised by Prof. Dr. Aléssio Tony Cavalcanti de Almeida"
+status: "completed"
+period: "2025 — 2026"
+order: 1
+stack: ["Python", "DEA", "K-means", "Global Malmquist", "HiGHS", "pandas"]
+summary: "How much revenue and employment each Manaus subsector delivers per real of refunded tax and invested capital, 2018–2023. A thesis that became a paper."
+metrics:
+  - value: "23"
+    label: "subsectors, 137 observations"
+  - value: "0.818"
+    label: "mean technical efficiency (VRS)"
+  - value: "R$ 34.28 bn"
+    label: "conservative floor of 2023 tax expenditure"
+links:
+  - label: "data and code"
+    href: "https://github.com/v1nometrics/tcc-pim-resultados"
+---
+
+## The question
+
+The Manaus Free Trade Zone costs Brazil at least **R$ 34.28 billion in 2023**, about 0.31% of GDP: R$ 20.66 bn in federal taxes plus R$ 13.62 bn of state VAT (ICMS) refunded by Amazonas. That is a conservative floor. The debate usually stops at "is it worth it". I asked a narrower, measurable question: **with the same incentives and the same capital, how much revenue and employment could each subsector deliver?**
+
+I built a panel of the pole's 23 subsectors from 2018 to 2023 (137 subsector-years, since Leather has no 2018). The inputs are refunded ICMS and CAPEX; the outputs are revenue and employment. All values are at 2023 prices.
+
+<PimSeries />
+
+The pole grew over the period: revenue rose from R$ 125 bn to R$ 173 bn and employment from 87k to 113k. But growth is concentrated. Electronics alone accounts for 47.9% of revenue, 38.6% of employment and 53.8% of refunded ICMS. The six largest subsectors make up about 93% of revenue.
+
+## The method, one line per step
+
+1. **Output-oriented DEA.** For each subsector-year, a linear program measures how far the outputs could grow with the same inputs. I ran it under variable (VRS) and constant (CRS) returns; the ratio between the two is **scale efficiency**.
+2. **Clustering.** K-means on structural ratios (incentive/revenue, capital/labour, average wage) split three groups, with k = 3 chosen by silhouette (0.501) and stability (ARI 0.621).
+3. **Metafrontier.** Each group has its own frontier. The technology gap ratio (TGR) measures the distance between a group's frontier and the whole pole's.
+4. **Global Malmquist.** Measures how productivity changed year to year and separates efficiency, scale, and the frontier itself moving.
+
+The scripts are numbered 01 to 11 in the repository. The linear programs use the HiGHS solver, and every number on this page comes out of the tables they produce.
+
+## The subsectors, one by one
+
+Mean technical efficiency is **0.818**, and 49.6% of observations sit on the frontier. Half the subsectors, half the time, already do the best possible for their size. CRS efficiency tells another story: the mean drops to about 0.36.
+
+<PimExplorer />
+
+<Callout type="note" title="The Electronics case">
+It sits on the VRS frontier every year and still has a scale efficiency of 0.138. That is not poor management: the subsector is too large for the constant-returns frontier. Two-Wheelers (0.187) repeats the pattern. The policy reading changes: the problem is not "operating badly", it is the size of the incentive relative to the size of the operation.
+</Callout>
+
+The three groups:
+
+- **group 1 · atypical fiscal dependence**: Toys alone, with an off-the-curve incentive/revenue ratio.
+- **group 2 · diversified**: 16 subsectors. The group frontier nearly matches the pole's (mean TGR 0.990).
+- **group 3 · capital-intensive**: 6 subsectors with a real technology gap (mean TGR 0.720). The extremes are Chemicals (0.664), Optics (0.383) and Non-Metallic Minerals (0.341).
+
+## What changed between the thesis and the paper
+
+In the thesis I computed Malmquist with contemporaneous constant-returns frontiers. With extreme scale differences, some linear programs have no feasible solution: 91 of 114 transitions survived, and the mean pointed to a **16.6% drop** in productivity (M = 0.834).
+
+When turning the thesis into a paper, I switched to the **global Malmquist** (Pastor & Lovell, 2005), which uses a single frontier pooling all years. It is always feasible and circular. All 114 transitions become computable, and the result flips sign: **the total index is 1.016**, a slight improvement.
+
+<PimMalmquist />
+
+The decomposition explains the gap. Best-practice catch-up grows 16% (1.160) and pure efficiency is stable (0.997). What drags is **scale** (0.879). The pole did not collapse: subsectors moved towards best practice but drifted further from their optimal size.
+
+<Callout type="decision" title="Why I dropped the second stage">
+The thesis had a Simar-Wilson regression explaining efficiency with structural variables. In the paper it is gone. The structural ratios share components with the frontier's own inputs and outputs, which breaks the separability condition the method requires. A "significant" coefficient there would be partly mechanical. I would rather have one result fewer than one that does not hold.
+</Callout>
+
+## Where it stands
+
+The paper was prepared for the 31st Brazilian National Treasury Award (2026), Public Policy Evaluation category (JEL H25, D24, R58). The repository holds the processed data, scores per subsector-year, output tables and scripts. Every number on this page can be rebuilt.
+
+### Limits
+
+- DEA measures efficiency **relative** to what the pole itself achieves. It does not say what would happen without the incentive.
+- Environmental risk per subsector is an exploratory classification, not a measurement.
+- Six years is short for separating cycle from trend, and 2020–2021 is atypical.

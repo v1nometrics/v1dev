@@ -1,0 +1,51 @@
+---
+title: "timbr: an audiophile notch for macOS"
+group: "independente"
+org: "own project · open source"
+role: "author"
+status: "development"
+period: "2026 — now"
+order: 1
+stack: ["Swift 6", "C++20", "Core Audio", "Accelerate/vDSP", "SwiftUI", "SQLite FTS5"]
+summary: "Per-app volume mixer, Float64 parametric EQ and a sound-chain observatory, all in the Mac's notch. 100% local, no virtual driver, no telemetry."
+metrics:
+  - value: "0"
+    label: "virtual drivers, accounts or telemetry"
+  - value: "Float64"
+    label: "real-time dsp, no allocation in the callback"
+  - value: "25"
+    label: "architecture decisions recorded (ADRs)"
+links:
+  - label: "code (MPL-2.0)"
+    href: "https://github.com/v1nometrics/timbr"
+  - label: "beta releases"
+    href: "https://github.com/v1nometrics/timbr/releases"
+---
+
+## Why it exists
+
+Audio control apps on macOS usually make you pay somehow: virtual drivers that require restarting the system audio service, equalisers that let peaks through, icons fighting for the menu bar, or a mute that leaks sound if the app crashes. I wanted the opposite, in the most obvious place: the notch.
+
+## Five rules you can check in code
+
+1. **No virtual driver.** Capture uses Core Audio Process Taps; nothing is installed on the system.
+2. **Truly neutral.** With no app attenuated and the EQ off, timbr creates zero taps: audio goes straight to the hardware.
+3. **Real-time Float64 DSP.** Biquad filters, automatic preamp, a true-peak limiter with 4× oversampling, EBU R128 metering and FFT, in C++20 with vDSP, with zero allocations and zero locks in the real-time callback.
+4. **Fail-safe mute.** An isolated helper process keeps muted apps silent even if timbr quits, crashes or gets `kill -9`.
+5. **100% local and honest.** No account, no cloud, no telemetry. The observatory separates what is measured, what the system reports and what is inferred.
+
+## What works today
+
+- Per-app volume and mute, checked by self-test: 50% measures −6.02 dB and 200% measures +6.02 dB.
+- 4-, 5- or 10-band equaliser, or free parametric, with EqualizerAPO import and export.
+- A notch with five states, plus a volume and brightness HUD.
+- Observatory with timeline, search and export. With 500k events, a page loads in ~0.1 ms and search takes 7–43 ms.
+- Interface in Portuguese, Spanish and English, with parity checked in CI.
+
+<Callout type="decision" title="Proven or open">
+The README separates what has been proven (by test, measurement or real capture) from what is still open. Every row in the "what works" table points to its evidence. Same rule as this lab.
+</Callout>
+
+## Status
+
+Public beta for macOS 15+ on Apple Silicon. The code is open under MPL-2.0, and architecture decisions are recorded as ADRs in the repository.

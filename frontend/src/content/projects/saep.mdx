@@ -1,82 +1,67 @@
 ---
-title: "SAEP: matchmaking semântico em emendas parlamentares"
-status: "em produção"
-period: "2025"
+title: "SAEP: matching semântico de emendas parlamentares"
+group: "innovatis"
+org: "Innovatis"
+role: "tech lead · arquitetura, dados e ml"
+status: "production"
+period: "2025 — hoje"
+order: 1
 stack: ["Python", "Sentence Transformers", "PostgreSQL", "pgvector", "Next.js", "AWS"]
-summary: "Pipeline diário + busca vetorial + ensemble de regras para classificar emendas por aderência."
-outcomes:
-  - "Redução de 70% no tempo de triagem manual"
-  - "Busca semântica com latência p95 < 200ms"
-  - "Sistema auditável com scores explicáveis"
+summary: "Coleta diária, busca vetorial e regras de negócio para dizer quais emendas parlamentares combinam com quais programas, e por quê."
+metrics:
+  - value: "35 mil+"
+    label: "registros processados por dia"
+  - value: "90%+"
+    label: "de precisão na classificação"
+  - value: "abaixo de 1 s"
+    label: "na busca semântica"
 ---
 
-## Contexto
+## O problema
 
-O problema era triar diariamente um volume alto de emendas parlamentares com descrições heterogêneas e linguagem ambígua. A equipe precisava identificar quais emendas eram aderentes aos programas da organização.
+Todo dia entram emendas parlamentares novas, escritas por assessorias diferentes, com vocabulário e nível de detalhe muito variados. A equipe precisava saber quais delas eram aderentes aos programas atendidos, e essa triagem era manual.
 
-## Desafios técnicos
+Três restrições moldaram o desenho:
 
-1. **Linguagem inconsistente**: emendas escritas por diferentes assessores, com vocabulário variado
-2. **Volume**: centenas de novas emendas por dia
-3. **Auditabilidade**: necessidade de explicar por que uma emenda foi classificada
+1. **Linguagem inconsistente**: a mesma ação aparece descrita de dez jeitos.
+2. **Volume**: mais de 35 mil registros por dia passam pelo pipeline.
+3. **Auditabilidade**: quem usa precisa entender por que uma emenda foi associada a um programa.
 
 ## Arquitetura
 
-O sistema segue um fluxo de dados diário:
+O fluxo roda uma vez por dia:
 
-1. **Coleta**: Bot consulta API do SIOP (Sistema Integrado de Planejamento e Orçamento)
-2. **Landing**: Dados brutos armazenados em S3
-3. **ETL**: Limpeza, normalização de texto, extração de campos
-4. **Vetorização**: Sentence Transformers
-5. **Matchmaking**: Busca vetorial + regras de negócio
-6. **Frontend**: Interface de busca e filtros
+1. **Coleta**: um robô consulta a API do SIOP (Sistema Integrado de Planejamento e Orçamento).
+2. **Landing**: os dados brutos vão para o S3, sem transformação.
+3. **ETL**: limpeza, normalização de texto e extração de campos.
+4. **Vetorização**: embeddings com Sentence Transformers, guardados no PostgreSQL com pgvector e índice HNSW.
+5. **Matching**: similaridade vetorial combinada com regras de negócio.
+6. **Interface**: busca e filtros sobre o resultado.
 
 ```python
-# Exemplo simplificado do matchmaking
-def score_emenda(emenda: Emenda, programas: List[Programa]) -> float:
-    emenda_vec = encoder.encode(emenda.descricao)
-    scores = []
-    
-    for programa in programas:
-        sim = cosine_similarity(emenda_vec, programa.embedding)
-        regra_score = aplicar_regras(emenda, programa)
-        scores.append(0.7 * sim + 0.3 * regra_score)
-    
-    return max(scores)
+# versão simplificada do score
+def score_emenda(emenda, programas):
+    vec = encoder.encode(emenda.descricao)
+    return max(
+        0.7 * cosine(vec, p.embedding) + 0.3 * regras(emenda, p)
+        for p in programas
+    )
 ```
 
-## Trade-offs
+## Decisões
 
-| Decisão | Alternativa | Por que escolhemos |
-|---------|-------------|-------------------|
-| Vetores | LLM generativo | Determinístico, auditável, custo menor |
-| HNSW | Busca exata | Latência aceitável com recall > 0.95 |
-| Batch diário | Streaming | Volume não justifica complexidade |
+| Decisão | Alternativa | Por quê |
+|---|---|---|
+| Vetores + regras | LLM generativo | Determinístico, auditável e barato por registro |
+| HNSW | Busca exata | Busca abaixo de um segundo com recall suficiente |
+| Lote diário | Streaming | O dado de origem só muda uma vez por dia |
 
-<Callout type="decision" title="Vetores vs LLM">
-Optamos por vetores porque precisávamos de scores reproduzíveis e explicáveis. LLMs trariam variância indesejada.
+<Callout type="decision" title="Por que não um LLM">
+Precisávamos de scores reproduzíveis: a mesma emenda, no mesmo dia, tem que dar o mesmo resultado. As regras também carregam conhecimento do domínio que o vetor sozinho não captura, e cada uma aparece na explicação do score.
 </Callout>
 
-## Stack detalhado
+## O que aprendi
 
-- **Linguagem**: Python 3.11
-- **Encoder**: `sentence-transformers/all-MiniLM-L6-v2`
-- **Banco**: PostgreSQL 15 + pgvector
-- **Orquestração**: Airflow (DAGs diárias)
-- **Frontend**: Next.js 14 + shadcn/ui
-- **Infra**: AWS (EC2, RDS, S3)
-
-## Resultados
-
-O sistema está em produção desde Q1 2025, processando emendas diariamente com:
-
-- **Tempo de triagem**: redução de 70%
-- **Latência de busca**: p95 < 200ms
-- **Recall**: > 0.92 em avaliação manual
-- **Uptime**: 99.9%
-
-## Aprendizados
-
-1. **Regras são importantes**: vetores sozinhos não capturam todas as nuances do domínio
-2. **Feedback loop**: classificações manuais alimentam melhorias no modelo
-3. **Explicabilidade**: mostrar o "porquê" aumenta confiança do usuário
+- **Regras não são gambiarra.** Elas codificam o que o especialista sabe e tornam o resultado discutível.
+- **Mostrar o porquê vende o sistema.** A confiança veio quando o score passou a mostrar de onde vinha.
+- **Classificação manual é dado.** As correções da equipe viram insumo para ajustar pesos e regras.

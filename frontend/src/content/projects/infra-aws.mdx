@@ -1,0 +1,50 @@
+---
+title: "Infraestrutura em nuvem: rede isolada, imagens e deploy automático"
+group: "innovatis"
+org: "Innovatis"
+role: "tech lead · infraestrutura"
+status: "completed"
+period: "2025"
+order: 4
+stack: ["AWS VPC", "RDS PostgreSQL", "S3", "ECS/EC2", "Docker", "ECR", "GitHub Actions", "Azure"]
+summary: "Os sistemas da empresa saíram da rede padrão para uma VPC própria, com banco privado, imagens versionadas e deploy por pipeline."
+---
+
+## Ponto de partida
+
+- Aplicações na VPC padrão, com o banco acessível pela internet.
+- Deploy manual por SSH, diferente em cada máquina.
+- Nenhuma imagem padronizada: o ambiente de produção era o que estivesse instalado.
+
+## Rede
+
+```
+VPC 10.0.0.0/16
+├── subnet pública      → NAT gateway, load balancer
+├── subnet privada A    → aplicações
+├── subnet privada B    → aplicações
+└── subnet privada DB   → RDS PostgreSQL
+```
+
+| Security group | Entrada | Origem |
+|---|---|---|
+| Load balancer | 443 | internet |
+| Aplicação | porta da app | SG do load balancer |
+| Banco | 5432 | SG da aplicação |
+
+<Callout type="note">
+Cada camada só aceita tráfego da camada anterior. O banco deixou de ter endereço público.
+</Callout>
+
+## Deploy
+
+Todo serviço virou uma imagem Docker, versionada no ECR pelo hash do commit. O GitHub Actions faz build, push e atualização do serviço. O rollback é subir a tag anterior, que continua no registry.
+
+1. **Build** da imagem e push para o ECR.
+2. **Migrações** do banco antes de trocar a versão.
+3. **Healthcheck** no endpoint de saúde.
+4. **Rollback**: a tag anterior volta em um passo.
+
+## Resultado
+
+O ganho principal foi operacional: deploy repetível, auditável pelo histórico do pipeline, e um banco que não fica mais exposto. Essa base é a mesma em que rodam o SAEP e as outras plataformas da empresa, na AWS e na Azure.

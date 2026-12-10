@@ -1,0 +1,32 @@
+---
+title: "Listing operations and owner outreach for vacation rentals"
+group: "independente"
+org: "client · US vacation-rental manager"
+role: "end-to-end engineering"
+status: "development"
+period: "2026"
+order: 2
+stack: ["Python", "Firestore", "Cloud Run", "IAP", "Guesty", "Breezeway", "PriceLabs"]
+summary: "From the owner's signed intake form to a published listing, and from county property records to an outreach list, with human review where mistakes are expensive."
+metrics:
+  - value: "699"
+    label: "backend tests"
+  - value: "55"
+    label: "browser tests"
+---
+
+## Two fronts
+
+**Listing operations.** A new owner comes in through a signed form. From there the system drafts the listing in the property-management platform, schedules field operations, connects dynamic pricing and organises photo and copy review before publishing.
+
+**Owner outreach.** By crossing vacation-rental market data with the county's public parcel and permit records, the system builds a list of promising properties and their owners, with an aerial-imagery review centre.
+
+## Decisions
+
+<Callout type="decision" title="When in doubt, stop">
+Addresses and parcel numbers only move forward when the match is unambiguous. Any ambiguity goes to human review instead of becoming a letter to the wrong address.
+</Callout>
+
+- **Separate production and training destinations**: the team learns in the same flow without risking a test listing going live.
+- **Identity-aware access (IAP)**: internal tools are not exposed to the internet.
+- **Tests as a contract**: 699 backend tests and 55 browser tests guard the integrations, which is exactly where the flow breaks.

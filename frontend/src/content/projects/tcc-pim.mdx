@@ -1,0 +1,80 @@
+---
+title: "Eficiência dos incentivos fiscais no Polo Industrial de Manaus"
+group: "academico"
+org: "UFPB · ciências econômicas"
+role: "autor · orientação Prof. Dr. Aléssio Tony Cavalcanti de Almeida"
+status: "completed"
+period: "2025 — 2026"
+order: 1
+stack: ["Python", "DEA", "K-means", "Malmquist global", "HiGHS", "pandas"]
+summary: "Quanto faturamento e emprego cada subsetor do PIM entrega por real de ICMS restituído e de capital investido, 2018–2023. TCC que virou artigo."
+metrics:
+  - value: "23"
+    label: "subsetores, 137 observações"
+  - value: "0,818"
+    label: "eficiência técnica média (VRS)"
+  - value: "R$ 34,28 bi"
+    label: "piso conservador da renúncia em 2023"
+links:
+  - label: "dados e código"
+    href: "https://github.com/v1nometrics/tcc-pim-resultados"
+---
+
+## A pergunta
+
+A Zona Franca de Manaus custa ao país pelo menos **R$ 34,28 bilhões em 2023**, cerca de 0,31% do PIB: R$ 20,66 bi de tributos federais e R$ 13,62 bi de ICMS restituído pelo Amazonas. É um piso conservador. O debate costuma parar em "vale ou não vale". Eu quis fazer uma pergunta mais estreita e mensurável: **com os mesmos incentivos e o mesmo capital, quanto faturamento e emprego cada subsetor poderia entregar?**
+
+Montei um painel com os 23 subsetores do polo entre 2018 e 2023 (137 subsetor-anos, porque Couros não tem 2018). Os insumos são o ICMS restituído e o CAPEX; os produtos são o faturamento e o emprego. Todos os valores estão a preços de 2023.
+
+<PimSeries />
+
+O polo cresceu no período: o faturamento subiu de R$ 125 bi para R$ 173 bi e o emprego de 87 mil para 113 mil. Mas o crescimento é concentrado. Só o Eletroeletrônico responde por 47,9% do faturamento, 38,6% do emprego e 53,8% do ICMS restituído. Os seis maiores subsetores somam cerca de 93% do faturamento.
+
+## O método, em uma linha por etapa
+
+1. **DEA orientada a produto.** Para cada subsetor-ano, um problema de programação linear mede quanto os produtos poderiam crescer mantendo os insumos. Rodei com retornos variáveis (VRS) e constantes (CRS); a razão entre os dois é a **eficiência de escala**.
+2. **Agrupamento.** O K-means sobre razões estruturais (incentivo/faturamento, capital/trabalho, salário médio) separou três grupos, com k = 3 escolhido por silhueta (0,501) e estabilidade (ARI 0,621).
+3. **Metafronteira.** Cada grupo tem a própria fronteira. O hiato tecnológico (TGR) mede a distância entre a fronteira do grupo e a do polo inteiro.
+4. **Malmquist global.** Mede como a produtividade mudou ano a ano e separa o que é eficiência, o que é escala e o que é a fronteira se mexendo.
+
+Os scripts estão numerados de 01 a 11 no repositório. Os problemas lineares usam o solver HiGHS, e todos os números desta página saem das tabelas que eles geram.
+
+## Os subsetores, um a um
+
+A eficiência técnica média é **0,818**, e 49,6% das observações ficam sobre a fronteira. Ou seja, metade dos subsetores, metade do tempo, já faz o melhor possível dada a própria escala. A eficiência CRS conta outra história: a média cai para cerca de 0,36.
+
+<PimExplorer />
+
+<Callout type="note" title="O caso do Eletroeletrônico">
+Fica na fronteira VRS em todos os anos e, ainda assim, tem eficiência de escala de 0,138. Não é ineficiência gerencial: é um subsetor grande demais para a fronteira de retornos constantes. Duas Rodas (0,187) repete o padrão. A leitura de política muda: o problema não é "operar mal", é o tamanho do incentivo para o porte da operação.
+</Callout>
+
+Os três grupos:
+
+- **grupo 1 · dependência fiscal atípica**: só Brinquedos, com uma razão incentivo/faturamento fora da curva.
+- **grupo 2 · diversificado**: 16 subsetores. A fronteira do grupo quase coincide com a do polo (TGR médio 0,990).
+- **grupo 3 · capital-intensivo**: 6 subsetores, com hiato tecnológico real (TGR médio 0,720). Os extremos são Químico (0,664), Ótico (0,383) e Mineral Não Metálico (0,341).
+
+## O que mudou entre o TCC e o artigo
+
+No TCC, calculei o Malmquist com fronteiras contemporâneas de retornos constantes. Com dados extremos de escala, parte dos problemas lineares fica sem solução viável: sobraram 91 de 114 transições, e a média apontava **queda de 16,6%** na produtividade (M = 0,834).
+
+Ao transformar o TCC em artigo, troquei pelo **Malmquist global** (Pastor & Lovell, 2005), que usa uma única fronteira com todos os anos. Ele é sempre viável e circular. As 114 transições passam a ser calculáveis, e o resultado muda de sinal: **o índice total é 1,016**, uma leve melhora.
+
+<PimMalmquist />
+
+A decomposição explica a diferença. A aproximação da melhor prática cresce 16% (1,160) e a eficiência pura fica estável (0,997). O que pesa é a **escala** (0,879). O polo não colapsou: os subsetores andaram em direção à melhor prática, mas ficaram mais longe do porte ótimo.
+
+<Callout type="decision" title="Por que retirei o segundo estágio">
+O TCC tinha uma regressão de Simar-Wilson explicando a eficiência por variáveis estruturais. No artigo, ela saiu. As razões estruturais compartilham componentes com os insumos e produtos da própria fronteira, o que viola a condição de separabilidade que o método exige. Um coeficiente "significativo" ali seria parcialmente mecânico. Prefiro um resultado a menos a um resultado que não se sustenta.
+</Callout>
+
+## Onde está
+
+O artigo foi preparado para o 31º Prêmio Tesouro Nacional (2026), categoria Avaliações de Políticas Públicas (JEL H25, D24, R58). O repositório tem os dados processados, os scores por subsetor-ano, as tabelas de saída e os scripts. Dá para refazer cada número desta página.
+
+### Limites
+
+- A DEA mede eficiência **relativa** ao que o próprio polo consegue. Não diz o que aconteceria sem o incentivo.
+- O risco ambiental por subsetor é uma classificação exploratória, não uma medida.
+- Seis anos é pouco para separar ciclo de tendência, e 2020–2021 é atípico.

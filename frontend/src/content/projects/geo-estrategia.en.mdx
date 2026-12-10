@@ -1,0 +1,35 @@
+---
+title: "Routing and territorial strategy platform"
+group: "innovatis"
+org: "Innovatis"
+role: "tech lead · product and engineering"
+status: "production"
+period: "2025 — now"
+order: 2
+stack: ["Google Maps Routes API", "hierarchical cache", "stale-while-revalidate", "S3/CDN", "AWS"]
+summary: "Route planning and territorial coverage for field teams, with maps-API cost control from day one."
+---
+
+## The problem
+
+Field teams need to decide where to go, in what order and with what priority. Every route query costs money on the maps API, and a badly designed screen can multiply that cost without anyone noticing.
+
+## What I built
+
+- **Routing** on the Google Maps Routes API, with route exports for the people in the field.
+- **Strategic view** of the territory: where there is coverage, where there are gaps, and what to prioritise.
+- **API cost alarms**: usage is measured and flagged before it becomes a surprise on the bill.
+- **Hierarchical cache with background revalidation**: the answer comes from the nearest cache and is refreshed without blocking the caller.
+
+<Callout type="decision" title="Cost is a requirement, not an optimisation">
+On a pay-per-call API, the cache is not a performance detail: it is what makes the product viable. That is why it went into the first design, together with the alarms, rather than after the first bill.
+</Callout>
+
+## The cache pattern
+
+1. **Memory**, for the same query repeated within a session.
+2. **localStorage**, for what should survive a page reload.
+3. **S3/CDN**, for results shared across users.
+4. **External API**, only when no layer above has a valid answer.
+
+When data is stale but usable, the answer goes out immediately and revalidation happens in the background (stale-while-revalidate).

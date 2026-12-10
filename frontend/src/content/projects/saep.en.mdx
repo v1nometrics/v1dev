@@ -1,82 +1,67 @@
 ---
-title: "SAEP: semantic matchmaking for parliamentary amendments"
-status: "in production"
-period: "2025"
+title: "SAEP: semantic matching of parliamentary amendments"
+group: "innovatis"
+org: "Innovatis"
+role: "tech lead · architecture, data and ml"
+status: "production"
+period: "2025 — now"
+order: 1
 stack: ["Python", "Sentence Transformers", "PostgreSQL", "pgvector", "Next.js", "AWS"]
-summary: "Daily pipeline + vector search + rule ensemble to classify amendments by adherence."
-outcomes:
-  - "70% reduction in manual triage time"
-  - "Semantic search with p95 latency < 200ms"
-  - "Auditable system with explainable scores"
+summary: "Daily collection, vector search and business rules to say which parliamentary amendments match which programs, and why."
+metrics:
+  - value: "35k+"
+    label: "records processed per day"
+  - value: "90%+"
+    label: "classification precision"
+  - value: "under 1 s"
+    label: "semantic search"
 ---
 
-## Context
+## The problem
 
-The problem was triaging a high daily volume of parliamentary amendments with heterogeneous descriptions and ambiguous language. The team needed to identify which amendments adhered to the organization's programs.
+New parliamentary amendments arrive every day, written by different staff offices, with wildly varying vocabulary and detail. The team needed to know which ones fit the programs it serves, and that triage was manual.
 
-## Technical challenges
+Three constraints shaped the design:
 
-1. **Inconsistent language**: amendments written by different aides, with varied vocabulary
-2. **Volume**: hundreds of new amendments per day
-3. **Auditability**: need to explain why an amendment was classified
+1. **Inconsistent language**: the same action is described ten different ways.
+2. **Volume**: more than 35k records a day go through the pipeline.
+3. **Auditability**: users need to understand why an amendment was matched to a program.
 
 ## Architecture
 
-The system follows a daily data flow:
+The flow runs once a day:
 
-1. **Collection**: bot queries the SIOP API (Integrated Planning and Budget System)
-2. **Landing**: raw data stored in S3
-3. **ETL**: cleaning, text normalization, field extraction
-4. **Vectorization**: Sentence Transformers
-5. **Matchmaking**: vector search + business rules
-6. **Frontend**: search UI and filters
+1. **Collection**: a bot queries the SIOP API (Brazil's federal budget planning system).
+2. **Landing**: raw data goes to S3, untransformed.
+3. **ETL**: cleaning, text normalisation and field extraction.
+4. **Vectorisation**: Sentence Transformers embeddings, stored in PostgreSQL with pgvector and an HNSW index.
+5. **Matching**: vector similarity combined with business rules.
+6. **Interface**: search and filters over the result.
 
 ```python
-# Simplified matchmaking example
-def score_emenda(emenda: Emenda, programas: List[Programa]) -> float:
-    emenda_vec = encoder.encode(emenda.descricao)
-    scores = []
-    
-    for programa in programas:
-        sim = cosine_similarity(emenda_vec, programa.embedding)
-        regra_score = aplicar_regras(emenda, programa)
-        scores.append(0.7 * sim + 0.3 * regra_score)
-    
-    return max(scores)
+# simplified score
+def score_amendment(amendment, programs):
+    vec = encoder.encode(amendment.description)
+    return max(
+        0.7 * cosine(vec, p.embedding) + 0.3 * rules(amendment, p)
+        for p in programs
+    )
 ```
 
-## Trade-offs
+## Decisions
 
-| Decision | Alternative | Why we chose it |
-|----------|-------------|-----------------|
-| Vectors | Generative LLM | Deterministic, auditable, lower cost |
-| HNSW | Exact search | Acceptable latency with recall > 0.95 |
-| Daily batch | Streaming | Volume did not justify the complexity |
+| Decision | Alternative | Why |
+|---|---|---|
+| Vectors + rules | Generative LLM | Deterministic, auditable and cheap per record |
+| HNSW | Exact search | Sub-second search with enough recall |
+| Daily batch | Streaming | The source data only changes once a day |
 
-<Callout type="decision" title="Vectors vs LLM">
-We chose vectors because we needed reproducible, explainable scores. LLMs would have brought unwanted variance.
+<Callout type="decision" title="Why not an LLM">
+We needed reproducible scores: the same amendment on the same day has to give the same result. The rules also carry domain knowledge the vector alone misses, and each one shows up in the score's explanation.
 </Callout>
 
-## Detailed stack
+## What I learned
 
-- **Language**: Python 3.11
-- **Encoder**: `sentence-transformers/all-MiniLM-L6-v2`
-- **Database**: PostgreSQL 15 + pgvector
-- **Orchestration**: Airflow (daily DAGs)
-- **Frontend**: Next.js 14 + shadcn/ui
-- **Infra**: AWS (EC2, RDS, S3)
-
-## Results
-
-The system has been in production since Q1 2025, processing amendments daily with:
-
-- **Triage time**: 70% reduction
-- **Search latency**: p95 < 200ms
-- **Recall**: > 0.92 in manual evaluation
-- **Uptime**: 99.9%
-
-## Lessons learned
-
-1. **Rules matter**: vectors alone do not capture every domain nuance
-2. **Feedback loop**: manual classifications feed model improvements
-3. **Explainability**: showing the "why" increases user trust
+- **Rules are not a hack.** They encode what the expert knows and make the result arguable.
+- **Showing the why sells the system.** Trust came when the score started showing where it came from.
+- **Manual classification is data.** The team's corrections feed back into weights and rules.

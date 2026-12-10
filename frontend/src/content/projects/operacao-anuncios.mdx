@@ -1,0 +1,32 @@
+---
+title: "Operação de anúncios e prospecção de proprietários para aluguel por temporada"
+group: "independente"
+org: "cliente · gestora de aluguel por temporada nos EUA"
+role: "engenharia ponta a ponta"
+status: "development"
+period: "2026"
+order: 2
+stack: ["Python", "Firestore", "Cloud Run", "IAP", "Guesty", "Breezeway", "PriceLabs"]
+summary: "Do formulário assinado do proprietário ao anúncio publicado, e da base de imóveis do condado à lista de proprietários para abordar, com revisão humana onde o erro custa caro."
+metrics:
+  - value: "699"
+    label: "testes de backend"
+  - value: "55"
+    label: "testes de navegador"
+---
+
+## Duas frentes
+
+**Operação de anúncios.** Um proprietário novo entra por um formulário assinado. A partir daí o sistema monta o rascunho do anúncio na plataforma de gestão, agenda a operação de campo, conecta a precificação dinâmica e organiza a revisão de fotos e textos antes de publicar.
+
+**Prospecção de proprietários.** Cruzando dados de mercado de aluguel por temporada com as bases públicas de lotes e licenças do condado, o sistema monta uma lista de imóveis com potencial e de quem são, com uma central de revisão por imagem aérea.
+
+## Decisões
+
+<Callout type="decision" title="Na dúvida, não segue">
+Endereço e número de lote só avançam quando a correspondência é inequívoca. Qualquer ambiguidade vai para revisão humana, em vez de virar uma carta no endereço errado.
+</Callout>
+
+- **Destinos separados para produção e treino**: a equipe aprende no mesmo fluxo sem risco de publicar um anúncio de teste.
+- **Acesso por identidade (IAP)**: as ferramentas internas não ficam expostas na internet.
+- **Testes como contrato**: 699 testes de backend e 55 de navegador protegem as integrações, que são justamente onde o fluxo quebra.

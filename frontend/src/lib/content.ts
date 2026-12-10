@@ -3,7 +3,14 @@ import { join } from "path";
 import matter from "gray-matter";
 import { z } from "zod";
 import { type Locale, defaultLocale } from "@/i18n";
+import {
+  projectGroups,
+  projectStatuses,
+  type ProjectMeta,
+} from "@/lib/project-meta";
 import { calculateReadingTime } from "@/lib/utils";
+
+export type { ProjectMeta } from "@/lib/project-meta";
 
 export type ContentKind = "blog" | "notes";
 
@@ -131,6 +138,82 @@ export function getContentBySlug(
     return isPublished(entry) ? entry : null;
   }
   return null;
+}
+
+/* ------------------------------------------------------------------ */
+/* Lab projects                                                         */
+/* ------------------------------------------------------------------ */
+
+const projectFrontmatterSchema = z.object({
+  title: z.string().min(1),
+  group: z.enum(projectGroups),
+  /** Who the work was for: company, client or institution. */
+  org: z.string().min(1),
+  role: z.string().min(1),
+  status: z.enum(projectStatuses),
+  period: z.string().min(1),
+  /** Sort key inside a group; lower comes first. */
+  order: z.number().int().default(100),
+  stack: z.array(z.string()).default([]),
+  summary: z.string().min(1),
+  metrics: z
+    .array(z.object({ value: z.string().min(1), label: z.string().min(1) }))
+    .default([]),
+  links: z
+    .array(z.object({ label: z.string().min(1), href: z.string().min(1) }))
+    .default([]),
+  draft: z.boolean().optional().default(false),
+});
+
+export type ProjectEntry = ProjectMeta & { content: string };
+
+const PROJECTS_DIR = join(CONTENT_ROOT, "projects");
+
+function readProject(slug: string, locale: Locale): ProjectEntry | null {
+  const preferred = join(PROJECTS_DIR, localeFilename(slug, locale));
+  const fallback = join(PROJECTS_DIR, `${slug}.mdx`);
+  const path = existsSync(preferred) ? preferred : fallback;
+  if (!existsSync(path)) return null;
+
+  const { data, content } = matter(readFileSync(path, "utf-8"));
+  const parsed = projectFrontmatterSchema.safeParse(data);
+  if (!parsed.success) {
+    throw new Error(
+      `Invalid frontmatter in projects/${slug} (${locale}): ${parsed.error.message}`
+    );
+  }
+  if (parsed.data.draft) return null;
+
+  const { draft: _draft, ...meta } = parsed.data;
+  return { ...meta, slug, content };
+}
+
+function listProjectSlugs(): string[] {
+  const names = readdirSync(PROJECTS_DIR)
+    .filter((f) => f.endsWith(".mdx"))
+    .map((f) => f.replace(/\.en\.mdx$/, "").replace(/\.mdx$/, ""));
+  return [...new Set(names)];
+}
+
+/** Published projects, ordered by group then `order`. */
+export function getAllProjects(locale: Locale = defaultLocale): ProjectMeta[] {
+  return listProjectSlugs()
+    .map((slug) => readProject(slug, locale))
+    .filter((p): p is ProjectEntry => p !== null)
+    .sort(
+      (a, b) =>
+        projectGroups.indexOf(a.group) - projectGroups.indexOf(b.group) ||
+        a.order - b.order
+    )
+    .map(({ content: _content, ...meta }) => meta);
+}
+
+export function getProjectBySlug(
+  slug: string,
+  locale: Locale = defaultLocale
+): ProjectEntry | null {
+  if (!listProjectSlugs().includes(slug)) return null;
+  return readProject(slug, locale);
 }
 
 function stripContent(entry: ContentEntry): ContentMeta {

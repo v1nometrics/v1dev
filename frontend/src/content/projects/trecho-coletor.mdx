@@ -1,0 +1,26 @@
+---
+title: "trecho: modo coletor"
+group: "colaboracao"
+org: "trecho · extensão de navegador de Rafael Torres"
+role: "contribuidor · modo coletor"
+status: "completed"
+period: "2026"
+order: 1
+stack: ["Chrome MV3", "Native Messaging", "TypeScript"]
+summary: "Transformei a extensão em um coletor que conversa com um processo local, com paridade com o coletor anterior e seguidores em cinco redes."
+metrics:
+  - value: "5"
+    label: "redes com coleta de seguidores"
+---
+
+## O projeto
+
+O trecho é uma extensão de navegador criada pelo Rafael Torres. O crédito pelo produto é dele; aqui está só a parte que eu fiz.
+
+## Minha contribuição
+
+- **Modo coletor via Native Messaging**: a extensão passa a falar com um processo local, que recebe o que foi coletado numa sessão de navegação real.
+- **Absorção do coletor anterior**: trouxe para dentro do trecho as funções de um coletor multirredes que existia separado, com paridade de comportamento.
+- **Seguidores em cinco redes**, e correções na coleta de Reels do Facebook e de comentários do Instagram.
+
+Esse modo é a peça de navegador da [coleta própria da SIP](/lab/sip-coleta): ele cobre o que só aparece numa sessão humana, e captcha ou reautenticação continuam nas mãos de uma pessoa.

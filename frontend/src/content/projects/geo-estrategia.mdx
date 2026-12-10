@@ -1,0 +1,35 @@
+---
+title: "Plataforma de rotas e estratégia territorial"
+group: "innovatis"
+org: "Innovatis"
+role: "tech lead · produto e engenharia"
+status: "production"
+period: "2025 — hoje"
+order: 2
+stack: ["Google Maps Routes API", "cache hierárquico", "stale-while-revalidate", "S3/CDN", "AWS"]
+summary: "Planejamento de rotas e cobertura territorial para equipes de campo, com controle de custo da API de mapas desde o primeiro dia."
+---
+
+## O problema
+
+Equipes de campo precisam decidir onde ir, em que ordem e com que prioridade. Cada consulta de rota custa dinheiro na API de mapas, e uma tela mal desenhada pode multiplicar esse custo sem ninguém perceber.
+
+## O que construí
+
+- **Roteirização** sobre a Google Maps Routes API, com exportação dos roteiros para quem está em campo.
+- **Visão estratégica** do território: onde há cobertura, onde há lacuna e o que priorizar.
+- **Alarmes de custo** da API: o consumo é medido e avisa antes de virar surpresa na fatura.
+- **Cache hierárquico com revalidação em segundo plano**: a resposta sai do cache mais próximo e é atualizada sem bloquear quem pediu.
+
+<Callout type="decision" title="Custo é requisito, não otimização">
+Numa API cobrada por chamada, o cache não é detalhe de performance: é o que torna o produto viável. Por isso ele entrou no desenho inicial, junto com os alarmes, e não depois da primeira fatura.
+</Callout>
+
+## O padrão de cache
+
+1. **Memória**, para a mesma consulta repetida na sessão.
+2. **localStorage**, para o que sobrevive a um recarregamento da página.
+3. **S3/CDN**, para resultados compartilhados entre usuários.
+4. **API externa**, só quando nenhuma camada anterior tem resposta válida.
+
+Quando o dado está velho mas utilizável, a resposta sai imediatamente e a revalidação acontece em segundo plano (stale-while-revalidate).

@@ -1,0 +1,29 @@
+---
+title: "Central access and admin console"
+group: "innovatis"
+org: "Innovatis"
+role: "tech lead · architecture"
+status: "production"
+period: "2025 — now"
+order: 3
+stack: ["RBAC", "audit trail", "multi-platform"]
+summary: "One place to decide who can access what across every company platform, with an audit trail and territorial exclusivity rules."
+---
+
+## The problem
+
+Each platform had its own user records and its own rules. Granting or revoking someone's access meant remembering every system, and nobody could say with confidence "who can see this today?".
+
+## What I built
+
+- **Centralised roles and permissions (RBAC)**, consumed by the company's various platforms.
+- **Audit trail**: every grant, revocation and change is recorded, with author and time.
+- **Territorial exclusivity**: some portfolios can only be served by one person or team per territory, and the console prevents overlaps at the source.
+
+<Callout type="note">
+The exclusivity rule lives in the console, not in each system. If it were spread around, one system forgetting to check would be enough for two teams to serve the same territory.
+</Callout>
+
+## What I learned
+
+Access control is product, not infrastructure. The admin screen has to answer the questions a manager actually asks: who has access, since when, who granted it, and what happens if I remove it.

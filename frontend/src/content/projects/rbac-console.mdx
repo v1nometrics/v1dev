@@ -1,0 +1,29 @@
+---
+title: "Console central de acesso e administração"
+group: "innovatis"
+org: "Innovatis"
+role: "tech lead · arquitetura"
+status: "production"
+period: "2025 — hoje"
+order: 3
+stack: ["RBAC", "trilha de auditoria", "multiplataforma"]
+summary: "Um único lugar para decidir quem acessa o quê em todas as plataformas da empresa, com auditoria e regras de exclusividade territorial."
+---
+
+## O problema
+
+Cada plataforma tinha o próprio cadastro de usuários e as próprias regras. Dar ou tirar acesso de alguém significava lembrar de todos os sistemas, e ninguém conseguia responder com segurança "quem pode ver isso hoje?".
+
+## O que construí
+
+- **Papéis e permissões centralizados (RBAC)**, consumidos pelas várias plataformas da empresa.
+- **Trilha de auditoria**: toda concessão, revogação e alteração fica registrada, com autor e momento.
+- **Exclusividade territorial**: algumas carteiras só podem ser atendidas por uma pessoa ou equipe por território, e o console impede a sobreposição na origem.
+
+<Callout type="note">
+A regra de exclusividade fica no console, não em cada sistema. Se ela vivesse espalhada, bastaria um sistema esquecer de checar para dois times atenderem o mesmo território.
+</Callout>
+
+## O que aprendi
+
+Controle de acesso é produto, não infraestrutura. A tela de administração precisa responder às perguntas que o gestor realmente faz: quem tem acesso, desde quando, quem concedeu e o que acontece se eu tirar.

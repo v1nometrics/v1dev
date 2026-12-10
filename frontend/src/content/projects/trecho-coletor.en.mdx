@@ -1,0 +1,26 @@
+---
+title: "trecho: collector mode"
+group: "colaboracao"
+org: "trecho · browser extension by Rafael Torres"
+role: "contributor · collector mode"
+status: "completed"
+period: "2026"
+order: 1
+stack: ["Chrome MV3", "Native Messaging", "TypeScript"]
+summary: "I turned the extension into a collector that talks to a local process, matching the previous collector and adding followers on five networks."
+metrics:
+  - value: "5"
+    label: "networks with follower collection"
+---
+
+## The project
+
+trecho is a browser extension created by Rafael Torres. The credit for the product is his; this page covers only my part.
+
+## My contribution
+
+- **Collector mode via Native Messaging**: the extension talks to a local process that receives what was collected in a real browsing session.
+- **Absorbing the previous collector**: I brought a separate multi-network collector's features into trecho, with behavioural parity.
+- **Followers on five networks**, plus fixes for Facebook Reels and Instagram comment collection.
+
+This mode is the browser piece of [SIP's in-house collection](/en/lab/sip-coleta): it covers what only shows up in a human session, and captchas or re-authentication stay in a person's hands.

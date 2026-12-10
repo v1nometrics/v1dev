@@ -1,0 +1,44 @@
+---
+title: "Coleta própria de redes sociais"
+group: "sip"
+org: "SIP · Sistema de Inteligência Política"
+role: "engenharia de dados"
+status: "production"
+period: "2026 — hoje"
+order: 3
+stack: ["Instagram", "Facebook", "Meta Graph API", "Ad Library", "Native Messaging", "workers"]
+summary: "Coletores próprios de Instagram e Facebook, mídia paga pela Ad Library e um coletor no navegador, com cobertura reconciliada em vez de presumida."
+metrics:
+  - value: "1.014.598"
+    label: "ocorrências de coleta no Instagram"
+  - value: "2.973.367"
+    label: "snapshots de métricas de perfil"
+  - value: "507"
+    label: "perfis acompanhados"
+---
+
+## O problema
+
+Inteligência política depende de saber o que foi publicado, quanto engajou e o que estava sendo impulsionado. Serviços de scraping de terceiros eram caros, instáveis e opacos sobre o que de fato coletavam.
+
+## As fontes
+
+- **Coletores próprios** de Instagram e Facebook para publicações, comentários e métricas de perfil.
+- **Meta Graph API** para interações orgânicas e pagas das contas próprias.
+- **Ad Library** para mídia paga de terceiros.
+- **Coletor no navegador**, via Native Messaging (veja [trecho](/lab/trecho-coletor)), para o que só aparece numa sessão humana.
+- **Mapa regional de temas** construído sobre o que foi coletado.
+
+## Regras do jogo
+
+<Callout type="decision" title="Concluído não é exaustivo">
+Um job que terminou sem erro não garante que pegou tudo. Cada coleta é reconciliada com o que a plataforma diz existir, e a diferença aparece como cobertura, não fica escondida.
+</Callout>
+
+- **Fronteira humana**: captcha e reautenticação são resolvidos por uma pessoa, nunca por automação que finge ser gente.
+- **Tetos documentados**: os limites de cada plataforma estão escritos e aparecem nos relatórios.
+- **Sem scraping terceirizado**: a decisão de não usar serviços como Apify deixou o custo e o comportamento sob nosso controle.
+
+## Escala
+
+Entre 26/05 e 10/08/2026 foram 1.014.598 ocorrências de coleta no Instagram, em 1.282 lotes. Entre 08/01 e 25/10/2026, 2.973.367 snapshots de métricas de 507 perfis.

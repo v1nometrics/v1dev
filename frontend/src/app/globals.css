@@ -385,6 +385,19 @@ pre {
   margin-top: calc(var(--space-unit) * 2);
 }
 
+/* Interactive charts own their list layout. */
+.mdx-content .mdx-chart ul {
+  padding-left: 0;
+}
+
+.mdx-content .mdx-chart ul > li::before {
+  content: none;
+}
+
+.mdx-content .mdx-chart ul > li + li {
+  margin-top: 0;
+}
+
 .mdx-content blockquote {
   border-left: 2px solid var(--border-strong);
   padding-left: calc(var(--space-unit) * 4);

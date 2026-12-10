@@ -1,0 +1,51 @@
+---
+title: "timbr: um notch audiófilo para macOS"
+group: "independente"
+org: "projeto próprio · código aberto"
+role: "autor"
+status: "development"
+period: "2026 — hoje"
+order: 1
+stack: ["Swift 6", "C++20", "Core Audio", "Accelerate/vDSP", "SwiftUI", "SQLite FTS5"]
+summary: "Mixer de volume por aplicativo, equalizador paramétrico Float64 e um observatório da cadeia de som, tudo no notch do Mac. 100% local, sem driver virtual e sem telemetria."
+metrics:
+  - value: "0"
+    label: "drivers virtuais, contas ou telemetria"
+  - value: "Float64"
+    label: "dsp em tempo real, sem alocação no callback"
+  - value: "25"
+    label: "decisões de arquitetura registradas (ADRs)"
+links:
+  - label: "código (MPL-2.0)"
+    href: "https://github.com/v1nometrics/timbr"
+  - label: "releases beta"
+    href: "https://github.com/v1nometrics/timbr/releases"
+---
+
+## Por que existe
+
+Apps de controle de áudio no macOS costumam cobrar caro de algum jeito: drivers virtuais que exigem reiniciar o serviço de áudio do sistema, equalizadores que deixam passar picos, ícones disputando a barra de menus, ou um mudo que vaza som se o app travar. Eu queria o contrário disso, e no lugar mais óbvio: o notch.
+
+## Cinco regras verificáveis em código
+
+1. **Zero driver virtual.** A captura usa Core Audio Process Taps; nada é instalado no sistema.
+2. **Neutro de verdade.** Sem app atenuado e com o EQ desligado, o timbr cria zero taps: o áudio vai direto para o hardware.
+3. **DSP Float64 em tempo real.** Filtros biquad, pré-amplificação automática, limiter true-peak com oversampling 4×, medição EBU R128 e FFT, em C++20 com vDSP, com zero alocações e zero locks no callback de tempo real.
+4. **Mudo à prova de falha.** Um processo auxiliar isolado mantém os apps mutados em silêncio mesmo se o timbr fechar, travar ou levar `kill -9`.
+5. **100% local e honesto.** Nenhuma conta, nenhuma nuvem, nenhuma telemetria. O observatório separa o que é medido, o que é reportado pelo sistema e o que é inferido.
+
+## O que já funciona
+
+- Volume e mudo por app, conferidos por autoteste: 50% mede −6,02 dB e 200% mede +6,02 dB.
+- Equalizador de 4, 5 ou 10 bandas, ou paramétrico livre, com import e export no formato EqualizerAPO.
+- Notch com cinco estados, mais um HUD de volume e brilho.
+- Observatório com linha do tempo, busca e exportação. Com 500 mil eventos, a página carrega em ~0,1 ms e a busca leva 7–43 ms.
+- Interface em português, espanhol e inglês, com paridade verificada no CI.
+
+<Callout type="decision" title="Comprovado ou aberto">
+O README separa o que foi comprovado (por teste, medição ou captura real) do que ainda está aberto. Cada linha da tabela de "o que funciona" aponta para a evidência. É a mesma regra deste lab.
+</Callout>
+
+## Estado
+
+Beta público para macOS 15+ em Apple Silicon. O código está aberto sob MPL-2.0, e as decisões de arquitetura estão registradas como ADRs no repositório.

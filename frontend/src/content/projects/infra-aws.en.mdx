@@ -1,0 +1,50 @@
+---
+title: "Cloud infrastructure: isolated network, images and automated deploys"
+group: "innovatis"
+org: "Innovatis"
+role: "tech lead · infrastructure"
+status: "completed"
+period: "2025"
+order: 4
+stack: ["AWS VPC", "RDS PostgreSQL", "S3", "ECS/EC2", "Docker", "ECR", "GitHub Actions", "Azure"]
+summary: "The company's systems moved from the default network to their own VPC, with a private database, versioned images and pipeline deploys."
+---
+
+## Starting point
+
+- Applications in the default VPC, with the database reachable from the internet.
+- Manual SSH deploys, different on every machine.
+- No standard images: production was whatever happened to be installed.
+
+## Network
+
+```
+VPC 10.0.0.0/16
+├── public subnet      → NAT gateway, load balancer
+├── private subnet A   → applications
+├── private subnet B   → applications
+└── private subnet DB  → RDS PostgreSQL
+```
+
+| Security group | Inbound | Source |
+|---|---|---|
+| Load balancer | 443 | internet |
+| Application | app port | load balancer SG |
+| Database | 5432 | application SG |
+
+<Callout type="note">
+Each layer only accepts traffic from the layer before it. The database no longer has a public address.
+</Callout>
+
+## Deploys
+
+Every service became a Docker image, versioned in ECR by commit hash. GitHub Actions builds, pushes and updates the service. Rollback means bringing back the previous tag, which is still in the registry.
+
+1. **Build** the image and push to ECR.
+2. **Migrations** run before the version switch.
+3. **Healthcheck** on the health endpoint.
+4. **Rollback**: the previous tag comes back in one step.
+
+## Outcome
+
+The main gain was operational: repeatable deploys, auditable through the pipeline history, and a database that is no longer exposed. SAEP and the company's other platforms run on this base, on AWS and Azure.

@@ -40,7 +40,7 @@
   },
   "lab": {
     "title": "lab",
-    "description": "sistemas em produção, experimentos e código aberto.",
+    "description": "o que construí em produção, na pesquisa e em colaboração. cada projeto com contexto, decisões e números que dá para conferir.",
     "status": {
       "production": "em produção",
       "completed": "concluído",

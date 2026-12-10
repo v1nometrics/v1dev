@@ -1,0 +1,44 @@
+---
+title: "In-house social media collection"
+group: "sip"
+org: "SIP · political intelligence system"
+role: "data engineering"
+status: "production"
+period: "2026 — now"
+order: 3
+stack: ["Instagram", "Facebook", "Meta Graph API", "Ad Library", "Native Messaging", "workers"]
+summary: "In-house Instagram and Facebook collectors, paid media from the Ad Library and an in-browser collector, with coverage reconciled rather than assumed."
+metrics:
+  - value: "1,014,598"
+    label: "Instagram collection events"
+  - value: "2,973,367"
+    label: "profile metric snapshots"
+  - value: "507"
+    label: "profiles tracked"
+---
+
+## The problem
+
+Political intelligence depends on knowing what was posted, how much it engaged and what was being boosted. Third-party scraping services were expensive, unstable and opaque about what they actually collected.
+
+## Sources
+
+- **In-house collectors** for Instagram and Facebook posts, comments and profile metrics.
+- **Meta Graph API** for organic and paid interactions on owned accounts.
+- **Ad Library** for third-party paid media.
+- **In-browser collector**, via Native Messaging (see [trecho](/en/lab/trecho-coletor)), for what only shows up in a human session.
+- **Regional topic map** built on top of what was collected.
+
+## Ground rules
+
+<Callout type="decision" title="Completed is not exhaustive">
+A job that finished without errors does not mean it got everything. Each collection is reconciled against what the platform says exists, and the gap shows up as coverage instead of being hidden.
+</Callout>
+
+- **Human boundary**: captchas and re-authentication are handled by a person, never by automation pretending to be one.
+- **Documented ceilings**: each platform's limits are written down and appear in reports.
+- **No outsourced scraping**: choosing not to use services like Apify kept cost and behaviour under our control.
+
+## Scale
+
+Between 26 May and 10 Aug 2026 there were 1,014,598 Instagram collection events in 1,282 batches. Between 8 Jan and 25 Oct 2026, 2,973,367 metric snapshots across 507 profiles.

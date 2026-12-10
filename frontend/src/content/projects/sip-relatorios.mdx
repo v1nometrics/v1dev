@@ -1,0 +1,37 @@
+---
+title: "Relatórios de inteligência: ronda diária, semanal e tracking"
+group: "sip"
+org: "SIP · Sistema de Inteligência Política"
+role: "produto e engenharia"
+status: "production"
+period: "2026 — hoje"
+order: 4
+stack: ["React", "NestJS", "LLM", "transcrição", "WhatsApp", "testes E2E"]
+summary: "A camada que transforma coleta e classificação em leitura: ronda diária, relatório semanal, tracking diário, corpus de discursos e distribuição por WhatsApp."
+metrics:
+  - value: "679"
+    label: "relatórios e rondas aprovados (mar–out 2026)"
+  - value: "9"
+    label: "pessoas atendidas"
+---
+
+## O problema
+
+Dado coletado não é inteligência. Quem toma decisão precisa de uma leitura curta, no horário certo, revisada por alguém, e com o caminho de volta até a fonte.
+
+## Os produtos
+
+- **Ronda diária**: o que aconteceu desde ontem, com destaques e links para a origem.
+- **Relatório semanal**: tendência, comparação entre perfis e o que mudou na conversa.
+- **Central de tracking diário**: a série contínua dos indicadores, com teste ponta a ponta rodando em produção.
+- **Corpus de discursos**: falas transcritas por um pipeline próprio, com leitura editorial assistida por LLM.
+- **Central audiovisual**: organização do material em vídeo e áudio.
+- **Distribuição por WhatsApp**: o relatório chega onde a pessoa já está.
+
+<Callout type="note" title="Revisão humana no meio">
+Todo relatório passa por aprovação antes de sair. O LLM ajuda a ler e resumir; a decisão sobre o que vai para o cliente é de uma pessoa.
+</Callout>
+
+## Escala
+
+De março a outubro de 2026, 679 relatórios e rondas foram aprovados e entregues para 9 pessoas.

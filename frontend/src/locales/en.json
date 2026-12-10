@@ -40,7 +40,7 @@
   },
   "lab": {
     "title": "lab",
-    "description": "production systems, experiments and open source.",
+    "description": "what i've built in production, in research and with others. each project with context, decisions and numbers you can check.",
     "status": {
       "production": "in production",
       "completed": "completed",

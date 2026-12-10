@@ -6,6 +6,7 @@ import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import { Callout } from "@/components/mdx/callout";
 import { Compare, Delta, Diagram, Flow } from "@/components/mdx/diagrams";
+import { PimExplorer, PimMalmquist, PimSeries } from "@/components/lab/pim-charts";
 import type { Locale } from "@/i18n";
 
 const mdxOptions = {
@@ -40,6 +41,9 @@ export function MdxArticle({
     Flow,
     Compare,
     Delta,
+    PimExplorer: () => <PimExplorer locale={locale} />,
+    PimSeries: () => <PimSeries locale={locale} />,
+    PimMalmquist: () => <PimMalmquist locale={locale} />,
   };
 
   return (

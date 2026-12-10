@@ -1,0 +1,55 @@
+---
+title: "Polling hub: auditable election aggregation and projection"
+group: "sip"
+org: "SIP · political intelligence system"
+role: "statistical modelling and product"
+status: "production"
+period: "2026 — now"
+order: 1
+stack: ["TypeScript", "NestJS", "Prisma", "PostgreSQL", "Monte Carlo", "React"]
+summary: "Aggregates election polls, estimates today's picture and projects election day, keeping the three questions apart and every simulation reproducible."
+metrics:
+  - value: "3"
+    label: "estimands that never mix"
+  - value: "20,000"
+    label: "draws per simulation"
+  - value: "CI80 · CI95"
+    label: "from the same draws as the median"
+---
+
+## The problem
+
+Election polls are noisy: different pollsters, samples, dates and slightly different questions. For people setting strategy, a simple average is dangerous, and a single number without uncertainty is worse.
+
+## Three questions, three numbers
+
+The most common mistake is answering one question with another's number. So the hub has three estimands that are **not interchangeable**:
+
+1. **Weighted aggregate**: what recent polls say, on average, weighted by quality.
+2. **Nowcast**: today's picture, if the election were now.
+3. **Election-day projection**: what to expect on the day, with the uncertainty of the time left.
+
+Each has its own model version, and the interface says which one is on screen.
+
+## Weights and windows
+
+- Each poll's weight is `min(n, 3000) / deff`: sample size counts, but capped, and the design effect discounts samples that are less informative than they look.
+- The aggregate window is 90 days.
+- Pollster biases (house effects) are estimated over 365 days, but **only as diagnostics**. The system never corrects a poll automatically because of them.
+
+<Callout type="decision" title="Diagnose, don't correct">
+Automatically correcting house effects looks rigorous but hides editorial decisions inside the model. Showing the bias and keeping any correction explicit keeps the number auditable.
+</Callout>
+
+## Reproducible simulation
+
+The projection draws 20,000 scenarios from a joint multivariate normal, which preserves the correlation between candidates. The seed is deterministic, derived from the scenario itself (FNV-1a → mulberry32 → Box-Muller). Rebuilding the same projection gives exactly the same result, so any published number can be audited.
+
+The median and the 80% and 95% intervals come from **the same draws**, so they are consistent with each other.
+
+## Editorial rules in code
+
+- The probability of leading today is **never** called "chance of winning".
+- Each name's electoral eligibility is classified before it enters a scenario.
+- Results are expressed as valid votes, with second-round projections kept separate.
+- A backtest protocol compares model versions against real results.
