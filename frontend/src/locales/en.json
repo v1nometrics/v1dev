@@ -14,7 +14,7 @@
     "greeting": "hi, i'm",
     "name": "vinícius torres",
     "role": "economist · master's student in economics with data science",
-    "bio": "i build data and artificial intelligence systems in production, from the model to the infrastructure, and write about machine learning, data engineering, econometrics and system design.",
+    "bio": "brazilian, living in alicante, spain, for the master's. from here, i lead the sip team remotely, building data and artificial intelligence systems in production. i write about machine learning, data engineering, econometrics and system design.",
     "now": {
       "title": "now",
       "description": "what i'm currently doing"
@@ -71,8 +71,8 @@
     "title": "readme",
     "bio": {
       "title": "who i am",
-      "content": "economist from ufpb (2026) and master's student in economics with data science at the university of alicante, in spain.",
-      "contentMore": "at sip, i lead the team that builds political intelligence systems: in-house social media collection, a comment pipeline that combines a specialised model, political context and an llm, and an auditable election polling hub. in 2025 i was tech lead at innovatis. hands-on end to end: backend, apis, data modelling, pipelines, ml in production and cloud infrastructure."
+      "content": "brazilian, from joão pessoa, and an economist from ufpb (2026). in 2026 i moved to alicante, spain, for the master in economics with data science at the university of alicante.",
+      "contentMore": "from here, i still lead the sip team, remotely. we build political intelligence systems: in-house social media collection, a comment pipeline that combines a specialised model, political context and an llm, and an auditable election polling hub. before that, in 2025, i was tech lead at innovatis. hands-on end to end: backend, apis, data modelling, pipelines, ml in production and cloud infrastructure."
     },
     "now": {
       "title": "now"

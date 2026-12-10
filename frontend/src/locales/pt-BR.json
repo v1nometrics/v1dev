@@ -14,7 +14,7 @@
     "greeting": "olá, sou",
     "name": "vinícius torres",
     "role": "economista · mestrando em economics with data science",
-    "bio": "construo sistemas de dados e inteligência artificial em produção, do modelo à infraestrutura, e escrevo sobre machine learning, engenharia de dados, econometria e system design.",
+    "bio": "brasileiro, morando em alicante, na espanha, por causa do mestrado. daqui, lidero à distância o time da sip, que constrói sistemas de dados e inteligência artificial em produção. escrevo sobre machine learning, engenharia de dados, econometria e system design.",
     "now": {
       "title": "agora",
       "description": "o que estou fazendo atualmente"
@@ -71,8 +71,8 @@
     "title": "readme",
     "bio": {
       "title": "quem sou",
-      "content": "economista pela ufpb (2026) e mestrando em economics with data science pela universidad de alicante, na espanha.",
-      "contentMore": "na sip, lidero o time que constrói sistemas de inteligência política: coleta própria de redes sociais, um pipeline de comentários que combina modelo especializado, contexto político e llm, e uma central de pesquisas eleitorais auditável. em 2025 fui tech lead na innovatis. mão na massa do começo ao fim: backend, apis, modelagem de dados, pipelines, ml em produção e infraestrutura em nuvem."
+      "content": "brasileiro, de joão pessoa, e economista pela ufpb (2026). em 2026 me mudei para alicante, na espanha, para o mestrado em economics with data science da universidad de alicante.",
+      "contentMore": "daqui, sigo à frente do time da sip, à distância. construímos sistemas de inteligência política: coleta própria de redes sociais, um pipeline de comentários que combina modelo especializado, contexto político e llm, e uma central de pesquisas eleitorais auditável. antes, em 2025, fui tech lead na innovatis. mão na massa do começo ao fim: backend, apis, modelagem de dados, pipelines, ml em produção e infraestrutura em nuvem."
     },
     "now": {
       "title": "agora"

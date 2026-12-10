@@ -30,7 +30,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
   "pt-BR": [
     {
       period: "2026 — 2027",
-      org: "universidad de alicante",
+      org: "universidad de alicante · espanha",
       role: "mestrado em economics with data science",
       note: "programação em python, gestão e análise de dados, microeconomia",
     },
@@ -76,7 +76,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
   en: [
     {
       period: "2026 — 2027",
-      org: "university of alicante",
+      org: "university of alicante · spain",
       role: "master in economics with data science",
       note: "python programming, data management and analysis, microeconomics",
     },
