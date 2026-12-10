@@ -1,698 +1,886 @@
 {
- "source": "https://github.com/v1nometrics/tcc-pim-resultados",
- "subsectors": [
-  {
-   "name": "Eletroeletrônico",
-   "nameEn": "Electronics",
-   "fat": 75872,
-   "emp": 38654,
-   "capex": 13985,
-   "icms": 6385,
-   "kl": 363,
-   "wl": 5821,
-   "ifat": 0.08,
-   "vrs": 1.0,
-   "vrsSd": 0.0,
-   "crs": 0.138,
-   "se": 0.138,
-   "tgr": 1.0,
-   "env": 3,
-   "yearly": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "group": 2
-  },
-  {
-   "name": "Duas Rodas",
-   "nameEn": "Two-wheelers",
-   "fat": 22633,
-   "emp": 16838,
-   "capex": 6385,
-   "icms": 792,
-   "kl": 390,
-   "wl": 9352,
-   "ifat": 0.03,
-   "vrs": 1.0,
-   "vrsSd": 0.0,
-   "crs": 0.187,
-   "se": 0.187,
-   "tgr": 1.0,
-   "env": 2,
-   "yearly": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "group": 3
-  },
-  {
-   "name": "Químico",
-   "nameEn": "Chemicals",
-   "fat": 15068,
-   "emp": 3790,
-   "capex": 5420,
-   "icms": 1800,
-   "kl": 1439,
-   "wl": 8442,
-   "ifat": 0.12,
-   "vrs": 0.547,
-   "vrsSd": 0.056,
-   "crs": 0.078,
-   "se": 0.141,
-   "tgr": 0.664,
-   "env": 3,
-   "yearly": [
-    0.593,
-    0.545,
-    0.508,
-    0.526,
-    0.63,
-    0.479
-   ],
-   "group": 3
-  },
-  {
-   "name": "Termoplástico",
-   "nameEn": "Thermoplastics",
-   "fat": 12371,
-   "emp": 10454,
-   "capex": 8131,
-   "icms": 743,
-   "kl": 795,
-   "wl": 6904,
-   "ifat": 0.06,
-   "vrs": 0.726,
-   "vrsSd": 0.096,
-   "crs": 0.09,
-   "se": 0.123,
-   "tgr": 0.967,
-   "env": 3,
-   "yearly": [
-    0.859,
-    0.803,
-    0.609,
-    0.646,
-    0.688,
-    0.752
-   ],
-   "group": 3
-  },
-  {
-   "name": "Metalúrgico",
-   "nameEn": "Metallurgy",
-   "fat": 12168,
-   "emp": 6321,
-   "capex": 2446,
-   "icms": 584,
-   "kl": 387,
-   "wl": 5997,
-   "ifat": 0.05,
-   "vrs": 0.961,
-   "vrsSd": 0.051,
-   "crs": 0.169,
-   "se": 0.176,
-   "tgr": 0.969,
-   "env": 3,
-   "yearly": [
-    0.978,
-    0.9,
-    1.0,
-    0.995,
-    1.0,
-    0.891
-   ],
-   "group": 2
-  },
-  {
-   "name": "Mecânico",
-   "nameEn": "Mechanical",
-   "fat": 9737,
-   "emp": 5932,
-   "capex": 1654,
-   "icms": 920,
-   "kl": 279,
-   "wl": 6072,
-   "ifat": 0.09,
-   "vrs": 0.997,
-   "vrsSd": 0.006,
-   "crs": 0.205,
-   "se": 0.206,
-   "tgr": 0.997,
-   "env": 2,
-   "yearly": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    0.985,
-    1.0
-   ],
-   "group": 2
-  },
-  {
-   "name": "Isqueiros, Canetas e Barbeadores",
-   "nameEn": "Lighters, pens & razors",
-   "fat": 2966,
-   "emp": 2599,
-   "capex": 3374,
-   "icms": 66,
-   "kl": 1300,
-   "wl": 10608,
-   "ifat": 0.02,
-   "vrs": 0.962,
-   "vrsSd": 0.084,
-   "crs": 0.102,
-   "se": 0.106,
-   "tgr": 0.962,
-   "env": 2,
-   "yearly": [
-    0.978,
-    0.792,
-    1.0,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "group": 3
-  },
-  {
-   "name": "Relojoeiro",
-   "nameEn": "Watchmaking",
-   "fat": 1381,
-   "emp": 2165,
-   "capex": 349,
-   "icms": 91,
-   "kl": 163,
-   "wl": 4238,
-   "ifat": 0.07,
-   "vrs": 0.961,
-   "vrsSd": 0.045,
-   "crs": 0.258,
-   "se": 0.27,
-   "tgr": 0.985,
-   "env": 1,
-   "yearly": [
-    1.0,
-    0.939,
-    0.894,
-    0.935,
-    1.0,
-    1.0
-   ],
-   "group": 2
-  },
-  {
-   "name": "Bebidas",
-   "nameEn": "Beverages",
-   "fat": 1243,
-   "emp": 2050,
-   "capex": 323,
-   "icms": 44,
-   "kl": 158,
-   "wl": 4479,
-   "ifat": 0.04,
-   "vrs": 0.983,
-   "vrsSd": 0.041,
-   "crs": 0.322,
-   "se": 0.324,
-   "tgr": 0.99,
-   "env": 2,
-   "yearly": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    0.899
-   ],
-   "group": 2
-  },
-  {
-   "name": "Papel e Papelão",
-   "nameEn": "Paper & cardboard",
-   "fat": 1027,
-   "emp": 2582,
-   "capex": 864,
-   "icms": 46,
-   "kl": 343,
-   "wl": 5745,
-   "ifat": 0.05,
-   "vrs": 0.944,
-   "vrsSd": 0.137,
-   "crs": 0.261,
-   "se": 0.271,
-   "tgr": 0.994,
-   "env": 3,
-   "yearly": [
-    0.665,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "group": 2
-  },
-  {
-   "name": "Produtos Alimentícios",
-   "nameEn": "Food products",
-   "fat": 864,
-   "emp": 1822,
-   "capex": 556,
-   "icms": 51,
-   "kl": 306,
-   "wl": 5114,
-   "ifat": 0.05,
-   "vrs": 0.769,
-   "vrsSd": 0.156,
-   "crs": 0.224,
-   "se": 0.294,
-   "tgr": 0.96,
-   "env": 2,
-   "yearly": [
-    0.955,
-    0.59,
-    0.586,
-    0.847,
-    0.892,
-    0.744
-   ],
-   "group": 2
-  },
-  {
-   "name": "Ótico",
-   "nameEn": "Optical",
-   "fat": 569,
-   "emp": 542,
-   "capex": 262,
-   "icms": 61,
-   "kl": 499,
-   "wl": 8406,
-   "ifat": 0.11,
-   "vrs": 0.383,
-   "vrsSd": 0.023,
-   "crs": 0.092,
-   "se": 0.236,
-   "tgr": 0.383,
-   "env": 2,
-   "yearly": [
-    0.399,
-    0.398,
-    0.411,
-    0.349,
-    0.37,
-    0.371
-   ],
-   "group": 3
-  },
-  {
-   "name": "Beneficiamento de Borracha",
-   "nameEn": "Rubber processing",
-   "fat": 509,
-   "emp": 365,
-   "capex": 69,
-   "icms": 75,
-   "kl": 194,
-   "wl": 3682,
-   "ifat": 0.22,
-   "vrs": 0.828,
-   "vrsSd": 0.192,
-   "crs": 0.392,
-   "se": 0.45,
-   "tgr": 0.987,
-   "env": 2,
-   "yearly": [
-    0.722,
-    0.639,
-    0.607,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "group": 2
-  },
-  {
-   "name": "Diversos",
-   "nameEn": "Miscellaneous",
-   "fat": 370,
-   "emp": 119,
-   "capex": 14,
-   "icms": 0,
-   "kl": 129,
-   "wl": 3166,
-   "ifat": 0.0,
-   "vrs": 1.0,
-   "vrsSd": 0.0,
-   "crs": 1.0,
-   "se": 1.0,
-   "tgr": 1.0,
-   "env": 2,
-   "yearly": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "group": 2
-  },
-  {
-   "name": "Naval",
-   "nameEn": "Shipbuilding",
-   "fat": 333,
-   "emp": 1019,
-   "capex": 115,
-   "icms": 18,
-   "kl": 117,
-   "wl": 5304,
-   "ifat": 0.07,
-   "vrs": 0.911,
-   "vrsSd": 0.126,
-   "crs": 0.647,
-   "se": 0.672,
-   "tgr": 0.955,
-   "env": 3,
-   "yearly": [
-    0.739,
-    0.968,
-    0.76,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "group": 2
-  },
-  {
-   "name": "Têxtil",
-   "nameEn": "Textiles",
-   "fat": 273,
-   "emp": 392,
-   "capex": 7,
-   "icms": 5,
-   "kl": 17,
-   "wl": 2497,
-   "ifat": 0.02,
-   "vrs": 1.0,
-   "vrsSd": 0.0,
-   "crs": 0.959,
-   "se": 0.959,
-   "tgr": 1.0,
-   "env": 3,
-   "yearly": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "group": 2
-  },
-  {
-   "name": "Brinquedos",
-   "nameEn": "Toys",
-   "fat": 255,
-   "emp": 1387,
-   "capex": 61,
-   "icms": 167,
-   "kl": 49,
-   "wl": 5112,
-   "ifat": 0.63,
-   "vrs": 1.0,
-   "vrsSd": 0.0,
-   "crs": 0.348,
-   "se": 0.348,
-   "tgr": 1.0,
-   "env": 2,
-   "yearly": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "group": 1
-  },
-  {
-   "name": "Mobiliário",
-   "nameEn": "Furniture",
-   "fat": 220,
-   "emp": 825,
-   "capex": 133,
-   "icms": 5,
-   "kl": 160,
-   "wl": 3621,
-   "ifat": 0.02,
-   "vrs": 0.83,
-   "vrsSd": 0.135,
-   "crs": 0.593,
-   "se": 0.704,
-   "tgr": 1.0,
-   "env": 2,
-   "yearly": [
-    0.895,
-    1.0,
-    0.937,
-    0.776,
-    0.717,
-    0.656
-   ],
-   "group": 2
-  },
-  {
-   "name": "Mineral Não Metálico",
-   "nameEn": "Non-metallic minerals",
-   "fat": 214,
-   "emp": 374,
-   "capex": 291,
-   "icms": 11,
-   "kl": 780,
-   "wl": 5415,
-   "ifat": 0.08,
-   "vrs": 0.341,
-   "vrsSd": 0.119,
-   "crs": 0.125,
-   "se": 0.399,
-   "tgr": 0.341,
-   "env": 3,
-   "yearly": [
-    0.326,
-    0.289,
-    0.293,
-    0.208,
-    0.372,
-    0.556
-   ],
-   "group": 3
-  },
-  {
-   "name": "Editorial e Gráfico",
-   "nameEn": "Publishing & printing",
-   "fat": 91,
-   "emp": 827,
-   "capex": 212,
-   "icms": 5,
-   "kl": 278,
-   "wl": 4116,
-   "ifat": 0.06,
-   "vrs": 0.708,
-   "vrsSd": 0.12,
-   "crs": 0.39,
-   "se": 0.551,
-   "tgr": 1.0,
-   "env": 2,
-   "yearly": [
-    0.639,
-    0.541,
-    0.72,
-    0.864,
-    0.82,
-    0.661
-   ],
-   "group": 2
-  },
-  {
-   "name": "Madeireiro",
-   "nameEn": "Timber",
-   "fat": 88,
-   "emp": 812,
-   "capex": 132,
-   "icms": 0,
-   "kl": 163,
-   "wl": 3047,
-   "ifat": 0.0,
-   "vrs": 1.0,
-   "vrsSd": 0.0,
-   "crs": 1.0,
-   "se": 1.0,
-   "tgr": 1.0,
-   "env": 3,
-   "yearly": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "group": 2
-  },
-  {
-   "name": "Couros e Similares",
-   "nameEn": "Leather goods",
-   "fat": 38,
-   "emp": 81,
-   "capex": 17,
-   "icms": 2,
-   "kl": 209,
-   "wl": 2929,
-   "ifat": 0.04,
-   "vrs": 0.454,
-   "vrsSd": 0.326,
-   "crs": 0.338,
-   "se": 0.743,
-   "tgr": 1.0,
-   "env": 3,
-   "yearly": [
-    null,
-    1.0,
-    0.512,
-    0.301,
-    0.234,
-    0.224
-   ],
-   "group": 2
-  },
-  {
-   "name": "Vestuário e Calçados",
-   "nameEn": "Apparel & footwear",
-   "fat": 31,
-   "emp": 283,
-   "capex": 86,
-   "icms": 1,
-   "kl": 336,
-   "wl": 2317,
-   "ifat": 0.04,
-   "vrs": 0.513,
-   "vrsSd": 0.293,
-   "crs": 0.411,
-   "se": 0.85,
-   "tgr": 1.0,
-   "env": 2,
-   "yearly": [
-    0.33,
-    0.293,
-    0.329,
-    0.349,
-    0.83,
-    0.946
-   ],
-   "group": 2
+  "source": "https://github.com/v1nometrics/tcc-pim-resultados",
+  "subsectors": [
+    {
+      "name": "Eletroeletrônico",
+      "nameEn": "Electronics",
+      "fat": 75872,
+      "emp": 38654,
+      "capex": 13985,
+      "icms": 6385,
+      "kl": 363,
+      "wl": 5821,
+      "ifat": 0.08,
+      "vrs": 1.0,
+      "vrsSd": 0.0,
+      "crs": 0.138,
+      "se": 0.138,
+      "tgr": 1.0,
+      "env": 3,
+      "yearly": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "group": 2,
+      "pca": [
+        0.118,
+        0.036
+      ]
+    },
+    {
+      "name": "Duas Rodas",
+      "nameEn": "Two-wheelers",
+      "fat": 22633,
+      "emp": 16838,
+      "capex": 6385,
+      "icms": 792,
+      "kl": 390,
+      "wl": 9352,
+      "ifat": 0.03,
+      "vrs": 1.0,
+      "vrsSd": 0.0,
+      "crs": 0.187,
+      "se": 0.187,
+      "tgr": 1.0,
+      "env": 2,
+      "yearly": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "group": 3,
+      "pca": [
+        1.34,
+        -0.098
+      ]
+    },
+    {
+      "name": "Químico",
+      "nameEn": "Chemicals",
+      "fat": 15068,
+      "emp": 3790,
+      "capex": 5420,
+      "icms": 1800,
+      "kl": 1439,
+      "wl": 8442,
+      "ifat": 0.12,
+      "vrs": 0.547,
+      "vrsSd": 0.056,
+      "crs": 0.078,
+      "se": 0.141,
+      "tgr": 0.664,
+      "env": 3,
+      "yearly": [
+        0.593,
+        0.545,
+        0.508,
+        0.526,
+        0.63,
+        0.479
+      ],
+      "group": 3,
+      "pca": [
+        3.06,
+        0.377
+      ]
+    },
+    {
+      "name": "Termoplástico",
+      "nameEn": "Thermoplastics",
+      "fat": 12371,
+      "emp": 10454,
+      "capex": 8131,
+      "icms": 743,
+      "kl": 795,
+      "wl": 6904,
+      "ifat": 0.06,
+      "vrs": 0.726,
+      "vrsSd": 0.096,
+      "crs": 0.09,
+      "se": 0.123,
+      "tgr": 0.967,
+      "env": 3,
+      "yearly": [
+        0.859,
+        0.803,
+        0.609,
+        0.646,
+        0.688,
+        0.752
+      ],
+      "group": 3,
+      "pca": [
+        1.336,
+        -0.15
+      ]
+    },
+    {
+      "name": "Metalúrgico",
+      "nameEn": "Metallurgy",
+      "fat": 12168,
+      "emp": 6321,
+      "capex": 2446,
+      "icms": 584,
+      "kl": 387,
+      "wl": 5997,
+      "ifat": 0.05,
+      "vrs": 0.961,
+      "vrsSd": 0.051,
+      "crs": 0.169,
+      "se": 0.176,
+      "tgr": 0.969,
+      "env": 3,
+      "yearly": [
+        0.978,
+        0.9,
+        1.0,
+        0.995,
+        1.0,
+        0.891
+      ],
+      "group": 2,
+      "pca": [
+        0.246,
+        -0.241
+      ]
+    },
+    {
+      "name": "Mecânico",
+      "nameEn": "Mechanical",
+      "fat": 9737,
+      "emp": 5932,
+      "capex": 1654,
+      "icms": 920,
+      "kl": 279,
+      "wl": 6072,
+      "ifat": 0.09,
+      "vrs": 0.997,
+      "vrsSd": 0.006,
+      "crs": 0.205,
+      "se": 0.206,
+      "tgr": 0.997,
+      "env": 2,
+      "yearly": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.985,
+        1.0
+      ],
+      "group": 2,
+      "pca": [
+        0.03,
+        0.111
+      ]
+    },
+    {
+      "name": "Isqueiros, Canetas e Barbeadores",
+      "nameEn": "Lighters, pens & razors",
+      "fat": 2966,
+      "emp": 2599,
+      "capex": 3374,
+      "icms": 66,
+      "kl": 1300,
+      "wl": 10608,
+      "ifat": 0.02,
+      "vrs": 0.962,
+      "vrsSd": 0.084,
+      "crs": 0.102,
+      "se": 0.106,
+      "tgr": 0.962,
+      "env": 2,
+      "yearly": [
+        0.978,
+        0.792,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "group": 3,
+      "pca": [
+        3.547,
+        -0.23
+      ]
+    },
+    {
+      "name": "Relojoeiro",
+      "nameEn": "Watchmaking",
+      "fat": 1381,
+      "emp": 2165,
+      "capex": 349,
+      "icms": 91,
+      "kl": 163,
+      "wl": 4238,
+      "ifat": 0.07,
+      "vrs": 0.961,
+      "vrsSd": 0.045,
+      "crs": 0.258,
+      "se": 0.27,
+      "tgr": 0.985,
+      "env": 1,
+      "yearly": [
+        1.0,
+        0.939,
+        0.894,
+        0.935,
+        1.0,
+        1.0
+      ],
+      "group": 2,
+      "pca": [
+        -0.775,
+        -0.183
+      ]
+    },
+    {
+      "name": "Bebidas",
+      "nameEn": "Beverages",
+      "fat": 1243,
+      "emp": 2050,
+      "capex": 323,
+      "icms": 44,
+      "kl": 158,
+      "wl": 4479,
+      "ifat": 0.04,
+      "vrs": 0.983,
+      "vrsSd": 0.041,
+      "crs": 0.322,
+      "se": 0.324,
+      "tgr": 0.99,
+      "env": 2,
+      "yearly": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.899
+      ],
+      "group": 2,
+      "pca": [
+        -0.687,
+        -0.423
+      ]
+    },
+    {
+      "name": "Papel e Papelão",
+      "nameEn": "Paper & cardboard",
+      "fat": 1027,
+      "emp": 2582,
+      "capex": 864,
+      "icms": 46,
+      "kl": 343,
+      "wl": 5745,
+      "ifat": 0.05,
+      "vrs": 0.944,
+      "vrsSd": 0.137,
+      "crs": 0.261,
+      "se": 0.271,
+      "tgr": 0.994,
+      "env": 3,
+      "yearly": [
+        0.665,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "group": 2,
+      "pca": [
+        0.072,
+        -0.203
+      ]
+    },
+    {
+      "name": "Produtos Alimentícios",
+      "nameEn": "Food products",
+      "fat": 864,
+      "emp": 1822,
+      "capex": 556,
+      "icms": 51,
+      "kl": 306,
+      "wl": 5114,
+      "ifat": 0.05,
+      "vrs": 0.769,
+      "vrsSd": 0.156,
+      "crs": 0.224,
+      "se": 0.294,
+      "tgr": 0.96,
+      "env": 2,
+      "yearly": [
+        0.955,
+        0.59,
+        0.586,
+        0.847,
+        0.892,
+        0.744
+      ],
+      "group": 2,
+      "pca": [
+        -0.203,
+        -0.245
+      ]
+    },
+    {
+      "name": "Ótico",
+      "nameEn": "Optical",
+      "fat": 569,
+      "emp": 542,
+      "capex": 262,
+      "icms": 61,
+      "kl": 499,
+      "wl": 8406,
+      "ifat": 0.11,
+      "vrs": 0.383,
+      "vrsSd": 0.023,
+      "crs": 0.092,
+      "se": 0.236,
+      "tgr": 0.383,
+      "env": 2,
+      "yearly": [
+        0.399,
+        0.398,
+        0.411,
+        0.349,
+        0.37,
+        0.371
+      ],
+      "group": 3,
+      "pca": [
+        1.204,
+        0.387
+      ]
+    },
+    {
+      "name": "Beneficiamento de Borracha",
+      "nameEn": "Rubber processing",
+      "fat": 509,
+      "emp": 365,
+      "capex": 69,
+      "icms": 75,
+      "kl": 194,
+      "wl": 3682,
+      "ifat": 0.22,
+      "vrs": 0.828,
+      "vrsSd": 0.192,
+      "crs": 0.392,
+      "se": 0.45,
+      "tgr": 0.987,
+      "env": 2,
+      "yearly": [
+        0.722,
+        0.639,
+        0.607,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "group": 2,
+      "pca": [
+        -0.99,
+        0.942
+      ]
+    },
+    {
+      "name": "Diversos",
+      "nameEn": "Miscellaneous",
+      "fat": 370,
+      "emp": 119,
+      "capex": 14,
+      "icms": 0,
+      "kl": 129,
+      "wl": 3166,
+      "ifat": 0.0,
+      "vrs": 1.0,
+      "vrsSd": 0.0,
+      "crs": 1.0,
+      "se": 1.0,
+      "tgr": 1.0,
+      "env": 2,
+      "yearly": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "group": 2,
+      "pca": [
+        -1.143,
+        -0.795
+      ]
+    },
+    {
+      "name": "Naval",
+      "nameEn": "Shipbuilding",
+      "fat": 333,
+      "emp": 1019,
+      "capex": 115,
+      "icms": 18,
+      "kl": 117,
+      "wl": 5304,
+      "ifat": 0.07,
+      "vrs": 0.911,
+      "vrsSd": 0.126,
+      "crs": 0.647,
+      "se": 0.672,
+      "tgr": 0.955,
+      "env": 3,
+      "yearly": [
+        0.739,
+        0.968,
+        0.76,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "group": 2,
+      "pca": [
+        -0.521,
+        -0.123
+      ]
+    },
+    {
+      "name": "Têxtil",
+      "nameEn": "Textiles",
+      "fat": 273,
+      "emp": 392,
+      "capex": 7,
+      "icms": 5,
+      "kl": 17,
+      "wl": 2497,
+      "ifat": 0.02,
+      "vrs": 1.0,
+      "vrsSd": 0.0,
+      "crs": 0.959,
+      "se": 0.959,
+      "tgr": 1.0,
+      "env": 3,
+      "yearly": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "group": 2,
+      "pca": [
+        -1.592,
+        -0.684
+      ]
+    },
+    {
+      "name": "Brinquedos",
+      "nameEn": "Toys",
+      "fat": 255,
+      "emp": 1387,
+      "capex": 61,
+      "icms": 167,
+      "kl": 49,
+      "wl": 5112,
+      "ifat": 0.63,
+      "vrs": 1.0,
+      "vrsSd": 0.0,
+      "crs": 0.348,
+      "se": 0.348,
+      "tgr": 1.0,
+      "env": 2,
+      "yearly": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "group": 1,
+      "pca": [
+        -1.083,
+        4.343
+      ]
+    },
+    {
+      "name": "Mobiliário",
+      "nameEn": "Furniture",
+      "fat": 220,
+      "emp": 825,
+      "capex": 133,
+      "icms": 5,
+      "kl": 160,
+      "wl": 3621,
+      "ifat": 0.02,
+      "vrs": 0.83,
+      "vrsSd": 0.135,
+      "crs": 0.593,
+      "se": 0.704,
+      "tgr": 1.0,
+      "env": 2,
+      "yearly": [
+        0.895,
+        1.0,
+        0.937,
+        0.776,
+        0.717,
+        0.656
+      ],
+      "group": 2,
+      "pca": [
+        -0.95,
+        -0.592
+      ]
+    },
+    {
+      "name": "Mineral Não Metálico",
+      "nameEn": "Non-metallic minerals",
+      "fat": 214,
+      "emp": 374,
+      "capex": 291,
+      "icms": 11,
+      "kl": 780,
+      "wl": 5415,
+      "ifat": 0.08,
+      "vrs": 0.341,
+      "vrsSd": 0.119,
+      "crs": 0.125,
+      "se": 0.399,
+      "tgr": 0.341,
+      "env": 3,
+      "yearly": [
+        0.326,
+        0.289,
+        0.293,
+        0.208,
+        0.372,
+        0.556
+      ],
+      "group": 3,
+      "pca": [
+        0.813,
+        -0.083
+      ]
+    },
+    {
+      "name": "Editorial e Gráfico",
+      "nameEn": "Publishing & printing",
+      "fat": 91,
+      "emp": 827,
+      "capex": 212,
+      "icms": 5,
+      "kl": 278,
+      "wl": 4116,
+      "ifat": 0.06,
+      "vrs": 0.708,
+      "vrsSd": 0.12,
+      "crs": 0.39,
+      "se": 0.551,
+      "tgr": 1.0,
+      "env": 2,
+      "yearly": [
+        0.639,
+        0.541,
+        0.72,
+        0.864,
+        0.82,
+        0.661
+      ],
+      "group": 2,
+      "pca": [
+        -0.583,
+        -0.266
+      ]
+    },
+    {
+      "name": "Madeireiro",
+      "nameEn": "Timber",
+      "fat": 88,
+      "emp": 812,
+      "capex": 132,
+      "icms": 0,
+      "kl": 163,
+      "wl": 3047,
+      "ifat": 0.0,
+      "vrs": 1.0,
+      "vrsSd": 0.0,
+      "crs": 1.0,
+      "se": 1.0,
+      "tgr": 1.0,
+      "env": 3,
+      "yearly": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "group": 2,
+      "pca": [
+        -1.114,
+        -0.808
+      ]
+    },
+    {
+      "name": "Couros e Similares",
+      "nameEn": "Leather goods",
+      "fat": 38,
+      "emp": 81,
+      "capex": 17,
+      "icms": 2,
+      "kl": 209,
+      "wl": 2929,
+      "ifat": 0.04,
+      "vrs": 0.454,
+      "vrsSd": 0.326,
+      "crs": 0.338,
+      "se": 0.743,
+      "tgr": 1.0,
+      "env": 3,
+      "yearly": [
+        null,
+        1.0,
+        0.512,
+        0.301,
+        0.234,
+        0.224
+      ],
+      "group": 2,
+      "pca": [
+        -1.09,
+        -0.495
+      ]
+    },
+    {
+      "name": "Vestuário e Calçados",
+      "nameEn": "Apparel & footwear",
+      "fat": 31,
+      "emp": 283,
+      "capex": 86,
+      "icms": 1,
+      "kl": 336,
+      "wl": 2317,
+      "ifat": 0.04,
+      "vrs": 0.513,
+      "vrsSd": 0.293,
+      "crs": 0.411,
+      "se": 0.85,
+      "tgr": 1.0,
+      "env": 2,
+      "yearly": [
+        0.33,
+        0.293,
+        0.329,
+        0.349,
+        0.83,
+        0.946
+      ],
+      "group": 2,
+      "pca": [
+        -1.035,
+        -0.575
+      ]
+    }
+  ],
+  "years": [
+    {
+      "year": 2018,
+      "fat": 124.86,
+      "emp": 87420,
+      "capex": 43.01,
+      "icms": 10.35
+    },
+    {
+      "year": 2019,
+      "fat": 133.88,
+      "emp": 89744,
+      "capex": 43.11,
+      "icms": 10.45
+    },
+    {
+      "year": 2020,
+      "fat": 148.94,
+      "emp": 94723,
+      "capex": 44.38,
+      "icms": 10.31
+    },
+    {
+      "year": 2021,
+      "fat": 182.63,
+      "emp": 105931,
+      "capex": 43.69,
+      "icms": 14.04
+    },
+    {
+      "year": 2022,
+      "fat": 186.1,
+      "emp": 110936,
+      "capex": 45.64,
+      "icms": 12.85
+    },
+    {
+      "year": 2023,
+      "fat": 173.47,
+      "emp": 112555,
+      "capex": 49.45,
+      "icms": 13.24
+    }
+  ],
+  "malmquistGlobal": [
+    {
+      "p": "2018–19",
+      "pec": 0.967,
+      "sc": 0.995,
+      "ec": 0.962,
+      "bpc": 1.198,
+      "m": 1.153
+    },
+    {
+      "p": "2019–20",
+      "pec": 0.973,
+      "sc": 0.876,
+      "ec": 0.852,
+      "bpc": 1.022,
+      "m": 0.87
+    },
+    {
+      "p": "2020–21",
+      "pec": 1.013,
+      "sc": 1.041,
+      "ec": 1.054,
+      "bpc": 1.028,
+      "m": 1.084
+    },
+    {
+      "p": "2021–22",
+      "pec": 1.067,
+      "sc": 0.667,
+      "ec": 0.711,
+      "bpc": 1.384,
+      "m": 0.985
+    },
+    {
+      "p": "2022–23",
+      "pec": 0.983,
+      "sc": 0.868,
+      "ec": 0.854,
+      "bpc": 1.215,
+      "m": 1.037
+    },
+    {
+      "p": "total",
+      "pec": 0.997,
+      "sc": 0.879,
+      "ec": 0.876,
+      "bpc": 1.16,
+      "m": 1.016
+    }
+  ],
+  "note": "Médias 2018–2023 por subsetor (TCC/artigo, Anexo B); Malmquist global de Pastor & Lovell (2005), artigo Tabela 4.",
+  "clustering": {
+    "basis": "médias 2018–2023 por subsetor, padronizadas (z-score); k-means++ com n_init=50",
+    "explained": [
+      0.5774,
+      0.3374
+    ],
+    "loadings": {
+      "pc1": [
+        0.709,
+        0.7,
+        -0.081
+      ],
+      "pc2": [
+        -0.049,
+        0.163,
+        0.985
+      ],
+      "vars": [
+        "kl",
+        "wl",
+        "ifat"
+      ]
+    },
+    "validation": [
+      {
+        "k": 2,
+        "wcss": 40.199,
+        "silhouette": 0.4589,
+        "ch": 15.05,
+        "db": 0.888,
+        "gap": 0.442,
+        "gapOk": false,
+        "ari": 0.432
+      },
+      {
+        "k": 3,
+        "wcss": 19.861,
+        "silhouette": 0.5012,
+        "ch": 24.74,
+        "db": 0.602,
+        "gap": 0.778,
+        "gapOk": false,
+        "ari": 0.621
+      },
+      {
+        "k": 4,
+        "wcss": 11.427,
+        "silhouette": 0.4172,
+        "ch": 31.91,
+        "db": 0.595,
+        "gap": 0.948,
+        "gapOk": true,
+        "ari": 0.607
+      },
+      {
+        "k": 5,
+        "wcss": 8.27,
+        "silhouette": 0.3683,
+        "ch": 33.04,
+        "db": 0.685,
+        "gap": 1.057,
+        "gapOk": false,
+        "ari": null
+      },
+      {
+        "k": 6,
+        "wcss": 5.799,
+        "silhouette": 0.4036,
+        "ch": 37.05,
+        "db": 0.535,
+        "gap": 1.179,
+        "gapOk": false,
+        "ari": null
+      },
+      {
+        "k": 7,
+        "wcss": 3.885,
+        "silhouette": 0.4437,
+        "ch": 44.69,
+        "db": 0.436,
+        "gap": 1.35,
+        "gapOk": false,
+        "ari": null
+      },
+      {
+        "k": 8,
+        "wcss": 2.82,
+        "silhouette": 0.4042,
+        "ch": 50.29,
+        "db": 0.489,
+        "gap": 1.471,
+        "gapOk": false,
+        "ari": null
+      }
+    ]
   }
- ],
- "years": [
-  {
-   "year": 2018,
-   "fat": 124.86,
-   "emp": 87420,
-   "capex": 43.01,
-   "icms": 10.35
-  },
-  {
-   "year": 2019,
-   "fat": 133.88,
-   "emp": 89744,
-   "capex": 43.11,
-   "icms": 10.45
-  },
-  {
-   "year": 2020,
-   "fat": 148.94,
-   "emp": 94723,
-   "capex": 44.38,
-   "icms": 10.31
-  },
-  {
-   "year": 2021,
-   "fat": 182.63,
-   "emp": 105931,
-   "capex": 43.69,
-   "icms": 14.04
-  },
-  {
-   "year": 2022,
-   "fat": 186.1,
-   "emp": 110936,
-   "capex": 45.64,
-   "icms": 12.85
-  },
-  {
-   "year": 2023,
-   "fat": 173.47,
-   "emp": 112555,
-   "capex": 49.45,
-   "icms": 13.24
-  }
- ],
- "malmquistGlobal": [
-  {
-   "p": "2018–19",
-   "pec": 0.967,
-   "sc": 0.995,
-   "ec": 0.962,
-   "bpc": 1.198,
-   "m": 1.153
-  },
-  {
-   "p": "2019–20",
-   "pec": 0.973,
-   "sc": 0.876,
-   "ec": 0.852,
-   "bpc": 1.022,
-   "m": 0.87
-  },
-  {
-   "p": "2020–21",
-   "pec": 1.013,
-   "sc": 1.041,
-   "ec": 1.054,
-   "bpc": 1.028,
-   "m": 1.084
-  },
-  {
-   "p": "2021–22",
-   "pec": 1.067,
-   "sc": 0.667,
-   "ec": 0.711,
-   "bpc": 1.384,
-   "m": 0.985
-  },
-  {
-   "p": "2022–23",
-   "pec": 0.983,
-   "sc": 0.868,
-   "ec": 0.854,
-   "bpc": 1.215,
-   "m": 1.037
-  },
-  {
-   "p": "total",
-   "pec": 0.997,
-   "sc": 0.879,
-   "ec": 0.876,
-   "bpc": 1.16,
-   "m": 1.016
-  }
- ],
- "note": "Médias 2018–2023 por subsetor (TCC/artigo, Anexo B); Malmquist global de Pastor & Lovell (2005), artigo Tabela 4."
 }

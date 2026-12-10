@@ -79,12 +79,14 @@ Cada escolha da especificação tem uma justificativa:
 
 ## Segmentação dos perfis produtivos
 
-Antes da metafronteira, era preciso saber quais subsetores compartilham tecnologia. As três razões estruturais foram padronizadas no painel empilhado e agrupadas por **k-médias com inicialização k-means++** (Arthur e Vassilvitskii, 2007).
+Antes da metafronteira, era preciso saber quais subsetores compartilham tecnologia. As médias 2018–2023 das três razões estruturais, por subsetor, foram padronizadas (z-score) e agrupadas por **k-médias com inicialização k-means++** (Arthur e Vassilvitskii, 2007).
 
 - **Escolha de k.** Cinco critérios internos de validação não convergiram para o mesmo número de grupos. A regra de desempate foi o maior **coeficiente de silhueta** médio (Milligan e Cooper, 1985): k = 3, com 0,5012, acima do limiar de 0,50 associado a uma estrutura razoável (Kaufman e Rousseeuw, 1990).
 - **Estabilidade.** Por reamostragem, o **índice Rand ajustado (ARI)** médio foi 0,621.
 - **Corroboração.** Um agrupamento hierárquico por **ligação de Ward** chegou à mesma solução.
 - **Visualização.** A projeção por PCA explica 91,5% da variância, mas os grupos foram definidos no espaço tridimensional original, não na projeção.
+
+<PimClusters />
 
 | Grupo | Invest./trab. (R$ mil) | Salário médio (R$) | Incent./fat. | n |
 |---|---|---|---|---|

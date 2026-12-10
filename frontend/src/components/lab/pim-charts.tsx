@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import data from "@/data/pim-dea.json";
 import type { Locale } from "@/i18n";
 
@@ -507,5 +507,603 @@ export function PimMalmquist({ locale = "pt-BR" }: { locale?: Locale }) {
         </div>
       </details>
     </Figure>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Clustering: PCA map, per-variable strips, choice of k                */
+/* ------------------------------------------------------------------ */
+
+const clusterCopy = {
+  "pt-BR": {
+    views: { map: "mapa (pca)", vars: "por variável", k: "escolha de k" },
+    hint: "passe o cursor ou toque em um subsetor",
+    kl: "investimento por trabalhador",
+    wl: "salário médio",
+    ifat: "incentivo / faturamento",
+    klUnit: "R$ mil",
+    wlUnit: "R$",
+    pc1: "PC1 · intensidade de capital e salário",
+    pc2: "PC2 · dependência fiscal",
+    groupMean: "média do grupo",
+    caption:
+      "23 subsetores, médias 2018–2023 das três razões padronizadas. Os grupos foram definidos pelo k-médias no espaço tridimensional original; a projeção serve só para leitura.",
+    mapNote: (e1: string, e2: string) =>
+      `PC1 (${e1}) carrega investimento por trabalhador (0,71) e salário médio (0,70); PC2 (${e2}) carrega quase só incentivo/faturamento (0,99). Juntos, explicam 91,5% da variância.`,
+    criteria: "critério",
+    rule: "regra",
+    rows: {
+      elbow: ["cotovelo (WCSS)", "maior 2ª diferença"],
+      silhouette: ["silhueta", "maior"],
+      ch: ["Calinski-Harabasz", "maior"],
+      db: ["Davies-Bouldin", "menor"],
+      gap: ["gap statistic", "1º k com Gap(k) ≥ Gap(k+1) − s"],
+    },
+    verdict:
+      "Os cinco critérios não convergem: cotovelo e silhueta apontam k = 3, o gap aponta 4, Davies-Bouldin 7 e Calinski-Harabasz 8. O desempate pela maior silhueta média escolheu k = 3.",
+    silhouetteRow: "silhueta média",
+    ariRow: "estabilidade (ARI médio, 100 reamostragens)",
+  },
+  en: {
+    views: { map: "map (pca)", vars: "by variable", k: "choosing k" },
+    hint: "hover or tap a subsector",
+    kl: "investment per worker",
+    wl: "average wage",
+    ifat: "incentive / revenue",
+    klUnit: "R$ k",
+    wlUnit: "R$",
+    pc1: "PC1 · capital intensity and wages",
+    pc2: "PC2 · fiscal dependence",
+    groupMean: "group mean",
+    caption:
+      "23 subsectors, 2018–2023 means of the three standardised ratios. Groups were defined by k-means in the original three-dimensional space; the projection is for reading only.",
+    mapNote: (e1: string, e2: string) =>
+      `PC1 (${e1}) loads on investment per worker (0.71) and average wage (0.70); PC2 (${e2}) loads almost only on incentive/revenue (0.99). Together they explain 91.5% of the variance.`,
+    criteria: "criterion",
+    rule: "rule",
+    rows: {
+      elbow: ["elbow (WCSS)", "largest 2nd difference"],
+      silhouette: ["silhouette", "highest"],
+      ch: ["Calinski-Harabasz", "highest"],
+      db: ["Davies-Bouldin", "lowest"],
+      gap: ["gap statistic", "first k with Gap(k) ≥ Gap(k+1) − s"],
+    },
+    verdict:
+      "The five criteria disagree: elbow and silhouette point to k = 3, gap to 4, Davies-Bouldin to 7 and Calinski-Harabasz to 8. The tie-break by highest mean silhouette chose k = 3.",
+    silhouetteRow: "mean silhouette",
+    ariRow: "stability (mean ARI, 100 resamples)",
+  },
+} as const;
+
+type ClusterView = "map" | "vars" | "k";
+
+function useWidth(initial = 600) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(initial);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => setWidth(Math.round(entry.contentRect.width)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, width] as const;
+}
+
+/** SVG mark per group: □ group 1, ● group 2, ○ group 3. Shape carries identity, never colour. */
+function GroupMark({ g, x, y, r = 5 }: { g: number; x: number; y: number; r?: number }) {
+  if (g === 1)
+    return (
+      <rect
+        x={x - r}
+        y={y - r}
+        width={2 * r}
+        height={2 * r}
+        className="fill-bg-primary stroke-fg-primary"
+        strokeWidth={1.75}
+      />
+    );
+  if (g === 2) return <circle cx={x} cy={y} r={r} className="fill-fg-primary stroke-bg-primary" strokeWidth={1.5} />;
+  return <circle cx={x} cy={y} r={r} className="fill-bg-primary stroke-fg-primary" strokeWidth={1.75} />;
+}
+
+function convexHull(points: [number, number][]) {
+  const pts = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (pts.length < 3) return pts;
+  const cross = (o: number[], a: number[], b: number[]) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lower: [number, number][] = [];
+  for (const p of pts) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop();
+    lower.push(p);
+  }
+  const upper: [number, number][] = [];
+  for (const p of [...pts].reverse()) {
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop();
+    upper.push(p);
+  }
+  return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+
+/** Push hull vertices away from the centroid so marks sit inside, not on, the outline. */
+function padHull(hull: [number, number][], pad: number) {
+  const cx = hull.reduce((s, p) => s + p[0], 0) / hull.length;
+  const cy = hull.reduce((s, p) => s + p[1], 0) / hull.length;
+  return hull.map(([x, y]) => {
+    const dx = x - cx;
+    const dy = y - cy;
+    const d = Math.hypot(dx, dy) || 1;
+    return [x + (dx / d) * pad, y + (dy / d) * pad] as [number, number];
+  });
+}
+
+/** Nearest mark to the pointer, so dense clusters stay reachable on touch and mouse. */
+function pickNearest(
+  e: ReactPointerEvent<SVGRectElement>,
+  points: { name: string; px: number; py: number }[],
+  maxDist: number
+) {
+  const box = e.currentTarget.ownerSVGElement?.getBoundingClientRect();
+  if (!box) return null;
+  const mx = e.clientX - box.left;
+  const my = e.clientY - box.top;
+  let best: string | null = null;
+  let bestD = maxDist;
+  for (const p of points) {
+    const d = Math.hypot(p.px - mx, p.py - my);
+    if (d < bestD) {
+      bestD = d;
+      best = p.name;
+    }
+  }
+  return best;
+}
+
+export function PimClusters({ locale = "pt-BR" }: { locale?: Locale }) {
+  const t = clusterCopy[locale];
+  const [view, setView] = useState<ClusterView>("map");
+  const [active, setActive] = useState<string | null>(null);
+  const en = locale === "en";
+  const selected = data.subsectors.find((s) => s.name === active) ?? null;
+
+  return (
+    <Figure caption={t.caption}>
+      <div className="mb-4 space-y-3">
+        <Segmented
+          label={en ? "View" : "Vista"}
+          value={view}
+          onChange={setView}
+          options={(Object.keys(t.views) as ClusterView[]).map((v) => ({ value: v, label: t.views[v] }))}
+        />
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-fg-muted">
+          {[2, 3, 1].map((g) => (
+            <span key={g}>
+              {groupGlyph[g]} {groupName[locale][g]}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {view !== "k" ? (
+        <div className="mb-3 min-h-[3.25rem] border-l border-dotted border-border-default pl-3 text-xs" aria-live="polite">
+          {selected ? (
+            <>
+              <div className="text-fg-primary">
+                {groupGlyph[selected.group]} {en ? selected.nameEn : selected.name}
+                <span className="text-fg-subtle"> · {groupName[locale][selected.group]}</span>
+              </div>
+              <div className="mt-1 text-fg-secondary tabular-nums">
+                {t.kl}: {en ? `R$ ${fmtInt(locale, selected.kl)}k` : `R$ ${fmtInt(locale, selected.kl)} mil`} · {t.wl}: R${" "}
+                {fmtInt(locale, selected.wl)} · {t.ifat}: {fmt(locale, selected.ifat, 2)}
+              </div>
+            </>
+          ) : (
+            <div className="text-fg-subtle">{t.hint}</div>
+          )}
+        </div>
+      ) : null}
+
+      {view === "map" ? <ClusterMap locale={locale} active={active} setActive={setActive} /> : null}
+      {view === "vars" ? <ClusterStrips locale={locale} active={active} setActive={setActive} /> : null}
+      {view === "k" ? <ClusterChoice locale={locale} /> : null}
+    </Figure>
+  );
+}
+
+function ClusterMap({
+  locale,
+  active,
+  setActive,
+}: {
+  locale: Locale;
+  active: string | null;
+  setActive: (s: string | null) => void;
+}) {
+  const t = clusterCopy[locale];
+  const en = locale === "en";
+  const [ref, width] = useWidth();
+  const height = width < 480 ? 300 : 360;
+  const m = { l: 30, r: 12, t: 14, b: 40 };
+  const xd = [-2, 4];
+  const yd = [-1.3, 4.9];
+  const x = (v: number) => m.l + ((v - xd[0]) / (xd[1] - xd[0])) * (width - m.l - m.r);
+  const y = (v: number) => m.t + (1 - (v - yd[0]) / (yd[1] - yd[0])) * (height - m.t - m.b);
+  const pts = data.subsectors.map((s) => ({ s, px: x(s.pca[0]), py: y(s.pca[1]) }));
+  const hulls = [2, 3].map((g) => {
+    const hull = padHull(
+      convexHull(pts.filter((p) => p.s.group === g).map((p) => [p.px, p.py] as [number, number])),
+      14
+    );
+    return { g, hull };
+  });
+  const labelled = new Set(["Brinquedos", "Químico", "Isqueiros, Canetas e Barbeadores", "Eletroeletrônico", "Têxtil"]);
+  const short = (s: (typeof data.subsectors)[number]) => {
+    const n = en ? s.nameEn : s.name;
+    return n.startsWith("Isqueiros") || n.startsWith("Lighters") ? (en ? "Lighters, pens…" : "Isqueiros, canetas…") : n;
+  };
+  const e = data.clustering.explained.map((v) => `${fmt(locale, v * 100, 1)}%`);
+
+  return (
+    <div ref={ref}>
+      <svg width={width} height={height} role="img" aria-label={`${t.pc1} × ${t.pc2}`} className="block overflow-visible">
+        {[-2, -1, 0, 1, 2, 3, 4].map((v) => (
+          <g key={`x${v}`}>
+            <line
+              x1={x(v)}
+              x2={x(v)}
+              y1={m.t}
+              y2={height - m.b}
+              className={v === 0 ? "stroke-border-strong" : "stroke-border-subtle"}
+              strokeDasharray={v === 0 ? "3 3" : undefined}
+            />
+            <text x={x(v)} y={height - m.b + 13} textAnchor="middle" className="fill-fg-subtle text-[10px]">
+              {v}
+            </text>
+          </g>
+        ))}
+        {[-1, 0, 1, 2, 3, 4].map((v) => (
+          <g key={`y${v}`}>
+            <line
+              x1={m.l}
+              x2={width - m.r}
+              y1={y(v)}
+              y2={y(v)}
+              className={v === 0 ? "stroke-border-strong" : "stroke-border-subtle"}
+              strokeDasharray={v === 0 ? "3 3" : undefined}
+            />
+            <text x={m.l - 6} y={y(v) + 3} textAnchor="end" className="fill-fg-subtle text-[10px]">
+              {v}
+            </text>
+          </g>
+        ))}
+        <text x={width - m.r} y={height - 6} textAnchor="end" className="fill-fg-muted text-[10px]">
+          {t.pc1} → ({e[0]})
+        </text>
+        <text x={m.l + 4} y={m.t + 4} className="fill-fg-muted text-[10px]" dominantBaseline="hanging">
+          ↑ {t.pc2} ({e[1]})
+        </text>
+
+        {hulls.map(({ g, hull }) => (
+          <polygon
+            key={g}
+            points={hull.map((p) => p.join(",")).join(" ")}
+            className="fill-bg-secondary stroke-border-strong"
+            fillOpacity={0.6}
+            strokeDasharray="3 3"
+          />
+        ))}
+        <text x={x(-1.75)} y={y(1.45)} className="fill-fg-muted text-[10px]">
+          ● {en ? "group 2" : "grupo 2"}
+        </text>
+        <text x={x(2.4)} y={y(0.95)} textAnchor="middle" className="fill-fg-muted text-[10px]">
+          ○ {en ? "group 3" : "grupo 3"}
+        </text>
+
+        {pts.map(({ s, px, py }) =>
+          labelled.has(s.name) ? (
+            <text
+              key={`l${s.name}`}
+              x={s.name === "Isqueiros, Canetas e Barbeadores" ? px : s.name === "Eletroeletrônico" ? px - 9 : px + 9}
+              y={
+                s.name === "Isqueiros, Canetas e Barbeadores"
+                  ? py + 18
+                  : s.name === "Eletroeletrônico"
+                    ? py - 24
+                    : py + 3
+              }
+              textAnchor={
+                s.name === "Isqueiros, Canetas e Barbeadores" || s.name === "Têxtil"
+                  ? "end"
+                  : s.name === "Eletroeletrônico"
+                    ? "middle"
+                    : "start"
+              }
+              dx={s.name === "Têxtil" ? -18 : 0}
+              className="fill-fg-secondary text-[10px]"
+            >
+              {short(s)}
+              {s.group === 1 ? ` · ${en ? "group 1" : "grupo 1"}` : ""}
+            </text>
+          ) : null
+        )}
+
+        {pts.map(({ s, px, py }) => (
+          <g key={s.name}>
+            <GroupMark g={s.group} x={px} y={py} r={active === s.name ? 7 : 5} />
+            {active === s.name ? (
+              <circle cx={px} cy={py} r={11} fill="none" className="stroke-fg-primary" strokeWidth={1} />
+            ) : null}
+            <circle
+              cx={px}
+              cy={py}
+              r={12}
+              fill="transparent"
+              tabIndex={0}
+              role="button"
+              aria-label={en ? s.nameEn : s.name}
+              onFocus={() => setActive(s.name)}
+              className="pointer-events-none"
+              style={{ outline: "none" }}
+            />
+          </g>
+        ))}
+        <rect
+          x={0}
+          y={0}
+          width={width}
+          height={height}
+          fill="transparent"
+          className="cursor-crosshair"
+          onPointerMove={(ev) => {
+            const hit = pickNearest(ev, pts.map((p) => ({ name: p.s.name, px: p.px, py: p.py })), 28);
+            if (hit) setActive(hit);
+          }}
+          onPointerDown={(ev) => {
+            const hit = pickNearest(ev, pts.map((p) => ({ name: p.s.name, px: p.px, py: p.py })), 36);
+            if (hit) setActive(hit);
+          }}
+        />
+      </svg>
+      <p className="mt-3 text-[11px] leading-relaxed text-fg-subtle">{t.mapNote(e[0], e[1])}</p>
+    </div>
+  );
+}
+
+type StripKey = "kl" | "wl" | "ifat";
+
+function ClusterStrips({
+  locale,
+  active,
+  setActive,
+}: {
+  locale: Locale;
+  active: string | null;
+  setActive: (s: string | null) => void;
+}) {
+  const t = clusterCopy[locale];
+  const en = locale === "en";
+  const [ref, width] = useWidth();
+  const m = { l: 8, r: 12 };
+  const row = 22;
+  const groups = [2, 3, 1];
+  const scales: Record<StripKey, { f: (v: number) => number; ticks: number[]; tick: (v: number) => string }> = {
+    kl: {
+      f: (v) => (Math.log10(v) - 1) / (Math.log10(2000) - 1),
+      ticks: [10, 30, 100, 300, 1000],
+      tick: (v) => fmtInt(locale, v),
+    },
+    wl: { f: (v) => (v - 2000) / 9000, ticks: [2000, 4000, 6000, 8000, 10000], tick: (v) => fmtInt(locale, v) },
+    ifat: { f: (v) => v / 0.7, ticks: [0, 0.2, 0.4, 0.6], tick: (v) => fmt(locale, v, 1) },
+  };
+  const titles: Record<StripKey, string> = {
+    kl: `${t.kl} (${t.klUnit}, ${en ? "log scale" : "escala log"})`,
+    wl: `${t.wl} (${t.wlUnit})`,
+    ifat: t.ifat,
+  };
+  const px = (k: StripKey, v: number) => m.l + scales[k].f(v) * (width - m.l - m.r);
+  const stripPoints = (k: StripKey) =>
+    data.subsectors.map((s) => ({
+      name: s.name,
+      px: px(k, s[k]),
+      py: groups.indexOf(s.group) * row + row / 2,
+    }));
+
+  return (
+    <div ref={ref} className="space-y-6">
+      {(Object.keys(scales) as StripKey[]).map((k) => {
+        const h = groups.length * row + 22;
+        return (
+          <div key={k}>
+            <div className="mb-1 text-xs text-fg-muted">{titles[k]}</div>
+            <svg width={width} height={h} className="block overflow-visible" role="img" aria-label={titles[k]}>
+              {scales[k].ticks.map((v) => (
+                <g key={v}>
+                  <line
+                    x1={px(k, v)}
+                    x2={px(k, v)}
+                    y1={0}
+                    y2={groups.length * row}
+                    className="stroke-border-subtle"
+                  />
+                  <text x={px(k, v)} y={groups.length * row + 14} textAnchor="middle" className="fill-fg-subtle text-[10px]">
+                    {scales[k].tick(v)}
+                  </text>
+                </g>
+              ))}
+              {groups.map((g, gi) => {
+                const members = data.subsectors.filter((s) => s.group === g);
+                const mean = members.reduce((acc, s) => acc + s[k], 0) / members.length;
+                const cy = gi * row + row / 2;
+                return (
+                  <g key={g}>
+                    {members.length > 1 ? (
+                      <line
+                        x1={px(k, mean)}
+                        x2={px(k, mean)}
+                        y1={cy - 9}
+                        y2={cy + 9}
+                        className="stroke-fg-primary"
+                        strokeWidth={2}
+                      >
+                        <title>{`${t.groupMean}: ${k === "ifat" ? fmt(locale, mean, 3) : fmtInt(locale, mean)}`}</title>
+                      </line>
+                    ) : null}
+                    {members.map((s) => (
+                      <g key={s.name}>
+                        <GroupMark g={g} x={px(k, s[k])} y={cy} r={active === s.name ? 6.5 : 4.5} />
+                        <circle
+                          cx={px(k, s[k])}
+                          cy={cy}
+                          r={9}
+                          fill="transparent"
+                          tabIndex={0}
+                          role="button"
+                          aria-label={en ? s.nameEn : s.name}
+                          onFocus={() => setActive(s.name)}
+                          className="pointer-events-none"
+              style={{ outline: "none" }}
+                        />
+                      </g>
+                    ))}
+                  </g>
+                );
+              })}
+              <rect
+                x={0}
+                y={0}
+                width={width}
+                height={groups.length * row}
+                fill="transparent"
+                className="cursor-crosshair"
+                onPointerMove={(ev) => {
+                  const hit = pickNearest(ev, stripPoints(k), 20);
+                  if (hit) setActive(hit);
+                }}
+                onPointerDown={(ev) => {
+                  const hit = pickNearest(ev, stripPoints(k), 28);
+                  if (hit) setActive(hit);
+                }}
+              />
+            </svg>
+          </div>
+        );
+      })}
+      <p className="text-[11px] text-fg-subtle">
+        {en ? "Each row is a group; the vertical bar is the group mean." : "Cada linha é um grupo; a barra vertical é a média do grupo."}
+      </p>
+    </div>
+  );
+}
+
+function ClusterChoice({ locale }: { locale: Locale }) {
+  const t = clusterCopy[locale];
+  const v = data.clustering.validation;
+  const ks = v.map((r) => r.k);
+  const argmax = (f: (r: (typeof v)[number]) => number) => v.reduce((b, r) => (f(r) > f(b) ? r : b)).k;
+  const argmin = (f: (r: (typeof v)[number]) => number) => v.reduce((b, r) => (f(r) < f(b) ? r : b)).k;
+  // Elbow: largest second difference of WCSS (defined for interior k).
+  const d2 = v.slice(1, -1).map((r, i) => ({ k: r.k, d: v[i].wcss - 2 * r.wcss + v[i + 2].wcss }));
+  const elbow = d2.reduce((b, r) => (r.d > b.d ? r : b)).k;
+  const picks: Record<keyof typeof t.rows, number> = {
+    elbow,
+    silhouette: argmax((r) => r.silhouette),
+    ch: argmax((r) => r.ch),
+    db: argmin((r) => r.db),
+    gap: v.find((r) => r.gapOk)?.k ?? 0,
+  };
+  const value = (key: keyof typeof t.rows, r: (typeof v)[number]) =>
+    key === "elbow"
+      ? fmt(locale, r.wcss, 1)
+      : key === "silhouette"
+        ? fmt(locale, r.silhouette, 3)
+        : key === "ch"
+          ? fmt(locale, r.ch, 1)
+          : key === "db"
+            ? fmt(locale, r.db, 2)
+            : fmt(locale, r.gap, 2);
+  const sil = v.map((r) => r.silhouette);
+  const sMin = Math.min(...sil);
+  const sMax = Math.max(...sil);
+  const cols = `minmax(6.25rem,1.4fr) repeat(${ks.length}, minmax(1.75rem,1fr))`;
+
+  return (
+    <div>
+      <div className="overflow-x-auto">
+        <div className="min-w-[19.5rem] text-[11px]">
+          <div className="grid items-end gap-x-0.5 pb-1 text-fg-subtle" style={{ gridTemplateColumns: cols }}>
+            <span>{t.criteria}</span>
+            {ks.map((k) => (
+              <span key={k} className={`text-center tabular-nums ${k === 3 ? "text-fg-primary" : ""}`}>
+                {k}
+              </span>
+            ))}
+          </div>
+          {(Object.keys(t.rows) as (keyof typeof t.rows)[]).map((key) => (
+            <div
+              key={key}
+              className="grid items-center gap-x-0.5 border-t border-dotted border-border-subtle py-1.5"
+              style={{ gridTemplateColumns: cols }}
+            >
+              <span className="leading-tight">
+                <span className="text-fg-secondary">{t.rows[key][0]}</span>
+                <span className="block text-[10px] text-fg-subtle">{t.rows[key][1]}</span>
+              </span>
+              {v.map((r) => {
+                const chosen = picks[key] === r.k;
+                return (
+                  <span
+                    key={r.k}
+                    title={value(key, r)}
+                    className={`flex h-7 flex-col items-center justify-center rounded-sm ${r.k === 3 ? "bg-bg-secondary" : ""}`}
+                  >
+                    <span className={chosen ? "text-fg-primary text-sm leading-none" : "text-fg-subtle leading-none"}>
+                      {chosen ? "●" : "·"}
+                    </span>
+                    {chosen ? <span className="mt-0.5 text-[9px] tabular-nums text-fg-secondary">{value(key, r)}</span> : null}
+                  </span>
+                );
+              })}
+            </div>
+          ))}
+
+          <div
+            className="grid items-end gap-x-0.5 border-t border-dotted border-border-default pt-3"
+            style={{ gridTemplateColumns: cols }}
+          >
+            <span className="self-center text-fg-secondary">{t.silhouetteRow}</span>
+            {v.map((r) => (
+              <span key={r.k} className={`flex flex-col items-center rounded-sm ${r.k === 3 ? "bg-bg-secondary" : ""}`}>
+                <span className="relative h-12 w-full">
+                  <span
+                    className={`absolute left-1/2 -translate-x-1/2 translate-y-1/2 rounded-full ${
+                      r.k === 3 ? "h-3 w-3 bg-fg-primary" : "h-2 w-2 bg-fg-subtle"
+                    }`}
+                    style={{ bottom: `${((r.silhouette - sMin) / (sMax - sMin)) * 85}%` }}
+                  />
+                </span>
+                <span className={`mt-1 text-[9px] tabular-nums ${r.k === 3 ? "text-fg-primary" : "text-fg-subtle"}`}>
+                  {fmt(locale, r.silhouette, 3)}
+                </span>
+              </span>
+            ))}
+          </div>
+
+          <div
+            className="mt-2 grid items-center gap-x-0.5 border-t border-dotted border-border-subtle py-1.5"
+            style={{ gridTemplateColumns: cols }}
+          >
+            <span className="leading-tight text-fg-secondary">{t.ariRow}</span>
+            {v.map((r) => (
+              <span
+                key={r.k}
+                className={`text-center text-[9px] tabular-nums ${r.k === 3 ? "rounded-sm bg-bg-secondary py-1 text-fg-primary" : "text-fg-subtle"}`}
+              >
+                {r.ari === null || r.ari === undefined ? "—" : fmt(locale, r.ari, 3)}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+      <p className="mt-4 text-xs leading-relaxed text-fg-secondary">{t.verdict}</p>
+    </div>
   );
 }

@@ -79,12 +79,14 @@ Each choice in the specification has a reason:
 
 ## Clustering production profiles
 
-Before the metafrontier, I needed to know which subsectors share a technology. The three structural ratios were standardised over the stacked panel and grouped with **k-means with k-means++ initialisation** (Arthur and Vassilvitskii, 2007).
+Before the metafrontier, I needed to know which subsectors share a technology. Each subsector's 2018–2023 means of the three structural ratios were standardised (z-scores) and grouped with **k-means with k-means++ initialisation** (Arthur and Vassilvitskii, 2007).
 
 - **Choosing k.** Five internal validation criteria did not agree on a number of groups. The tie-break was the highest mean **silhouette coefficient** (Milligan and Cooper, 1985): k = 3, at 0.5012, above the 0.50 threshold associated with a reasonable structure (Kaufman and Rousseeuw, 1990).
 - **Stability.** Under resampling, the mean **adjusted Rand index (ARI)** was 0.621.
 - **Corroboration.** A hierarchical clustering with **Ward linkage** reached the same solution.
 - **Visualisation.** The PCA projection explains 91.5% of the variance, but the groups were defined in the original three-dimensional space, not in the projection.
+
+<PimClusters />
 
 | Group | Invest./worker (R$ k) | Avg wage (R$) | Incent./rev. | n |
 |---|---|---|---|---|
