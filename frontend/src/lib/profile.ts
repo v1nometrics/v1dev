@@ -8,12 +8,12 @@ import type { Locale } from "@/i18n";
 export const nowItems: Record<Locale, string[]> = {
   "pt-BR": [
     "estudando economics with data science na universidad de alicante",
-    "construindo na sip o pipeline de comentários (modelo especializado + contexto político + llm) e a central de pesquisas eleitorais",
+    "desenvolvendo novos projetos para 2027",
     "levando o timbr, meu notch audiófilo para macos, pelo beta aberto",
   ],
   en: [
     "studying economics with data science at the university of alicante",
-    "building sip's comment pipeline (specialised model + political context + llm) and its election polling hub",
+    "developing new projects for 2027",
     "taking timbr, my audiophile notch for macos, through open beta",
   ],
 };
