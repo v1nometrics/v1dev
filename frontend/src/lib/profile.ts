@@ -42,10 +42,10 @@ export const pathItems: Record<Locale, PathItem[]> = {
       href: "/lab",
     },
     {
-      period: "2026 — hoje",
+      period: "2024 — hoje",
       org: "independente",
-      role: "produtos próprios e clientes",
-      note: "timbr (código aberto) e uma plataforma de operação de anúncios",
+      role: "produtos próprios e projetos para clientes",
+      note: "entre os mais recentes, o timbr (código aberto) e uma plataforma de operação de anúncios",
       href: "/lab/timbr",
     },
     {
@@ -88,10 +88,10 @@ export const pathItems: Record<Locale, PathItem[]> = {
       href: "/lab",
     },
     {
-      period: "2026 — now",
+      period: "2024 — now",
       org: "independent",
-      role: "own products and clients",
-      note: "timbr (open source) and a listing-operations platform",
+      role: "own products and client projects",
+      note: "most recently timbr (open source) and a listing-operations platform",
       href: "/lab/timbr",
     },
     {
