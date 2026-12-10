@@ -6,75 +6,226 @@ role: "author · advised by Prof. Dr. Aléssio Tony Cavalcanti de Almeida"
 status: "completed"
 period: "2025 — 2026"
 order: 1
-stack: ["Python", "DEA", "K-means", "Global Malmquist", "HiGHS", "pandas"]
-summary: "How much revenue and employment each Manaus subsector delivers per real of refunded tax and invested capital, 2018–2023. A thesis that became a paper."
+stack: ["DEA (BCC/CCR)", "metafrontier", "global Malmquist", "k-means", "Python", "HiGHS"]
+summary: "Ex post evaluation of how efficiently refunded ICMS and investment turn into revenue and employment across the 23 Manaus subsectors, 2018–2023: output-oriented DEA, metafrontier and global Malmquist. A thesis that became a paper."
 metrics:
-  - value: "23"
-    label: "subsectors, 137 observations"
+  - value: "137"
+    label: "subsector-years, 23 subsectors"
   - value: "0.818"
     label: "mean technical efficiency (VRS)"
-  - value: "R$ 34.28 bn"
-    label: "conservative floor of 2023 tax expenditure"
+  - value: "114/114"
+    label: "Malmquist transitions computed"
 links:
   - label: "data and code"
     href: "https://github.com/v1nometrics/tcc-pim-resultados"
 ---
 
-## The question
+## Evaluation design
 
-The Manaus Free Trade Zone costs Brazil at least **R$ 34.28 billion in 2023**, about 0.31% of GDP: R$ 20.66 bn in federal taxes plus R$ 13.62 bn of state VAT (ICMS) refunded by Amazonas. That is a conservative floor. The debate usually stops at "is it worth it". I asked a narrower, measurable question: **with the same incentives and the same capital, how much revenue and employment could each subsector deliver?**
+The Manaus Free Trade Zone has a **floor of R$ 34.28 billion** in directly identifiable tax benefits in 2023, about 0.31% of GDP. The policy is publicly justified by two outcomes, revenue and employment. This work asks how **relatively efficiently** the measurable incentive and investment turn into those two outcomes, subsector by subsector.
 
-I built a panel of the pole's 23 subsectors from 2018 to 2023 (137 subsector-years, since Leather has no 2018). The inputs are refunded ICMS and CAPEX; the outputs are revenue and employment. All values are at 2023 prices.
+It is an **ex post** evaluation combining efficiency analysis, outcome evaluation and administrative data. **It is not an impact evaluation.** The design is observational and there is no exogenous variation in the incentives, so it estimates neither a counterfactual nor a causal effect. Three evaluation questions organise the work:
+
+1. How much do subsectors differ in relative conversion efficiency?
+2. Are the differences a distance to their own profile's best practice, a gap between group frontiers, or a scale mismatch?
+3. How did productivity evolve between 2018 and 2023, and which component explains the change: pure efficiency, scale or the best practice shifting?
+
+## Data and panel
+
+| Variable | Role | Source |
+|---|---|---|
+| Refunded ICMS | input | Suframa |
+| Fixed-capital investment | input | Suframa (US$ → R$) |
+| Revenue | output | Suframa |
+| Average monthly employment | output | Suframa |
+| Investment/worker, average wage, incentive/revenue | structural ratios (clustering) | derived |
+
+- **Exchange rate:** investment is published in dollars and was converted at the annual mean of the central bank's daily buy and sell rates.
+- **Deflation:** all monetary variables are at December 2023 prices, using the IPCA (SIDRA/IBGE).
+- **Panel:** 137 observations of 23 subsectors, slightly unbalanced because Leather goods recorded no activity in 2018. There are no zeros in inputs or outputs, which keeps every linear program feasible.
+- **No trimming:** winsorising at the 1st and 99th percentiles changed individual scores by up to 0.14. The untreated specification stayed, as it is more transparent and fully reproducible.
+- **Only ICMS enters the frontier.** Federal Free Trade Zone items have no public series broken down by subsector, and some are published together with other regional regimes. The federal share only sizes the fiscal materiality.
 
 <PimSeries />
 
-The pole grew over the period: revenue rose from R$ 125 bn to R$ 173 bn and employment from 87k to 113k. But growth is concentrated. Electronics alone accounts for 47.9% of revenue, 38.6% of employment and 53.8% of refunded ICMS. The six largest subsectors make up about 93% of revenue.
+The panel is highly concentrated. Electronics accounts for 47.9% of revenue, 38.6% of employment and 53.8% of refunded ICMS, and the six largest subsectors make up about 93% of revenue. The incentive/revenue ratio has a mean of 0.09 and a median of 0.04. In Toys it exceeded 1.0 in some years: the refunded tax was larger than declared revenue.
 
-## The method, one line per step
+## Technical efficiency: output-oriented DEA
 
-1. **Output-oriented DEA.** For each subsector-year, a linear program measures how far the outputs could grow with the same inputs. I ran it under variable (VRS) and constant (CRS) returns; the ratio between the two is **scale efficiency**.
-2. **Clustering.** K-means on structural ratios (incentive/revenue, capital/labour, average wage) split three groups, with k = 3 chosen by silhouette (0.501) and stability (ARI 0.621).
-3. **Metafrontier.** Each group has its own frontier. The technology gap ratio (TGR) measures the distance between a group's frontier and the whole pole's.
-4. **Global Malmquist.** Measures how productivity changed year to year and separates efficiency, scale, and the frontier itself moving.
+Data envelopment analysis (DEA) builds the empirical frontier by linear programming from the observed units (DMUs) themselves, without imposing a functional form on the technology (Farrell, 1957; Charnes, Cooper and Rhodes, 1978). For each subsector `o` in each year, the program looks for the largest proportional expansion of outputs the observed technology allows with the same inputs:
 
-The scripts are numbered 01 to 11 in the repository. The linear programs use the HiGHS solver, and every number on this page comes out of the tables they produce.
+```text
+max  φ
+s.t. Σj λj·ICMSj ≤ ICMSo
+     Σj λj·Kj    ≤ Ko
+     Σj λj·REVj  ≥ φ·REVo
+     Σj λj·Ej    ≥ φ·Eo
+     Σj λj = 1        ← variable returns (BCC)
+     λj ≥ 0
 
-## The subsectors, one by one
+θ = 1/φ ∈ (0, 1]      θ = 1 → on the frontier
+SE = θ_CRS / θ_VRS    scale efficiency
+```
 
-Mean technical efficiency is **0.818**, and 49.6% of observations sit on the frontier. Half the subsectors, half the time, already do the best possible for their size. CRS efficiency tells another story: the mean drops to about 0.36.
+Each choice in the specification has a reason:
+
+- **Variable returns (BCC; Banker, Charnes and Cooper, 1984).** Firm size varies enormously across the pole. Under constant returns, every scale difference would count as inefficiency. The CCR model runs in parallel only to isolate scale efficiency.
+- **Output orientation.** The inputs are largely regulatory and size decisions, not freely optimisable in the short run. It makes more sense to ask how far outputs could grow.
+- **Annual cross-sections.** Each year has its own frontier.
+- **Sizing rule.** With 2 inputs and 2 outputs, the usual minimum is `max(m·s, 3(m+s)) = 12` DMUs per cross-section (Cooper, Seiford and Tone, 2007). Every year has 22 or 23.
+- **Non-parametric instead of a stochastic frontier.** The technological heterogeneity of 23 subsectors makes a common functional form risky, and a stochastic specification with two outputs would need a larger sample. The cost is known: DEA attributes every deviation from the frontier to inefficiency, without separating random error.
+
+## Clustering production profiles
+
+Before the metafrontier, I needed to know which subsectors share a technology. The three structural ratios were standardised over the stacked panel and grouped with **k-means with k-means++ initialisation** (Arthur and Vassilvitskii, 2007).
+
+- **Choosing k.** Five internal validation criteria did not agree on a number of groups. The tie-break was the highest mean **silhouette coefficient** (Milligan and Cooper, 1985): k = 3, at 0.5012, above the 0.50 threshold associated with a reasonable structure (Kaufman and Rousseeuw, 1990).
+- **Stability.** Under resampling, the mean **adjusted Rand index (ARI)** was 0.621.
+- **Corroboration.** A hierarchical clustering with **Ward linkage** reached the same solution.
+- **Visualisation.** The PCA projection explains 91.5% of the variance, but the groups were defined in the original three-dimensional space, not in the projection.
+
+| Group | Invest./worker (R$ k) | Avg wage (R$) | Incent./rev. | n |
+|---|---|---|---|---|
+| 1 · atypical fiscal dependence | 49 | 5,112 | 0.631 | 1 |
+| 2 · diversified | 225 | 4,259 | 0.057 | 16 |
+| 3 · capital-intensive | 867 | 8,188 | 0.071 | 6 |
+
+The most counterintuitive result: **Electronics lands in the diversified group**, not the capital-intensive one. It is the largest subsector by revenue, but invests R$ 363k per worker against R$ 867k for the group 3 average. That fits a predominantly assembly activity: big in volume, but not the most capital-intensive per job. It is exactly the kind of distinction aggregate analysis dissolves.
+
+<Callout type="warning" title="A caveat from the clustering itself">
+The ratios used for clustering share components with the frontier variables. Part of the separation between groups therefore embeds, by construction, differences in partial productivity. Removing fiscal dependence from the set yields a partition that only moderately agrees.
+</Callout>
+
+## Metafrontier and technology gap
+
+Each group has its own frontier, and the **metafrontier** envelops all groups' technologies (Battese, Rao and O'Donnell, 2004; O'Donnell, Rao and Battese, 2008). The **technology gap ratio** separates two distances that call for different remedies:
+
+```text
+TGR = θ_meta / θ_group
+```
+
+- **Within-group distance** (group θ below 1): a conversion shortfall relative to the best practice of the same profile. A management problem.
+- **Gap between frontiers** (TGR below 1): a structural difference, consistent with technological limits of the profile. Better management is not enough.
+
+The reading is comparative, not ontological.
+
+## Results by subsector
+
+Mean technical efficiency is **0.818** as the mean of subsector means, and 0.821 over the 137 observations. 68 observations (49.6%) sit on the frontier. That is high, but expected with variable returns, two inputs, two outputs and about twenty units per cross-section: the convex frontier has a high effective dimensionality. Under constant returns, the mean falls to **0.364**.
 
 <PimExplorer />
 
-<Callout type="note" title="The Electronics case">
-It sits on the VRS frontier every year and still has a scale efficiency of 0.138. That is not poor management: the subsector is too large for the constant-returns frontier. Two-Wheelers (0.187) repeats the pattern. The policy reading changes: the problem is not "operating badly", it is the size of the incentive relative to the size of the operation.
+| Group / subsector | θ VRS | θ CRS | Scale | TGR |
+|---|---|---|---|---|
+| Group 1 (n = 1) | 1.000 | 0.348 | 0.348 | 1.000 |
+| Group 2 (n = 16) | 0.866 | 0.457 | 0.538 | 0.990 |
+| Group 3 (n = 6) | 0.660 | 0.112 | 0.199 | 0.720 |
+| Chemicals | 0.547 | 0.078 | 0.141 | 0.664 |
+| Optical | 0.383 | 0.092 | 0.236 | 0.383 |
+| Non-metallic minerals | 0.341 | 0.125 | 0.399 | 0.341 |
+
+- **Six subsectors stay on the frontier every year:** Toys, Miscellaneous, Electronics, Timber, Textiles and Two-wheelers.
+- **Group 2 is practically aligned with the pole's best practice** (TGR 0.990).
+- **In group 3 the problem is the frontier.** Two-wheelers, Lighters and Thermoplastics sit close to the metafrontier, but Chemicals, Optical and Non-metallic minerals hold the largest gaps even when efficient within their group. For those three, management-only interventions may not be enough.
+
+<Callout type="note" title="Efficient and out of scale">
+Electronics is VRS-efficient every year and has a scale efficiency of 0.138. Two-wheelers repeats the pattern at 0.187. Both convert well at the size they operate; it is the size that is far from the most technically productive scale.
 </Callout>
 
-The three groups:
+## Productivity dynamics: global Malmquist
 
-- **group 1 · atypical fiscal dependence**: Toys alone, with an off-the-curve incentive/revenue ratio.
-- **group 2 · diversified**: 16 subsectors. The group frontier nearly matches the pole's (mean TGR 0.990).
-- **group 3 · capital-intensive**: 6 subsectors with a real technology gap (mean TGR 0.720). The extremes are Chemicals (0.664), Optics (0.383) and Non-Metallic Minerals (0.341).
+The **global Malmquist index** (Pastor and Lovell, 2005) uses a single reference technology: the envelope of every observation in the panel, instead of each period's frontier (Caves, Christensen and Diewert, 1982; Färe et al., 1994). Two properties drove the choice:
 
-## What changed between the thesis and the paper
+- **Feasibility.** Every observation belongs to the global technology by construction, so distance functions are always defined and all 114 annual transitions can be computed. With adjacent frontiers, cross-period distance functions can be undefined, which forces observations to be dropped non-randomly.
+- **Circularity.** With a single reference, scores are comparable across any pair of years.
 
-In the thesis I computed Malmquist with contemporaneous constant-returns frontiers. With extreme scale differences, some linear programs have no feasible solution: 91 of 114 transitions survived, and the mean pointed to a **16.6% drop** in productivity (M = 0.834).
+The decomposition (Färe and Grosskopf, 1996):
 
-When turning the thesis into a paper, I switched to the **global Malmquist** (Pastor & Lovell, 2005), which uses a single frontier pooling all years. It is always feasible and circular. All 114 transitions become computable, and the result flips sign: **the total index is 1.016**, a slight improvement.
+```text
+M_G = EC × BPC = (PEC × SC) × BPC
+
+EC   efficiency change against the contemporaneous frontier
+PEC  pure efficiency (VRS)
+SC   scale effect
+BPC  best-practice gap change: contemporaneous vs global frontier
+```
+
+The global index and reference technology are estimated under constant returns. VRS frontiers are only used to split efficiency change into pure efficiency and scale. The decomposition identity was checked numerically, with a residual on the order of 10⁻¹⁶.
 
 <PimMalmquist />
 
-The decomposition explains the gap. Best-practice catch-up grows 16% (1.160) and pure efficiency is stable (0.997). What drags is **scale** (0.879). The pole did not collapse: subsectors moved towards best practice but drifted further from their optimal size.
+| Group | PEC | SC | EC | BPC | M_G |
+|---|---|---|---|---|---|
+| 1 · atypical fiscal dependence | 1.000 | 0.918 | 0.918 | 1.013 | 0.930 |
+| 2 · diversified | 0.994 | 0.919 | 0.913 | 1.134 | 1.035 |
+| 3 · capital-intensive | 1.005 | 0.775 | 0.778 | 1.261 | 0.981 |
+| **Total** | **0.997** | **0.879** | **0.876** | **1.160** | **1.016** |
 
-<Callout type="decision" title="Why I dropped the second stage">
-The thesis had a Simar-Wilson regression explaining efficiency with structural variables. In the paper it is gone. The structural ratios share components with the frontier's own inputs and outputs, which breaks the separability condition the method requires. A "significant" coefficient there would be partly mechanical. I would rather have one result fewer than one that does not hold.
+The reading is **aggregate progress with relative drift, not collapse**. Against a single frontier, productivity rose 1.6% per transition. That progress comes from two opposite movements: best practice moved closer to the global frontier (BPC 1.160), while subsectors moved away from their own year's frontier (EC 0.876). Within that drift, pure efficiency was stable (PEC 0.997) and scale fell (SC 0.879). **The diagnosis is about size, not a loss of conversion capacity.**
+
+2021–2022 concentrates the deterioration (SC 0.667), and pure efficiency was above 1 in exactly that interval, which reinforces the sizing reading.
+
+### From thesis to paper
+
+The thesis used Malmquist with **contemporaneous frontiers** under constant returns. With the pole's extreme scale differences, some cross-period distance functions were undefined: 91 of 114 transitions survived, and the mean index pointed to a **16.6% drop** (M = 0.834). Switching to the global Malmquist recovered all 114 transitions and flipped the sign of the result. It was the most important methodological correction between the two versions.
+
+## Robustness and reproducibility
+
+**Fiscal input sensitivity.** In an extended specification, federal benefits (only available in aggregate) were allocated by revenue and added to ICMS. It is an operational test, not an estimate of cost per subsector:
+
+| Test | Result |
+|---|---|
+| Pearson correlation of scores | 0.999 |
+| Rank correlation of scores | 0.985 |
+| Rank correlation of subsector ordering | 0.982 |
+| Mean θ VRS | 0.821 → 0.820 |
+| Observations changing frontier status | 1 of 137 |
+| Largest change in a subsector's mean score | 0.023 |
+
+**Reproducibility.** The whole chain runs in Python, linear programs use the HiGHS solver, and seeds and versions are documented. Distance functions and the Malmquist decomposition were re-audited term by term against Pastor and Lovell (2005). Scores against each year's own frontier reproduce the DEA scores exactly. The scripts are numbered 01 to 11 in the repository.
+
+<Callout type="decision" title="Why there is no second stage">
+The thesis had a Simar and Wilson (2007) regression explaining the scores with structural variables. The paper dropped it. The procedure allows inference in two-stage DEA under the **separability assumption**, but the three available structural variables share components with the frontier's own inputs and outputs. A "significant" coefficient there would be partly mechanical.
 </Callout>
+
+## Limitations
+
+- **Short panel.** Six years reduce the power of intertemporal tests, and 2020–2021 is atypical.
+- **Flow, not stock.** Annual investment is a poor proxy for the capital stock; "capital-intensive" should be read in that narrow sense.
+- **Partial fiscal input.** The frontier captures refunded ICMS, not every tax expenditure tied to the regime.
+- **Revenue, not value added.** Value added would be conceptually better, but it only covers 11 of the 23 subsectors.
+- **Few DMUs per group.** Group frontiers, estimated year by year, have few units.
+- **Deterministic.** DEA does not separate noise from inefficiency.
+
+## Glossary
+
+| Term | Meaning |
+|---|---|
+| DMU | decision-making unit being evaluated; here, one subsector in one year |
+| φ, θ | output expansion factor and efficiency score, θ = 1/φ |
+| CCR / CRS | DEA under constant returns to scale |
+| BCC / VRS | DEA under variable returns to scale (convexity constraint Σλ = 1) |
+| SE | scale efficiency, θ CRS ÷ θ VRS |
+| Metafrontier | frontier enveloping every group's technology |
+| TGR | technology gap ratio, θ meta ÷ θ group |
+| Global Malmquist | productivity index against a single technology built from the whole panel |
+| EC, PEC, SC | efficiency change, and its pure-efficiency and scale components |
+| BPC | best-practice gap change, contemporaneous vs global frontier |
+| Silhouette | within-group cohesion against between-group separation, from −1 to 1 |
+| ARI | agreement between partitions, corrected for chance |
+| Separability | assumption that environmental variables do not shift the frontier, only the distance to it |
 
 ## Where it stands
 
-The paper was prepared for the 31st Brazilian National Treasury Award (2026), Public Policy Evaluation category (JEL H25, D24, R58). The repository holds the processed data, scores per subsector-year, output tables and scripts. Every number on this page can be rebuilt.
+The paper was prepared for the 31st Brazilian National Treasury Award (2026), Public Policy Evaluation category (JEL H25, D24, R58). The repository holds the processed data, scores per subsector-year, output tables and scripts, and every number on this page can be rebuilt from public sources.
 
-### Limits
+### Main references
 
-- DEA measures efficiency **relative** to what the pole itself achieves. It does not say what would happen without the incentive.
-- Environmental risk per subsector is an exploratory classification, not a measurement.
-- Six years is short for separating cycle from trend, and 2020–2021 is atypical.
+- Banker, Charnes and Cooper (1984). Some models for estimating technical and scale inefficiencies in data envelopment analysis. *Management Science*, 30(9).
+- Battese, Rao and O'Donnell (2004). A metafrontier production function for estimation of technical efficiencies and technology gaps for firms operating under different technologies. *Journal of Productivity Analysis*, 21(1).
+- Charnes, Cooper and Rhodes (1978). Measuring the efficiency of decision making units. *European Journal of Operational Research*, 2(6).
+- Färe et al. (1994). Productivity growth, technical progress, and efficiency change in industrialized countries. *American Economic Review*, 84(1).
+- Farrell (1957). The measurement of productive efficiency. *Journal of the Royal Statistical Society: Series A*, 120(3).
+- O'Donnell, Rao and Battese (2008). Metafrontier frameworks for the study of firm-level efficiencies and technology ratios. *Empirical Economics*, 34(2).
+- Pastor and Lovell (2005). A global Malmquist productivity index. *Economics Letters*, 88(2).
+- Simar and Wilson (2007). Estimation and inference in two-stage, semi-parametric models of production processes. *Journal of Econometrics*, 136(1).

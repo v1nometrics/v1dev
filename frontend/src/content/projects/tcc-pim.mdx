@@ -6,75 +6,226 @@ role: "autor · orientação Prof. Dr. Aléssio Tony Cavalcanti de Almeida"
 status: "completed"
 period: "2025 — 2026"
 order: 1
-stack: ["Python", "DEA", "K-means", "Malmquist global", "HiGHS", "pandas"]
-summary: "Quanto faturamento e emprego cada subsetor do PIM entrega por real de ICMS restituído e de capital investido, 2018–2023. TCC que virou artigo."
+stack: ["DEA (BCC/CCR)", "metafronteira", "Malmquist global", "k-médias", "Python", "HiGHS"]
+summary: "Avaliação ex post da eficiência com que o ICMS restituído e o investimento se convertem em faturamento e emprego nos 23 subsetores do PIM, 2018–2023: DEA orientada a resultados, metafronteira e Malmquist global. TCC que virou artigo."
 metrics:
-  - value: "23"
-    label: "subsetores, 137 observações"
+  - value: "137"
+    label: "subsetor-anos, 23 subsetores"
   - value: "0,818"
     label: "eficiência técnica média (VRS)"
-  - value: "R$ 34,28 bi"
-    label: "piso conservador da renúncia em 2023"
+  - value: "114/114"
+    label: "transições de Malmquist computadas"
 links:
   - label: "dados e código"
     href: "https://github.com/v1nometrics/tcc-pim-resultados"
 ---
 
-## A pergunta
+## Desenho avaliativo
 
-A Zona Franca de Manaus custa ao país pelo menos **R$ 34,28 bilhões em 2023**, cerca de 0,31% do PIB: R$ 20,66 bi de tributos federais e R$ 13,62 bi de ICMS restituído pelo Amazonas. É um piso conservador. O debate costuma parar em "vale ou não vale". Eu quis fazer uma pergunta mais estreita e mensurável: **com os mesmos incentivos e o mesmo capital, quanto faturamento e emprego cada subsetor poderia entregar?**
+A Zona Franca de Manaus tem um **piso de R$ 34,28 bilhões** em benefícios fiscais diretamente identificáveis em 2023, cerca de 0,31% do PIB. A política se justifica publicamente por dois resultados, faturamento e emprego. A pergunta deste trabalho é com que **eficiência relativa** o incentivo mensurável e o investimento se convertem nesses dois resultados, subsetor a subsetor.
 
-Montei um painel com os 23 subsetores do polo entre 2018 e 2023 (137 subsetor-anos, porque Couros não tem 2018). Os insumos são o ICMS restituído e o CAPEX; os produtos são o faturamento e o emprego. Todos os valores estão a preços de 2023.
+É uma avaliação **ex post** que combina análise de eficiência, avaliação de resultados e dados administrativos. **Não é uma avaliação de impacto.** O desenho é observacional e não há variação exógena nos incentivos, então ele não estima contrafactual nem efeito causal. Três perguntas avaliativas organizam o trabalho:
+
+1. Em que medida os subsetores diferem na eficiência relativa de conversão?
+2. As diferenças são distância à melhor prática do próprio perfil, hiato entre fronteiras de grupos, ou inadequação de escala?
+3. Como a produtividade evoluiu entre 2018 e 2023, e qual componente explica a variação: eficiência pura, escala ou deslocamento da melhor prática?
+
+## Dados e painel
+
+| Variável | Papel | Fonte |
+|---|---|---|
+| ICMS restituído | insumo | Suframa |
+| Investimento em capital fixo | insumo | Suframa (US$ → R$) |
+| Faturamento | resultado | Suframa |
+| Emprego médio mensal | resultado | Suframa |
+| Investimento/trabalhador, salário médio, incentivo/faturamento | razões estruturais (segmentação) | derivadas |
+
+- **Câmbio:** o investimento é divulgado em dólares e foi convertido pela média anual das cotações diárias de compra e venda do Banco Central.
+- **Deflação:** todas as variáveis monetárias estão a preços de dezembro de 2023, pelo IPCA (SIDRA/IBGE).
+- **Painel:** 137 observações de 23 subsetores, levemente desbalanceado porque Couros não registrou operação em 2018. Não há valores nulos em insumos ou resultados, o que preserva a viabilidade dos programas lineares.
+- **Sem aparar caudas:** a winsorização nos percentis 1 e 99 alterava escores individuais em até 0,14. Ficou a especificação sem tratamento, mais transparente e integralmente reproduzível.
+- **Só o ICMS entra na fronteira.** As rubricas federais da ZFM não têm série pública desagregada por subsetor, e algumas são publicadas junto com outros regimes regionais. A parcela federal só dimensiona a materialidade fiscal.
 
 <PimSeries />
 
-O polo cresceu no período: o faturamento subiu de R$ 125 bi para R$ 173 bi e o emprego de 87 mil para 113 mil. Mas o crescimento é concentrado. Só o Eletroeletrônico responde por 47,9% do faturamento, 38,6% do emprego e 53,8% do ICMS restituído. Os seis maiores subsetores somam cerca de 93% do faturamento.
+O painel é muito concentrado. O Eletroeletrônico responde por 47,9% do faturamento, 38,6% do emprego e 53,8% do ICMS restituído, e os seis maiores subsetores somam cerca de 93% do faturamento. A razão incentivo/faturamento tem média de 0,09 e mediana de 0,04. Em Brinquedos, ela passou de 1,0 em alguns anos: o imposto restituído superou o faturamento declarado.
 
-## O método, em uma linha por etapa
+## Eficiência técnica: DEA orientada a resultados
 
-1. **DEA orientada a produto.** Para cada subsetor-ano, um problema de programação linear mede quanto os produtos poderiam crescer mantendo os insumos. Rodei com retornos variáveis (VRS) e constantes (CRS); a razão entre os dois é a **eficiência de escala**.
-2. **Agrupamento.** O K-means sobre razões estruturais (incentivo/faturamento, capital/trabalho, salário médio) separou três grupos, com k = 3 escolhido por silhueta (0,501) e estabilidade (ARI 0,621).
-3. **Metafronteira.** Cada grupo tem a própria fronteira. O hiato tecnológico (TGR) mede a distância entre a fronteira do grupo e a do polo inteiro.
-4. **Malmquist global.** Mede como a produtividade mudou ano a ano e separa o que é eficiência, o que é escala e o que é a fronteira se mexendo.
+A análise envoltória de dados (DEA) constrói a fronteira empírica por programação linear a partir das próprias unidades observadas (DMUs), sem impor forma funcional à tecnologia (Farrell, 1957; Charnes, Cooper e Rhodes, 1978). Para cada subsetor `o` em cada ano, o programa busca a maior expansão proporcional dos resultados que a tecnologia observada permite com os mesmos insumos:
 
-Os scripts estão numerados de 01 a 11 no repositório. Os problemas lineares usam o solver HiGHS, e todos os números desta página saem das tabelas que eles geram.
+```text
+max  φ
+s.a. Σj λj·ICMSj ≤ ICMSo
+     Σj λj·Kj    ≤ Ko
+     Σj λj·FATj  ≥ φ·FATo
+     Σj λj·Ej    ≥ φ·Eo
+     Σj λj = 1        ← retornos variáveis (BCC)
+     λj ≥ 0
 
-## Os subsetores, um a um
+θ = 1/φ ∈ (0, 1]      θ = 1 → sobre a fronteira
+SE = θ_CRS / θ_VRS    eficiência de escala
+```
 
-A eficiência técnica média é **0,818**, e 49,6% das observações ficam sobre a fronteira. Ou seja, metade dos subsetores, metade do tempo, já faz o melhor possível dada a própria escala. A eficiência CRS conta outra história: a média cai para cerca de 0,36.
+Cada escolha da especificação tem uma justificativa:
+
+- **Retornos variáveis (BCC; Banker, Charnes e Cooper, 1984).** A amplitude de porte no polo é enorme. Sob retornos constantes, toda diferença de escala seria contada como ineficiência. O modelo CCR roda em paralelo só para isolar a eficiência de escala.
+- **Orientação a resultados.** Os insumos são, em boa parte, regulatórios e de decisão de porte, não otimizáveis livremente no curto prazo. Faz mais sentido perguntar quanto os resultados poderiam crescer.
+- **Corte transversal anual.** Cada ano tem a própria fronteira.
+- **Regra de dimensionamento.** Com 2 insumos e 2 resultados, o mínimo usual é `max(m·s, 3(m+s)) = 12` DMUs por corte (Cooper, Seiford e Tone, 2007). Todos os anos têm 22 ou 23.
+- **Não paramétrico em vez de fronteira estocástica.** A heterogeneidade tecnológica dos 23 subsetores torna arriscada uma forma funcional comum, e uma especificação estocástica com dois produtos exigiria uma amostra maior. O custo é conhecido: a DEA atribui todo desvio da fronteira à ineficiência, sem separar erro aleatório.
+
+## Segmentação dos perfis produtivos
+
+Antes da metafronteira, era preciso saber quais subsetores compartilham tecnologia. As três razões estruturais foram padronizadas no painel empilhado e agrupadas por **k-médias com inicialização k-means++** (Arthur e Vassilvitskii, 2007).
+
+- **Escolha de k.** Cinco critérios internos de validação não convergiram para o mesmo número de grupos. A regra de desempate foi o maior **coeficiente de silhueta** médio (Milligan e Cooper, 1985): k = 3, com 0,5012, acima do limiar de 0,50 associado a uma estrutura razoável (Kaufman e Rousseeuw, 1990).
+- **Estabilidade.** Por reamostragem, o **índice Rand ajustado (ARI)** médio foi 0,621.
+- **Corroboração.** Um agrupamento hierárquico por **ligação de Ward** chegou à mesma solução.
+- **Visualização.** A projeção por PCA explica 91,5% da variância, mas os grupos foram definidos no espaço tridimensional original, não na projeção.
+
+| Grupo | Invest./trab. (R$ mil) | Salário médio (R$) | Incent./fat. | n |
+|---|---|---|---|---|
+| 1 · dependência fiscal atípica | 49 | 5.112 | 0,631 | 1 |
+| 2 · diversificado | 225 | 4.259 | 0,057 | 16 |
+| 3 · capital-intensivo | 867 | 8.188 | 0,071 | 6 |
+
+O resultado mais contraintuitivo: o **Eletroeletrônico cai no grupo diversificado**, não no capital-intensivo. É o maior subsetor em faturamento, mas investe R$ 363 mil por trabalhador, contra R$ 867 mil da média do grupo 3. Isso é coerente com uma atividade predominantemente de montagem: grande em volume, mas não a mais intensiva em capital por posto. É o tipo de distinção que a análise agregada dissolve.
+
+<Callout type="warning" title="Uma ressalva da própria segmentação">
+As razões usadas no agrupamento compartilham componentes com as variáveis da fronteira. Parte da separação entre grupos incorpora, por construção, diferenças de produtividade parcial. Retirar a dependência fiscal do conjunto produz uma partição só moderadamente concordante.
+</Callout>
+
+## Metafronteira e hiato tecnológico
+
+Cada grupo tem a sua fronteira, e a **metafronteira** envolve as tecnologias de todos (Battese, Rao e O'Donnell, 2004; O'Donnell, Rao e Battese, 2008). A **razão de hiato tecnológico** separa duas distâncias que pedem remédios diferentes:
+
+```text
+TGR = θ_meta / θ_grupo
+```
+
+- **Distância intragrupo** (θ do grupo abaixo de 1): deficiência de conversão em relação à melhor prática do mesmo perfil. É um problema gerencial.
+- **Hiato entre fronteiras** (TGR abaixo de 1): diferença estrutural, compatível com limitações tecnológicas do perfil. Melhorar a gestão não basta.
+
+A leitura é comparativa, não ontológica.
+
+## Resultados por subsetor
+
+A eficiência técnica média é **0,818** pela média das médias por subsetor, e 0,821 nas 137 observações. 68 observações (49,6%) ficam sobre a fronteira. É uma proporção alta, mas esperada com retornos variáveis, dois insumos, dois resultados e cerca de vinte unidades por corte: a fronteira convexa tem alta dimensionalidade efetiva. Sob retornos constantes, a média cai para **0,364**.
 
 <PimExplorer />
 
-<Callout type="note" title="O caso do Eletroeletrônico">
-Fica na fronteira VRS em todos os anos e, ainda assim, tem eficiência de escala de 0,138. Não é ineficiência gerencial: é um subsetor grande demais para a fronteira de retornos constantes. Duas Rodas (0,187) repete o padrão. A leitura de política muda: o problema não é "operar mal", é o tamanho do incentivo para o porte da operação.
+| Grupo / subsetor | θ VRS | θ CRS | Escala | TGR |
+|---|---|---|---|---|
+| Grupo 1 (n = 1) | 1,000 | 0,348 | 0,348 | 1,000 |
+| Grupo 2 (n = 16) | 0,866 | 0,457 | 0,538 | 0,990 |
+| Grupo 3 (n = 6) | 0,660 | 0,112 | 0,199 | 0,720 |
+| Químico | 0,547 | 0,078 | 0,141 | 0,664 |
+| Ótico | 0,383 | 0,092 | 0,236 | 0,383 |
+| Mineral não metálico | 0,341 | 0,125 | 0,399 | 0,341 |
+
+- **Seis subsetores ficam na fronteira em todos os anos:** Brinquedos, Diversos, Eletroeletrônico, Madeireiro, Têxtil e Duas Rodas.
+- **O grupo 2 está praticamente alinhado à melhor prática do polo** (TGR 0,990).
+- **No grupo 3, o problema é de fronteira.** Duas Rodas, Isqueiros e Termoplástico ficam perto da metafronteira, mas Químico, Ótico e Mineral Não Metálico concentram os maiores hiatos mesmo quando eficientes dentro do grupo. Para esses três, intervenções só gerenciais podem não bastar.
+
+<Callout type="note" title="Eficiente e fora de escala">
+O Eletroeletrônico é eficiente sob VRS em todos os anos e tem eficiência de escala de 0,138. Duas Rodas repete o padrão, com 0,187. Os dois convertem bem no porte em que operam; o porte é que está longe da escala tecnicamente mais produtiva.
 </Callout>
 
-Os três grupos:
+## Dinâmica da produtividade: Malmquist global
 
-- **grupo 1 · dependência fiscal atípica**: só Brinquedos, com uma razão incentivo/faturamento fora da curva.
-- **grupo 2 · diversificado**: 16 subsetores. A fronteira do grupo quase coincide com a do polo (TGR médio 0,990).
-- **grupo 3 · capital-intensivo**: 6 subsetores, com hiato tecnológico real (TGR médio 0,720). Os extremos são Químico (0,664), Ótico (0,383) e Mineral Não Metálico (0,341).
+O **índice de Malmquist global** (Pastor e Lovell, 2005) usa uma única tecnologia de referência: o envoltório de todas as observações do painel, em vez das fronteiras de cada período (Caves, Christensen e Diewert, 1982; Färe et al., 1994). Duas propriedades motivaram a escolha:
 
-## O que mudou entre o TCC e o artigo
+- **Viabilidade.** Toda observação pertence à tecnologia global por construção, então as funções distância são sempre definidas e as 114 transições anuais são integralmente computáveis. Com fronteiras adjacentes, funções distância cruzadas podem ficar indefinidas, e isso força descartar observações de modo não aleatório.
+- **Circularidade.** Com um único referencial, os escores são comparáveis entre quaisquer anos.
 
-No TCC, calculei o Malmquist com fronteiras contemporâneas de retornos constantes. Com dados extremos de escala, parte dos problemas lineares fica sem solução viável: sobraram 91 de 114 transições, e a média apontava **queda de 16,6%** na produtividade (M = 0,834).
+A decomposição (Färe e Grosskopf, 1996):
 
-Ao transformar o TCC em artigo, troquei pelo **Malmquist global** (Pastor & Lovell, 2005), que usa uma única fronteira com todos os anos. Ele é sempre viável e circular. As 114 transições passam a ser calculáveis, e o resultado muda de sinal: **o índice total é 1,016**, uma leve melhora.
+```text
+M_G = EC × BPC = (PEC × SC) × BPC
+
+EC   mudança de eficiência frente à fronteira contemporânea
+PEC  eficiência pura (VRS)
+SC   efeito de escala
+BPC  aproximação da melhor prática contemporânea à fronteira global
+```
+
+O índice global e a tecnologia de referência são estimados sob retornos constantes. As fronteiras VRS servem só para separar a mudança de eficiência em eficiência pura e escala. A identidade da decomposição foi verificada numericamente, com resíduo da ordem de 10⁻¹⁶.
 
 <PimMalmquist />
 
-A decomposição explica a diferença. A aproximação da melhor prática cresce 16% (1,160) e a eficiência pura fica estável (0,997). O que pesa é a **escala** (0,879). O polo não colapsou: os subsetores andaram em direção à melhor prática, mas ficaram mais longe do porte ótimo.
+| Grupo | PEC | SC | EC | BPC | M_G |
+|---|---|---|---|---|---|
+| 1 · dependência fiscal atípica | 1,000 | 0,918 | 0,918 | 1,013 | 0,930 |
+| 2 · diversificado | 0,994 | 0,919 | 0,913 | 1,134 | 1,035 |
+| 3 · capital-intensivo | 1,005 | 0,775 | 0,778 | 1,261 | 0,981 |
+| **Total** | **0,997** | **0,879** | **0,876** | **1,160** | **1,016** |
 
-<Callout type="decision" title="Por que retirei o segundo estágio">
-O TCC tinha uma regressão de Simar-Wilson explicando a eficiência por variáveis estruturais. No artigo, ela saiu. As razões estruturais compartilham componentes com os insumos e produtos da própria fronteira, o que viola a condição de separabilidade que o método exige. Um coeficiente "significativo" ali seria parcialmente mecânico. Prefiro um resultado a menos a um resultado que não se sustenta.
+A leitura é de **avanço agregado com afastamento relativo, não de colapso**. Contra uma fronteira única, a produtividade avançou 1,6% por transição. Esse avanço vem de dois movimentos opostos: a melhor prática se aproximou da fronteira global (BPC 1,160), e os subsetores se afastaram da fronteira do próprio ano (EC 0,876). Dentro desse afastamento, a eficiência pura ficou estável (PEC 0,997) e a escala caiu (SC 0,879). **O diagnóstico é de porte, não de perda de capacidade de conversão.**
+
+2021–2022 concentra a deterioração (SC 0,667), e a eficiência pura foi maior que 1 justamente nesse intervalo, o que reforça a leitura de dimensionamento.
+
+### Do TCC ao artigo
+
+O TCC usava Malmquist com **fronteiras contemporâneas** sob retornos constantes. Com as diferenças extremas de escala do polo, parte das funções distância cruzadas ficou indefinida: sobraram 91 das 114 transições, e o índice médio indicava **queda de 16,6%** (M = 0,834). A troca pelo Malmquist global recuperou as 114 transições e inverteu o sinal do resultado. Foi a correção metodológica mais importante entre as duas versões.
+
+## Robustez e replicabilidade
+
+**Sensibilidade do insumo fiscal.** Numa especificação ampliada, os benefícios federais (disponíveis só agregados) foram rateados pelo faturamento e somados ao ICMS. É um teste operacional, não uma estimativa do custo por subsetor:
+
+| Teste | Resultado |
+|---|---|
+| Correlação de Pearson dos escores | 0,999 |
+| Correlação de postos dos escores | 0,985 |
+| Correlação de postos do ordenamento por subsetor | 0,982 |
+| Média de θ VRS | 0,821 → 0,820 |
+| Observações que mudam de status de fronteira | 1 de 137 |
+| Maior mudança no escore médio de um subsetor | 0,023 |
+
+**Replicabilidade.** Toda a cadeia roda em Python, os programas lineares usam o solver HiGHS, e sementes e versões estão documentadas. As funções distância e a decomposição de Malmquist foram reauditadas termo a termo contra a formulação de Pastor e Lovell (2005). Os escores contra a fronteira do próprio ano reproduzem exatamente os escores DEA. Os scripts estão numerados de 01 a 11 no repositório.
+
+<Callout type="decision" title="Por que não há segundo estágio">
+O TCC tinha uma regressão de Simar e Wilson (2007) explicando os escores por variáveis estruturais. No artigo ela saiu. O procedimento permite inferência em DEA de dois estágios sob a **hipótese de separabilidade**, mas as três variáveis estruturais disponíveis compartilham componentes com os insumos e resultados da própria fronteira. Um coeficiente "significativo" ali seria parcialmente mecânico.
 </Callout>
+
+## Limitações
+
+- **Painel curto.** Seis anos reduzem o poder dos testes intertemporais, e 2020–2021 é atípico.
+- **Fluxo, não estoque.** O investimento anual aproxima mal o estoque de capital; "capital-intensivo" deve ser lido nesse sentido restrito.
+- **Insumo fiscal parcial.** A fronteira capta o ICMS restituído, não toda a renúncia vinculada ao regime.
+- **Faturamento, não valor adicionado.** O valor adicionado seria conceitualmente preferível, mas só cobre 11 dos 23 subsetores.
+- **Poucas DMUs por grupo.** As fronteiras de grupo, estimadas ano a ano, têm poucas unidades.
+- **Determinístico.** A DEA não separa ruído de ineficiência.
+
+## Glossário
+
+| Termo | Significado |
+|---|---|
+| DMU | unidade de decisão avaliada; aqui, um subsetor em um ano |
+| φ, θ | fator de expansão dos resultados e escore de eficiência, θ = 1/φ |
+| CCR / CRS | DEA com retornos constantes de escala |
+| BCC / VRS | DEA com retornos variáveis de escala (restrição de convexidade Σλ = 1) |
+| SE | eficiência de escala, θ CRS ÷ θ VRS |
+| Metafronteira | fronteira que envolve as tecnologias de todos os grupos |
+| TGR | razão de hiato tecnológico, θ meta ÷ θ grupo |
+| Malmquist global | índice de produtividade contra uma tecnologia única formada por todo o painel |
+| EC, PEC, SC | mudança de eficiência, e seus componentes de eficiência pura e escala |
+| BPC | aproximação da melhor prática contemporânea à fronteira global |
+| Silhueta | coesão interna contra separação entre grupos, de −1 a 1 |
+| ARI | concordância entre partições corrigida pelo acaso |
+| Separabilidade | hipótese de que variáveis ambientais não alteram a fronteira, só a distância até ela |
 
 ## Onde está
 
-O artigo foi preparado para o 31º Prêmio Tesouro Nacional (2026), categoria Avaliações de Políticas Públicas (JEL H25, D24, R58). O repositório tem os dados processados, os scores por subsetor-ano, as tabelas de saída e os scripts. Dá para refazer cada número desta página.
+O artigo foi preparado para o 31º Prêmio Tesouro Nacional (2026), categoria Avaliações de Políticas Públicas (JEL H25, D24, R58). O repositório tem os dados processados, os escores por subsetor-ano, as tabelas de saída e os scripts, e cada número desta página pode ser refeito a partir das fontes públicas.
 
-### Limites
+### Referências principais
 
-- A DEA mede eficiência **relativa** ao que o próprio polo consegue. Não diz o que aconteceria sem o incentivo.
-- O risco ambiental por subsetor é uma classificação exploratória, não uma medida.
-- Seis anos é pouco para separar ciclo de tendência, e 2020–2021 é atípico.
+- Banker, Charnes e Cooper (1984). Some models for estimating technical and scale inefficiencies in data envelopment analysis. *Management Science*, 30(9).
+- Battese, Rao e O'Donnell (2004). A metafrontier production function for estimation of technical efficiencies and technology gaps for firms operating under different technologies. *Journal of Productivity Analysis*, 21(1).
+- Charnes, Cooper e Rhodes (1978). Measuring the efficiency of decision making units. *European Journal of Operational Research*, 2(6).
+- Färe et al. (1994). Productivity growth, technical progress, and efficiency change in industrialized countries. *American Economic Review*, 84(1).
+- Farrell (1957). The measurement of productive efficiency. *Journal of the Royal Statistical Society: Series A*, 120(3).
+- O'Donnell, Rao e Battese (2008). Metafrontier frameworks for the study of firm-level efficiencies and technology ratios. *Empirical Economics*, 34(2).
+- Pastor e Lovell (2005). A global Malmquist productivity index. *Economics Letters*, 88(2).
+- Simar e Wilson (2007). Estimation and inference in two-stage, semi-parametric models of production processes. *Journal of Econometrics*, 136(1).

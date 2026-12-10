@@ -44,6 +44,12 @@ export function MdxArticle({
     PimExplorer: () => <PimExplorer locale={locale} />,
     PimSeries: () => <PimSeries locale={locale} />,
     PimMalmquist: () => <PimMalmquist locale={locale} />,
+    // Wide tables scroll inside their own box instead of widening the page.
+    table: (props: ComponentProps<"table">) => (
+      <div className="mdx-table-scroll">
+        <table {...props} />
+      </div>
+    ),
   };
 
   return (

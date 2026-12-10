@@ -405,6 +405,11 @@ pre {
   font-style: italic;
 }
 
+.mdx-content .mdx-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .mdx-content table {
   width: 100%;
   border-collapse: collapse;
