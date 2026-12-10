@@ -9,12 +9,12 @@ export const nowItems: Record<Locale, string[]> = {
   "pt-BR": [
     "estudando economics with data science na universidad de alicante",
     "liderando o time da sip em novos projetos para 2027",
-    "levando o timbr, meu notch audiófilo para macos, pelo beta aberto",
+    "me divertindo com o timbr, meu notch audiófilo para macos, no beta aberto",
   ],
   en: [
     "studying economics with data science at the university of alicante",
     "leading the sip team on new projects for 2027",
-    "taking timbr, my audiophile notch for macos, through open beta",
+    "having fun with timbr, my audiophile notch for macos, in open beta",
   ],
 };
 
