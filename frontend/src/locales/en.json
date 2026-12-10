@@ -13,8 +13,8 @@
   "home": {
     "greeting": "hi, i'm",
     "name": "vinícius torres",
-    "role": "economist · data, ai and product engineering",
-    "bio": "i build data and artificial intelligence systems in production, from the model to the infrastructure. an economist by training, i write about machine learning, data engineering, econometrics and system design.",
+    "role": "economist · master's student in economics with data science",
+    "bio": "i'm doing the master in economics with data science at the university of alicante. alongside it, i build data and artificial intelligence systems in production, from the model to the infrastructure, and write about machine learning, data engineering, econometrics and system design.",
     "now": {
       "title": "now",
       "description": "what i'm currently doing"
@@ -71,8 +71,8 @@
     "title": "readme",
     "bio": {
       "title": "who i am",
-      "content": "economist from ufpb (2026), rooted in econometrics and data science.",
-      "contentMore": "today i build political intelligence systems at sip: in-house social media collection, a comment pipeline that combines a specialised model, political context and an llm, and an auditable election polling hub. in 2025 i was tech lead at innovatis. hands-on end to end: backend, apis, data modelling, pipelines, ml in production and cloud infrastructure."
+      "content": "economist from ufpb (2026). i'm now doing the master in economics with data science at the university of alicante, in spain.",
+      "contentMore": "alongside it, i build political intelligence systems at sip: in-house social media collection, a comment pipeline that combines a specialised model, political context and an llm, and an auditable election polling hub. in 2025 i was tech lead at innovatis. hands-on end to end: backend, apis, data modelling, pipelines, ml in production and cloud infrastructure."
     },
     "now": {
       "title": "now"

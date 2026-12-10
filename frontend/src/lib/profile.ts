@@ -7,11 +7,13 @@ import type { Locale } from "@/i18n";
 
 export const nowItems: Record<Locale, string[]> = {
   "pt-BR": [
+    "cursando o mestrado em economics with data science na universidad de alicante",
     "construindo na sip o pipeline de comentários (modelo especializado + contexto político + llm) e a central de pesquisas eleitorais",
     "levando o timbr, meu notch audiófilo para macos, pelo beta aberto",
     "escrevendo sobre o que o lab mostra: a econometria do tcc e ml em produção",
   ],
   en: [
+    "studying for the master in economics with data science at the university of alicante",
     "building sip's comment pipeline (specialised model + political context + llm) and its election polling hub",
     "taking timbr, my audiophile notch for macos, through open beta",
     "writing about what the lab shows: the thesis econometrics and ml in production",
@@ -28,6 +30,12 @@ export type PathItem = {
 
 export const pathItems: Record<Locale, PathItem[]> = {
   "pt-BR": [
+    {
+      period: "2026 — 2027",
+      org: "universidad de alicante",
+      role: "mestrado em economics with data science",
+      note: "programação em python, gestão e análise de dados, microeconomia",
+    },
     {
       period: "2026 — hoje",
       org: "sip · sistema de inteligência política",
@@ -68,6 +76,12 @@ export const pathItems: Record<Locale, PathItem[]> = {
     },
   ],
   en: [
+    {
+      period: "2026 — 2027",
+      org: "university of alicante",
+      role: "master in economics with data science",
+      note: "python programming, data management and analysis, microeconomics",
+    },
     {
       period: "2026 — now",
       org: "sip · political intelligence system",

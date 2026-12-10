@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     template: "%s — v1 torres",
   },
   description:
-    "Economista · dados, IA e engenharia de produto. Machine learning em produção, engenharia de dados, econometria e system design.",
+    "Economista, mestrando em Economics with Data Science (Universidad de Alicante). Machine learning em produção, engenharia de dados, econometria e system design.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://v1torres.dev"),
 };
 
