@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useLocale } from "@/components/providers/locale-provider";
+import { nowItems, pathItems, stack } from "@/lib/profile";
 import { T } from "@/components/ui/t";
 import { cn } from "@/lib/utils";
 
@@ -58,15 +60,7 @@ function CollapsibleSection({
 
 function ReadmeContent() {
   const { locale } = useLocale();
-
-  const stack = {
-    languages: ["Go", "Python", "TypeScript", "Ruby", "R", "SQL", "Bash"],
-    data: ["Spark", "dbt", "Airflow"],
-    ml: ["PyTorch", "scikit-learn", "Hugging Face", "Sentence-Transformers", "LangChain"],
-    infra: ["AWS", "Azure", "Terraform", "Docker", "Kubernetes"],
-    databases: ["PostgreSQL", "pgvector", "Redis", "Supabase", "Elasticsearch"],
-    observability: ["Prometheus"],
-  };
+  const withLocale = (href: string) => (locale === "pt-BR" ? href : `/en${href}`);
 
   const links = [
     { label: "github", url: "https://github.com/v1nometrics" },
@@ -74,18 +68,6 @@ function ReadmeContent() {
     { label: "email", url: "mailto:contato@v1torres.dev" },
     { label: "whatsapp", url: "http://wa.me/5581982290877" },
   ];
-
-  const nowItems = locale === "pt-BR"
-    ? [
-        "realizando onboarding e contribuindo em novo projeto como engenheiro de software",
-        "escrevendo sobre arquitetura de sistemas de ml",
-        "finalizando meu tcc e preparando conteúdo dos modelos para o blog",
-      ]
-    : [
-        "onboarding and contributing to a new project as software engineer",
-        "writing about ml systems architecture",
-        "finishing my thesis and preparing model content for the blog",
-      ];
 
   const principleItems = locale === "pt-BR"
     ? [
@@ -128,9 +110,12 @@ function ReadmeContent() {
 
       {/* Bio */}
       <CollapsibleSection title={<T k="readme.bio.title" />} defaultOpen={true}>
-        <div className="pl-4 border-l border-dotted border-border-default">
+        <div className="pl-4 border-l border-dotted border-border-default space-y-3">
           <p className="text-fg-secondary leading-relaxed">
             <T k="readme.bio.content" />
+          </p>
+          <p className="text-fg-secondary leading-relaxed">
+            <T k="readme.bio.contentMore" />
           </p>
         </div>
       </CollapsibleSection>
@@ -138,19 +123,19 @@ function ReadmeContent() {
       <hr className="separator-dotted" />
 
       {/* Now */}
-      <CollapsibleSection 
+      <CollapsibleSection
         title={
           <>
             <T k="readme.now.title" />
             {" · "}
             {new Date().toLocaleDateString(locale, { month: "long", year: "numeric" })}
           </>
-        } 
+        }
         defaultOpen={true}
       >
         <ul className="space-y-2 text-sm text-fg-secondary">
-          {nowItems.map((item, i) => (
-            <li key={i} className="flex items-start gap-2">
+          {nowItems[locale].map((item) => (
+            <li key={item} className="flex items-start gap-2">
               <span className="text-fg-subtle">-</span>
               <span>{item}</span>
             </li>
@@ -160,16 +145,45 @@ function ReadmeContent() {
 
       <hr className="separator-dotted" />
 
+      {/* Path */}
+      <CollapsibleSection title={<T k="readme.path.title" />} defaultOpen={true}>
+        <ol className="space-y-4">
+          {pathItems[locale].map((item) => (
+            <li
+              key={`${item.period}-${item.org}`}
+              className="grid gap-1 sm:grid-cols-[7.5rem_1fr] sm:gap-4"
+            >
+              <span className="text-xs text-fg-subtle tabular-nums sm:pt-0.5">{item.period}</span>
+              <div>
+                <div className="text-sm">
+                  {item.href ? (
+                    <Link href={withLocale(item.href)} className="text-fg-primary">
+                      {item.org}
+                    </Link>
+                  ) : (
+                    <span className="text-fg-primary">{item.org}</span>
+                  )}
+                  <span className="text-fg-muted"> · {item.role}</span>
+                </div>
+                {item.note ? <p className="mt-0.5 text-xs text-fg-muted">{item.note}</p> : null}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </CollapsibleSection>
+
+      <hr className="separator-dotted" />
+
       {/* Stack */}
       <CollapsibleSection title={<T k="readme.stack.title" />} defaultOpen={true}>
         <div className="space-y-4">
-          {Object.entries(stack).map(([category, items]) => (
-            <div key={category} className="flex items-start gap-4">
-              <span className="text-xs text-fg-subtle w-20 shrink-0">
-                {category}
+          {stack.map((group) => (
+            <div key={group.key} className="flex items-start gap-4">
+              <span className="text-xs text-fg-subtle w-28 shrink-0 pt-0.5">
+                {group.label[locale]}
               </span>
               <div className="flex flex-wrap gap-2">
-                {items.map((item) => (
+                {group.items.map((item) => (
                   <span key={item} className="badge">
                     {item}
                   </span>

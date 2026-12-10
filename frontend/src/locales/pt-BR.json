@@ -8,17 +8,20 @@
     "blog": "blog",
     "lab": "lab",
     "refs": "refs",
-    "prompts": "prompts",
     "readme": "readme"
   },
   "home": {
     "greeting": "olá, sou",
     "name": "vinícius torres",
-    "role": "tech lead · dados/ia/arquitetura",
-    "bio": "construo sistemas de dados e inteligência artificial em produção. escrevo sobre machine learning, engenharia de dados, infraestrutura, econometria e system design.",
+    "role": "economista · dados, ia e engenharia de produto",
+    "bio": "construo sistemas de dados e inteligência artificial em produção, do modelo à infraestrutura. economista de formação, escrevo sobre machine learning, engenharia de dados, econometria e system design.",
     "now": {
       "title": "agora",
       "description": "o que estou fazendo atualmente"
+    },
+    "featured": {
+      "title": "lab · destaques",
+      "viewAll": "ver todos"
     },
     "recent": {
       "title": "recentes",
@@ -64,30 +67,18 @@
     "export": "exportar xml",
     "empty": "nenhuma referência encontrada."
   },
-  "prompts": {
-    "title": "prompts",
-    "description": "prompts de engenharia otimizados com referências embutidas. prontos para uso com llms.",
-    "download": "baixar xml",
-    "copy": "copiar",
-    "copied": "copiado!",
-    "references": "referências incluídas",
-    "usage": "uso",
-    "preview": "prévia",
-    "empty": "nenhum prompt disponível."
-  },
   "readme": {
     "title": "readme",
     "bio": {
       "title": "quem sou",
-      "content": "economista em formação (mar/2026), com raiz em econometria e ciência de dados. atuo como tech lead focado em dados, ia e arquitetura de software. mão na massa: backend, design de apis, modelagem de banco, pipelines de dados, sistemas de ml em produção e infraestrutura como código."
+      "content": "economista pela ufpb (2026), com raiz em econometria e ciência de dados. meu tcc mediu a eficiência dos incentivos fiscais no polo industrial de manaus com dea, metafronteira e malmquist global, e foi aprovado com nota 10/10.",
+      "contentMore": "hoje construo na sip sistemas de inteligência política: coleta própria de redes sociais, um pipeline de comentários que combina modelo especializado, contexto político e llm, e uma central de pesquisas eleitorais auditável. em 2025 fui tech lead na innovatis. mão na massa do começo ao fim: backend, apis, modelagem de dados, pipelines, ml em produção e infraestrutura em nuvem."
     },
     "now": {
-      "title": "agora",
-      "items": [
-        "realizando onboarding e contribuindo em novo projeto como engenheiro de software",
-        "escrevendo sobre arquitetura de sistemas de ml",
-        "finalizando meu tcc e preparando conteúdo dos modelos para o blog"
-      ]
+      "title": "agora"
+    },
+    "path": {
+      "title": "trajetória"
     },
     "stack": {
       "title": "stack",

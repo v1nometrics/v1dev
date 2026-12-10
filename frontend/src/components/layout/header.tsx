@@ -14,7 +14,6 @@ export function Header() {
     { href: "/blog", label: "blog" },
     { href: "/lab", label: "lab" },
     { href: "/refs", label: "refs" },
-    { href: "/prompts", label: "prompts" },
     { href: "/readme", label: "readme" },
   ];
 

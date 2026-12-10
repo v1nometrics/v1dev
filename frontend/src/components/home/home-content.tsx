@@ -8,6 +8,9 @@ import { T } from "@/components/ui/t";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/i18n";
 import type { ContentMeta } from "@/lib/content";
+import type { ProjectMeta } from "@/lib/project-meta";
+import { labHref, statusGlyph } from "@/components/lab/lab-shared";
+import { nowItems } from "@/lib/profile";
 
 function CollapsibleSection({
   title,
@@ -57,11 +60,14 @@ function CollapsibleSection({
 
 export function HomeContent({
   recentPostsByLocale,
+  featuredByLocale,
 }: {
   recentPostsByLocale: Record<Locale, ContentMeta[]>;
+  featuredByLocale: Record<Locale, ProjectMeta[]>;
 }) {
   const { locale } = useLocale();
   const recentPosts = recentPostsByLocale[locale];
+  const featured = featuredByLocale[locale];
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
@@ -84,6 +90,20 @@ export function HomeContent({
               <T k="home.bio" />
             </p>
           </section>
+
+          <hr className="separator-dotted" />
+
+          <CollapsibleSection
+            title={<T k="home.featured.title" />}
+            defaultOpen={true}
+            rightContent={
+              <Link href={labHref(locale)} className="text-xs text-fg-muted hover:text-fg-primary border-none">
+                <T k="home.featured.viewAll" /> →
+              </Link>
+            }
+          >
+            <FeaturedProjects projects={featured} />
+          </CollapsibleSection>
 
           <hr className="separator-dotted" />
 
@@ -129,27 +149,46 @@ export function HomeContent({
 function NowContent() {
   const { locale } = useLocale();
 
-  const items =
-    locale === "pt-BR"
-      ? [
-          "realizando onboarding e contribuindo em novo projeto como engenheiro de software",
-          "escrevendo sobre arquitetura de sistemas de ml",
-          "finalizando meu tcc e preparando conteúdo dos modelos para o blog",
-        ]
-      : [
-          "onboarding and contributing to a new project as software engineer",
-          "writing about ml systems architecture",
-          "finishing my thesis and preparing model content for the blog",
-        ];
-
   return (
     <ul className="space-y-2 text-sm text-fg-secondary">
-      {items.map((item, i) => (
-        <li key={i} className="flex items-start gap-2">
+      {nowItems[locale].map((item) => (
+        <li key={item} className="flex items-start gap-2">
           <span className="text-fg-subtle">·</span>
           <span>{item}</span>
         </li>
       ))}
+    </ul>
+  );
+}
+
+function FeaturedProjects({ projects }: { projects: ProjectMeta[] }) {
+  const { locale } = useLocale();
+
+  return (
+    <ul className="space-y-5">
+      {projects.map((p) => {
+        const metric = p.metrics[0];
+        return (
+          <li key={p.slug}>
+            <Link href={labHref(locale, p.slug)} className="group block border-none">
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="flex items-baseline gap-2 text-fg-primary group-hover:text-fg-muted transition-colors">
+                  <span className="text-fg-subtle text-xs" aria-hidden>
+                    {statusGlyph[p.status]}
+                  </span>
+                  <span>{p.title}</span>
+                </span>
+                <span className="text-xs text-fg-subtle shrink-0">{p.org.split(" · ")[0]}</span>
+              </div>
+              {metric ? (
+                <p className="mt-1 pl-5 text-xs text-fg-muted">
+                  <span className="text-fg-secondary tabular-nums">{metric.value}</span> {metric.label}
+                </p>
+              ) : null}
+            </Link>
+          </li>
+        );
+      })}
     </ul>
   );
 }

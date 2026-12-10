@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     template: "%s — v1 torres",
   },
   description:
-    "Tech Lead em Dados, IA e Arquitetura de Software. Machine learning, engenharia de dados, infraestrutura e system design.",
+    "Economista · dados, IA e engenharia de produto. Machine learning em produção, engenharia de dados, econometria e system design.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://v1torres.dev"),
 };
 

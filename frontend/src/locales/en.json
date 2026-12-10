@@ -8,17 +8,20 @@
     "blog": "blog",
     "lab": "lab",
     "refs": "refs",
-    "prompts": "prompts",
     "readme": "readme"
   },
   "home": {
     "greeting": "hi, i'm",
     "name": "vinícius torres",
-    "role": "tech lead · data/ai/architecture",
-    "bio": "i build data systems and artificial intelligence in production. writing about machine learning, data engineering, infrastructure, econometrics and system design.",
+    "role": "economist · data, ai and product engineering",
+    "bio": "i build data and artificial intelligence systems in production, from the model to the infrastructure. an economist by training, i write about machine learning, data engineering, econometrics and system design.",
     "now": {
       "title": "now",
       "description": "what i'm currently doing"
+    },
+    "featured": {
+      "title": "lab · highlights",
+      "viewAll": "view all"
     },
     "recent": {
       "title": "recent",
@@ -64,30 +67,18 @@
     "export": "export xml",
     "empty": "no references found."
   },
-  "prompts": {
-    "title": "prompts",
-    "description": "optimized prompt engineering with embedded references. ready to use with llms.",
-    "download": "download xml",
-    "copy": "copy",
-    "copied": "copied!",
-    "references": "included references",
-    "usage": "usage",
-    "preview": "preview",
-    "empty": "no prompts available."
-  },
   "readme": {
     "title": "readme",
     "bio": {
       "title": "who i am",
-      "content": "economist (graduating mar/2026), rooted in econometrics and data science. i work as a tech lead focused on data, ai and software architecture. hands-on: backend, api design, database modeling, data pipelines, production ml systems and infrastructure as code."
+      "content": "economist from ufpb (2026), rooted in econometrics and data science. my thesis measured the efficiency of tax incentives in the manaus industrial pole with dea, a metafrontier and the global malmquist index, and was graded 10/10.",
+      "contentMore": "today i build political intelligence systems at sip: in-house social media collection, a comment pipeline that combines a specialised model, political context and an llm, and an auditable election polling hub. in 2025 i was tech lead at innovatis. hands-on end to end: backend, apis, data modelling, pipelines, ml in production and cloud infrastructure."
     },
     "now": {
-      "title": "now",
-      "items": [
-        "onboarding and contributing to a new project as a software engineer",
-        "writing about ml systems architecture",
-        "finishing my thesis and preparing model content for the blog"
-      ]
+      "title": "now"
+    },
+    "path": {
+      "title": "path"
     },
     "stack": {
       "title": "stack",
