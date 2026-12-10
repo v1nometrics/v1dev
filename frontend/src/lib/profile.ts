@@ -53,7 +53,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
       period: "2021 — 2026",
       org: "ufpb",
       role: "ciências econômicas",
-      note: "tcc sobre eficiência dos incentivos fiscais no polo industrial de manaus, nota 10/10",
+      note: "tcc sobre eficiência dos incentivos fiscais no polo industrial de manaus",
       href: "/lab/tcc-pim",
     },
     {
@@ -93,7 +93,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
       period: "2021 — 2026",
       org: "ufpb",
       role: "economics",
-      note: "thesis on tax-incentive efficiency in the manaus industrial pole, graded 10/10",
+      note: "thesis on tax-incentive efficiency in the manaus industrial pole",
       href: "/lab/tcc-pim",
     },
     {

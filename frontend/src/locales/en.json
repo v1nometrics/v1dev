@@ -71,7 +71,7 @@
     "title": "readme",
     "bio": {
       "title": "who i am",
-      "content": "economist from ufpb (2026), rooted in econometrics and data science. my thesis measured the efficiency of tax incentives in the manaus industrial pole with dea, a metafrontier and the global malmquist index, and was graded 10/10.",
+      "content": "economist from ufpb (2026), rooted in econometrics and data science.",
       "contentMore": "today i build political intelligence systems at sip: in-house social media collection, a comment pipeline that combines a specialised model, political context and an llm, and an auditable election polling hub. in 2025 i was tech lead at innovatis. hands-on end to end: backend, apis, data modelling, pipelines, ml in production and cloud infrastructure."
     },
     "now": {
