@@ -10,13 +10,11 @@ export const nowItems: Record<Locale, string[]> = {
     "cursando o mestrado em economics with data science na universidad de alicante",
     "construindo na sip o pipeline de comentários (modelo especializado + contexto político + llm) e a central de pesquisas eleitorais",
     "levando o timbr, meu notch audiófilo para macos, pelo beta aberto",
-    "escrevendo sobre o que o lab mostra: a econometria do tcc e ml em produção",
   ],
   en: [
     "studying for the master in economics with data science at the university of alicante",
     "building sip's comment pipeline (specialised model + political context + llm) and its election polling hub",
     "taking timbr, my audiophile notch for macos, through open beta",
-    "writing about what the lab shows: the thesis econometrics and ml in production",
   ],
 };
 
