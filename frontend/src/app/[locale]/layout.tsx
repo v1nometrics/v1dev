@@ -12,6 +12,7 @@ import { getSearchIndex } from "@/lib/content";
 import "../identity.css";
 import "../indexes.css";
 import "../reader.css";
+import "../marks.css";
 
 const geist = Geist({
   subsets: ["latin"],

@@ -1,0 +1,93 @@
+/* Living project drawings and diagrams.
+   Rules of the house: transform and opacity only, loops pause off-screen, hover and
+   focus change state through transitions (never by restarting an animation), and
+   nothing moves under prefers-reduced-motion. */
+
+@property --amp { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --lo { syntax: "<number>"; inherits: true; initial-value: .62; }
+
+.project-mark {
+  --amp: 1;
+  --lo: .62;
+  --mx: 0;
+  --my: 0;
+  overflow: visible;
+  transition: color .35s ease, --amp .6s cubic-bezier(.2, .7, .2, 1), --lo .6s cubic-bezier(.2, .7, .2, 1);
+}
+.project-mark[data-hot] { color: var(--fg-primary); --amp: 2.1; --lo: .28; }
+
+.project-mark :is(path, circle, rect, g) { transform-box: fill-box; transform-origin: center; }
+.project-mark .mark-body { transform-box: view-box; transform-origin: 48px 28px; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.project-mark[data-hot] .mark-body { transform: scale(1.045); }
+.project-mark :is(.comet, .playhead) { opacity: 0; }
+.project-mark .comet { stroke: var(--fg-primary); stroke-linecap: round; stroke-dasharray: 8 92; stroke-dashoffset: 8; }
+.project-mark .edges path { transition: opacity .4s ease; }
+.project-mark[data-hot] .edges path { opacity: .8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Parallax: each layer drifts a little with the pointer, deeper layers more. */
+  .project-mark .layer {
+    transform: translate(calc(var(--mx) * var(--d) * 1px), calc(var(--my) * var(--d) * 1px));
+    transition: transform .55s cubic-bezier(.2, .7, .2, 1);
+  }
+
+  /* Draw-in, once, the first time the mark scrolls into view. */
+  @media (scripting: enabled) {
+    .project-mark:not([data-seen]) :is(path, circle, rect):not(.comet, .playhead) { opacity: 0; animation: mark-failsafe 1ms 2.5s forwards; }
+  }
+  .project-mark[data-seen] :is(circle, rect):not(.node, .dot) { animation: mark-in .6s cubic-bezier(.2, .7, .2, 1) calc(var(--i, 0) * 16ms) backwards; }
+  .project-mark[data-seen] path:not(.draw, .comet, .playhead, .bar, .band) { animation: mark-fade .8s ease backwards; }
+  .project-mark[data-seen] .draw { stroke-dasharray: 1; animation: mark-draw 1.1s cubic-bezier(.42, 0, .24, 1) backwards; }
+
+  /* Ambient loops, one personality per project: the entry animation, then the loop. */
+  .project-mark .node { animation: mark-in .6s calc(var(--i, 0) * 16ms) backwards, mark-pulse 5.2s calc(var(--i, 0) * -.43s) ease-in-out infinite; }
+  .project-mark .band { animation: mark-fade .8s calc(var(--i, 0) * 40ms) backwards, mark-breathe 6.4s calc(var(--i, 0) * -.55s) ease-in-out infinite; }
+  .project-mark .dot { animation: mark-in .6s calc(var(--i, 0) * 14ms) backwards, mark-drift 7s calc(var(--i, 0) * -.31s) ease-in-out infinite; }
+  .project-mark .bar { animation: mark-fade .5s calc(var(--i, 0) * 12ms) backwards, mark-eq calc(var(--p) * 1s) calc(var(--i, 0) * -.23s) ease-in-out infinite; }
+  .project-mark .cluster { animation: mark-spin var(--t) linear infinite; }
+  .project-mark .playhead { stroke: var(--fg-primary); stroke-width: 1; animation: mark-sweep 7s ease-in-out infinite; }
+  .project-mark .comet { animation: mark-comet 6.5s cubic-bezier(.4, 0, .2, 1) infinite; }
+  .project-mark[data-mark="sip-stance"] .comet { animation-duration: 4.8s; }
+
+  /* Loops only run while the mark is on screen and the tab is visible. */
+  .project-mark :is(.node, .band, .dot, .bar) { animation-play-state: running, paused; }
+  .project-mark :is(.cluster, .playhead, .comet) { animation-play-state: paused; }
+  .project-mark[data-live] :is(.node, .band, .dot, .bar) { animation-play-state: running, running; }
+  .project-mark[data-live] :is(.cluster, .playhead, .comet) { animation-play-state: running; }
+
+  @keyframes mark-in { from { opacity: 0; transform: scale(.6); } }
+  @keyframes mark-fade { from { opacity: 0; } }
+  @keyframes mark-draw { from { stroke-dashoffset: 1; opacity: 0; } 12% { opacity: 1; } }
+  @keyframes mark-failsafe { to { opacity: 1; } }
+  @keyframes mark-pulse { 50% { transform: scale(calc(1 + .16 * var(--amp))); } }
+  @keyframes mark-breathe { 50% { transform: translateY(calc(var(--s) * var(--amp) * 1px)); } }
+  @keyframes mark-drift { 50% { transform: translate(calc(var(--dx) * var(--amp) * 1px), calc(var(--dy) * var(--amp) * 1px)); } }
+  @keyframes mark-eq { 50% { transform: scaleY(var(--lo)); } }
+  @keyframes mark-spin { to { transform: rotate(360deg); } }
+  @keyframes mark-sweep { 0%, 8% { opacity: 0; transform: translateX(0); } 18%, 78% { opacity: .5; } 88%, 100% { opacity: 0; transform: translateX(94px); } }
+  @keyframes mark-comet { 0% { stroke-dashoffset: 8; opacity: 0; } 6% { opacity: 1; } 54% { opacity: 1; } 62%, 100% { stroke-dashoffset: -92; opacity: 0; } }
+
+  /* Diagrams inside articles: elements arrive in order, then respond to the pointer. */
+  .reveal:not([data-seen]) :is(.mdx-flow-step, .mdx-compare-side, .mdx-delta-value, .mdx-delta-arrow, .mdx-diagram-frame) { opacity: 0; animation: mark-failsafe 1ms 2.5s forwards; }
+  @media (scripting: none) { .reveal :is(.mdx-flow-step, .mdx-compare-side, .mdx-delta-value, .mdx-delta-arrow, .mdx-diagram-frame) { opacity: 1; } }
+  .reveal[data-seen] :is(.mdx-flow-step, .mdx-compare-side, .mdx-delta-value, .mdx-delta-arrow, .mdx-diagram-frame) {
+    animation: reveal-up .6s cubic-bezier(.2, .7, .2, 1) calc(var(--i, 0) * 90ms) backwards;
+  }
+  .reveal[data-seen] .mdx-flow-line { transform-origin: top; animation: reveal-line .5s cubic-bezier(.42, 0, .24, 1) calc(var(--i, 0) * 90ms + 260ms) backwards; }
+  .mdx-flow-dot { transition: color .3s ease, transform .3s cubic-bezier(.2, .7, .2, 1); display: inline-block; }
+  .mdx-flow-step:hover .mdx-flow-dot { color: var(--fg-primary); transform: scale(1.35); }
+  .mdx-flow-step:hover .mdx-flow-label { color: var(--fg-primary); }
+  .mdx-compare-side { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .mdx-compare-side:hover { transform: translateY(-2px); }
+  .reveal[data-seen] .mdx-delta-arrow { animation-name: reveal-arrow; }
+  .reveal[data-live] .mdx-flow:not(:hover) .mdx-flow-step:last-child .mdx-flow-dot { animation: mark-beat 3.2s ease-in-out infinite; }
+
+  @keyframes reveal-up { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes reveal-line { from { transform: scaleY(0); } }
+  @keyframes reveal-arrow { from { opacity: 0; transform: translateX(-8px); } }
+  @keyframes mark-beat { 50% { transform: scale(1.4); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-mark, .project-mark * { animation: none !important; }
+}

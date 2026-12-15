@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
+import type { CSSProperties } from "react";
+import { Reveal } from "./reveal";
 import { ScrollArea } from "./scroll-area";
+
+const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /**
  * Terminal-style figure for ASCII or structured diagrams in MDX.
@@ -13,7 +17,7 @@ export function Diagram({
   children: ReactNode;
 }) {
   return (
-    <figure className="mdx-diagram">
+    <Reveal>
       <ScrollArea className="mdx-diagram-frame">
         <pre className="mdx-diagram-pre">{children}</pre>
       </ScrollArea>
@@ -23,7 +27,7 @@ export function Diagram({
           {caption}
         </figcaption>
       ) : null}
-    </figure>
+    </Reveal>
   );
 }
 
@@ -43,22 +47,22 @@ export function Flow({
   steps: FlowStep[];
 }) {
   return (
-    <figure className="mdx-diagram">
+    <Reveal>
       <div className="mdx-flow">
-        {steps.map((step, i) => (
-          <div key={`${step.label}-${i}`} className="mdx-flow-step">
+        {steps.map((item, i) => (
+          <div key={`${item.label}-${i}`} className="mdx-flow-step" style={step(i)}>
             <div className="mdx-flow-rail">
               <span className="mdx-flow-dot" aria-hidden>
                 {i === steps.length - 1 ? "●" : "○"}
               </span>
               {i < steps.length - 1 ? (
-                <span className="mdx-flow-line" aria-hidden />
+                <span className="mdx-flow-line" aria-hidden style={step(i)} />
               ) : null}
             </div>
             <div className="mdx-flow-body">
-              <div className="mdx-flow-label">{step.label}</div>
-              {step.note ? (
-                <div className="mdx-flow-note">{step.note}</div>
+              <div className="mdx-flow-label">{item.label}</div>
+              {item.note ? (
+                <div className="mdx-flow-note">{item.note}</div>
               ) : null}
             </div>
           </div>
@@ -70,7 +74,7 @@ export function Flow({
           {caption}
         </figcaption>
       ) : null}
-    </figure>
+    </Reveal>
   );
 }
 
@@ -92,9 +96,9 @@ export function Compare({
   right: CompareSide;
 }) {
   return (
-    <figure className="mdx-diagram">
+    <Reveal>
       <div className="mdx-compare">
-        <div className="mdx-compare-side">
+        <div className="mdx-compare-side" style={step(0)}>
           <div className="mdx-compare-title">{left.title}</div>
           <ul className="mdx-compare-list">
             {left.items.map((item) => (
@@ -105,7 +109,7 @@ export function Compare({
         <div className="mdx-compare-divider" aria-hidden>
           <span>vs</span>
         </div>
-        <div className="mdx-compare-side mdx-compare-side-emphasis">
+        <div className="mdx-compare-side mdx-compare-side-emphasis" style={step(2)}>
           <div className="mdx-compare-title">{right.title}</div>
           <ul className="mdx-compare-list">
             {right.items.map((item) => (
@@ -120,7 +124,7 @@ export function Compare({
           {caption}
         </figcaption>
       ) : null}
-    </figure>
+    </Reveal>
   );
 }
 
@@ -145,21 +149,21 @@ export function Delta({
   toHint?: string;
 }) {
   return (
-    <figure className="mdx-diagram">
+    <Reveal>
       <div className="mdx-delta">
         {label ? <div className="mdx-delta-label">{label}</div> : null}
         <div className="mdx-delta-row">
-          <div className="mdx-delta-value">
+          <div className="mdx-delta-value" style={step(0)}>
             <div className="mdx-delta-main">
               <span className="mdx-delta-num">{from}</span>
               {unit ? <span className="mdx-delta-unit">{unit}</span> : null}
             </div>
             <span className="mdx-delta-hint">{fromHint}</span>
           </div>
-          <span className="mdx-delta-arrow" aria-hidden>
+          <span className="mdx-delta-arrow" aria-hidden style={step(1)}>
             →
           </span>
-          <div className="mdx-delta-value mdx-delta-value-bad">
+          <div className="mdx-delta-value mdx-delta-value-bad" style={step(2)}>
             <div className="mdx-delta-main">
               <span className="mdx-delta-num">{to}</span>
               {unit ? <span className="mdx-delta-unit">{unit}</span> : null}
@@ -174,6 +178,6 @@ export function Delta({
           {caption}
         </figcaption>
       ) : null}
-    </figure>
+    </Reveal>
   );
 }

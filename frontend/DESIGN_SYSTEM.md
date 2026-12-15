@@ -99,6 +99,16 @@ O [motor de projeção](src/components/identity/orbit.ts) usa os mesmos pontos d
 
 Passar o cursor, tocar ou ativar cada cidade pelo teclado revela as coordenadas. Esc fecha a seleção. Com movimento reduzido ou falha no carregamento da malha, o mapa usa a imagem estática e preserva a consulta das cidades.
 
+### Desenhos vivos dos projetos
+
+Cada projeto tem um desenho próprio em SVG ([`ProjectMark`](src/components/identity/project-mark.tsx)) e o movimento fica em [`marks.css`](src/app/marks.css). A personalidade vem do assunto: a rede da SIP pulsa e recebe um sinal, as curvas da central de pesquisas respiram como um intervalo de confiança, os subsetores do TCC flutuam em camadas de profundidade, o timbr vira equalizador com um cursor de leitura, o SAEP gira como nuvens de vetores e os demais traçam o desenho uma vez e passam um sinal por ele.
+
+- **Entrada:** o desenho se traça uma vez, quando entra na tela. Sem JavaScript, ou se a hidratação falhar, aparece inteiro após 2,5 s.
+- **Repouso:** laços lentos, só com `transform` e `opacity`, pausados fora da tela e com a aba oculta.
+- **Cursor:** as camadas deslocam até 3,4 unidades do desenho, as mais próximas mais que as distantes. Passar o cursor ou focar o cartão com o teclado aumenta a amplitude por transição e nunca reinicia a animação. No toque, o cartão reage por 0,9 s.
+- **Diagramas dos textos:** `Flow`, `Compare`, `Delta` e `Diagram` entram em sequência ao serem lidos. Os passos do `Flow` reagem ao cursor.
+- **Movimento reduzido:** os desenhos ficam estáticos e completos.
+
 ### Regenerar as peças
 
 Os arquivos finais estão em `public/`. Para atualizar a arte, executar os geradores em uma pasta temporária com as ferramentas indicadas abaixo. O site funciona sem elas. Executar os comandos a partir de `frontend/`, com o site local disponível para a captura.
