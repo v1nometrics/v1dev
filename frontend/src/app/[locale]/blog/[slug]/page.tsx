@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
-import {
-  BlogArticleContent,
-  type ArticleMeta,
-} from "@/components/blog/blog-article-content";
+import { BlogArticleContent, type ArticleMeta } from "@/components/blog/blog-article-content";
 import { MdxArticle } from "@/components/mdx/mdx-article";
 import type { Locale } from "@/i18n";
-import {
-  getAllContentSlugs,
-  getContentBySlug,
-  type ContentEntry,
-} from "@/lib/content";
-import { getAbsoluteUrl } from "@/lib/utils";
+import { getAllContentSlugs, getContentBySlug, type ContentEntry } from "@/lib/content";
+import { publicMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return getAllContentSlugs().map((slug) => ({ slug }));
@@ -40,29 +33,13 @@ export async function generateMetadata({
     return { title: locale === "en" ? "Post not found" : "Post não encontrado" };
   }
 
-  const url = getAbsoluteUrl(
-    locale === "en" ? `/en/blog/${entry.slug}` : `/blog/${entry.slug}`
-  );
-
-  return {
+  return publicMetadata({
+    locale: locale as Locale,
+    path: "/blog/" + slug,
     title: entry.title,
     description: entry.summary,
-    alternates: { canonical: url },
-    openGraph: {
-      title: entry.title,
-      description: entry.summary,
-      url,
-      type: "article",
-      publishedTime: entry.date,
-      tags: entry.tags,
-      locale: locale === "en" ? "en_US" : "pt_BR",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: entry.title,
-      description: entry.summary,
-    },
-  };
+    article: { publishedTime: entry.date, tags: entry.tags },
+  });
 }
 
 export default async function WritingSlugPage({

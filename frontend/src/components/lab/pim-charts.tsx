@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import data from "@/data/pim-dea.json";
+import { ScrollArea } from "@/components/mdx/scroll-area";
 import type { Locale } from "@/i18n";
 
 /* ------------------------------------------------------------------ */
@@ -334,50 +335,53 @@ function SeriesPanel({ k, locale }: { k: SeriesKey; locale: Locale }) {
           <span className="text-fg-primary">{format(values[shown])}</span>
         </span>
       </div>
-      <svg
-        viewBox={`0 0 ${w} ${h}`}
-        className="w-full h-auto"
-        role="img"
-        aria-labelledby={id}
-        onMouseLeave={() => setHover(null)}
-      >
-        <polyline
-          points={values.map((v, i) => `${x(i)},${y(v)}`).join(" ")}
-          fill="none"
-          className="stroke-fg-primary"
-          strokeWidth={2}
-          strokeLinejoin="round"
-        />
-        {hover !== null ? (
-          <line x1={x(hover)} x2={x(hover)} y1={0} y2={h} className="stroke-border-strong" strokeDasharray="2 3" />
-        ) : null}
-        {values.map((v, i) => (
-          <g key={i}>
+      <div className="series-plot">
+        <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-auto" aria-hidden="true">
+          <polyline
+            points={values.map((v, i) => `${x(i)},${y(v)}`).join(" ")}
+            fill="none"
+            className="stroke-fg-primary"
+            strokeWidth={2}
+            strokeLinejoin="round"
+          />
+          {hover !== null && (
+            <line x1={x(hover)} x2={x(hover)} y1={0} y2={h} className="stroke-border-strong" strokeDasharray="2 3" />
+          )}
+          {values.map((v, i) => (
             <circle
+              key={i}
               cx={x(i)}
               cy={y(v)}
               r={hover === i ? 4.5 : 3}
               className="fill-fg-primary stroke-bg-primary"
               strokeWidth={2}
             />
-            <rect
-              x={x(i) - step / 2}
-              y={0}
-              width={step}
-              height={h}
-              fill="transparent"
-              onMouseEnter={() => setHover(i)}
-            >
-              <title>{`${data.years[i].year}: ${format(v)}`}</title>
-            </rect>
-          </g>
-        ))}
-      </svg>
+          ))}
+        </svg>
+        <input
+          type="range"
+          min={0}
+          max={values.length - 1}
+          value={shown}
+          aria-labelledby={id}
+          aria-valuetext={`${data.years[shown].year} · ${format(values[shown])}`}
+          onChange={(event) => setHover(event.currentTarget.valueAsNumber)}
+          onPointerMove={(event) => {
+            if (event.pointerType !== "mouse" || event.buttons) return;
+            const rect = event.currentTarget.getBoundingClientRect();
+            const point = ((event.clientX - rect.left) / rect.width * w - pad) / step;
+            setHover(Math.max(0, Math.min(values.length - 1, Math.round(point))));
+          }}
+          onPointerLeave={(event) => {
+            if (event.pointerType === "mouse" && !event.currentTarget.matches(":focus-visible")) setHover(null);
+          }}
+        />
+      </div>
       <div className="flex justify-between text-[10px] text-fg-subtle">
         <span>{data.years[0].year}</span>
         <span>
           {delta >= 0 ? "+" : ""}
-          {fmt(locale, delta, 1)}% {locale === "en" ? "2018→2023" : "2018→2023"}
+          {fmt(locale, delta, 1)}% 2018→2023
         </span>
         <span>{data.years[data.years.length - 1].year}</span>
       </div>
@@ -479,7 +483,7 @@ export function PimMalmquist({ locale = "pt-BR" }: { locale?: Locale }) {
         <summary className="cursor-pointer text-fg-subtle hover:text-fg-primary">
           {en ? "full decomposition table" : "tabela completa da decomposição"}
         </summary>
-        <div className="mt-3 overflow-x-auto">
+        <ScrollArea className="mt-3 overflow-x-auto">
           <table className="w-full tabular-nums">
             <thead>
               <tr className="text-fg-subtle text-left">
@@ -504,7 +508,7 @@ export function PimMalmquist({ locale = "pt-BR" }: { locale?: Locale }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
       </details>
     </Figure>
   );
@@ -517,7 +521,7 @@ export function PimMalmquist({ locale = "pt-BR" }: { locale?: Locale }) {
 const clusterCopy = {
   "pt-BR": {
     views: { map: "mapa (pca)", vars: "por variável", k: "escolha de k" },
-    hint: "passe o cursor ou toque em um subsetor",
+    hint: "selecionar subsetor",
     kl: "investimento por trabalhador",
     wl: "salário médio",
     ifat: "incentivo / faturamento",
@@ -546,7 +550,7 @@ const clusterCopy = {
   },
   en: {
     views: { map: "map (pca)", vars: "by variable", k: "choosing k" },
-    hint: "hover or tap a subsector",
+    hint: "select a subsector",
     kl: "investment per worker",
     wl: "average wage",
     ifat: "incentive / revenue",
@@ -684,21 +688,33 @@ export function PimClusters({ locale = "pt-BR" }: { locale?: Locale }) {
       </div>
 
       {view !== "k" ? (
-        <div className="mb-3 min-h-[3.25rem] border-l border-dotted border-border-default pl-3 text-xs" aria-live="polite">
-          {selected ? (
-            <>
-              <div className="text-fg-primary">
-                {groupGlyph[selected.group]} {en ? selected.nameEn : selected.name}
-                <span className="text-fg-subtle"> · {groupName[locale][selected.group]}</span>
-              </div>
-              <div className="mt-1 text-fg-secondary tabular-nums">
+        <div className="mb-3 border-l border-dotted border-border-default pl-3 text-xs">
+          <select
+            aria-label={t.hint}
+            className="max-w-full cursor-pointer bg-bg-primary text-fg-primary py-2"
+            value={active ?? ""}
+            onChange={(event) => setActive(event.target.value || null)}
+          >
+            <option value="">{t.hint}</option>
+            {data.subsectors.map((sector) => (
+              <option key={sector.name} value={sector.name}>
+                {groupGlyph[sector.group]} {en ? sector.nameEn : sector.name}
+              </option>
+            ))}
+          </select>
+          <div className="sector-readout text-fg-secondary tabular-nums" aria-live="polite">
+            {selected ? (
+              <>
+                <span className="block text-fg-subtle">{groupName[locale][selected.group]}</span>
                 {t.kl}: {en ? `R$ ${fmtInt(locale, selected.kl)}k` : `R$ ${fmtInt(locale, selected.kl)} mil`} · {t.wl}: R${" "}
                 {fmtInt(locale, selected.wl)} · {t.ifat}: {fmt(locale, selected.ifat, 2)}
-              </div>
-            </>
-          ) : (
-            <div className="text-fg-subtle">{t.hint}</div>
-          )}
+              </>
+            ) : (
+              <span className="text-fg-subtle">
+                {en ? "Choose from the list or explore the points below." : "escolha na lista ou explore os pontos abaixo."}
+              </span>
+            )}
+          </div>
         </div>
       ) : null}
 
@@ -832,18 +848,6 @@ function ClusterMap({
             {active === s.name ? (
               <circle cx={px} cy={py} r={11} fill="none" className="stroke-fg-primary" strokeWidth={1} />
             ) : null}
-            <circle
-              cx={px}
-              cy={py}
-              r={12}
-              fill="transparent"
-              tabIndex={0}
-              role="button"
-              aria-label={en ? s.nameEn : s.name}
-              onFocus={() => setActive(s.name)}
-              className="pointer-events-none"
-              style={{ outline: "none" }}
-            />
           </g>
         ))}
         <rect
@@ -948,21 +952,7 @@ function ClusterStrips({
                       </line>
                     ) : null}
                     {members.map((s) => (
-                      <g key={s.name}>
-                        <GroupMark g={g} x={px(k, s[k])} y={cy} r={active === s.name ? 6.5 : 4.5} />
-                        <circle
-                          cx={px(k, s[k])}
-                          cy={cy}
-                          r={9}
-                          fill="transparent"
-                          tabIndex={0}
-                          role="button"
-                          aria-label={en ? s.nameEn : s.name}
-                          onFocus={() => setActive(s.name)}
-                          className="pointer-events-none"
-              style={{ outline: "none" }}
-                        />
-                      </g>
+                      <GroupMark key={s.name} g={g} x={px(k, s[k])} y={cy} r={active === s.name ? 6.5 : 4.5} />
                     ))}
                   </g>
                 );
@@ -1027,7 +1017,7 @@ function ClusterChoice({ locale }: { locale: Locale }) {
 
   return (
     <div>
-      <div className="overflow-x-auto">
+      <ScrollArea className="overflow-x-auto">
         <div className="min-w-[19.5rem] text-[11px]">
           <div className="grid items-end gap-x-0.5 pb-1 text-fg-subtle" style={{ gridTemplateColumns: cols }}>
             <span>{t.criteria}</span>
@@ -1102,7 +1092,7 @@ function ClusterChoice({ locale }: { locale: Locale }) {
             ))}
           </div>
         </div>
-      </div>
+      </ScrollArea>
       <p className="mt-4 text-xs leading-relaxed text-fg-secondary">{t.verdict}</p>
     </div>
   );

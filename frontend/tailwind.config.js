@@ -9,7 +9,6 @@ module.exports = {
   theme: {
     extend: {
       // Design tokens live as CSS variables in globals.css (light + .dark).
-      // Tailwind 3 ignores the `@theme` block there, so map them here.
       colors: {
         'bg-primary': 'var(--bg-primary)',
         'bg-secondary': 'var(--bg-secondary)',

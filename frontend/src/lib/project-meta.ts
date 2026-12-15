@@ -3,10 +3,10 @@
  * Keep this module free of Node APIs so client components can import it.
  */
 export const projectGroups = [
-  "innovatis",
   "sip",
   "academico",
   "independente",
+  "innovatis",
   "colaboracao",
 ] as const;
 export type ProjectGroup = (typeof projectGroups)[number];

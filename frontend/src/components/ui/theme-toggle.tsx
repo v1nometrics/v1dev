@@ -1,47 +1,77 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
+import { useLocale } from "@/components/providers/locale-provider";
+
+const choices = ["light", "dark", "system"] as const;
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  const t = useTranslations("common.theme");
+  const { locale, t } = useLocale();
+  const [open, setOpen] = useState(false);
+  const container = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const label = locale === "en" ? "Change theme" : "Mudar tema";
 
   useEffect(() => {
-    // Necessary for hydration - standard pattern with next-themes
-    // See: https://github.com/pacocoursey/next-themes#avoid-hydration-mismatch
-    requestAnimationFrame(() => setMounted(true));
-  }, []);
+    if (!open) return;
+    function close(e: PointerEvent) {
+      if (!container.current?.contains(e.target as Node)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [open]);
 
-  const cycleTheme = () => {
-    if (theme === "system") setTheme("light");
-    else if (theme === "light") setTheme("dark");
-    else setTheme("system");
-  };
-
-  if (!mounted) {
-    return (
-      <button
-        className="h-7 w-7 text-sm text-fg-muted"
-        aria-label="Toggle theme"
-      />
-    );
+  function dismiss() {
+    setOpen(false);
+    toggle.current?.focus();
   }
 
-  const label =
-    theme === "system" ? t("system") : theme === "dark" ? t("dark") : t("light");
-  const icon = theme === "system" ? "◐" : theme === "dark" ? "●" : "○";
-
   return (
-    <button
-      onClick={cycleTheme}
-      className="flex h-7 w-7 items-center justify-center text-sm text-fg-muted hover:text-fg-primary transition-colors"
-      aria-label={`Theme: ${label}`}
-      title={label}
+    <div
+      ref={container}
+      className="theme-picker"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") dismiss();
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
     >
-      {icon}
-    </button>
+      <button
+        ref={toggle}
+        type="button"
+        onClick={() => setOpen(!open)}
+        className="theme-button"
+        aria-expanded={open}
+        aria-label={label}
+        title={label}
+      >
+        <svg viewBox="0 0 20 20" height="19" width="19" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.6" stroke="currentColor" strokeWidth="1.25" />
+          <path d="M10 2.4a7.6 7.6 0 0 0 0 15.2Z" fill="currentColor" />
+        </svg>
+      </button>
+      {open && (
+        <div className="theme-menu" role="group" aria-label={label}>
+          {choices.map((value, i) => (
+            <button
+              type="button"
+              key={value}
+              aria-pressed={theme === value}
+              onClick={() => {
+                setTheme(value);
+                dismiss();
+              }}
+            >
+              <span aria-hidden="true">{["○", "●", "◐"][i]}</span>
+              {t("common.theme." + value)}
+              {theme === value && <span aria-hidden="true">‹</span>}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }

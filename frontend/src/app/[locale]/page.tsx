@@ -2,6 +2,9 @@ import { HomeContent } from "@/components/home/home-content";
 import { getAllPosts, getAllProjects } from "@/lib/content";
 import { featuredProjectSlugs } from "@/lib/profile";
 import type { Locale } from "@/i18n";
+import { indexMetadata } from "@/lib/metadata";
+
+export const generateMetadata = indexMetadata("home");
 
 function featured(locale: Locale) {
   const all = getAllProjects(locale);

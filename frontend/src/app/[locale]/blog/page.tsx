@@ -1,5 +1,8 @@
 import { BlogContent } from "@/components/blog/blog-content";
 import { getAllNotes, getAllPosts } from "@/lib/content";
+import { indexMetadata } from "@/lib/metadata";
+
+export const generateMetadata = indexMetadata("blog");
 
 export default async function WritingPage() {
   // Both locales so LanguageToggle can swap client-side without refresh
@@ -13,10 +16,5 @@ export default async function WritingPage() {
     en: getAllNotes("en"),
   };
 
-  return (
-    <BlogContent
-      articlesByLocale={articlesByLocale}
-      notesByLocale={notesByLocale}
-    />
-  );
+  return <BlogContent articlesByLocale={articlesByLocale} notesByLocale={notesByLocale} />;
 }

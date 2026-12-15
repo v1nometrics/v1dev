@@ -1,13 +1,8 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useState,
-  useCallback,
-  useEffect,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useRef, useCallback, useEffect, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { localPath, plainPath } from "@/config/site";
 import type { Locale } from "@/i18n";
 
 // Import both locale files for instant client-side switching
@@ -21,8 +16,6 @@ interface LocaleContextValue {
   messages: Messages;
   toggleLocale: () => void;
   t: (key: string) => string;
-  /** Timestamp of last locale change - used to trigger animations */
-  lastChange: number;
 }
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
@@ -37,45 +30,48 @@ interface LocaleProviderProps {
   initialLocale: Locale;
 }
 
-/**
- * Pure client-side locale provider.
- * No navigation, no refresh - just state change with animation trigger.
- */
+const chapterLinks = ".mdx-content :is(h2,h3,h4)[id] > a[href^='#']";
+
+/** URL-backed, including browser history. The two translations are already on the page. */
 export function LocaleProvider({ children, initialLocale }: LocaleProviderProps) {
-  const [locale, setLocale] = useState<Locale>(initialLocale);
-  const [lastChange, setLastChange] = useState(0);
-
+  const pathname = usePathname();
+  const locale: Locale = !pathname ? initialLocale : /^\/en(?:\/|$)/.test(pathname) ? "en" : "pt-BR";
   const messages = MESSAGES[locale];
+  const chapter = useRef(-1);
 
-  // Update URL without navigation (for bookmarking/sharing)
   useEffect(() => {
-    const currentPath = window.location.pathname;
-    const pathWithoutLocale = currentPath.replace(/^\/(pt-BR|en)/, "") || "/";
-    const newPath = locale === "pt-BR" ? pathWithoutLocale : `/en${pathWithoutLocale}`;
-    
-    if (currentPath !== newPath) {
-      window.history.replaceState(null, "", newPath);
+    // Translation changes the heading ids. Unlike :target, a.hash works after replaceState.
+    if (chapter.current >= 0) {
+      const links = document.querySelectorAll<HTMLAnchorElement>(chapterLinks);
+      const url = new URL(window.location.href);
+      url.hash = links[chapter.current]?.hash ?? "";
+      chapter.current = -1;
+      window.history.replaceState(null, "", url);
     }
-    
+    const title = document.querySelector(".reader h1")?.textContent;
+    if (title) document.title = title + " — v1 torres";
     document.documentElement.lang = locale;
-    localStorage.setItem("v1-locale", locale);
+    try {
+      localStorage.setItem("v1-locale", locale);
+    } catch {
+      // The URL still records the language if the browser blocks storage.
+    }
   }, [locale]);
 
   const toggleLocale = useCallback(() => {
-    const newTimestamp = Date.now();
-    setLastChange(newTimestamp);
-    setLocale((prev) => {
-      const next = prev === "pt-BR" ? "en" : "pt-BR";
-      return next;
-    });
-  }, []);
+    const url = new URL(window.location.href);
+    const links = document.querySelectorAll<HTMLAnchorElement>(chapterLinks);
+    chapter.current = Array.from(links).findIndex((link) => link.hash === url.hash);
+    url.pathname = localPath(locale === "en" ? "pt-BR" : "en", plainPath(url.pathname));
+    window.history.replaceState(null, "", url);
+  }, [locale]);
 
   // Helper to get nested translation by dot notation
   const t = useCallback(
     (key: string): string => {
       const keys = key.split(".");
       let value: unknown = messages;
-      
+
       for (const k of keys) {
         if (value && typeof value === "object" && k in value) {
           value = (value as Record<string, unknown>)[k];
@@ -83,14 +79,14 @@ export function LocaleProvider({ children, initialLocale }: LocaleProviderProps)
           return key;
         }
       }
-      
+
       return typeof value === "string" ? value : key;
     },
-    [messages]
+    [messages],
   );
 
   return (
-    <LocaleContext.Provider value={{ locale, messages, toggleLocale, t, lastChange }}>
+    <LocaleContext.Provider value={{ locale, messages, toggleLocale, t }}>
       {children}
     </LocaleContext.Provider>
   );

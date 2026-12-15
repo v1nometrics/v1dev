@@ -1,5 +1,9 @@
 import type { ComponentProps } from "react";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { compileMDX, type MDXRemoteProps } from "next-mdx-remote/rsc";
+import type { Root, RootContent } from "hast";
+import { Contents, type Heading } from "./contents";
+import { ScrollArea } from "./scroll-area";
+import { CodeSample } from "./code-sample";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
@@ -9,34 +13,53 @@ import { Compare, Delta, Diagram, Flow } from "@/components/mdx/diagrams";
 import { PimClusters, PimExplorer, PimMalmquist, PimSeries } from "@/components/lab/pim-charts";
 import type { Locale } from "@/i18n";
 
-const mdxOptions = {
-  // Content is author-trusted (local MDX). v6 blocks JS expressions by default;
-  // diagrams/callouts use template literals and JSX props that need this.
-  blockJS: false,
-  mdxOptions: {
-    remarkPlugins: [remarkGfm],
-    rehypePlugins: [
-      rehypeSlug,
-      [rehypeAutolinkHeadings, { behavior: "wrap" }] as const,
-      [
-        rehypePrettyCode,
-        { theme: "github-dark", keepBackground: false },
-      ] as const,
-    ],
-  },
+// Code always sits on dark paper, including in the light theme.
+const codeTheme = {
+  name: "v1-mono",
+  type: "dark",
+  colors: { "editor.background": "#181818", "editor.foreground": "#e6e6e6" },
+  tokenColors: [
+    { scope: "comment", settings: { foreground: "#a9a9a9", fontStyle: "italic" } },
+    { scope: ["keyword", "storage"], settings: { foreground: "#ffffff" } },
+    { scope: ["string", "constant"], settings: { foreground: "#c5c5c5" } },
+  ],
 };
 
-export function MdxArticle({
-  source,
-  locale = "pt-BR",
-}: {
-  source: string;
-  locale?: Locale;
-}) {
+function headingText(node: RootContent): string {
+  if (node.type === "text") return node.value;
+  return "children" in node ? node.children.map(headingText).join("") : "";
+}
+
+function optionsFor(headings: Heading[]): MDXRemoteProps["options"] {
+  // Extract the actual anchors after rehype-slug, once per language at build time.
+  function indexHeadings() {
+    return (tree: Root) => {
+      for (const node of tree.children) {
+        if (node.type === "element" && node.tagName === "h2" && node.properties.id) {
+          headings.push({ id: String(node.properties.id), label: headingText(node) });
+        }
+      }
+    };
+  }
+
+  return {
+    // All MDX sources live in the repository. Diagrams require JSX expressions.
+    blockJS: false,
+    mdxOptions: {
+      remarkPlugins: [remarkGfm],
+      rehypePlugins: [
+        rehypeSlug,
+        indexHeadings,
+        [rehypeAutolinkHeadings, { behavior: "wrap" }],
+        [rehypePrettyCode, { theme: codeTheme, keepBackground: false, defaultLang: { block: "text" } }],
+      ],
+    },
+  };
+}
+
+export async function MdxArticle({ source, locale = "pt-BR" }: { source: string; locale?: Locale }) {
   const mdxComponents = {
-    Callout: (props: ComponentProps<typeof Callout>) => (
-      <Callout {...props} locale={locale} />
-    ),
+    Callout: (props: ComponentProps<typeof Callout>) => <Callout {...props} locale={locale} />,
     Diagram,
     Flow,
     Compare,
@@ -45,18 +68,26 @@ export function MdxArticle({
     PimSeries: () => <PimSeries locale={locale} />,
     PimClusters: () => <PimClusters locale={locale} />,
     PimMalmquist: () => <PimMalmquist locale={locale} />,
+    pre: CodeSample,
     // Wide tables scroll inside their own box instead of widening the page.
     table: (props: ComponentProps<"table">) => (
-      <div className="mdx-table-scroll">
+      <ScrollArea className="mdx-table-scroll">
         <table {...props} />
-      </div>
+      </ScrollArea>
     ),
   };
 
+  const headings: Heading[] = [];
+  const { content } = await compileMDX({
+    source,
+    components: mdxComponents,
+    options: optionsFor(headings),
+  });
+
   return (
-    <div className="mdx-content">
-      {/* @ts-expect-error rehype plugin tuples don't narrow perfectly against MDXRemote's generic options type */}
-      <MDXRemote source={source} components={mdxComponents} options={mdxOptions} />
+    <div className="reading-grid">
+      {headings.length > 1 && <Contents headings={headings} />}
+      <div className="mdx-content">{content}</div>
     </div>
   );
 }

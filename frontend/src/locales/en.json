@@ -1,36 +1,61 @@
 {
   "meta": {
     "title": "v1 torres",
-    "description": "Tech Lead in Data, AI and Software Architecture. Writing about machine learning, data engineering, infrastructure and system design."
+    "description": "Brazilian economist in Alicante. Master’s student in Economics with Data Science at the University of Alicante and team lead at SIP. Projects and writing on econometrics, data and engineering."
   },
   "nav": {
     "home": "home",
     "blog": "blog",
     "lab": "lab",
     "refs": "refs",
-    "readme": "readme"
+    "readme": "readme",
+    "skip": "skip to content",
+    "label": "main navigation"
   },
   "home": {
     "greeting": "hi, i'm",
     "name": "vinícius torres",
-    "role": "economist · master's student in economics with data science",
-    "bio": "brazilian, living in alicante, spain, for the master's. from here, i lead the sip team remotely, building data and artificial intelligence systems in production. i write about machine learning, data engineering, econometrics and system design.",
+    "bio": "a brazilian economist from joão pessoa. i moved to spain for a ",
     "now": {
       "title": "now",
       "description": "what i'm currently doing"
     },
     "featured": {
-      "title": "lab · highlights",
-      "viewAll": "view all"
+      "title": "selected projects",
+      "viewAll": "view lab"
     },
     "recent": {
-      "title": "recent",
-      "viewAll": "view all"
+      "title": "latest writing"
+    },
+    "degree": "master’s in economics with data science",
+    "abroad": " at the university of alicante. from here, i lead the ",
+    "team": " team in brazil.",
+    "projects": {
+      "sip-stance": {
+        "title": "comment classification pipeline",
+        "caption": "{value} comments classified · jan–oct 2026"
+      },
+      "sip-central-pesquisas": {
+        "title": "election polling hub",
+        "caption": "{value} draws per monte carlo simulation"
+      },
+      "tcc-pim": {
+        "title": "tax incentives in industrial manaus",
+        "caption": "23 subsectors · {value} observations · 2018–2023"
+      },
+      "timbr": {
+        "title": "timbr",
+        "caption": "an audiophile notch for macos · open beta"
+      },
+      "saep": {
+        "title": "saep · semantic search for amendments",
+        "caption": "{value} records processed daily"
+      }
     }
   },
   "blog": {
     "title": "blog",
-    "description": "notes and reflections from what i learn studying and solving problems in production.",
+    "description": "notes on econometrics, writing code and running systems in production.",
     "articles": {
       "title": "articles",
       "description": "long-form, structured posts"
@@ -63,19 +88,25 @@
       "courses": "courses"
     },
     "filter": "filter",
-    "search": "search...",
+    "search": "title, author or topic",
     "export": "export xml",
-    "empty": "no references found."
+    "empty": "no references found.",
+    "clear": "clear filters",
+    "sort": "sort by",
+    "found": "results",
+    "year": "year"
   },
   "readme": {
     "title": "readme",
     "bio": {
       "title": "who i am",
-      "content": "brazilian, from joão pessoa, and an economist from ufpb (2026). in 2026 i moved to alicante, spain, for the master in economics with data science at the university of alicante.",
-      "contentMore": "from here, i still lead the sip team, remotely. we build political intelligence systems: in-house social media collection, a comment pipeline that combines a specialised model, political context and an llm, and an auditable election polling hub. before that, in 2025, i was tech lead at innovatis. hands-on end to end: backend, apis, data modelling, pipelines, ml in production and cloud infrastructure."
+      "content": "i’m from joão pessoa, brazil. in 2026 i graduated in economics from ufpb and moved to spain for a master’s in economics with data science at the university of alicante.",
+      "contentMore": "from alicante, i lead the sip team in brazil. we build political intelligence systems, from collecting social media data to analysing comments and aggregating election polls.",
+      "engineering": "i was previously tech lead at innovatis. i still write code, from designing apis and modelling databases to running machine learning models in production."
     },
     "now": {
-      "title": "now"
+      "title": "now",
+      "edition": "december 2026"
     },
     "path": {
       "title": "path"
@@ -88,23 +119,26 @@
       "title": "languages",
       "items": [
         "portuguese (native)",
-        "english (c1 cambridge)",
+        "english (c1 · cambridge)",
         "spanish (fluent · exchange student in argentina for 1 year)"
       ]
     },
     "principles": {
       "title": "principles",
       "items": [
-        "production first: scalable, reliable, observable",
-        "auditable data: contracts, versioning, lineage",
-        "clean code, idiomatic, with pragmatic tests and well documented",
-        "maximum with minimum: get the most out of every resource"
+        "solve the problem before scaling",
+        "data > opinions",
+        "shipping > perfection",
+        "simplicity is sophistication",
+        "documenting is part of the job",
+        "maximum with minimum"
       ]
     },
     "contact": {
       "title": "contact",
       "downloadCV": "download cv"
-    }
+    },
+    "description": "economics graduate from ufpb, master’s student at the university of alicante and team lead at sip."
   },
   "common": {
     "readMore": "read more",
@@ -120,11 +154,21 @@
       "light": "light",
       "dark": "dark",
       "system": "system"
-    }
+    },
+    "all": "all"
   },
   "footer": {
     "copyright": "© {year} vinícius torres",
     "source": "source code",
     "rss": "rss"
+  },
+  "search": {
+    "label": "search site",
+    "placeholder": "search the site…",
+    "results": "results",
+    "empty": "no results. try another term.",
+    "move": "navigate",
+    "visit": "open",
+    "close": "close search"
   }
 }

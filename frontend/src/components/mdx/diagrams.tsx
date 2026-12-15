@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ScrollArea } from "./scroll-area";
 
 /**
  * Terminal-style figure for ASCII or structured diagrams in MDX.
@@ -13,9 +14,9 @@ export function Diagram({
 }) {
   return (
     <figure className="mdx-diagram">
-      <div className="mdx-diagram-frame">
+      <ScrollArea className="mdx-diagram-frame">
         <pre className="mdx-diagram-pre">{children}</pre>
-      </div>
+      </ScrollArea>
       {caption ? (
         <figcaption className="mdx-diagram-caption">
           <span className="mdx-diagram-caption-mark">›</span>

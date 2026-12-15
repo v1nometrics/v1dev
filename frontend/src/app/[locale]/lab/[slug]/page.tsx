@@ -4,9 +4,8 @@ import { setRequestLocale } from "next-intl/server";
 import { ProjectCaseContent } from "@/components/lab/project-case-content";
 import { MdxArticle } from "@/components/mdx/mdx-article";
 import type { Locale } from "@/i18n";
-import { getAllProjects, getProjectBySlug, type ProjectEntry } from "@/lib/content";
-import type { ProjectMeta } from "@/lib/project-meta";
-import { getAbsoluteUrl } from "@/lib/utils";
+import { getAllProjects, getProjectBySlug, projectMetadata } from "@/lib/content";
+import { publicMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return getAllProjects("pt-BR").map((p) => ({ slug: p.slug }));
@@ -22,23 +21,13 @@ export async function generateMetadata({
   if (!project) {
     return { title: locale === "en" ? "Project not found" : "Projeto não encontrado" };
   }
-  const url = getAbsoluteUrl(locale === "en" ? `/en/lab/${slug}` : `/lab/${slug}`);
-  return {
+  return publicMetadata({
+    locale: locale as Locale,
+    path: "/lab/" + slug,
     title: project.title,
     description: project.summary,
-    alternates: { canonical: url },
-    openGraph: {
-      title: project.title,
-      description: project.summary,
-      url,
-      type: "article",
-      locale: locale === "en" ? "en_US" : "pt_BR",
-    },
-  };
-}
-
-function toMeta({ content: _content, ...meta }: ProjectEntry): ProjectMeta {
-  return meta;
+    article: {},
+  });
 }
 
 export default async function LabProjectPage({
@@ -55,7 +44,7 @@ export default async function LabProjectPage({
 
   return (
     <ProjectCaseContent
-      metaByLocale={{ "pt-BR": toMeta(pt), en: toMeta(en) }}
+      metaByLocale={{ "pt-BR": projectMetadata(pt), en: projectMetadata(en) }}
       bodyByLocale={{
         "pt-BR": <MdxArticle source={pt.content} locale="pt-BR" />,
         en: <MdxArticle source={en.content} locale="en" />,

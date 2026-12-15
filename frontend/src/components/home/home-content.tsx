@@ -1,62 +1,18 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { useLocale } from "@/components/providers/locale-provider";
-import { ScrambleText } from "@/components/ui/scramble-text";
-import { T } from "@/components/ui/t";
-import { cn } from "@/lib/utils";
 import type { Locale } from "@/i18n";
 import type { ContentMeta } from "@/lib/content";
 import type { ProjectMeta } from "@/lib/project-meta";
-import { labHref, statusGlyph } from "@/components/lab/lab-shared";
-import { nowItems } from "@/lib/profile";
-
-function CollapsibleSection({
-  title,
-  defaultOpen = true,
-  children,
-  rightContent,
-}: {
-  title: React.ReactNode;
-  defaultOpen?: boolean;
-  children: React.ReactNode;
-  rightContent?: React.ReactNode;
-}) {
-  const [isOpen, setIsOpen] = useState(defaultOpen);
-
-  return (
-    <div>
-      <div className="flex items-center justify-between mb-4">
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center gap-2 text-sm font-medium text-fg-muted hover:text-fg-primary transition-colors group cursor-pointer"
-          aria-expanded={isOpen}
-        >
-          <span
-            className={cn(
-              "text-fg-subtle transition-transform duration-200 ease-out",
-              isOpen ? "rotate-90" : "rotate-0"
-            )}
-          >
-            ›
-          </span>
-          <span>{title}</span>
-        </button>
-        {rightContent}
-      </div>
-
-      <div
-        className={cn(
-          "grid transition-all duration-300 ease-out",
-          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-        )}
-      >
-        <div className="overflow-hidden">{children}</div>
-      </div>
-    </div>
-  );
-}
+import { localPath } from "@/config/site";
+import { useLocale } from "@/components/providers/locale-provider";
+import { Atlantic } from "@/components/identity/atlantic";
+import { ContactLinks } from "@/components/identity/contact-links";
+import { ProjectMark } from "@/components/identity/project-mark";
+import { labHref, statusGlyph, statusLabel } from "@/components/lab/lab-shared";
+import { Section } from "@/components/ui/section";
+import { T } from "@/components/ui/t";
+import { Now } from "./now";
 
 export function HomeContent({
   recentPostsByLocale,
@@ -65,175 +21,119 @@ export function HomeContent({
   recentPostsByLocale: Record<Locale, ContentMeta[]>;
   featuredByLocale: Record<Locale, ProjectMeta[]>;
 }) {
-  const { locale } = useLocale();
-  const recentPosts = recentPostsByLocale[locale];
+  const { locale, t, messages } = useLocale();
+  const captions: Record<string, { title: string; caption: string }> = messages.home.projects;
+  const recent = recentPostsByLocale[locale];
   const featured = featuredByLocale[locale];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
-      <div className="lg:grid lg:grid-cols-[1fr_240px] lg:gap-20">
-        <div>
-          <section className="mb-16">
-            <div className="mb-8">
-              <p className="text-fg-muted text-sm mb-1">
-                <T k="home.greeting" />
-              </p>
-              <h1 className="text-2xl font-medium mb-2">
-                <T k="home.name" />
-              </h1>
-              <p className="text-fg-muted text-sm">
-                <T k="home.role" />
-              </p>
-            </div>
-
-            <p className="text-fg-secondary leading-relaxed">
-              <T k="home.bio" />
-            </p>
-          </section>
-
-          <hr className="separator-dotted" />
-
-          <CollapsibleSection
-            title={<T k="home.featured.title" />}
-            defaultOpen={true}
-            rightContent={
-              <Link href={labHref(locale)} className="text-xs text-fg-muted hover:text-fg-primary border-none">
-                <T k="home.featured.viewAll" /> →
-              </Link>
-            }
-          >
-            <FeaturedProjects projects={featured} />
-          </CollapsibleSection>
-
-          <hr className="separator-dotted" />
-
-          <CollapsibleSection
-            title={<T k="home.recent.title" />}
-            defaultOpen={true}
-            rightContent={
-              <Link
-                href={locale === "pt-BR" ? "/blog" : "/en/blog"}
-                className="text-xs text-fg-muted hover:text-fg-primary border-none"
-              >
-                <T k="home.recent.viewAll" /> →
-              </Link>
-            }
-          >
-            <RecentPosts posts={recentPosts} />
-          </CollapsibleSection>
+    <div className="frame home">
+      <section className="intro" aria-labelledby="name">
+        <div className="intro-copy">
+          <p className="greeting">
+            <T k="home.greeting" />
+          </p>
+          <h1 id="name">{t("home.name")}</h1>
+          <p className="intro-bio">
+            {t("home.bio")}
+            <Link href={localPath(locale, "/readme")}>{t("home.degree")}</Link>
+            {t("home.abroad")}
+            <Link href={labHref(locale) + "#lab-sip"}>sip</Link>
+            {t("home.team")}
+          </p>
+          <div className="contact-links">
+            <ContactLinks />
+          </div>
         </div>
-
-        <aside className="hidden lg:block">
-          <div className="sticky top-8">
-            <CollapsibleSection title={<T k="home.now.title" />} defaultOpen={true}>
-              <div className="pl-4 border-l border-dotted border-border-default">
-                <NowContent />
-              </div>
-            </CollapsibleSection>
-          </div>
-        </aside>
-      </div>
-
-      <section className="mt-16 lg:hidden">
-        <hr className="separator-dotted mb-16" />
-        <CollapsibleSection title={<T k="home.now.title" />} defaultOpen={true}>
-          <div className="pl-4 border-l border-dotted border-border-default">
-            <NowContent />
-          </div>
-        </CollapsibleSection>
+        <Atlantic />
       </section>
-    </div>
-  );
-}
 
-function NowContent() {
-  const { locale } = useLocale();
-
-  return (
-    <ul className="space-y-2 text-sm text-fg-secondary">
-      {nowItems[locale].map((item) => (
-        <li key={item} className="flex items-start gap-2">
-          <span className="text-fg-subtle">·</span>
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function FeaturedProjects({ projects }: { projects: ProjectMeta[] }) {
-  const { locale } = useLocale();
-
-  return (
-    <ul className="space-y-5">
-      {projects.map((p) => {
-        const metric = p.metrics[0];
-        return (
-          <li key={p.slug}>
-            <Link href={labHref(locale, p.slug)} className="group block border-none">
-              <div className="flex items-baseline justify-between gap-4">
-                <span className="flex items-baseline gap-2 text-fg-primary group-hover:text-fg-muted transition-colors">
-                  <span className="text-fg-subtle text-xs" aria-hidden>
-                    {statusGlyph[p.status]}
-                  </span>
-                  <span>{p.title}</span>
-                </span>
-                <span className="text-xs text-fg-subtle shrink-0">{p.org.split(" · ")[0]}</span>
-              </div>
-              {metric ? (
-                <p className="mt-1 pl-5 text-xs text-fg-muted">
-                  <span className="text-fg-secondary tabular-nums">{metric.value}</span> {metric.label}
-                </p>
-              ) : null}
+      <div className="home-grid">
+        <Section
+          title={<T k="home.featured.title" />}
+          action={
+            <Link className="more-link" href={labHref(locale)}>
+              {t("home.featured.viewAll")} <span aria-hidden="true">→</span>
             </Link>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
+          }
+        >
+          <ul className="selections">
+            {featured.map((project) => {
+              const { slug, title, status, metrics } = project;
+              const copy = captions[slug];
+              const metric = metrics[slug === "tcc-pim" || slug === "sip-central-pesquisas" ? 1 : 0];
+              const caption = copy?.caption ?? project.summary;
+              return (
+                <li key={slug}>
+                  <Link
+                    href={labHref(locale, slug)}
+                    prefetch={false}
+                    className="work-link"
+                    title={title}
+                  >
+                    <ProjectMark slug={slug} />
+                    <span className="work-type">
+                      <span className="work-name">{copy?.title ?? title}</span>
+                      <span className="work-description">
+                        {caption.includes("{value}") && !metric
+                          ? project.summary
+                          : caption.replace("{value}", metric?.value ?? "")}
+                      </span>
+                    </span>
+                    <span className="work-org" title={statusLabel[locale][status]}>
+                      <span aria-hidden="true">{statusGlyph[status]}</span>{" "}
+                      {project.org.split(" · ")[0]}
+                    </span>
+                    <span aria-hidden="true" className="open-arrow">
+                      ↗
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
 
-function RecentPosts({ posts }: { posts: ContentMeta[] }) {
-  const { locale } = useLocale();
-
-  if (posts.length === 0) {
-    return (
-      <p className="text-sm text-fg-subtle">
-        <T k="blog.empty" />
-      </p>
-    );
-  }
-
-  return (
-    <ul className="space-y-4">
-      {posts.map((post) => (
-        <li key={post.slug}>
-          <Link
-            href={
-              locale === "pt-BR"
-                ? `/blog/${post.slug}`
-                : `/en/blog/${post.slug}`
+        <div className="home-side">
+          <Section
+            title={<T k="home.now.title" />}
+            action={
+              <Link className="more-link" href={localPath(locale, "/readme")}>
+                readme <span aria-hidden="true">→</span>
+              </Link>
             }
-            className="group block border-none"
           >
-            <div className="flex items-baseline justify-between gap-4">
-              <span className="text-fg-primary group-hover:text-fg-muted transition-colors">
-                <ScrambleText text={post.title} duration={2500} />
-              </span>
-              <span className="text-xs text-fg-subtle shrink-0">
-                {post.date}
-              </span>
-            </div>
-            <div className="flex gap-2 mt-1">
-              {post.tags.map((tag) => (
-                <span key={tag} className="badge">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </Link>
-        </li>
-      ))}
-    </ul>
+            <Now />
+          </Section>
+          <Section
+            title={<T k="home.recent.title" />}
+            action={
+              <Link className="more-link" href={localPath(locale, "/blog")}>
+                blog <span aria-hidden="true">→</span>
+              </Link>
+            }
+          >
+            {recent.length ? (
+              recent.map((post) => (
+                <Link
+                  className="recent-post"
+                  key={post.slug}
+                  href={localPath(locale, "/blog/" + post.slug)}
+                  prefetch={false}
+                >
+                  <span>{post.title}</span>
+                  <span>
+                    <time dateTime={post.date}>{post.date}</time> · {post.readingTime}{" "}
+                    {t("common.readingTime")}
+                  </span>
+                </Link>
+              ))
+            ) : (
+              <p>{t("blog.empty")}</p>
+            )}
+          </Section>
+        </div>
+      </div>
+    </div>
   );
 }

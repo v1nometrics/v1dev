@@ -8,6 +8,8 @@ import {
   projectStatuses,
   type ProjectMeta,
 } from "@/lib/project-meta";
+import { references } from "@/lib/references";
+import type { SearchItem } from "@/lib/search";
 import { calculateReadingTime } from "@/lib/utils";
 
 export type { ProjectMeta } from "@/lib/project-meta";
@@ -182,10 +184,8 @@ function readProject(slug: string, locale: Locale): ProjectEntry | null {
       `Invalid frontmatter in projects/${slug} (${locale}): ${parsed.error.message}`
     );
   }
-  if (parsed.data.draft) return null;
-
-  const { draft: _draft, ...meta } = parsed.data;
-  return { ...meta, slug, content };
+  const { draft, ...meta } = parsed.data;
+  return draft ? null : { ...meta, slug, content };
 }
 
 function listProjectSlugs(): string[] {
@@ -193,6 +193,13 @@ function listProjectSlugs(): string[] {
     .filter((f) => f.endsWith(".mdx"))
     .map((f) => f.replace(/\.en\.mdx$/, "").replace(/\.mdx$/, ""));
   return [...new Set(names)];
+}
+
+/** Exclude the raw MDX when passing projects to client components. */
+export function projectMetadata(project: ProjectEntry): ProjectMeta {
+  const metadata: ProjectMeta & { content?: string } = { ...project };
+  delete metadata.content;
+  return metadata;
 }
 
 /** Published projects, ordered by group then `order`. */
@@ -205,7 +212,7 @@ export function getAllProjects(locale: Locale = defaultLocale): ProjectMeta[] {
         projectGroups.indexOf(a.group) - projectGroups.indexOf(b.group) ||
         a.order - b.order
     )
-    .map(({ content: _content, ...meta }) => meta);
+    .map(projectMetadata);
 }
 
 export function getProjectBySlug(
@@ -227,4 +234,20 @@ function stripContent(entry: ContentEntry): ContentMeta {
     readingTime: entry.readingTime,
     draft: entry.draft,
   };
+}
+
+/** Only published, public content belongs in the keyboard search. */
+export function getSearchIndex(locale: Locale): SearchItem[] {
+  return [
+    ...getAllProjects(locale).map(({ slug, title, stack, org }) => ({
+      type: "lab" as const, path: "/lab/" + slug, title,
+      keywords: [slug, org, ...stack].join(" "),
+    })),
+    ...[...getAllPosts(locale), ...getAllNotes(locale)].map(({ kind, slug, title, tags }) => ({
+      type: kind, path: "/blog/" + slug, title, keywords: tags.join(" "),
+    })),
+    ...references.map(({ id, title, author, tags }) => ({
+      type: "refs" as const, path: "/refs#" + id, title, keywords: [author, ...tags].join(" "),
+    })),
+  ];
 }

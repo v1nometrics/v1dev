@@ -1,38 +1,17 @@
-export const siteConfig = {
-  name: "v1 torres",
-  description:
-    "Tech Lead em Dados/IA/Desenvolvimento. Engenheiro-arquiteto sênior especializado em Machine Learning, infraestrutura, system design e cloud.",
-  url: "https://v1torres.dev",
-  author: {
-    name: "Vinícius Torres",
-    handle: "v1",
-    email: "contato@v1torres.dev",
-    github: "https://github.com/v1torres",
-    linkedin: "https://linkedin.com/in/v1torres",
-  },
-  links: {
-    github: "https://github.com/v1torres",
-    linkedin: "https://linkedin.com/in/v1torres",
-  },
-  keywords: [
-    "Machine Learning",
-    "Inteligência Artificial",
-    "Data Engineering",
-    "MLOps",
-    "System Design",
-    "Cloud Architecture",
-    "AWS",
-    "Python",
-    "TypeScript",
-    "DevOps",
-    "Econometria",
-  ],
-  nav: [
-    { title: "Blog", href: "/blog" },
-    { title: "Projetos", href: "/projects" },
-    { title: "Notes", href: "/notes" },
-    { title: "About", href: "/about" },
-  ],
-} as const;
+import type { Locale } from "@/i18n";
 
-export type SiteConfig = typeof siteConfig;
+export const sections = ["blog", "lab", "refs", "readme"] as const;
+
+export const profiles = [
+  { label: "github", url: "https://github.com/v1nometrics" },
+  { label: "linkedin", url: "https://www.linkedin.com/in/vin%C3%ADcius-torres-gomes/" },
+  { label: "email", url: "mailto:contato@v1torres.dev" },
+];
+
+export function plainPath(path: string) {
+  return path.replace(/^\/(pt-BR|en)(?=\/|$)/, "") || "/";
+}
+
+export function localPath(locale: Locale, path: string) {
+  return locale === "en" ? (path === "/" ? "/en" : "/en" + path) : path;
+}
