@@ -93,6 +93,12 @@ As [marcas dos projetos](src/components/identity/project-mark.tsx) usam uma áre
 
 A ilustração do Atlântico usa uma projeção ortográfica e uma malha de pontos sobre [Natural Earth Land em escala 1:50 milhões](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/), em [domínio público](https://www.naturalearthdata.com/about/terms-of-use/). Os pontos de [João Pessoa](https://www.geonames.org/3397277/joao-pessoa.html) e [Alicante](https://www.geonames.org/2521978/alicante.html) usam a mesma projeção do mapa. O arco representa a mudança de cidade. Os relógios usam `America/Fortaleza` e `Europe/Madrid`, com atualização a cada minuto quando a página está visível.
 
+### Movimento do Atlântico
+
+O [motor de projeção](src/components/identity/orbit.ts) usa os mesmos pontos da imagem estática. O cursor desloca a câmera até 3° na horizontal e 1,9° na vertical. Ao sair, ela volta ao enquadramento original. As legendas permanecem fixas. A cada minuto visível, uma oscilação de meio grau acompanha um sinal que vai de João Pessoa a Alicante. A animação termina em quatro segundos. Manter a rolagem nativa e o mapa orientado para o Atlântico.
+
+Passar o cursor, tocar ou ativar cada cidade pelo teclado revela as coordenadas. Esc fecha a seleção. Com movimento reduzido ou falha no carregamento da malha, o mapa usa a imagem estática e preserva a consulta das cidades.
+
 ### Regenerar as peças
 
 Os arquivos finais estão em `public/`. Para atualizar a arte, executar os geradores em uma pasta temporária com as ferramentas indicadas abaixo. O site funciona sem elas. Executar os comandos a partir de `frontend/`, com o site local disponível para a captura.
@@ -108,7 +114,7 @@ cp brand/atlas.mjs brand/share.mjs "$studio/"
 )
 ```
 
-Conferir os dois AVIF e os pontos impressos pelo [gerador do mapa](brand/atlas.mjs). Se mudar a projeção, atualizar também os pontos, a curva e as linhas de chamada em `Atlantic`. Depois de substituir as imagens em `public/` e atualizar o site local, usar o [gerador de compartilhamento](brand/share.mjs).
+Conferir os dois AVIF, a amostra de terra `atlantic-land.bin` e os pontos impressos pelo [gerador do mapa](brand/atlas.mjs). Se mudar a projeção, atualizar também os pontos, a curva e as linhas de chamada em `Atlantic`. Depois de substituir as imagens em `public/` e atualizar o site local, usar o [gerador de compartilhamento](brand/share.mjs).
 
 ```sh
 (cd "$studio" && node share.mjs http://localhost:3000/)

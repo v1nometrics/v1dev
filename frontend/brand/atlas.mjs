@@ -1,10 +1,10 @@
 import { geoEquirectangular, geoPath, geoOrthographic, geoGraticule } from "d3-geo";
 import { feature } from "topojson-client";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import sharp from "sharp";
 
-// Natural Earth, 1:50m. Only the monochrome plate is used at runtime.
+// Natural Earth, 1:50m. Static plate and compact land sample for the interactive projection.
 const input = createRequire(import.meta.url).resolve("world-atlas/land-50m.json");
 const atlas = JSON.parse(readFileSync(input, "utf8"));
 const land = feature(atlas, atlas.objects.land);
@@ -29,6 +29,7 @@ const n = (v) => Math.round(v * 100) / 100;
 // Fibonacci lattice. Clip at the horizon, then vary point size and brightness.
 const count = 51000;
 let dots = "";
+const indices = [];
 for (let i = 0; i < count; i++) {
   const lat = Math.asin(((i + 0.5) * 2) / count - 1) / rad;
   const lon = 360 * ((i * 0.61803398875) % 1) - 180;
@@ -36,6 +37,7 @@ for (let i = 0; i < count; i++) {
   const z =
     Math.sin(lat * rad) * Math.sin(-projection[1] * rad) +
     Math.cos(lat * rad) * Math.cos(projection[1] * rad) * Math.cos((lon + projection[0]) * rad);
+  if (z > -0.1) indices.push(i);
   if (z <= 0) continue;
   const [x, y] = project([lon, lat]);
   const light = Math.max(0, 0.66 * z - (0.32 * (x - cx)) / R - (0.52 * (y - cy)) / R);
@@ -82,3 +84,8 @@ for (const [width, effort, name] of [
 
 // Use these coordinates for the SVG overlay if changing the projection.
 console.log("joão pessoa", project([-34.863, -7.115]), "alicante", project([-0.481, 38.345]));
+
+// The client reconstructs each Fibonacci point from its 16-bit index.
+const bytes = Buffer.alloc(indices.length * 2);
+indices.forEach((value, i) => bytes.writeUInt16LE(value, i * 2));
+writeFileSync("atlantic-land.bin", bytes);
