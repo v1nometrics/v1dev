@@ -176,7 +176,7 @@ function Vectors() {
             className="cluster"
             fill="currentColor"
             stroke="none"
-            style={vars({ "--t": seconds + "s", transformOrigin: `${x}px ${y}px` })}
+            style={vars({ "--t": seconds + "s", transformBox: "view-box", transformOrigin: `${x}px ${y}px` })}
           >
             {sequence(42).map((i) => {
               const r = Math.sqrt(i) * 2.32;
