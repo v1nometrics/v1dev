@@ -42,11 +42,12 @@
 .wordmark {
   display: inline-flex;
   align-items: baseline;
-  font: 500 25px/1 var(--font-mono);
-  letter-spacing: -.08em;
+  font: 400 18px/1 var(--font-mono);
+  letter-spacing: -.04em;
   color: var(--fg-primary);
 }
-.wordmark > :first-child { margin-right: .07em; font-weight: 400; }
+.wordmark > :first-child { margin-right: .08em; color: var(--fg-muted); }
+.wordmark .cursor { color: var(--fg-muted); }
 .wordmark .cursor, .clock-colon, .pin-you { animation: blink 1.22s step-end infinite; }
 .brand-link, .main-nav, .main-nav a, .tools, .tools button, .site-foot, .site-foot div {
   display: flex;
@@ -268,7 +269,7 @@ html:has(.finder[open]) { overflow: hidden; }
   .tools .search-trigger { justify-content: center; width: 30px; }
   .tools .lang-toggle { justify-content: center; min-width: 24px; }
   .tools { gap: 16px; }
-  .wordmark { font-size: 22px; }
+  .wordmark { font-size: 17px; }
   .intro { grid-template-columns: 1fr; gap: 24px; padding-block: 48px 45px; }
   .intro h1 { font-size: clamp(40px, 13.25vw, 72px); margin-block: 10px 19px; }
   .intro-bio { font-size: 15px; max-width: 57ch; }
@@ -305,7 +306,7 @@ html:has(.finder[open]) { overflow: hidden; }
 }
 @media (max-width: 360px) {
   :root { --gutter: 15px; }
-  .wordmark { font-size: 19px; }
+  .wordmark { font-size: 16px; }
   .main-nav { gap: 11px; }
   .tools { gap: 4px; }
   .tools .search-trigger { width: 26px; }

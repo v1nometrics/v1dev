@@ -21,7 +21,7 @@ O nome abre a leitura, no peso 300, para não competir com o globo. A biografia 
 
 | Peça | Aplicação | Fonte |
 | --- | --- | --- |
-| `›v1_` | Retorno à página inicial. Usar em uma linha, com a seta de terminal, o número 1 e o cursor baixo. | [Wordmark](src/components/identity/wordmark.tsx) |
+| `›v1_` | Retorno à página inicial. Geist Mono 400 em 18 px (17 px no celular, 16 px até 360 px), em uma linha, com a seta `›` e o cursor `_` em `--fg-muted`. | [Wordmark](src/components/identity/wordmark.tsx) |
 | `v1_` | Versão para o espaço reduzido da aba do navegador. | [Ícone SVG](src/app/icon.svg) |
 | vinícius torres | Nome em texto selecionável, com acento e em uma linha quando houver largura. Peso 300. | [Home](src/components/home/home-content.tsx) |
 | Retrato | Fotografia real em preto e branco, fundo recortado, sobre um degradê cinza próprio de cada tema. Fica no topo da coluna direita do Readme (no celular, acima da biografia). Não pontilhar nem inverter. | [WebP](public/portrait.webp) |
