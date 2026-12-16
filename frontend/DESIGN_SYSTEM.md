@@ -159,7 +159,7 @@ Respeitar `prefers-reduced-motion`. Preservar foco visível, link para saltar a 
 - As mensagens vivem em [pt-BR.json](src/locales/pt-BR.json) e [en.json](src/locales/en.json). Os dados de perfil que aparecem em mais de um lugar vêm de [profile.ts](src/lib/profile.ts).
 - Ao selecionar um projeto para a home, revisar o título curto e a métrica nos dois idiomas. Guardar o valor numérico com o projeto, na abertura do MDX.
 - SIP: o time sustenta 9 grandes campanhas políticas no Brasil. Relatórios e rondas chegam a 9 equipes de candidatos, não a “pessoas”.
-- Innovatis: apresentar a consultoria e o setor de dados antes do SAEP. O link da trajetória abre o grupo no Lab (`/lab#lab-innovatis`), não o projeto isolado.
+- Innovatis: na bio, contar como Vinícius entrou como primeiro cientista de dados, formou a equipe com o aumento da demanda e assumiu a liderança técnica. Na trajetória e no Lab, manter a progressão de cientista de dados a tech lead. Apresentar a consultoria e o setor de dados antes do SAEP. O link da trajetória abre o grupo no Lab (`/lab#lab-innovatis`), não o projeto isolado.
 - CINEP: companhia estadual vinculada à secretaria de desenvolvimento econômico, que administra o fundo industrial e os distritos. O cargo é estágio como economista. O nome abre a apresentação oficial. Não citar o número da lei na interface.
 - Inglês: B2, Cambridge English First. O cartão em idiomas mostra miniatura, emissor, data e código, e abre [cambridge-fce-b2.webp](public/cambridge-fce-b2.webp). A miniatura fica em tons de cinza e ganha cor no hover.
 - Trajetória: cada instituição tem marca em `public/marks/`. Ao trocar um arquivo, recentrar o desenho no quadrado. A caixa de 22 px fica no centro da primeira linha do nome.

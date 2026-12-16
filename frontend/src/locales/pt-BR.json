@@ -15,7 +15,7 @@
   "home": {
     "greeting": "olá, sou",
     "name": "vinícius torres",
-    "bio": "economista brasileiro, de joão pessoa. vim para a espanha pelo ",
+    "bio": "sou economista brasileiro, de joão pessoa. vim para a espanha pelo ",
     "now": {
       "title": "agora",
       "description": "o que estou fazendo atualmente"
@@ -29,7 +29,7 @@
     },
     "degree": "mestrado em economics with data science",
     "abroad": " na universidad de alicante. daqui, lidero o time de dados, ia e produto da ",
-    "team": ", sustentando 9 grandes campanhas políticas no brasil.",
+    "team": ". apoiamos 9 grandes campanhas políticas no brasil.",
     "projects": {
       "sip-stance": {
         "title": "pipeline de comentários",
@@ -100,9 +100,9 @@
     "title": "readme",
     "bio": {
       "title": "quem sou",
-      "content": "sou de joão pessoa, na paraíba. em 2026, me formei em ciências econômicas pela ufpb e me mudei para a espanha pelo mestrado em economics with data science na universidad de alicante.",
-      "contentMore": "de alicante, lidero o time de dados, ia e produto da santana inteligência política (sip). trabalho diretamente com joão santana, estrategista das campanhas presidenciais de lula em 2006 e de dilma rousseff em 2010 e 2014. hoje, o time sustenta 9 grandes campanhas políticas no brasil.",
-      "engineering": "em joão pessoa, passei um ano estagiando como economista na cinep, a companhia estadual de desenvolvimento industrial. depois, entrei na innovatis como o primeiro cientista de dados da empresa. à medida que crescia a demanda por análises para captar recursos e planejar o trabalho de campo, montei a equipe de dados e assumi a liderança técnica."
+      "content": "sou de joão pessoa, onde estudei ciências econômicas na universidade federal da paraíba (ufpb). durante a graduação, passei um ano estagiando como economista na cinep, a companhia de desenvolvimento da paraíba.",
+      "contentMore": "entrei na innovatis como o primeiro cientista de dados da empresa. usava dados para identificar oportunidades de financiamento público e planejar o trabalho de campo. quando a demanda por essas análises cresceu, montei uma equipe e assumi a liderança técnica.",
+      "engineering": "em 2026, me formei e vim para a espanha pelo mestrado. de alicante, lidero o time de dados, ia e produto da santana inteligência política (sip). trabalho diretamente com joão santana, estrategista das campanhas presidenciais de lula em 2006 e de dilma rousseff em 2010 e 2014. nossas ferramentas ajudam 9 grandes campanhas no brasil a acompanhar as pesquisas e entender a reação do público nas redes."
     },
     "now": {
       "title": "agora",
@@ -148,7 +148,7 @@
       "title": "contato",
       "downloadCV": "baixar cv"
     },
-    "description": "economista pela ufpb, mestrando na universidad de alicante e líder de dados, ia e produto na santana inteligência política."
+    "description": "sou vinícius torres, economista brasileiro e mestrando em economics with data science na universidad de alicante."
   },
   "common": {
     "readMore": "ler mais",

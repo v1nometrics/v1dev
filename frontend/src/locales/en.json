@@ -15,7 +15,7 @@
   "home": {
     "greeting": "hi, i'm",
     "name": "vinícius torres",
-    "bio": "a brazilian economist from joão pessoa. i moved to spain for a ",
+    "bio": "i’m a brazilian economist from joão pessoa. i moved to spain for a ",
     "now": {
       "title": "now",
       "description": "what i'm currently doing"
@@ -29,7 +29,7 @@
     },
     "degree": "master’s in economics with data science",
     "abroad": " at the university of alicante. from here, i lead the data, ai and product team at ",
-    "team": ", powering 9 major political campaigns across brazil.",
+    "team": ". we support 9 major political campaigns across brazil.",
     "projects": {
       "sip-stance": {
         "title": "comment classification pipeline",
@@ -100,9 +100,9 @@
     "title": "readme",
     "bio": {
       "title": "who i am",
-      "content": "i’m from joão pessoa, brazil. in 2026 i graduated in economics from ufpb and moved to spain for a master’s in economics with data science at the university of alicante.",
-      "contentMore": "from alicante, i lead the data, ai and product team at santana inteligência política (sip). i work directly with joão santana, the strategist behind lula’s 2006 presidential campaign and dilma rousseff’s campaigns in 2010 and 2014. today, the team powers 9 major political campaigns across brazil.",
-      "engineering": "in joão pessoa, i spent a year interning as an economist at cinep, paraíba’s state development company. i then joined innovatis as its first data scientist. i built the data team from scratch and became its tech lead as more teams turned to us to find funding opportunities and plan fieldwork."
+      "content": "i’m from joão pessoa, where i studied economics at the federal university of paraíba (ufpb). as an undergraduate, i spent a year interning at cinep, the state agency that supports industrial development.",
+      "contentMore": "i joined innovatis as its first data scientist. i used data to find public funding opportunities and plan fieldwork. as demand for that work grew, i built a team and became its tech lead.",
+      "engineering": "after graduating in 2026, i moved to spain for my master’s. from alicante, i lead the data, ai and product team at santana inteligência política (sip). i work directly with joão santana, the strategist behind lula’s 2006 presidential campaign and dilma rousseff’s campaigns in 2010 and 2014. our tools help 9 major campaigns across brazil track polls and understand how people respond on social media."
     },
     "now": {
       "title": "now",
@@ -148,7 +148,7 @@
       "title": "contact",
       "downloadCV": "download cv"
     },
-    "description": "economics graduate from ufpb, master’s student at the university of alicante and data, ai and product lead at santana inteligência política."
+    "description": "i’m vinícius torres, a brazilian economist pursuing a master’s in economics with data science at the university of alicante."
   },
   "common": {
     "readMore": "read more",
