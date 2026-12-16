@@ -13,9 +13,9 @@ export default createMiddleware({
 export const config = {
   matcher: [
     // Match all pathnames except for
-    // - API routes
+    // - The standalone English studio and API routes
     // - Static files (images, fonts, etc.)
     // - Next.js internals
-    "/((?!api|_next|_vercel|.*\\..*).*)",
+    "/((?!brothers-in-arms(?:/|$)|api|_next|_vercel|.*\\..*).*)",
   ],
 };
