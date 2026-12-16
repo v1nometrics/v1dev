@@ -8,7 +8,7 @@
 
 A assinatura `›v1_`, a tipografia de terminal e as linhas pontilhadas vêm da primeira versão. A edição de 2027 acrescenta uma imagem que só faz sentido aqui. Um arco sobre o Atlântico liga João Pessoa, de onde Vinícius veio, a Alicante, para onde se mudou pelo mestrado. As horas locais explicam como as duas cidades continuam presentes na rotina de quem estuda na Espanha e lidera o time da SIP no Brasil.
 
-O nome abre a leitura. A biografia cabe em poucas linhas e dá acesso direto à trajetória e ao trabalho na SIP. Cada projeto selecionado traz um pequeno desenho próprio e uma informação concreta. A pessoa que chega pelo currículo deve poder ir direto ao Readme. Quem deseja entender uma decisão técnica deve encontrá-la no Lab ou no Blog.
+O nome abre a leitura, no peso 300, para não competir com o globo. A biografia cabe em poucas linhas e dá acesso direto à trajetória e ao trabalho na SIP. O fato central da SIP é sustentar 9 grandes campanhas políticas no Brasil. Os relatórios e as rondas chegam a 9 equipes de candidatos. No Readme, o gráfico “no github” repete o ano público de contribuições de `v1nometrics`. O arquivo [github-2026.json](src/data/github-2026.json) entra se o GitHub não responder na geração da página. Cada projeto selecionado traz um pequeno desenho próprio e uma informação concreta. A pessoa que chega pelo currículo deve poder ir direto ao Readme. Quem deseja entender uma decisão técnica deve encontrá-la no Lab ou no Blog.
 
 ### Voz
 
@@ -23,7 +23,9 @@ O nome abre a leitura. A biografia cabe em poucas linhas e dá acesso direto à 
 | --- | --- | --- |
 | `›v1_` | Retorno à página inicial. Usar em uma linha, com a seta de terminal, o número 1 e o cursor baixo. | [Wordmark](src/components/identity/wordmark.tsx) |
 | `v1_` | Versão para o espaço reduzido da aba do navegador. | [Ícone SVG](src/app/icon.svg) |
-| vinícius torres | Nome em texto selecionável, com acento e em uma linha quando houver largura. | [Home](src/components/home/home-content.tsx) |
+| vinícius torres | Nome em texto selecionável, com acento e em uma linha quando houver largura. Peso 300. | [Home](src/components/home/home-content.tsx) |
+| Retrato | Pontilhamento de 78 × 96 da fotografia, preto sobre transparência. No tema escuro, inverter. Não trocar por foto contínua. | [PNG](public/portrait.png) |
+| Marcas da trajetória | 22 px, preto sobre transparência, uma por instituição em `public/marks/`. No tema escuro, inverter. A Infocus fica só em texto. | [Trajetória](src/app/[locale]/readme/readme-content.tsx) |
 | Atlântico | Ilustração principal. Preservar as duas cidades, o arco, os relógios e a proporção 540 × 400. | [Atlantic](src/components/identity/atlantic.tsx) |
 | Imagem de compartilhamento | 1200 × 630 px, com a assinatura, o domínio e as siglas dos países no lugar dos horários. | [PNG](public/v1torres.png) |
 
@@ -31,12 +33,12 @@ Usar fundo sólido, elementos planos e traço fino. Manter espaço livre em torn
 
 ## Tipografia
 
-A família **Geist Mono** é a voz da interface. **Geist** dá escala ao nome e facilita a leitura contínua. Ambas são servidas pelo próprio site via `next/font`. Usar pesos de 400 a 500. Evitar negrito pesado e caixa alta como recurso de hierarquia.
+A família **Geist Mono** é a voz da interface. **Geist** dá escala ao nome e facilita a leitura contínua. Ambas são servidas pelo próprio site via `next/font`. O nome na home usa o peso 300, mais leve que o restante. Nos outros títulos, usar pesos de 400 a 500. Evitar negrito pesado e caixa alta como recurso de hierarquia.
 
 | Uso | Família | Escala | Entrelinha |
 | --- | --- | --- | --- |
-| Nome na home | Geist 450 | 40–85 px | 1,04 |
-| Índices e títulos dos artigos | Geist 450 | 33–74 px | 1,08–1,12 |
+| Nome na home | Geist 300 | 40–85 px | 1,04 |
+| Índices e títulos dos artigos | Geist 400 | 33–74 px | 1,08–1,12 |
 | Títulos de projetos e textos | Geist 480–500 | 18–24 px | 1,24–1,4 |
 | Leitura longa | Geist 400 | 17–19 px | 1,74 |
 | Apresentação | Geist Mono 400 | 14–16 px | 1,7–1,82 |

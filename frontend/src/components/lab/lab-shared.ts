@@ -37,7 +37,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       name: "santana inteligência política",
       role: "líder do time · dados, ia e produto",
       period: "2026 — hoje",
-      note: "na equipe de joão santana, desenvolvemos ferramentas para campanhas e mandatos.",
+      note: "na equipe de joão santana, sustentamos 9 grandes campanhas políticas no brasil.",
     },
     academico: {
       name: "pesquisa",
@@ -67,7 +67,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       name: "santana inteligência política",
       role: "team lead · data, ai & product",
       period: "2026 — now",
-      note: "on joão santana’s team, we build tools for campaigns and elected officials.",
+      note: "on joão santana’s team, we power 9 major political campaigns across brazil.",
     },
     academico: {
       name: "research",

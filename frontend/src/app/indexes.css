@@ -133,7 +133,23 @@
   border: 1px solid var(--fg-muted);
 }
 .timeline li:first-child > div::after { background: var(--fg-primary); }
-.timeline h3 { font: 480 19px/1.24 var(--font-display); letter-spacing: -.023em; }
+.timeline h3 { display: flex; align-items: flex-start; gap: 10px; font: 480 19px/1.24 var(--font-display); letter-spacing: -.023em; }
+.timeline h3 > a { min-width: 0; }
+.org-mark { width: 22px; height: 22px; margin-top: 1px; object-fit: contain; flex: none; }
+.dark .org-mark, .dark .portrait { filter: invert(1); }
+.portrait { width: 132px; height: auto; margin-top: 22px; image-rendering: pixelated; }
+.fold { min-width: 0; }
+.github-year { min-width: 0; max-width: 100%; padding-top: 16px; }
+.github-year a { font-size: 13px; }
+.github-scroll { width: 100%; overflow-x: auto; margin-top: 16px; }
+.github-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 9px); gap: 3px; width: max-content; }
+.github-grid span { width: 9px; height: 9px; background: var(--fg-primary); }
+.github-grid span[data-level="-1"] { background: transparent; }
+.github-grid span[data-level="0"] { opacity: .14; }
+.github-grid span[data-level="1"] { opacity: .34; }
+.github-grid span[data-level="2"] { opacity: .55; }
+.github-grid span[data-level="3"] { opacity: .76; }
+.github-grid span[data-level="4"] { opacity: 1; }
 .timeline p { font-size: 13px; margin-top: 6px; }
 .timeline .timeline-note { color: var(--fg-muted); font-size: 12px; }
 .stack-index > div { display: grid; grid-template-columns: 125px minmax(0, 1fr); gap: 12px; font-size: 13px; padding-block: 16px; }
@@ -171,6 +187,7 @@
   .profile-story, .profile-aside { display: contents; }
   .profile-story > .fold:nth-child(2) { order: 2; }
   .profile-story > .fold:nth-child(3) { order: 3; }
+  .profile-story > .fold:nth-child(4) { order: 3; }
   .profile-aside > .fold:nth-child(1) { order: 1; }
   .profile-aside > .fold:nth-child(n+2) { order: 4; }
   .filters { column-gap: 22px; }

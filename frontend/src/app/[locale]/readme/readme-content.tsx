@@ -1,17 +1,20 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "@/components/providers/locale-provider";
 import { pathItems, stack } from "@/lib/profile";
+import type { GithubYear } from "@/lib/github";
 import { localPath } from "@/config/site";
 import { ContactLinks } from "@/components/identity/contact-links";
 import { Now } from "@/components/home/now";
+import { GithubYearGraph } from "@/components/readme/github-year";
 import { PageIntro } from "@/components/ui/page-intro";
 import { ScrambleText } from "@/components/ui/scramble-text";
 import { Section } from "@/components/ui/section";
 import { T } from "@/components/ui/t";
 
-export function ReadmeContent() {
+export function ReadmeContent({ github }: { github: GithubYear }) {
   const { locale, messages } = useLocale();
   const { languages, principles } = messages.readme;
 
@@ -21,6 +24,14 @@ export function ReadmeContent() {
       <div className="profile-grid">
         <div className="profile-story">
           <Section title={<T k="readme.bio.title" />}>
+            <Image
+              className="portrait"
+              src="/portrait.png"
+              width={78}
+              height={96}
+              alt="vinícius torres"
+              unoptimized
+            />
             <div className="bio-copy">
               <p>
                 <T k="readme.bio.content" />
@@ -36,13 +47,16 @@ export function ReadmeContent() {
 
           <Section id="path" title={<T k="readme.path.title" />}>
             <ol className="timeline">
-              {pathItems[locale].map(({ period, org, role, note, href }, index) => (
+              {pathItems[locale].map(({ period, org, role, note, href, mark }, index) => (
                 <li key={index}>
                   <span>
                     <ScrambleText text={period} />
                   </span>
                   <div>
                     <h3>
+                      {mark && (
+                        <Image className="org-mark" src={`/marks/${mark}.png`} alt="" width={22} height={22} unoptimized />
+                      )}
                       {href ? (
                         <Link href={localPath(locale, href)}>
                           <ScrambleText text={org} /> <span aria-hidden="true">↗</span>
@@ -80,6 +94,10 @@ export function ReadmeContent() {
                 </div>
               ))}
             </dl>
+          </Section>
+
+          <Section title={<T k="readme.github.title" />}>
+            <GithubYearGraph data={github} locale={locale} />
           </Section>
         </div>
         <aside className="profile-aside">

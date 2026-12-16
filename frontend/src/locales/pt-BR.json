@@ -29,7 +29,7 @@
     },
     "degree": "mestrado em economics with data science",
     "abroad": " na universidad de alicante. daqui, lidero o time de dados, ia e produto da ",
-    "team": " no brasil.",
+    "team": ", sustentando 9 grandes campanhas políticas no brasil.",
     "projects": {
       "sip-stance": {
         "title": "pipeline de comentários",
@@ -101,7 +101,7 @@
     "bio": {
       "title": "quem sou",
       "content": "sou de joão pessoa, na paraíba. em 2026, me formei em ciências econômicas pela ufpb e me mudei para a espanha pelo mestrado em economics with data science na universidad de alicante.",
-      "contentMore": "de alicante, lidero o time de dados, ia e produto da santana inteligência política (sip). trabalho diretamente com joão santana, estrategista das campanhas presidenciais de lula em 2006 e de dilma rousseff em 2010 e 2014.",
+      "contentMore": "de alicante, lidero o time de dados, ia e produto da santana inteligência política (sip). trabalho diretamente com joão santana, estrategista das campanhas presidenciais de lula em 2006 e de dilma rousseff em 2010 e 2014. hoje, o time sustenta 9 grandes campanhas políticas no brasil.",
       "engineering": "em joão pessoa, passei um ano como estagiário de economia na cinep. depois, como tech lead na innovatis, usei dados para identificar oportunidades de financiamento público e planejar o trabalho das equipes em campo."
     },
     "now": {
@@ -110,6 +110,9 @@
     },
     "path": {
       "title": "trajetória"
+    },
+    "github": {
+      "title": "no github"
     },
     "stack": {
       "title": "stack",

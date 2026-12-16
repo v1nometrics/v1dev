@@ -24,6 +24,7 @@ export type PathItem = {
   role: string;
   note?: string;
   href?: string;
+  mark?: "ua" | "sip" | "innovatis" | "cinep" | "ufpb" | "v1" | "nacional";
 };
 
 export const pathItems: Record<Locale, PathItem[]> = {
@@ -32,19 +33,22 @@ export const pathItems: Record<Locale, PathItem[]> = {
       period: "2026 — 2027",
       org: "universidad de alicante · espanha",
       role: "mestrado em economics with data science",
+      mark: "ua",
       note: "econometria i e ii, machine learning i e ii, micro e macroeconomia i e ii, programação avançada em python, gestão e análise de dados, matemática e trabalho final de mestrado",
     },
     {
       period: "2026 — hoje",
       org: "sip · santana inteligência política",
       role: "líder do time · dados, ia e produto",
-      note: "lidero o desenvolvimento de ferramentas para acompanhar pesquisas eleitorais e interpretar a reação do público nas redes",
+      note: "sustentamos 9 grandes campanhas políticas no brasil. as ferramentas acompanham as pesquisas e a reação do público, e a leitura chega às equipes de candidatos",
       href: "/lab#lab-sip",
+      mark: "sip",
     },
     {
       period: "2025",
       org: "innovatis",
       role: "tech lead · dados, ia e engenharia de produto",
+      mark: "innovatis",
       note: "no saep, automatizei a triagem de emendas parlamentares. o sistema processa mais de 35 mil registros por dia e explica a relação de cada emenda com os programas analisados",
       href: "/lab/saep",
     },
@@ -52,6 +56,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
       period: "2024",
       org: "cinep · companhia de desenvolvimento da paraíba",
       role: "estágio em economia · joão pessoa",
+      mark: "cinep",
       note: "um ano na companhia estadual que administra os distritos industriais e o fundo de apoio ao desenvolvimento industrial da paraíba",
     },
     {
@@ -60,11 +65,13 @@ export const pathItems: Record<Locale, PathItem[]> = {
       role: "ciências econômicas",
       note: "tcc sobre eficiência dos incentivos fiscais no polo industrial de manaus",
       href: "/lab/tcc-pim",
+      mark: "ufpb",
     },
     {
       period: "2023 — hoje",
       org: "independente",
       role: "produtos próprios e projetos para clientes",
+      mark: "v1",
       note: "entre os mais recentes, o timbr (código aberto) e uma plataforma de operação de anúncios",
       href: "/lab/timbr",
     },
@@ -72,6 +79,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
       period: "2021 — 2023",
       org: "nacional media",
       role: "cofundador e diretor de operações",
+      mark: "nacional",
     },
     {
       period: "2021",
@@ -84,19 +92,22 @@ export const pathItems: Record<Locale, PathItem[]> = {
       period: "2026 — 2027",
       org: "university of alicante · spain",
       role: "master in economics with data science",
+      mark: "ua",
       note: "econometrics i and ii, machine learning i and ii, micro and macroeconomics i and ii, advanced python programming, data management and analytics, mathematics and a master's thesis",
     },
     {
       period: "2026 — now",
       org: "sip · santana inteligência política",
       role: "team lead · data, ai and product",
-      note: "i lead the development of tools to track election polls and understand how people respond on social media",
+      note: "we power 9 major political campaigns across brazil. the tools track the polls and the public response, and the reading reaches the candidate teams",
       href: "/lab#lab-sip",
+      mark: "sip",
     },
     {
       period: "2025",
       org: "innovatis",
       role: "tech lead · data, ai and product engineering",
+      mark: "innovatis",
       note: "i automated the screening of congressional budget amendments. saep processes over 35,000 records a day and explains how each amendment relates to the programs under review",
       href: "/lab/saep",
     },
@@ -104,12 +115,14 @@ export const pathItems: Record<Locale, PathItem[]> = {
       period: "2024",
       org: "cinep · paraíba development company",
       role: "economics intern · joão pessoa",
+      mark: "cinep",
       note: "a year at the state-owned company that manages paraíba’s industrial districts and industrial development fund",
     },
     {
       period: "2021 — 2026",
       org: "ufpb · federal university of paraíba",
       role: "economics",
+      mark: "ufpb",
       note: "thesis on tax-incentive efficiency in the manaus industrial pole",
       href: "/lab/tcc-pim",
     },
@@ -117,6 +130,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
       period: "2023 — now",
       org: "independent",
       role: "own products and client projects",
+      mark: "v1",
       note: "most recently timbr (open source) and a listing-operations platform",
       href: "/lab/timbr",
     },
@@ -124,6 +138,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
       period: "2021 — 2023",
       org: "nacional media",
       role: "co-founder and operations director",
+      mark: "nacional",
     },
     {
       period: "2021",
