@@ -12,6 +12,7 @@ import { Callout } from "@/components/mdx/callout";
 import { Compare, Delta, Diagram, Flow } from "@/components/mdx/diagrams";
 import { PimClusters, PimExplorer, PimMalmquist, PimSeries } from "@/components/lab/pim-charts";
 import type { Locale } from "@/i18n";
+import { ClusterStudy } from "@/components/lab/cluster-study";
 import { TimbrNotch } from "@/components/lab/timbr-notch";
 
 // Code always sits on dark paper, including in the light theme.
@@ -67,6 +68,7 @@ export async function MdxArticle({ source, locale = "pt-BR" }: { source: string;
     Delta,
     PimExplorer: () => <PimExplorer locale={locale} />,
     PimSeries: () => <PimSeries locale={locale} />,
+    ClusterStudy: () => <ClusterStudy locale={locale} />,
     PimClusters: () => <PimClusters locale={locale} />,
     PimMalmquist: () => <PimMalmquist locale={locale} />,
     TimbrNotch: () => <TimbrNotch locale={locale} />,

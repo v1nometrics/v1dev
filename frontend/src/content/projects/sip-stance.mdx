@@ -109,6 +109,8 @@ As imagens são publicadas pelo SHA do commit e promovidas pelo digest: canário
 
 Os principais assuntos de uma semana não são os de um mês, e os de uma rede não são os de outra. A clusterização é um job separado e idempotente, com o mesmo worker em modo só de clusterização, escopado por pessoa, plataforma e período. Os embeddings passam por redução de dimensionalidade (UMAP) antes do agrupamento, e a qualidade dos grupos é medida por coesão e separação; grupos quase iguais são fundidos. Quando a amostra é pequena demais, o sistema cai para um comportamento determinístico em vez de inventar estrutura. A LLM só dá nome aos grupos que já foram formados.
 
+<ClusterStudy />
+
 ## Do resultado ao produto
 
 Um modelo novo não muda o que o cliente vê por ter sido implantado. A sequência é **shadow → canário → ativo**:

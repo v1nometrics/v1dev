@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { subsectors } from "@/data/pim-dea.json";
+import observations from "@/data/pim-obs.json";
 
 /**
  * Project drawings. Static SVG first; the motion lives in marks.css and is driven by
@@ -12,9 +13,6 @@ import { subsectors } from "@/data/pim-dea.json";
 
 const sequence = (n: number) => Array.from({ length: n }, (_, i) => i);
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
-// Deterministic pseudo-random in [-1, 1], so server and client render identical markup.
-const jitter = (i: number, salt: number) => Math.sin(i * 12.9898 + salt * 78.233);
-
 function Layer({ depth, children }: { depth: number; children: ReactNode }) {
   return (
     <g className="layer" style={vars({ "--d": depth })}>
@@ -98,40 +96,48 @@ function Estimates() {
   );
 }
 
+/** Deterministic 0..1 noise for scatter offsets. */
+const spread = (i: number, salt: number) => {
+  const v = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453;
+  return v - Math.floor(v);
+};
+/** Offset from a point's home to a random place in the frame; marks.css blends between the two. */
+const away = (i: number, x: number, y: number) =>
+  vars({ "--sx": (4 + spread(i, 1) * 88 - x).toFixed(2), "--sy": (3 + spread(i, 2) * 50 - y).toFixed(2) });
+
 function Scatter() {
-  // Same PCA coordinates and symbols as the interactive case, without the axes' labels.
+  // Real data: 137 subsector-year observations (small) and the 23 means (large), same PCA as the case.
+  const at = (a: number, b: number) => [36 + a * 15, 41 - Math.min(b, 4.6) * 8.5] as const;
+  const groupByName = new Map(subsectors.map((s) => [s.name, s.group]));
+  const shape = (key: string, group: number, x: number, y: number, r: number, i: number, opacity: number) => {
+    const common = { className: "p", style: away(i, x, y), opacity, strokeWidth: r > 1.5 ? 1.1 : 0.55 };
+    return group === 1 ? (
+      <rect key={key} {...common} x={x - r} y={y - r} width={r * 2} height={r * 2} />
+    ) : (
+      <circle key={key} {...common} cx={x} cy={y} r={r} fill={group === 2 ? "currentColor" : "none"} />
+    );
+  };
   return (
     <>
       <Layer depth={0.5}>
-        <path d="M8 3V50H93M8 41H93M36 3V50" strokeDasharray="2 3" opacity=".55" />
+        <path d="M8 3V50H93M8 41H93M36 3V50" strokeDasharray="2 3" opacity=".4" />
       </Layer>
-      {["filled", "ring", "square"].map((layer) => (
-        <Layer key={layer} depth={layer === "filled" ? 1.2 : layer === "ring" ? 2.3 : 3.4}>
-          {subsectors.map(({ name, group, pca: [a, b] }, i) => {
-            if ((group === 2 ? "filled" : group === 1 ? "square" : "ring") !== layer) return null;
-            const x = 36 + a * 15,
-              y = 41 - b * 8.5;
-            const motion = vars({
-              "--i": i,
-              "--dx": (jitter(i, 1) * 0.9).toFixed(2),
-              "--dy": (jitter(i, 2) * 0.8).toFixed(2),
-            });
-            return group === 1 ? (
-              <rect key={name} className="dot" style={motion} x={x - 2} y={y - 2} width="4" height="4" />
-            ) : (
-              <circle
-                key={name}
-                className="dot"
-                style={motion}
-                cx={x}
-                cy={y}
-                r={group === 2 ? 1.65 : 2.4}
-                fill={group === 2 ? "currentColor" : "none"}
-              />
-            );
+      <Layer depth={1.2}>
+        <g className="swarm">
+          {(observations as [string, number, number, number][]).map(([name, year, a, b], i) => {
+            const [x, y] = at(a, b);
+            return shape(`${name}-${year}`, groupByName.get(name)!, x, y, 0.8, i, 0.55);
           })}
-        </Layer>
-      ))}
+        </g>
+      </Layer>
+      <Layer depth={2.3}>
+        <g className="swarm">
+          {subsectors.map(({ name, group, pca: [a, b] }, i) => {
+            const [x, y] = at(a, b);
+            return shape(name, group, x, y, group === 2 ? 1.8 : 2.2, 500 + i, 1);
+          })}
+        </g>
+      </Layer>
     </>
   );
 }
@@ -200,37 +206,32 @@ function Notch() {
 }
 
 function Vectors() {
-  const clusters = [
-    [22, 18, 52],
-    [49, 37, -64],
-    [78, 18, 76],
+  const centres = [
+    [20, 19],
+    [50, 37],
+    [77, 18],
   ];
   return (
     <>
       <Layer depth={0.6}>
-        <path className="route" opacity=".65" d="M22 18 49 37 78 18" strokeDasharray="2 3" />
+        <path className="route" opacity=".35" d="M20 19 50 37 77 18" strokeDasharray="2 3" />
       </Layer>
-      {clusters.map(([x, y, seconds], c) => (
+      {centres.map(([x, y], c) => (
         <Layer key={x} depth={1.4 + c * 0.9}>
-          <g
-            className="cluster"
-            fill="currentColor"
-            stroke="none"
-            style={vars({
-              "--t": Math.abs(seconds) + "s",
-              "--dir": seconds < 0 ? "reverse" : "normal",
-              transformBox: "view-box",
-              transformOrigin: `${x}px ${y}px`,
-            })}
-          >
-            {sequence(42).map((i) => {
-              const r = Math.sqrt(i) * 2.32;
+          <g className="swarm" fill="currentColor" stroke="none">
+            {sequence(70).map((i) => {
+              // Sunflower fill: dense core, loose rim.
+              const r = Math.sqrt(i) * 1.75 + spread(i + c * 97, 3) * 1.4;
+              const cx = +(x + Math.sin(i * 2.4) * r).toFixed(2);
+              const cy = +(y + Math.cos(i * 2.4) * r * 0.85).toFixed(2);
               return (
                 <circle
                   key={i}
-                  r={i % 7 === 0 ? 1.45 : 0.95}
-                  cx={(x + Math.sin(i * 2.4) * r).toFixed(2)}
-                  cy={(y + Math.cos(i * 2.4) * r * 0.83).toFixed(2)}
+                  className="p"
+                  style={away(i + c * 200, cx, cy)}
+                  cx={cx}
+                  cy={cy}
+                  r={i % 9 === 0 ? 1.25 : 0.75}
                 />
               );
             })}

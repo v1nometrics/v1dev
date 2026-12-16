@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import data from "@/data/pim-dea.json";
+import observations from "@/data/pim-obs.json";
 import { ScrollArea } from "@/components/mdx/scroll-area";
 import type { Locale } from "@/i18n";
 
@@ -531,7 +532,7 @@ const clusterCopy = {
     pc2: "PC2 · dependência fiscal",
     groupMean: "média do grupo",
     caption:
-      "23 subsetores, médias 2018–2023 das três razões padronizadas. Os grupos foram definidos pelo k-médias no espaço tridimensional original; a projeção serve só para leitura.",
+      "137 observações (subsetor × ano) e as médias 2018–2023 de 23 subsetores, nas três razões padronizadas. Os grupos foram definidos pelo k-médias no espaço tridimensional original; a projeção serve só para leitura.",
     mapNote: (e1: string, e2: string) =>
       `PC1 (${e1}) carrega investimento por trabalhador (0,71) e salário médio (0,70); PC2 (${e2}) carrega quase só incentivo/faturamento (0,99). Juntos, explicam 91,5% da variância.`,
     criteria: "critério",
@@ -560,7 +561,7 @@ const clusterCopy = {
     pc2: "PC2 · fiscal dependence",
     groupMean: "group mean",
     caption:
-      "23 subsectors, 2018–2023 means of the three standardised ratios. Groups were defined by k-means in the original three-dimensional space; the projection is for reading only.",
+      "137 observations (subsector × year) and the 2018–2023 means of 23 subsectors, on the three standardised ratios. Groups were defined by k-means in the original three-dimensional space; the projection is for reading only.",
     mapNote: (e1: string, e2: string) =>
       `PC1 (${e1}) loads on investment per worker (0.71) and average wage (0.70); PC2 (${e2}) loads almost only on incentive/revenue (0.99). Together they explain 91.5% of the variance.`,
     criteria: "criterion",
@@ -580,6 +581,24 @@ const clusterCopy = {
 } as const;
 
 type ClusterView = "map" | "vars" | "k";
+
+const groupOf = new Map(data.subsectors.map((s) => [s.name, s.group]));
+/** One row per subsector and year: the panel behind the 23 means. */
+const yearly = (observations as [string, number, number, number, number, number, number][]).map(
+  ([name, year, pc1, pc2, kl, wl, ifat], i) => ({ name, year, pc1, pc2, kl, wl, ifat, i, group: groupOf.get(name)! })
+);
+/** Deterministic 0..1 noise, identical on server and client. */
+const noise = (i: number, salt: number) => {
+  const v = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453;
+  return v - Math.floor(v);
+};
+
+/** Small sample glyph: filled, ring or square, matching the group of the subsector. */
+function Sample({ g, r }: { g: number; r: number }) {
+  if (g === 1) return <rect x={-r} y={-r} width={2 * r} height={2 * r} className="fill-none stroke-fg-primary" />;
+  if (g === 2) return <circle r={r} className="fill-fg-primary" />;
+  return <circle r={r} className="fill-none stroke-fg-primary" />;
+}
 
 function useWidth(initial = 600) {
   const ref = useRef<HTMLDivElement>(null);
@@ -737,13 +756,46 @@ function ClusterMap({
   const t = clusterCopy[locale];
   const en = locale === "en";
   const [ref, width] = useWidth();
-  const height = width < 480 ? 300 : 360;
+  const [formed, setFormed] = useState(false);
+  // Groups assemble the first time the map is on screen; the button takes them apart and back.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let timer = 0;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        timer = window.setTimeout(() => setFormed(true), calm ? 0 : 500);
+        io.disconnect();
+      },
+      { threshold: 0.35 }
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, [ref]);
+  const height = width < 480 ? 340 : 420;
   const m = { l: 30, r: 12, t: 14, b: 40 };
   const xd = [-2, 4];
-  const yd = [-1.3, 4.9];
+  const yd = [-1.3, 5.5];
   const x = (v: number) => m.l + ((v - xd[0]) / (xd[1] - xd[0])) * (width - m.l - m.r);
   const y = (v: number) => m.t + (1 - (v - yd[0]) / (yd[1] - yd[0])) * (height - m.t - m.b);
   const pts = data.subsectors.map((s) => ({ s, px: x(s.pca[0]), py: y(s.pca[1]) }));
+  const scatter = (i: number) => ({
+    px: m.l + 6 + noise(i, 1) * (width - m.l - m.r - 12),
+    py: m.t + 16 + noise(i, 2) * (height - m.t - m.b - 22),
+  });
+  const samples = yearly.map((o) => {
+    // Three observations sit far above the frame; they are pinned to the edge and noted below.
+    const home = { px: x(o.pc1), py: y(Math.min(o.pc2, 4.85)) };
+    return { o, ...home, at: formed ? home : scatter(o.i) };
+  });
+  const ease = (i: number) => ({
+    transition: `transform ${700 + noise(i, 3) * 600}ms cubic-bezier(.45,.05,.2,1) ${noise(i, 4) * 250}ms, opacity .25s`,
+  });
   const hulls = [2, 3].map((g) => {
     const hull = padHull(
       convexHull(pts.filter((p) => p.s.group === g).map((p) => [p.px, p.py] as [number, number])),
@@ -760,6 +812,18 @@ function ClusterMap({
 
   return (
     <div ref={ref}>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => setFormed((v) => !v)}
+          className="cursor-pointer border border-dotted border-border-strong px-3 py-1 text-[11px] text-fg-primary hover:border-solid"
+        >
+          {formed ? (en ? "scatter the points" : "desfazer os grupos") : en ? "form the groups" : "formar os grupos"}
+        </button>
+        <span className="text-[11px] text-fg-subtle">
+          {en ? "small: one year · large: six-year mean" : "pequeno: um ano · grande: média de seis anos"}
+        </span>
+      </div>
       <svg width={width} height={height} role="img" aria-label={`${t.pc1} × ${t.pc2}`} className="block overflow-visible">
         {[-2, -1, 0, 1, 2, 3, 4].map((v) => (
           <g key={`x${v}`}>
@@ -805,8 +869,10 @@ function ClusterMap({
             className="fill-bg-secondary stroke-border-strong"
             fillOpacity={0.6}
             strokeDasharray="3 3"
+            style={{ opacity: formed ? 1 : 0, transition: `opacity .5s ${formed ? "1s" : "0s"}` }}
           />
         ))}
+        <g style={{ opacity: formed ? 1 : 0, transition: `opacity .4s ${formed ? "1.1s" : "0s"}` }}>
         <text x={x(-1.75)} y={y(1.45)} className="fill-fg-muted text-[10px]">
           ● {en ? "group 2" : "grupo 2"}
         </text>
@@ -841,15 +907,42 @@ function ClusterMap({
             </text>
           ) : null
         )}
+        </g>
 
-        {pts.map(({ s, px, py }) => (
-          <g key={s.name}>
-            <GroupMark g={s.group} x={px} y={py} r={active === s.name ? 7 : 5} />
-            {active === s.name ? (
-              <circle cx={px} cy={py} r={11} fill="none" className="stroke-fg-primary" strokeWidth={1} />
-            ) : null}
-          </g>
-        ))}
+        {samples.map(({ o, at }) => {
+          const on = active === o.name;
+          return (
+            <g
+              key={`${o.name}-${o.year}`}
+              style={{ transform: `translate(${at.px}px, ${at.py}px)`, opacity: on ? 1 : active ? 0.14 : 0.45, ...ease(o.i) }}
+            >
+              <Sample g={formed ? o.group : 2} r={on ? 3.4 : 2.3} />
+            </g>
+          );
+        })}
+
+        {/* The six years of the selected subsector, tied to their mean. */}
+        {formed
+          ? pts
+              .filter((p) => p.s.name === active)
+              .map((p) =>
+                samples
+                  .filter((q) => q.o.name === p.s.name)
+                  .map((q) => (
+                    <line key={q.o.year} x1={p.px} y1={p.py} x2={q.px} y2={q.py} className="stroke-fg-primary" strokeOpacity={0.55} />
+                  ))
+              )
+          : null}
+
+        {pts.map(({ s, px, py }, i) => {
+          const at = formed ? { px, py } : scatter(1000 + i);
+          return (
+            <g key={s.name} style={{ transform: `translate(${at.px}px, ${at.py}px)`, ...ease(1000 + i) }}>
+              <GroupMark g={formed ? s.group : 2} x={0} y={0} r={active === s.name ? 7 : 5} />
+              {active === s.name ? <circle r={11} fill="none" className="stroke-fg-primary" strokeWidth={1} /> : null}
+            </g>
+          );
+        })}
         <rect
           x={0}
           y={0}
@@ -867,7 +960,12 @@ function ClusterMap({
           }}
         />
       </svg>
-      <p className="mt-3 text-[11px] leading-relaxed text-fg-subtle">{t.mapNote(e[0], e[1])}</p>
+      <p className="mt-3 text-[11px] leading-relaxed text-fg-subtle">
+        {t.mapNote(e[0], e[1])}{" "}
+        {en
+          ? "Yearly points use the same standardisation as the means; three of them lie above the frame and sit on its top edge."
+          : "Os pontos anuais usam a mesma padronização das médias; três ficam acima do quadro e aparecem na borda superior."}
+      </p>
     </div>
   );
 }
@@ -933,6 +1031,15 @@ function ClusterStrips({
                   </text>
                 </g>
               ))}
+              {yearly.map((o) => (
+                <g
+                  key={`${o.name}-${o.year}`}
+                  style={{ transform: `translate(${px(k, Math.min(o[k], k === "ifat" ? 0.7 : k === "wl" ? 11000 : 2000))}px, ${groups.indexOf(o.group) * row + row / 2 + (noise(o.i, 5) - 0.5) * 17}px)` }}
+                  opacity={active === o.name ? 0.95 : 0.25}
+                >
+                  <Sample g={o.group} r={1.8} />
+                </g>
+              ))}
               {groups.map((g, gi) => {
                 const members = data.subsectors.filter((s) => s.group === g);
                 const mean = members.reduce((acc, s) => acc + s[k], 0) / members.length;
@@ -978,7 +1085,7 @@ function ClusterStrips({
         );
       })}
       <p className="text-[11px] text-fg-subtle">
-        {en ? "Each row is a group; the vertical bar is the group mean." : "Cada linha é um grupo; a barra vertical é a média do grupo."}
+        {en ? "Each row is a group; small points are single years, large ones subsector means, and the vertical bar is the group mean." : "Cada linha é um grupo; pontos pequenos são anos, grandes são médias por subsetor, e a barra vertical é a média do grupo."}
       </p>
     </div>
   );

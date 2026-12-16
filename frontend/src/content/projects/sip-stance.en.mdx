@@ -109,6 +109,8 @@ Images are published by commit SHA and promoted by digest: canary, isolated smok
 
 A week's main topics are not a month's, and one network's are not another's. Clustering is a separate, idempotent job, using the same worker in a clustering-only mode, scoped by person, platform and period. Embeddings go through dimensionality reduction (UMAP) before grouping, and group quality is measured by cohesion and separation; near-identical groups are merged. When the sample is too small, the system falls back to deterministic behaviour instead of inventing structure. The LLM only names groups that have already formed.
 
+<ClusterStudy />
+
 ## From result to product
 
 Deploying a new model does not change what the client sees. The sequence is **shadow → canary → active**:
