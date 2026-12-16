@@ -39,7 +39,7 @@ Desenvolvi uma rotina resiliente de scraping para comparar os dados públicos de
 
 O fluxo roda uma vez por dia:
 
-1. **Coleta**: a rotina diária inclui scraping de dados públicos e consultas à API do SIOP (Sistema Integrado de Planejamento e Orçamento).
+1. **Coleta**: todos os dias, o robô extrai os dados das emendas diretamente das páginas públicas por scraping, sem usar uma API.
 2. **Landing**: os dados brutos vão para o S3, sem transformação.
 3. **ETL**: extração de campos, comparação com a versão anterior e normalização do texto.
 4. **Vetorização**: embeddings com Sentence Transformers, guardados no PostgreSQL com pgvector e índice HNSW.

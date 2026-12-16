@@ -39,7 +39,7 @@ I built a resilient scraper to compare each amendment’s public record with its
 
 The flow runs once a day:
 
-1. **Collection**: the daily pipeline scrapes public records and queries the SIOP API (Brazil's federal budget planning system).
+1. **Collection**: the scraper reads amendment data directly from public web pages every day, without using an API.
 2. **Landing**: raw data goes to S3, untransformed.
 3. **ETL**: field extraction, comparison with the previous version and text normalisation.
 4. **Vectorisation**: Sentence Transformers embeddings, stored in PostgreSQL with pgvector and an HNSW index.
