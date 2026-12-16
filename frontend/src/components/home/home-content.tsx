@@ -38,7 +38,7 @@ export function HomeContent({
             {t("home.bio")}
             <Link href={localPath(locale, "/readme")}>{t("home.degree")}</Link>
             {t("home.abroad")}
-            <Link href={labHref(locale) + "#lab-sip"}>sip</Link>
+            <Link href={labHref(locale) + "#lab-sip"}>santana inteligência política</Link>
             {t("home.team")}
           </p>
           <div className="contact-links">

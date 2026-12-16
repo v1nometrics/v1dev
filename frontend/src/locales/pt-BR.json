@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "v1 torres",
-    "description": "Economista brasileiro em Alicante. Mestrando em Economics with Data Science na Universidad de Alicante e líder do time da SIP. Projetos e textos sobre econometria, dados e engenharia."
+    "description": "Economista brasileiro em Alicante. Mestrando em Economics with Data Science na Universidad de Alicante e líder de dados, IA e produto na Santana Inteligência Política. Projetos e textos sobre econometria, dados e engenharia."
   },
   "nav": {
     "home": "início",
@@ -28,7 +28,7 @@
       "title": "último texto"
     },
     "degree": "mestrado em economics with data science",
-    "abroad": " na universidad de alicante. daqui, lidero o time da ",
+    "abroad": " na universidad de alicante. daqui, lidero o time de dados, ia e produto da ",
     "team": " no brasil.",
     "projects": {
       "sip-stance": {
@@ -101,8 +101,8 @@
     "bio": {
       "title": "quem sou",
       "content": "sou de joão pessoa, na paraíba. em 2026, me formei em ciências econômicas pela ufpb e me mudei para a espanha pelo mestrado em economics with data science na universidad de alicante.",
-      "contentMore": "de alicante, lidero a equipe da sip no brasil. construímos sistemas de inteligência política, da coleta de dados em redes sociais à análise de comentários e à agregação de pesquisas eleitorais.",
-      "engineering": "antes, fui tech lead na innovatis. continuo escrevendo código, do desenho das apis e da modelagem dos bancos de dados à operação de modelos de machine learning em produção."
+      "contentMore": "de alicante, lidero o time de dados, ia e produto da santana inteligência política (sip). trabalho diretamente com joão santana, estrategista das campanhas presidenciais de lula em 2006 e de dilma rousseff em 2010 e 2014.",
+      "engineering": "em joão pessoa, passei um ano como estagiário de economia na cinep. depois, como tech lead na innovatis, usei dados para identificar oportunidades de financiamento público e planejar o trabalho das equipes em campo."
     },
     "now": {
       "title": "agora",
@@ -138,7 +138,7 @@
       "title": "contato",
       "downloadCV": "baixar cv"
     },
-    "description": "economista pela ufpb, mestrando na universidad de alicante e líder do time da sip."
+    "description": "economista pela ufpb, mestrando na universidad de alicante e líder de dados, ia e produto na santana inteligência política."
   },
   "common": {
     "readMore": "ler mais",

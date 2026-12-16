@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "v1 torres",
-    "description": "Brazilian economist in Alicante. Master’s student in Economics with Data Science at the University of Alicante and team lead at SIP. Projects and writing on econometrics, data and engineering."
+    "description": "Brazilian economist in Alicante. Master’s student in Economics with Data Science at the University of Alicante and data, AI and product lead at Santana Inteligência Política. Projects and writing on econometrics, data and engineering."
   },
   "nav": {
     "home": "home",
@@ -28,8 +28,8 @@
       "title": "latest writing"
     },
     "degree": "master’s in economics with data science",
-    "abroad": " at the university of alicante. from here, i lead the ",
-    "team": " team in brazil.",
+    "abroad": " at the university of alicante. from here, i lead the data, ai and product team at ",
+    "team": " in brazil.",
     "projects": {
       "sip-stance": {
         "title": "comment classification pipeline",
@@ -101,8 +101,8 @@
     "bio": {
       "title": "who i am",
       "content": "i’m from joão pessoa, brazil. in 2026 i graduated in economics from ufpb and moved to spain for a master’s in economics with data science at the university of alicante.",
-      "contentMore": "from alicante, i lead the sip team in brazil. we build political intelligence systems, from collecting social media data to analysing comments and aggregating election polls.",
-      "engineering": "i was previously tech lead at innovatis. i still write code, from designing apis and modelling databases to running machine learning models in production."
+      "contentMore": "from alicante, i lead the data, ai and product team at santana inteligência política (sip). i work directly with joão santana, the strategist behind lula’s 2006 presidential campaign and dilma rousseff’s campaigns in 2010 and 2014.",
+      "engineering": "in joão pessoa, i spent a year as an economics intern at cinep, paraíba’s development agency. later, as tech lead at innovatis, i worked with data across public projects, from identifying funding opportunities to planning fieldwork."
     },
     "now": {
       "title": "now",
@@ -138,7 +138,7 @@
       "title": "contact",
       "downloadCV": "download cv"
     },
-    "description": "economics graduate from ufpb, master’s student at the university of alicante and team lead at sip."
+    "description": "economics graduate from ufpb, master’s student at the university of alicante and data, ai and product lead at santana inteligência política."
   },
   "common": {
     "readMore": "read more",

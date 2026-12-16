@@ -31,12 +31,13 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       name: "innovatis",
       role: "tech lead · dados, ia e engenharia de produto",
       period: "2025",
-      note: "1º lugar no programa de reconhecimento interno da empresa (2025).",
+      note: "dados para captação de recursos e execução de projetos públicos. 1º lugar no programa de reconhecimento interno.",
     },
     sip: {
-      name: "sip",
+      name: "santana inteligência política",
       role: "líder do time · dados, ia e produto",
       period: "2026 — hoje",
+      note: "na equipe de joão santana, desenvolvemos ferramentas para campanhas e mandatos.",
     },
     academico: {
       name: "pesquisa",
@@ -60,12 +61,13 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       name: "innovatis",
       role: "tech lead · data, ai & product engineering",
       period: "2025",
-      note: "1st place in the company-wide recognition program (2025).",
+      note: "data tools for funding and delivering public projects. first place in the company’s recognition program.",
     },
     sip: {
-      name: "sip",
+      name: "santana inteligência política",
       role: "team lead · data, ai & product",
       period: "2026 — now",
+      note: "on joão santana’s team, we build tools for campaigns and elected officials.",
     },
     academico: {
       name: "research",
