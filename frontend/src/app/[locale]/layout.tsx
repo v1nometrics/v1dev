@@ -54,7 +54,7 @@ export default async function LocaleLayout({
           <NextIntlClientProvider messages={messages}>
             <LocaleProvider initialLocale={locale as Locale}>
               <div className="flex min-h-screen flex-col">
-                <Header index={{ "pt-BR": getSearchIndex("pt-BR"), en: getSearchIndex("en") }} />
+                <Header index={{ "pt-BR": getSearchIndex("pt-BR"), en: getSearchIndex("en"), es: getSearchIndex("es") }} />
                 <main id="main" tabIndex={-1} className="flex-1">
                   {children}
                 </main>

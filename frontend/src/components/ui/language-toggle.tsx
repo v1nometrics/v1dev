@@ -1,22 +1,28 @@
 "use client";
 
 import { useLocale } from "@/components/providers/locale-provider";
+import type { Locale } from "@/i18n";
+
+const languages = [
+  ["pt-BR", "pt", "Português"],
+  ["en", "en", "English"],
+  ["es", "es", "Español"],
+] as const;
 
 export function LanguageToggle() {
-  const { locale, toggleLocale } = useLocale();
-  const pt = locale === "pt-BR";
-  const label = pt ? "Switch to English" : "Mudar para português";
+  const { locale, setLocale, t } = useLocale();
   return (
-    <button
-      type="button"
-      className="lang-toggle"
-      onClick={toggleLocale}
-      aria-label={"pt / en · " + label}
-      title={label}
-    >
-      <span className={pt ? "selected" : ""}>pt</span>
-      <span aria-hidden="true">/</span>
-      <span className={pt ? "" : "selected"}>en</span>
-    </button>
+    <div className="lang-toggle" role="group" aria-label={t("common.language")}>
+      {languages.map(([id, code, name]) => (
+        <button key={id} type="button" lang={id} aria-label={name} title={name}
+          aria-pressed={id === locale} className={id === locale ? "selected" : ""}
+          onClick={() => setLocale(id)}>{code}</button>
+      ))}
+      <span className="current" aria-hidden="true">{locale === "pt-BR" ? "pt" : locale}</span>
+      <select aria-label={t("common.language")} value={locale}
+        onChange={(event) => setLocale(event.target.value as Locale)}>
+        {languages.map(([id, , name]) => <option key={id} value={id} lang={id}>{name}</option>)}
+      </select>
+    </div>
   );
 }

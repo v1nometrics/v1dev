@@ -19,7 +19,7 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const project = getProjectBySlug(slug, locale as Locale);
   if (!project) {
-    return { title: locale === "en" ? "Project not found" : "Projeto não encontrado" };
+    return { title: locale === "es" ? "Proyecto no encontrado" : locale === "en" ? "Project not found" : "Projeto não encontrado" };
   }
   return publicMetadata({
     locale: locale as Locale,
@@ -39,14 +39,16 @@ export default async function LabProjectPage({
   setRequestLocale(locale);
 
   const pt = getProjectBySlug(slug, "pt-BR");
+  const es = getProjectBySlug(slug, "es");
   const en = getProjectBySlug(slug, "en");
-  if (!pt || !en) notFound();
+  if (!pt || !en || !es) notFound();
 
   return (
     <ProjectCaseContent
-      metaByLocale={{ "pt-BR": projectMetadata(pt), en: projectMetadata(en) }}
+      metaByLocale={{ "pt-BR": projectMetadata(pt), en: projectMetadata(en), es: projectMetadata(es) }}
       bodyByLocale={{
         "pt-BR": <MdxArticle source={pt.content} locale="pt-BR" />,
+        es: <MdxArticle source={es.content} locale="es" />,
         en: <MdxArticle source={en.content} locale="en" />,
       }}
     />

@@ -1,0 +1,27 @@
+---
+title: "Planificación de rutas y cobertura territorial"
+group: "innovatis"
+org: "Innovatis"
+role: "responsable técnico · producto e ingeniería"
+status: "completed"
+period: "2025"
+order: 2
+stack: ["Google Maps Routes API", "hierarchical cache", "stale-while-revalidate", "S3/CDN", "AWS"]
+summary: "Una plataforma para organizar las visitas de los equipos de campo y controlar desde el principio el coste de las consultas cartográficas."
+---
+
+## El problema
+
+Para planificar una visita hace falta saber qué zonas quedan por cubrir y cuánto tiempo lleva desplazarse. Recalcular las mismas rutas cada vez que se abre el mapa multiplica el coste.
+
+## Qué desarrollé
+
+Integré Google Maps Routes API en la planificación territorial. La aplicación reutiliza las rutas ya calculadas y actualiza la información sin bloquear la consulta.
+
+## La estrategia de caché
+
+Primero consulto la memoria, después el almacenamiento local y por último S3 a través de la CDN. Si existe una respuesta que aún se puede usar, la muestro mientras la valido en segundo plano.
+
+<Callout type="decision" title="El coste condiciona el diseño">
+Cada consulta a la API se factura por separado. Desde el primer diseño incorporé alertas de gasto y reservé las llamadas externas para los casos en que ninguna de las tres capas tiene una respuesta válida.
+</Callout>

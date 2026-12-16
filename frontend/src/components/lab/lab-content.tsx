@@ -31,7 +31,7 @@ export function LabContent({ projectsByLocale }: { projectsByLocale: Record<Loca
       <div
         className="filters"
         role="group"
-        aria-label={locale === "en" ? "Filter projects" : "Filtrar projetos"}
+        aria-label={locale === "es" ? "Filtrar proyectos" : locale === "en" ? "Filter projects" : "Filtrar projetos"}
       >
         {(["all", ...groups] as Filter[]).map((key) => (
           <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>

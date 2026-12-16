@@ -62,7 +62,7 @@ Design inspirado em **terminais de codigo** e **maquinas de datilografia**:
 Framework:  Next.js 16 (App Router)
 Runtime:    Bun
 Styling:    Tailwind CSS 4
-i18n:       next-intl (PT-BR / EN)
+i18n:       next-intl (PT-BR / EN / ES)
 Tema:       next-themes (dark/light/system)
 Font:       Geist Mono
 ```
@@ -93,7 +93,8 @@ src/
 │   └── routing.ts           # next-intl navigation
 ├── locales/
 │   ├── pt-BR.json
-│   └── en.json
+│   ├── en.json
+│   └── es.json
 └── lib/
     └── utils.ts
 ```
@@ -181,7 +182,7 @@ Tailwind @theme inline mapping
 **Sempre** usar `suppressHydrationWarning` no `<html>`:
 
 ```tsx
-<html lang="pt-BR" suppressHydrationWarning>
+<html lang={locale} suppressHydrationWarning>
 ```
 
 **Nunca** acessar theme no render inicial:
@@ -332,7 +333,7 @@ Sistema 100% **client-side** para troca de idioma sem page refresh:
 
 ```
 LocaleProvider (Context)
-├── locale: "pt-BR" | "en"
+├── locale: "pt-BR" | "en" | "es"
 ├── messages: Record<string, unknown>
 ├── toggleLocale(): void
 ├── t(key: string): string
@@ -341,7 +342,7 @@ LocaleProvider (Context)
 
 ### 7.2 Configuracao
 
-- Locales: `en` (default, sem prefixo), `pt-BR` (prefixo `/pt-BR`)
+- Locales: `en` (default, sem prefixo), `pt-BR` (prefixo `/pt-BR`), `es` (espanhol da Espanha, prefixo `/es`)
 - Prefix: `as-needed`. Entrar na raiz abre inglês. `/en/...` redireciona para a rota sem prefixo
 - Persistencia: `localStorage` key `v1-locale`
 - URL sync: `history.replaceState` (sem navegacao)
@@ -376,7 +377,7 @@ interface TProps {
 ### 7.5 Language Toggle
 
 ```tsx
-// Mostra pt / en. O idioma ativo fica marcado.
+// Mostra pt / en / es. Em telas pequenas, usa um seletor nativo. O idioma ativo fica marcado.
 <LanguageToggle />
 ```
 

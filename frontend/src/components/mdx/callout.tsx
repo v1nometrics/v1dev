@@ -24,10 +24,10 @@ export function Callout({
 }: {
   type?: CalloutType;
   title?: string;
-  locale?: "pt-BR" | "en";
+  locale?: "pt-BR" | "en" | "es";
   children: ReactNode;
 }) {
-  const labels = locale === "en" ? LABELS_EN : LABELS_PT;
+  const labels = locale === "es" ? { note: "nota", warning: "atención", decision: "decisión", tip: "consejo" } : locale === "en" ? LABELS_EN : LABELS_PT;
   const label = title ? `${labels[type]}: ${title}` : labels[type];
 
   return (

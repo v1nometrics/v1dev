@@ -185,7 +185,7 @@ function BuildTimeline({ rows, caption }: { rows: OutreachCopy["timeline"]; capt
 
 export function OutreachProposal() {
   const { locale } = useLocale();
-  const copy = outreachCopy[locale];
+  const copy = outreachCopy[locale === "es" ? "en" : locale];
 
   // Expand every section so a printed or PDF copy is complete.
   useEffect(() => {

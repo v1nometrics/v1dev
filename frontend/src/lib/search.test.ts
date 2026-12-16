@@ -1,6 +1,7 @@
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getSearchIndex } from "./content";
+import { getAllNotes, getAllPosts, getAllProjects, getSearchIndex } from "./content";
 import { searchItems } from "./search";
 import { localPath, plainPath } from "@/config/site";
 
@@ -15,8 +16,8 @@ test("the keyboard index searches published work by accents, stack, topic and au
   assert.deepEqual(matches("unknown-work-999"), []);
 });
 
-test("both locales omit drafts, proposals and deleted sections", () => {
-  for (const locale of ["en", "pt-BR"] as const) {
+test("all locales omit drafts, proposals and deleted sections", () => {
+  for (const locale of ["en", "pt-BR", "es"] as const) {
     const index = searchItems("", getSearchIndex(locale), locale);
     const paths = index.map(({ path }) => path);
     assert.equal(new Set(paths).size, paths.length);
@@ -25,16 +26,38 @@ test("both locales omit drafts, proposals and deleted sections", () => {
         /cache-hierarquico-swr|embeddings-producao|hoste|outreach|prompts/.test(path),
       ),
     );
-    assert.equal(localPath(locale, "/"), locale === "pt-BR" ? "/pt-BR" : "/");
+    assert.equal(localPath(locale, "/"), locale === "en" ? "/" : "/" + locale);
   }
   assert.equal(localPath("pt-BR", "/lab#lab-sip"), "/pt-BR/lab#lab-sip");
 });
 
 test("language switches round-trip the full site without consuming similar prefixes", () => {
   for (const location of ["/", "/lab/timbr", "/refs", "/blog/econometria-modelo", "/engineering"]) {
+    assert.equal(plainPath(localPath("es", location)), location);
     assert.equal(plainPath(localPath("en", location)), location);
     assert.equal(plainPath(localPath("pt-BR", location)), location);
   }
   assert.equal(plainPath("/pt-BR/refs"), "/refs");
+  assert.equal(plainPath("/espanol"), "/espanol");
   assert.equal(plainPath("/en"), "/");
+});
+
+test("Spanish search covers the published catalogue and finds SAEP by subject", () => {
+  const index = getSearchIndex("es");
+  assert.ok(searchItems("enmiendas", index, "es").some(item => item.path === "/lab/saep"));
+  assert.deepEqual(index.map(item => item.path).sort(), getSearchIndex("en").map(item => item.path).sort());
+});
+
+test("every published reader has Spanish content with matching chapter anchors", () => {
+  const collections = { blog: getAllPosts(), notes: getAllNotes(), projects: getAllProjects() };
+  for (const [folder, entries] of Object.entries(collections)) {
+    for (const { slug } of entries) {
+      const chapters = (suffix: string) => {
+        const file = `src/content/${folder}/${slug}${suffix}.mdx`;
+        return readFileSync(file, "utf8").match(/^#{2,4}(?= )/gm) ?? [];
+      };
+      assert.deepEqual(chapters(".es"), chapters(".en"), slug);
+      assert.deepEqual(chapters(".es"), chapters(""), slug);
+    }
+  }
 });

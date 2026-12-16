@@ -10,6 +10,7 @@ export const statusGlyph: Record<ProjectStatus, string> = {
 };
 
 export const statusLabel: Record<Locale, Record<ProjectStatus, string>> = {
+  es: { production: "en producción", development: "en desarrollo", completed: "finalizado", archived: "archivado" },
   "pt-BR": {
     production: "em produção",
     development: "em desenvolvimento",
@@ -27,6 +28,13 @@ export const statusLabel: Record<Locale, Record<ProjectStatus, string>> = {
 type GroupCopy = { name: string; role: string; period: string; note?: string };
 
 export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
+  es: {
+    sip: {name: "santana inteligência política", role: "responsable de datos, ia y producto", period: "2026 — actualidad", note: "con el equipo de joão santana damos apoyo a 9 grandes campañas electorales en brasil."},
+    innovatis: {name: "innovatis", role: "científico de datos → responsable técnico", period: "2025", note: "consultora de financiación y ejecución de proyectos públicos. formé y dirigí su primer equipo de datos. primer puesto en el programa de reconocimiento interno."},
+    academico: {name: "investigación", role: "economía · ufpb", period: "2021 — 2026"},
+    independente: {name: "independiente", role: "productos propios y proyectos para clientes", period: "2023 — actualidad"},
+    colaboracao: {name: "colaboraciones", role: "proyectos de otras personas en los que he colaborado", period: "2026", note: "el mérito principal es de sus autores. aquí cuento mi aportación."},
+  },
   "pt-BR": {
     innovatis: {
       name: "innovatis",

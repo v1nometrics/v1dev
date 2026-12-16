@@ -1,0 +1,24 @@
+---
+title: "trecho · recogida de datos desde el navegador"
+group: "colaboracao"
+org: "trecho · extensión de navegador de Rafael Torres"
+role: "colaboración · integración con el navegador"
+status: "completed"
+period: "2026"
+order: 1
+stack: ["Chrome MV3", "Native Messaging", "TypeScript"]
+summary: "Adapté la extensión para comunicarse con un proceso local y añadí la recogida de cifras de seguidores en cinco redes."
+metrics:
+  - value: "5"
+    label: "redes con datos de seguidores"
+---
+
+## El proyecto
+
+Trecho es una extensión de navegador de Rafael Torres. Algunos datos que necesita el equipo solo están disponibles dentro de una sesión iniciada por una persona.
+
+## Mi aportación
+
+Añadí un modo de recogida que se comunica con un proceso local mediante Native Messaging. Conservé el comportamiento del sistema anterior e incorporé los datos de seguidores de cinco redes.
+
+Es la parte de la [recogida de datos de SIP](/es/lab/sip-coleta) que se ejecuta en el navegador. Si aparece un captcha o hay que volver a iniciar sesión, interviene la persona responsable.

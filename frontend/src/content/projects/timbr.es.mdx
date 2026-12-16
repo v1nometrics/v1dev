@@ -1,0 +1,51 @@
+---
+title: "timbr · un notch para audiófilos en macOS"
+group: "independente"
+org: "proyecto propio · código abierto"
+role: "autor"
+status: "development"
+period: "2026 — actualidad"
+order: 1
+stack: ["Swift 6", "C++20", "Core Audio", "Accelerate/vDSP", "SwiftUI", "SQLite FTS5"]
+summary: "Mezclador por aplicación, ecualizador paramétrico en Float64 y monitor de la cadena de audio en el notch del Mac. Todo se ejecuta en local."
+metrics:
+  - value: "0"
+    label: "controladores virtuales, cuentas o telemetría"
+  - value: "Float64"
+    label: "procesamiento en tiempo real sin reservar memoria en el callback"
+  - value: "27"
+    label: "decisiones de arquitectura documentadas"
+links:
+  - label: "código (MPL-2.0)"
+    href: "https://github.com/v1nometrics/timbr"
+  - label: "versiones beta"
+    href: "https://github.com/v1nometrics/timbr/releases"
+---
+
+## Por qué lo hice
+
+Quería bajar el volumen del navegador sin tocar el de la música y ver qué le ocurre a la señal antes de llegar a los auriculares. El notch me daba un sitio para hacerlo sin abrir otra ventana.
+
+<TimbrNotch />
+
+## Cinco reglas que puedes comprobar en el código
+
+1. El audio se procesa en el Mac.
+2. No hace falta instalar un controlador virtual.
+3. No se necesita una cuenta ni se envía telemetría.
+4. El procesamiento de señal utiliza Float64.
+5. El callback de audio no reserva memoria.
+
+## Qué funciona hoy
+
+El mezclador permite ajustar cada aplicación por separado, silenciarla y consultar la ganancia en decibelios. El ecualizador paramétrico y el monitor de la cadena de audio permiten examinar el recorrido de la señal.
+
+La interfaz está escrita en SwiftUI. El motor combina Core Audio, C++20 y Accelerate. Las decisiones de arquitectura se pueden consultar en el repositorio.
+
+## Estado
+
+Beta abierta para macOS. El código está disponible bajo la licencia MPL-2.0. La demostración de esta página solo simula los controles.
+
+<Callout type="decision" title="Cómo verificar cada función">
+En el README, cada fila de la tabla de funciones enlaza con una prueba, una medición o una captura real. Las cuestiones pendientes figuran por separado.
+</Callout>

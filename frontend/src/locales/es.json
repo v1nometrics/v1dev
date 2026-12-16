@@ -1,0 +1,183 @@
+{
+  "meta": {
+    "title": "v1 torres",
+    "description": "Economista brasileño en Alicante. Estudio el máster en Economics with Data Science en la Universidad de Alicante y dirijo el equipo de datos, IA y producto de Santana Inteligência Política."
+  },
+  "nav": {
+    "home": "inicio",
+    "blog": "blog",
+    "lab": "lab",
+    "refs": "refs",
+    "readme": "readme",
+    "skip": "saltar al contenido",
+    "label": "navegación principal"
+  },
+  "home": {
+    "greeting": "hola, soy",
+    "name": "vinícius torres",
+    "bio": "soy economista brasileño, de joão pessoa. vine a españa para cursar el ",
+    "now": {
+      "title": "ahora",
+      "description": "en qué estoy trabajando"
+    },
+    "featured": {
+      "title": "proyectos destacados",
+      "viewAll": "ver lab"
+    },
+    "recent": {
+      "title": "últimas publicaciones"
+    },
+    "degree": "máster en economics with data science",
+    "abroad": " en la universidad de alicante. desde aquí dirijo el equipo de datos, ia y producto de ",
+    "team": ". damos apoyo a 9 grandes campañas electorales en brasil.",
+    "projects": {
+      "sip-stance": {
+        "title": "clasificación de comentarios",
+        "caption": "{value} comentarios clasificados · ene–oct 2026"
+      },
+      "sip-central-pesquisas": {
+        "title": "panel de encuestas electorales",
+        "caption": "{value} iteraciones por simulación de montecarlo"
+      },
+      "tcc-pim": {
+        "title": "incentivos fiscales en el polo industrial de manaus",
+        "caption": "23 subsectores · {value} observaciones · 2018–2023"
+      },
+      "timbr": {
+        "title": "timbr",
+        "caption": "un notch para audiófilos en macos · beta abierta"
+      },
+      "saep": {
+        "title": "saep · búsqueda vectorial de enmiendas presupuestarias",
+        "caption": "{value} registros procesados al día"
+      }
+    }
+  },
+  "blog": {
+    "title": "blog",
+    "description": "apuntes sobre econometría, programación y sistemas en producción.",
+    "articles": {
+      "title": "artículos",
+      "description": "textos en profundidad"
+    },
+    "notes": {
+      "title": "notas",
+      "description": "ideas breves, aprendizajes y fragmentos de código"
+    },
+    "empty": "aún no hay publicaciones."
+  },
+  "lab": {
+    "title": "lab",
+    "description": "proyectos que he desarrollado en producción, en investigación y en colaboración. cada uno incluye el contexto, las decisiones y las cifras que puedes contrastar.",
+    "status": {
+      "production": "en producción",
+      "completed": "finalizado",
+      "development": "en desarrollo",
+      "archived": "archivado"
+    },
+    "empty": "aún no hay proyectos."
+  },
+  "refs": {
+    "title": "refs",
+    "description": "libros, estudios, artículos y recursos que han influido en mi forma de pensar.",
+    "categories": {
+      "books": "libros",
+      "papers": "estudios",
+      "articles": "artículos",
+      "tools": "herramientas",
+      "courses": "cursos"
+    },
+    "filter": "filtrar",
+    "search": "título, autor o tema",
+    "export": "exportar xml",
+    "empty": "no se han encontrado referencias.",
+    "clear": "borrar filtros",
+    "sort": "ordenar por",
+    "found": "resultados",
+    "year": "año"
+  },
+  "readme": {
+    "title": "readme",
+    "bio": {
+      "title": "quién soy",
+      "content": "soy de joão pessoa, donde estudié economía en la universidad federal de paraíba (ufpb). durante la carrera hice un año de prácticas como economista en la cinep, la empresa pública que impulsa el desarrollo industrial del estado.",
+      "contentMore": "después me incorporé a innovatis, una consultora que consigue financiación pública y ejecuta proyectos gubernamentales. fui el primer científico de datos de la empresa. analizaba oportunidades de financiación y ayudaba a planificar el trabajo de campo. al crecer la demanda de análisis, formé el equipo de datos y asumí la dirección técnica.",
+      "engineering": "al graduarme en 2026, me mudé a alicante para cursar el máster. compagino los estudios con la dirección del equipo de datos, ia y producto de santana inteligência política (sip). trabajo directamente con joão santana, estratega de tres campañas presidenciales ganadoras en brasil, la de lula en 2006 y las de dilma rousseff en 2010 y 2014. nuestras herramientas ayudan a 9 grandes campañas a seguir las encuestas y analizar la respuesta del público en las redes sociales."
+    },
+    "now": {
+      "title": "ahora",
+      "edition": "diciembre de 2026"
+    },
+    "path": {
+      "title": "trayectoria"
+    },
+    "github": {
+      "title": "en github"
+    },
+    "stack": {
+      "title": "stack",
+      "description": "tecnologías que uso a diario"
+    },
+    "languages": {
+      "title": "idiomas",
+      "items": [
+        "portugués (nativo)",
+        "inglés (b2 · cambridge)",
+        "español (fluido · un año de intercambio en argentina)"
+      ],
+      "certificate": {
+        "title": "Cambridge English: First (FCE) – CEFR Level B2",
+        "issuer": "Cambridge English",
+        "issued": "expedido en enero de 2018",
+        "code": "id de la credencial 0060261916",
+        "open": "ver certificado"
+      }
+    },
+    "principles": {
+      "title": "principios",
+      "items": [
+        "resolver el problema antes de escalar",
+        "publicar > buscar la perfección",
+        "la sencillez es sofisticación",
+        "documentar forma parte del trabajo",
+        "hacer más con menos"
+      ]
+    },
+    "contact": {
+      "title": "contacto",
+      "downloadCV": "descargar cv"
+    },
+    "description": "soy vinícius torres, economista brasileño y estudiante del máster en economics with data science en la universidad de alicante."
+  },
+  "common": {
+    "readMore": "seguir leyendo",
+    "date": "fecha",
+    "tags": "etiquetas",
+    "backToTop": "volver arriba",
+    "lastUpdated": "última actualización",
+    "readingTime": "min de lectura",
+    "backToBlog": "volver al blog",
+    "tableOfContents": "índice",
+    "language": "idioma",
+    "theme": {
+      "light": "claro",
+      "dark": "oscuro",
+      "system": "sistema"
+    },
+    "all": "todos"
+  },
+  "footer": {
+    "copyright": "© {year} vinícius torres",
+    "source": "código fuente",
+    "rss": "rss"
+  },
+  "search": {
+    "label": "buscar en el sitio",
+    "placeholder": "buscar en el sitio…",
+    "results": "resultados",
+    "empty": "sin resultados. prueba con otro término.",
+    "move": "navegar",
+    "visit": "abrir",
+    "close": "cerrar búsqueda"
+  }
+}

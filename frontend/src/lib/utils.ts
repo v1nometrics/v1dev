@@ -21,7 +21,7 @@ export function formatDate(
       ? new Date(`${date}T12:00:00`)
       : new Date(date);
 
-  return d.toLocaleDateString(locale === "en" ? "en-US" : "pt-BR", {
+  return d.toLocaleDateString(locale === "es" ? "es-ES" : locale === "en" ? "en-US" : "pt-BR", {
     year: "numeric",
     month: "long",
     day: "numeric",

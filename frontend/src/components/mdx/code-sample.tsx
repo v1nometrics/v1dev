@@ -8,7 +8,7 @@ export function CodeSample(props: ComponentPropsWithoutRef<"pre"> & { "data-lang
   const block = useRef<HTMLPreElement>(null);
   const [status, setStatus] = useState<"idle" | "copied" | "selected">("idle");
   const labels =
-    locale === "en"
+    locale === "es" ? { idle: "copiar", copied: "copiado", selected: "seleccionado · copia manualmente" } : locale === "en"
       ? { idle: "copy", copied: "copied", selected: "selected · copy manually" }
       : { idle: "copiar", copied: "copiado", selected: "selecionado · copie manualmente" };
 

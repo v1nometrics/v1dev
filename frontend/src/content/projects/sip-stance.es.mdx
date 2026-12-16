@@ -1,0 +1,89 @@
+---
+title: "Clasificación de comentarios · modelo especializado, contexto político y LLM"
+group: "sip"
+org: "SIP · Santana Inteligência Política"
+role: "arquitectura, aprendizaje automático e ingeniería de datos"
+status: "production"
+period: "2026 — actualidad"
+order: 1
+stack: ["Python", "PyTorch", "BERTweet-pt (fine-tuned)", "MPNet", "UMAP", "Cloud Run Jobs", "PostgreSQL", "OpenRouter"]
+summary: "El sistema analiza los comentarios por etapas. Un modelo especializado resuelve la mayoría de los casos y el contexto político permite decidir cuáles requieren una segunda lectura."
+metrics:
+  - value: "1.210.360"
+    label: "comentarios clasificados entre enero y octubre de 2026"
+  - value: "2,3 %"
+    label: "de los comentarios pasan al LLM para analizar el sentimiento"
+  - value: "35 ms"
+    label: "por comentario con el modelo especializado"
+links:
+  - label: "artículo sobre los LLM y el aprendizaje automático"
+    href: "/es/blog/llms-nao-tornam-pipelines-obsoletos"
+---
+
+## El problema
+
+Un comentario puede ser negativo y a la vez defender a un candidato. «El otro sería mucho peor» expresa rechazo, pero ¿hacia quién? Para responder hay que identificar a la persona de la que se habla, la publicación original y el contexto de la conversación.
+
+Separé el tono del texto, la postura respecto al candidato y la etiqueta que finalmente aparece en el producto. En [este artículo](/es/blog/llms-nao-tornam-pipelines-obsoletos) explico cómo decidí qué etapas conservar.
+
+## La cascada
+
+<Diagram caption="cada etapa deriva los casos que no puede resolver">{`comentario + publicación
+          ↓
+modelo especializado → sentimiento
+          ↓
+contexto y reglas → resolución directa
+          ↓
+casos ambiguos → LLM
+          ↓
+postura, revisión y etiqueta final`}</Diagram>
+
+El análisis empieza con la alternativa más barata. Si el primer modelo no tiene suficiente confianza o detectamos señales de ironía, el sistema incorpora más información. El análisis de la postura tiene su propia decisión de enrutamiento.
+
+## El modelo especializado
+
+Ajusté la versión V5 con 5.334 ejemplos. Entre ellos había 413 correcciones realizadas por el LLM en producción. Mediante esta técnica de destilación, el modelo pequeño incorporó parte de lo que habíamos aprendido al revisar los casos difíciles con el grande.
+
+| Métrica | Referencia | Modelo especializado |
+|---|---|---|
+| Exactitud | ≈60 % | 89,7 % |
+| F1 negativo | ≈70 % | 91,5 % |
+| F1 neutro | ≈20 % | 67,7 % |
+| F1 positivo | ≈65 % | 90,3 % |
+| Derivación al LLM | ≈33 % (V3) | 2,3 % |
+
+El paso del 8,1 % en la V4 al 2,3 % redujo un 71 % las llamadas al LLM para el análisis del sentimiento.
+
+<Callout type="decision" title="Cómo comparar versiones">
+La media puede ocultar un retroceso en una clase minoritaria. Comparo la versión candidata con la que está en producción y reviso los resultados por clase antes de sustituirla.
+</Callout>
+
+## El contexto político como dato
+
+El significado de una frase depende de quién publica, a quién se menciona y qué relación existe entre esas personas. Representar ese contexto como datos permite revisarlo, actualizarlo y saber qué versión intervino en una clasificación. Para textos largos se utiliza una representación más breve de la publicación.
+
+## El enrutador
+
+El sistema decide qué casos necesitan un modelo más costoso. Para comprobar qué se le escapa, enviamos también una muestra del 2 % de los casos que habría descartado. La selección se basa en un hash del contenido, la persona y la versión del enrutador. Así podemos repetirla.
+
+## Los procesos en segundo plano
+
+Los procesos de Python comparten recursos. Hay que limitar la concurrencia y controlar el volumen pendiente para que una ráfaga de comentarios no sature al proveedor.
+
+Vigilamos los trabajos que no llegan a un estado final, la acumulación anómala de tareas y las ejecuciones simultáneas para una misma persona. También salta una alerta si los fallos superan el 2 % en una hora.
+
+## Temas por intervalo de tiempo
+
+Proyectamos los vectores para agrupar comentarios por densidad. Revisamos la cohesión de los grupos, fusionamos los temas casi idénticos y dejamos fuera el ruido. El modelo de lenguaje interviene al final para dar a cada tema un nombre legible.
+
+<ClusterStudy />
+
+## Del resultado al producto
+
+El equipo puede revisar la clasificación, corregirla y rastrear la versión que produjo cada resultado. Las correcciones permiten localizar fallos y preparar nuevas evaluaciones.
+
+<Callout type="warning" title="Cómo interpretar las correcciones">
+Los casos revisados no constituyen una muestra aleatoria. La proporción de etiquetas corregidas no equivale a la tasa de error del sistema.
+</Callout>
+
+Para activar una política nueva la ejecutamos primero en paralelo, sin alterar los resultados visibles. Comparamos su rendimiento con el de la versión anterior sobre ejemplos etiquetados por personas. La activación exige especificar tanto la versión del modelo como la de la política. Si falta alguna, el sistema vuelve al flujo anterior.

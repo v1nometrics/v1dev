@@ -1,0 +1,49 @@
+---
+title: "Infraestructura en la nube · red privada y despliegues automáticos"
+group: "innovatis"
+org: "Innovatis"
+role: "responsable técnico · infraestructura"
+status: "completed"
+period: "2025"
+order: 4
+stack: ["AWS VPC", "RDS PostgreSQL", "S3", "ECS/EC2", "Docker", "ECR", "GitHub Actions", "Azure"]
+summary: "Migré los sistemas de la empresa a una VPC propia con base de datos privada, imágenes versionadas y despliegues automatizados."
+---
+
+## Punto de partida
+
+Los servicios compartían la red predeterminada. Quería delimitar qué se exponía a internet y poder reconstruir cada despliegue.
+
+## Red
+
+Separé los componentes públicos de los privados en una VPC de AWS. PostgreSQL se ejecuta en RDS dentro de la red privada. Los objetos se almacenan en S3.
+
+```
+VPC 10.0.0.0/16
+├── subred pública      → NAT gateway, balanceador
+├── subred privada A   → aplicaciones
+├── subred privada B   → aplicaciones
+└── subred privada DB  → RDS PostgreSQL
+```
+
+| Grupo de seguridad | Puerto de entrada | Origen |
+|---|---|---|
+| Balanceador | 443 | Internet |
+| Aplicación | Puerto del servicio | Grupo del balanceador |
+| Base de datos | 5432 | Grupo de la aplicación |
+
+<Callout type="note">
+Cada capa solo acepta tráfico de la anterior. La base de datos dejó de tener una dirección pública.
+</Callout>
+
+## Despliegues
+
+GitHub Actions construye la imagen de Docker y la publica en ECR con una versión identificable. Los servicios en ECS y EC2 se despliegan a partir de esas imágenes.
+
+Cada imagen lleva el identificador del commit. Las migraciones se ejecutan antes de cambiar de versión. Después, una comprobación de salud permite detectar fallos y volver a la etiqueta anterior, que sigue disponible en el registro.
+
+## Resultado
+
+Podemos identificar qué versión está en producción y recuperar una anterior sin reconstruir el entorno a mano.
+
+El SAEP y las demás plataformas de la empresa pasaron a utilizar esta infraestructura en AWS y Azure.

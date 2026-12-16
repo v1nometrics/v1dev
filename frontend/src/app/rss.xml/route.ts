@@ -1,17 +1,25 @@
+import { localPath } from "@/config/site";
 import { getAllNotes, getAllPosts } from "@/lib/content";
 
-export async function GET() {
+export async function GET(request: Request) {
+  const lang = new URL(request.url).searchParams.get("lang");
+  const locale = lang === "es" || lang === "pt-BR" ? lang : "en";
+  const descriptions = {
+    en: "Notes on what I learn through research and building software in production.",
+    es: "Notas sobre lo que aprendo al investigar y desarrollar software en producción.",
+    "pt-BR": "Notas sobre o que aprendo estudando e resolvendo problemas em produção.",
+  };
   const baseUrl = "https://v1torres.dev";
 
   const articles = [
-    ...getAllPosts().map((post) => ({
+    ...getAllPosts(locale).map((post) => ({
       title: post.title,
       date: post.date,
       slug: post.slug,
       summary: post.summary,
       path: "/blog/",
     })),
-    ...getAllNotes().map((note) => ({
+    ...getAllNotes(locale).map((note) => ({
       title: note.title,
       date: note.date,
       slug: note.slug,
@@ -24,7 +32,7 @@ export async function GET() {
 
   const rssItems = articles
     .map((article) => {
-      const url = `${baseUrl}${article.path}${article.slug}`;
+      const url = `${baseUrl}${localPath(locale, article.path + article.slug)}`;
       const pubDate = new Date(article.date).toUTCString();
       return `
     <item>
@@ -41,9 +49,9 @@ export async function GET() {
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>v1 torres - blog</title>
-    <link>${baseUrl}</link>
-    <description>notas e reflexões do que aprendo estudando e resolvendo problemas em produção.</description>
-    <language>pt-br</language>
+    <link>${baseUrl}${localPath(locale, "/blog")}</link>
+    <description>${descriptions[locale]}</description>
+    <language>${locale}</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     ${rssItems}
   </channel>

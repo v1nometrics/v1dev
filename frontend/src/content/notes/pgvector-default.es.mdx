@@ -1,0 +1,14 @@
+---
+title: "¿Cuándo conviene usar Postgres con pgvector?"
+date: "2026-01-16"
+tags: ["ml", "infra", "postgres"]
+summary: "Con un volumen moderado, pgvector suele ser un buen punto de partida si ya trabajas con Postgres."
+---
+
+Elegiría pgvector si ya utilizas Postgres, necesitas transacciones ACID y los vectores caben con holgura en memoria o en SSD. Como referencia, pienso en menos de diez millones de vectores. Mide la latencia y la proporción de vecinos que recupera la búsqueda aproximada.
+
+Estudiaría alternativas si superas los cien millones de vectores, necesitas particionado horizontal nativo, el aislamiento entre clientes es complejo o el percentil 99 de latencia debe mantenerse por debajo de 10 ms.
+
+<Callout type="decision">
+Antes de añadir otra base de datos, prueba pgvector con tus consultas reales.
+</Callout>

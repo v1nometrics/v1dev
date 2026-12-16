@@ -51,7 +51,7 @@ function isPublished(entry: ContentEntry): boolean {
 }
 
 function localeFilename(slug: string, locale: Locale): string {
-  return locale === "en" ? `${slug}.en.mdx` : `${slug}.mdx`;
+  return locale === "pt-BR" ? `${slug}.mdx` : `${slug}.${locale}.mdx`;
 }
 
 function resolveFilename(kind: ContentKind, slug: string, locale: Locale): string {
@@ -59,7 +59,7 @@ function resolveFilename(kind: ContentKind, slug: string, locale: Locale): strin
   const preferredPath = join(dirFor(kind), preferred);
   if (existsSync(preferredPath)) return preferred;
 
-  // English files are slug.en.mdx. A missing translation falls back to the Portuguese source.
+  // Translations use slug.en.mdx and slug.es.mdx. A missing translation falls back to the Portuguese source.
   return `${slug}.mdx`;
 }
 
@@ -92,11 +92,11 @@ function readEntry(
   };
 }
 
-/** Base slugs (without .en suffix), derived from all MDX files in the kind dir. */
+/** Base slugs (without locale suffix), derived from all MDX files in the kind dir. */
 function listSlugs(kind: ContentKind): string[] {
   const names = readdirSync(dirFor(kind))
     .filter((f) => f.endsWith(".mdx"))
-    .map((f) => f.replace(/\.en\.mdx$/, "").replace(/\.mdx$/, ""));
+    .map((f) => f.replace(/\.(?:en|es)\.mdx$/, "").replace(/\.mdx$/, ""));
 
   return [...new Set(names)];
 }
@@ -191,7 +191,7 @@ function readProject(slug: string, locale: Locale): ProjectEntry | null {
 function listProjectSlugs(): string[] {
   const names = readdirSync(PROJECTS_DIR)
     .filter((f) => f.endsWith(".mdx"))
-    .map((f) => f.replace(/\.en\.mdx$/, "").replace(/\.mdx$/, ""));
+    .map((f) => f.replace(/\.(?:en|es)\.mdx$/, "").replace(/\.mdx$/, ""));
   return [...new Set(names)];
 }
 

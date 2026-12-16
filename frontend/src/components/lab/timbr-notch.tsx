@@ -11,6 +11,12 @@ import type { Locale } from "@/i18n";
 type State = "rest" | "compact" | "peek" | "expanded" | "hud";
 
 const copy = {
+  es: {
+    states: {rest: "reposo", compact: "compacto", peek: "vista previa", expanded: "mezclador", hud: "volumen"},
+    apps: ["música", "navegador", "llamada"], master: "general", open: "abrir el mezclador",
+    mute: "silenciar", pick: "estados del notch", hint: "pasa el cursor para ver, pulsa para abrir y esc para cerrar.",
+    note: "demo en html. no captura ni modifica el audio del ordenador.",
+  },
   "pt-BR": {
     states: { rest: "repouso", compact: "compacto", peek: "espiada", expanded: "mixer", hud: "volume" },
     apps: ["música", "navegador", "chamada"],

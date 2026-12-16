@@ -6,6 +6,11 @@ import type { Locale } from "@/i18n";
  */
 
 export const nowItems: Record<Locale, string[]> = {
+  es: [
+    "estudiando el máster en economics with data science en la universidad de alicante",
+    "dirigiendo el equipo de sip en los proyectos de 2027",
+    "divirtiéndome con timbr, mi notch para audiófilos en macos, en beta abierta",
+  ],
   "pt-BR": [
     "mestrando em economics with data science na universidad de alicante",
     "liderando o time da sip em novos projetos para 2027",
@@ -89,6 +94,67 @@ export const pathItems: Record<Locale, PathItem[]> = {
       mark: "infocus",
     },
   ],
+  es: [
+    {
+      period: "2026 — 2027",
+      org: "universidad de alicante · españa",
+      role: "máster en economics with data science",
+      mark: "ua",
+      note: "dos módulos de econometría, aprendizaje automático, microeconomía y macroeconomía por disciplina, además de programación avanzada en python, gestión y análisis de datos, matemáticas y trabajo de fin de máster",
+    },
+    {
+      period: "2026 — actualidad",
+      org: "sip · santana inteligência política",
+      role: "responsable de datos, ia y producto",
+      note: "desarrollamos herramientas para seguir encuestas electorales y analizar comentarios en redes sociales. entre marzo y octubre de 2026 entregamos 679 informes y resúmenes a 9 equipos de campaña",
+      href: "/lab#lab-sip",
+      mark: "sip",
+    },
+    {
+      period: "2025",
+      org: "innovatis",
+      role: "científico de datos → responsable técnico",
+      mark: "innovatis",
+      note: "innovatis capta fondos públicos y ejecuta proyectos gubernamentales. las enmiendas presupuestarias son una de sus principales fuentes de financiación. diseñé y desarrollé el saep de principio a fin. su sistema de extracción tolera fallos y compara más de 35.000 registros públicos al día para detectar cambios en cualquier campo. combiné la búsqueda vectorial con un modelo de lenguaje pequeño y propio, ajustado para asociar enmiendas a programas públicos",
+      href: "/lab#lab-innovatis",
+    },
+    {
+      period: "2024",
+      org: "cinep · compañía de desarrollo de paraíba",
+      role: "prácticas como economista · joão pessoa",
+      mark: "cinep",
+      note: "esta empresa pública gestiona el fondo de apoyo al desarrollo industrial y los distritos industriales del estado de paraíba",
+      href: "https://www.cinep.pb.gov.br/portal/?page_id=219",
+    },
+    {
+      period: "2021 — 2026",
+      org: "ufpb · universidad federal de paraíba",
+      role: "grado en economía",
+      mark: "ufpb",
+      note: "en mi trabajo de fin de grado estudié la eficiencia con la que 23 subsectores industriales de manaus transforman los incentivos fiscales y la inversión en facturación y empleo",
+      href: "/lab/tcc-pim",
+    },
+    {
+      period: "2023 — actualidad",
+      org: "independiente",
+      role: "productos propios y proyectos para clientes",
+      mark: "v1",
+      note: "entre los más recientes están timbr, un mezclador de audio de código abierto para macos, y una plataforma de gestión de anuncios de alquiler vacacional",
+      href: "/lab/timbr",
+    },
+    {
+      period: "2021 — 2023",
+      org: "nacional media",
+      role: "cofundador y director de operaciones",
+      mark: "nacional",
+    },
+    {
+      period: "2021",
+      org: "infocus digital marketing",
+      role: "responsable de operaciones",
+      mark: "infocus",
+    },
+  ],
   en: [
     {
       period: "2026 — 2027",
@@ -156,42 +222,42 @@ export const pathItems: Record<Locale, PathItem[]> = {
 export const stack: { key: string; label: Record<Locale, string>; items: string[] }[] = [
   {
     key: "languages",
-    label: { "pt-BR": "linguagens", en: "languages" },
+    label: { es: "lenguajes", "pt-BR": "linguagens", en: "languages" },
     items: ["Go", "Python", "TypeScript", "Ruby", "R", "SQL", "Bash", "Swift", "C++"],
   },
   {
     key: "backend",
-    label: { "pt-BR": "backend", en: "backend" },
+    label: { es: "backend", "pt-BR": "backend", en: "backend" },
     items: ["NestJS", "Prisma", "FastAPI", "Bun", "Next.js", "React"],
   },
   {
     key: "data",
-    label: { "pt-BR": "dados", en: "data" },
+    label: { es: "datos", "pt-BR": "dados", en: "data" },
     items: ["Spark", "dbt", "Airflow", "pandas", "NumPy"],
   },
   {
     key: "ml",
-    label: { "pt-BR": "ml", en: "ml" },
+    label: { es: "ml", "pt-BR": "ml", en: "ml" },
     items: ["PyTorch", "scikit-learn", "Hugging Face", "Sentence-Transformers", "LangChain", "UMAP", "OpenRouter"],
   },
   {
     key: "econometrics",
-    label: { "pt-BR": "econometria", en: "econometrics" },
+    label: { es: "econometría", "pt-BR": "econometria", en: "econometrics" },
     items: ["DEA", "Malmquist", "k-means", "PCA", "HiGHS"],
   },
   {
     key: "infra",
-    label: { "pt-BR": "infra", en: "infra" },
+    label: { es: "infraestructura", "pt-BR": "infra", en: "infra" },
     items: ["AWS", "Azure", "Terraform", "Docker", "Kubernetes", "GCP", "Cloud Run", "GitHub Actions", "Vercel"],
   },
   {
     key: "databases",
-    label: { "pt-BR": "bancos", en: "databases" },
+    label: { es: "bases de datos", "pt-BR": "bancos", en: "databases" },
     items: ["PostgreSQL", "pgvector", "Redis", "Supabase", "Elasticsearch", "Firestore", "SQLite"],
   },
   {
     key: "observability",
-    label: { "pt-BR": "observabilidade", en: "observability" },
+    label: { es: "observabilidad", "pt-BR": "observabilidade", en: "observability" },
     items: ["Prometheus"],
   },
 ];

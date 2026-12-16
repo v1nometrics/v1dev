@@ -4,6 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n";
 
 const copy = {
+  es: {
+    form: "formar grupos", scatter: "dispersar",
+    note: "simulación con 640 puntos sintéticos. los puntos forman grupos densos y los que quedan fuera representan ruido. mueve el cursor o toca la figura para separarlos.",
+    label: "puntos que forman cuatro grupos densos con ruido alrededor",
+  },
   "pt-BR": {
     form: "formar os grupos",
     scatter: "espalhar",

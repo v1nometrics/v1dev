@@ -1,0 +1,26 @@
+---
+title: "Econometría · primero el modelo, después el código"
+date: "2026-01-17"
+tags: ["econometrics", "statistics"]
+summary: "Una ecuación puede ahorrarte doscientas líneas de depuración."
+---
+
+Antes de abrir Jupyter, escribe qué quieres estimar.
+
+1. **Variable dependiente**. ¿Qué quieres explicar?
+2. **Regresores**. ¿Qué variables podrían explicarlo?
+3. **Efectos fijos y controles**. ¿Qué factores necesitas aislar?
+4. **Supuesto de identificación**. ¿Qué permite interpretar el resultado como causal?
+5. **Errores estándar**. ¿Robustos, agrupados o estimados mediante bootstrap?
+
+```latex
+Y_{it} = \alpha + \beta X_{it} + \gamma Z_{it} + \mu_i + \epsilon_{it}
+```
+
+<Callout type="tip">
+Si no puedes escribir la ecuación, aún no sabes qué estás estimando.
+</Callout>
+
+## Por qué importa
+
+Escribir el modelo te obliga a concretar la hipótesis antes de probar variables. También deja constancia de las decisiones metodológicas y facilita la revisión del código y la replicación.

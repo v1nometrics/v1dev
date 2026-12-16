@@ -18,23 +18,25 @@ const groupGlyph: Record<number, string> = { 1: "□", 2: "●", 3: "○" };
 
 const groupName: Record<Locale, Record<number, string>> = {
   "pt-BR": { 1: "grupo 1 · dependência fiscal atípica", 2: "grupo 2 · diversificado", 3: "grupo 3 · capital-intensivo" },
+  es: { 1: "grupo 1 · dependencia fiscal atípica", 2: "grupo 2 · diversificado", 3: "grupo 3 · intensivo en capital" },
   en: { 1: "group 1 · atypical fiscal dependence", 2: "group 2 · diversified", 3: "group 3 · capital-intensive" },
 };
 
 const envName: Record<Locale, Record<number, string>> = {
   "pt-BR": { 1: "baixo", 2: "médio", 3: "alto" },
+  es: { 1: "bajo", 2: "medio", 3: "alto" },
   en: { 1: "low", 2: "medium", 3: "high" },
 };
 
 function fmt(locale: Locale, value: number, digits = 3) {
-  return value.toLocaleString(locale === "en" ? "en-US" : "pt-BR", {
+  return value.toLocaleString(locale === "es" ? "es-ES" : locale === "en" ? "en-US" : "pt-BR", {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   });
 }
 
 function fmtInt(locale: Locale, value: number) {
-  return value.toLocaleString(locale === "en" ? "en-US" : "pt-BR");
+  return value.toLocaleString(locale === "es" ? "es-ES" : locale === "en" ? "en-US" : "pt-BR");
 }
 
 function Figure({ caption, children }: { caption?: string; children: ReactNode }) {
@@ -97,6 +99,12 @@ const metricCopy: Record<Locale, Record<MetricKey, { label: string; hint: string
     se: { label: "escala", hint: "θ_crs ÷ θ_vrs: quão perto o subsetor opera do porte tecnicamente ótimo" },
     tgr: { label: "hiato tecnológico", hint: "eficiência na metafronteira ÷ eficiência no próprio grupo; 1 = sem hiato" },
   },
+  es: {
+    vrs: { label: "eficiencia vrs", hint: "θ media 2018–2023 con rendimientos variables. 1 indica la frontera" },
+    crs: { label: "eficiencia crs", hint: "θ media 2018–2023 con rendimientos constantes, un criterio más estricto" },
+    se: { label: "escala", hint: "θ_crs ÷ θ_vrs mide la proximidad del subsector a su escala óptima" },
+    tgr: { label: "brecha tecnológica", hint: "eficiencia en la metafrontera ÷ eficiencia en el grupo. 1 indica que no hay brecha" },
+  },
   en: {
     vrs: { label: "vrs efficiency", hint: "mean θ 2018–2023 under variable returns; 1 = on the frontier" },
     crs: { label: "crs efficiency", hint: "mean θ 2018–2023 under constant returns, stricter" },
@@ -122,7 +130,7 @@ export function PimExplorer({ locale = "pt-BR" }: { locale?: Locale }) {
   return (
     <Figure
       caption={
-        en
+        locale === "es" ? "23 subsectores del polo industrial de Manaus, 137 observaciones y medias de 2018 a 2023. Elige una fila para ver la evolución anual." : en
           ? "23 subsectors of the Manaus Industrial Pole, 137 subsector-years, means for 2018–2023. Select a row for its yearly path and structure."
           : "23 subsetores do Polo Industrial de Manaus, 137 subsetor-anos, médias de 2018–2023. Selecione uma linha para ver a trajetória anual e a estrutura."
       }
@@ -142,7 +150,7 @@ export function PimExplorer({ locale = "pt-BR" }: { locale?: Locale }) {
           value={group}
           onChange={setGroup}
           options={[
-            { value: "all" as const, label: en ? "all groups" : "todos os grupos" },
+            { value: "all" as const, label: locale === "es" ? "todos los grupos" : en ? "all groups" : "todos os grupos" },
             ...[2, 3, 1].map((g) => ({ value: g, label: `${groupGlyph[g]} ${groupName[locale][g]}` })),
           ]}
         />
@@ -166,7 +174,7 @@ export function PimExplorer({ locale = "pt-BR" }: { locale?: Locale }) {
                   <span className="sr-only">{groupName[locale][s.group]}</span>
                 </span>
                 <span className="truncate text-fg-secondary group-hover:text-fg-primary">
-                  {en ? s.nameEn : s.name}
+                  {locale === "es" ? s.nameEs : en ? s.nameEn : s.name}
                 </span>
                 <span className="relative h-3" aria-hidden>
                   <span
@@ -200,21 +208,21 @@ export function PimExplorer({ locale = "pt-BR" }: { locale?: Locale }) {
 function SubsectorDetail({ s, locale }: { s: Subsector; locale: Locale }) {
   const en = locale === "en";
   const stats: [string, string][] = [
-    [en ? "revenue (R$ mn/yr)" : "faturamento (R$ mi/ano)", fmtInt(locale, s.fat)],
-    [en ? "jobs (monthly avg)" : "emprego (média/mês)", fmtInt(locale, s.emp)],
-    [en ? "capex (R$ mn/yr)" : "capex (R$ mi/ano)", fmtInt(locale, s.capex)],
-    [en ? "icms refunded (R$ mn)" : "icms restituído (R$ mi)", fmtInt(locale, s.icms)],
-    [en ? "incentive / revenue" : "incentivo / faturamento", fmt(locale, s.ifat, 2)],
-    [en ? "capex / worker (R$ k)" : "capex / trab. (R$ mil)", fmtInt(locale, s.kl)],
-    [en ? "avg wage (R$)" : "salário médio (R$)", fmtInt(locale, s.wl)],
-    [en ? "env. risk (exploratory)" : "risco ambiental (exploratório)", envName[locale][s.env]],
+    [locale === "es" ? "facturación (M R$/año)" : en ? "revenue (R$ mn/yr)" : "faturamento (R$ mi/ano)", fmtInt(locale, s.fat)],
+    [locale === "es" ? "empleo (media mensual)" : en ? "jobs (monthly avg)" : "emprego (média/mês)", fmtInt(locale, s.emp)],
+    [locale === "es" ? "inversión (M R$/año)" : en ? "capex (R$ mn/yr)" : "capex (R$ mi/ano)", fmtInt(locale, s.capex)],
+    [locale === "es" ? "icms devuelto (M R$)" : en ? "icms refunded (R$ mn)" : "icms restituído (R$ mi)", fmtInt(locale, s.icms)],
+    [locale === "es" ? "incentivos / facturación" : en ? "incentive / revenue" : "incentivo / faturamento", fmt(locale, s.ifat, 2)],
+    [locale === "es" ? "inversión / trabajador (miles de R$)" : en ? "capex / worker (R$ k)" : "capex / trab. (R$ mil)", fmtInt(locale, s.kl)],
+    [locale === "es" ? "salario medio (R$)" : en ? "avg wage (R$)" : "salário médio (R$)", fmtInt(locale, s.wl)],
+    [locale === "es" ? "riesgo ambiental (exploratorio)" : en ? "env. risk (exploratory)" : "risco ambiental (exploratório)", envName[locale][s.env]],
   ];
 
   return (
     <div className="ml-6 mb-3 mt-1 grid gap-4 border-l border-dotted border-border-default pl-4 sm:grid-cols-[12rem_1fr]">
       <div>
         <div className="text-[11px] text-fg-subtle mb-1">
-          {en ? "vrs efficiency by year" : "eficiência vrs por ano"}
+          {locale === "es" ? "eficiencia vrs por año" : en ? "vrs efficiency by year" : "eficiência vrs por ano"}
         </div>
         <YearSpark values={s.yearly} locale={locale} />
       </div>
@@ -260,7 +268,7 @@ function YearSpark({ values, locale }: { values: (number | null)[]; locale: Loca
         <span>2023</span>
       </div>
       <div className="mt-1 text-[10px] text-fg-subtle">
-        {locale === "en" ? "dashed = frontier (1.0)" : "tracejado = fronteira (1,0)"}
+        {locale === "es" ? "línea discontinua = frontera (1,0)" : locale === "en" ? "dashed = frontier (1.0)" : "tracejado = fronteira (1,0)"}
       </div>
       <p className="sr-only">
         {values.map((v, i) => `${2018 + i}: ${v === null ? "—" : fmt(locale, v)}`).join("; ")}
@@ -282,6 +290,12 @@ const seriesCopy: Record<Locale, Record<SeriesKey, string>> = {
     capex: "capex (R$ bi)",
     icms: "icms restituído (R$ bi)",
   },
+  es: {
+    fat: "facturación (miles de millones de R$)",
+    emp: "empleo (media mensual)",
+    capex: "inversión (miles de millones de R$)",
+    icms: "icms devuelto (miles de millones de R$)",
+  },
   en: {
     fat: "revenue (R$ bn)",
     emp: "jobs (monthly avg)",
@@ -295,7 +309,7 @@ export function PimSeries({ locale = "pt-BR" }: { locale?: Locale }) {
   return (
     <Figure
       caption={
-        en
+        locale === "es" ? "Totales a precios de 2023 (IPCA). Cada panel tiene su propia escala. Selecciona un año para ver el valor." : en
           ? "Pole aggregates at 2023 prices (IPCA). Each panel has its own scale; hover or focus a year for its value."
           : "Agregados do polo em preços de 2023 (IPCA). Cada painel tem a própria escala; passe o cursor sobre um ano para ver o valor."
       }
@@ -405,6 +419,13 @@ const mqCopy: Record<Locale, Record<MqKey | "pec" | "ec", string>> = {
     pec: "eficiência pura",
     ec: "mudança de eficiência",
   },
+  es: {
+    m: "índice global",
+    sc: "escala",
+    bpc: "convergencia hacia las mejores prácticas",
+    pec: "eficiencia pura",
+    ec: "variación de la eficiencia",
+  },
   en: {
     m: "global index",
     sc: "scale",
@@ -424,7 +445,7 @@ export function PimMalmquist({ locale = "pt-BR" }: { locale?: Locale }) {
   return (
     <Figure
       caption={
-        en
+        locale === "es" ? "Índice global de Malmquist (Pastor y Lovell, 2005). Medias geométricas de 23 subsectores y 114 transiciones. Por debajo de 1 hay pérdida." : en
           ? "Global Malmquist index (Pastor & Lovell, 2005), geometric means over 23 subsectors and 114 transitions. Below 1 = loss."
           : "Índice de Malmquist global (Pastor & Lovell, 2005), médias geométricas de 23 subsetores e 114 transições. Abaixo de 1 = perda."
       }
@@ -482,7 +503,7 @@ export function PimMalmquist({ locale = "pt-BR" }: { locale?: Locale }) {
 
       <details className="mt-4 text-xs">
         <summary className="cursor-pointer text-fg-subtle hover:text-fg-primary">
-          {en ? "full decomposition table" : "tabela completa da decomposição"}
+          {locale === "es" ? "tabla de descomposición completa" : en ? "full decomposition table" : "tabela completa da decomposição"}
         </summary>
         <ScrollArea className="mt-3 overflow-x-auto">
           <table className="w-full tabular-nums">
@@ -548,6 +569,35 @@ const clusterCopy = {
       "Os cinco critérios não convergem: cotovelo e silhueta apontam k = 3, o gap aponta 4, Davies-Bouldin 7 e Calinski-Harabasz 8. O desempate pela maior silhueta média escolheu k = 3.",
     silhouetteRow: "silhueta média",
     ariRow: "estabilidade (ARI médio, 100 reamostragens)",
+  },
+  es: {
+    views: { map: "mapa (pca)", vars: "por variable", k: "elección de k" },
+    hint: "elige un subsector",
+    kl: "inversión por trabajador",
+    wl: "salario medio",
+    ifat: "incentivo / facturación",
+    klUnit: "miles de R$",
+    wlUnit: "R$",
+    pc1: "CP1 · intensidad de capital y salarios",
+    pc2: "CP2 · dependencia fiscal",
+    groupMean: "media del grupo",
+    caption:
+      "137 observaciones (subsector × año) y medias de 23 subsectores entre 2018 y 2023 para los tres indicadores estandarizados. Los grupos se estimaron con k-means en el espacio tridimensional original. La proyección facilita la lectura.",
+    mapNote: (e1: string, e2: string) =>
+      `CP1 (${e1}) recoge la inversión por trabajador (0,71) y el salario medio (0,70). CP2 (${e2}) refleja sobre todo el cociente entre incentivos y facturación (0,99). Juntos explican el 91,5 % de la varianza.`,
+    criteria: "criterio",
+    rule: "regla",
+    rows: {
+      elbow: ["codo (WCSS)", "mayor segunda diferencia"],
+      silhouette: ["silueta", "máximo"],
+      ch: ["Calinski-Harabasz", "máximo"],
+      db: ["Davies-Bouldin", "mínimo"],
+      gap: ["estadístico gap", "primer k con Gap(k) ≥ Gap(k+1) − s"],
+    },
+    verdict:
+      "Los cinco criterios discrepan. El codo y la silueta apuntan a 3 grupos, gap a 4, Davies-Bouldin a 7 y Calinski-Harabasz a 8. La mayor silueta media resolvió el empate a favor de k = 3.",
+    silhouetteRow: "silueta media",
+    ariRow: "estabilidad (ARI medio, 100 remuestreos)",
   },
   en: {
     views: { map: "map (pca)", vars: "by variable", k: "choosing k" },
@@ -717,7 +767,7 @@ export function PimClusters({ locale = "pt-BR" }: { locale?: Locale }) {
             <option value="">{t.hint}</option>
             {data.subsectors.map((sector) => (
               <option key={sector.name} value={sector.name}>
-                {groupGlyph[sector.group]} {en ? sector.nameEn : sector.name}
+                {groupGlyph[sector.group]} {locale === "es" ? sector.nameEs : en ? sector.nameEn : sector.name}
               </option>
             ))}
           </select>
@@ -730,7 +780,7 @@ export function PimClusters({ locale = "pt-BR" }: { locale?: Locale }) {
               </>
             ) : (
               <span className="text-fg-subtle">
-                {en ? "Choose from the list or explore the points below." : "escolha na lista ou explore os pontos abaixo."}
+                {locale === "es" ? "Elige un subsector o explora los puntos del gráfico." : en ? "Choose from the list or explore the points below." : "escolha na lista ou explore os pontos abaixo."}
               </span>
             )}
           </div>
@@ -805,7 +855,7 @@ function ClusterMap({
   });
   const labelled = new Set(["Brinquedos", "Químico", "Isqueiros, Canetas e Barbeadores", "Eletroeletrônico", "Têxtil"]);
   const short = (s: (typeof data.subsectors)[number]) => {
-    const n = en ? s.nameEn : s.name;
+    const n = locale === "es" ? s.nameEs : en ? s.nameEn : s.name;
     return n.startsWith("Isqueiros") || n.startsWith("Lighters") ? (en ? "Lighters, pens…" : "Isqueiros, canetas…") : n;
   };
   const e = data.clustering.explained.map((v) => `${fmt(locale, v * 100, 1)}%`);
@@ -818,10 +868,10 @@ function ClusterMap({
           onClick={() => setFormed((v) => !v)}
           className="cursor-pointer border border-dotted border-border-strong px-3 py-1 text-[11px] text-fg-primary hover:border-solid"
         >
-          {formed ? (en ? "scatter the points" : "desfazer os grupos") : en ? "form the groups" : "formar os grupos"}
+          {formed ? (locale === "es" ? "dispersar puntos" : en ? "scatter the points" : "desfazer os grupos") : locale === "es" ? "formar grupos" : en ? "form the groups" : "formar os grupos"}
         </button>
         <span className="text-[11px] text-fg-subtle">
-          {en ? "small: one year · large: six-year mean" : "pequeno: um ano · grande: média de seis anos"}
+          {locale === "es" ? "pequeño: un año · grande: media de seis años" : en ? "small: one year · large: six-year mean" : "pequeno: um ano · grande: média de seis anos"}
         </span>
       </div>
       <svg width={width} height={height} role="img" aria-label={`${t.pc1} × ${t.pc2}`} className="block overflow-visible">
@@ -962,7 +1012,7 @@ function ClusterMap({
       </svg>
       <p className="mt-3 text-[11px] leading-relaxed text-fg-subtle">
         {t.mapNote(e[0], e[1])}{" "}
-        {en
+        {locale === "es" ? "Los puntos anuales siguen la misma estandarización que las medias. Tres superan el límite superior y aparecen en el borde." : en
           ? "Yearly points use the same standardisation as the means; three of them lie above the frame and sit on its top edge."
           : "Os pontos anuais usam a mesma padronização das médias; três ficam acima do quadro e aparecem na borda superior."}
       </p>
@@ -997,7 +1047,7 @@ function ClusterStrips({
     ifat: { f: (v) => v / 0.7, ticks: [0, 0.2, 0.4, 0.6], tick: (v) => fmt(locale, v, 1) },
   };
   const titles: Record<StripKey, string> = {
-    kl: `${t.kl} (${t.klUnit}, ${en ? "log scale" : "escala log"})`,
+    kl: `${t.kl} (${t.klUnit}, ${locale === "es" ? "escala logarítmica" : en ? "log scale" : "escala log"})`,
     wl: `${t.wl} (${t.wlUnit})`,
     ifat: t.ifat,
   };
@@ -1085,7 +1135,7 @@ function ClusterStrips({
         );
       })}
       <p className="text-[11px] text-fg-subtle">
-        {en ? "Each row is a group; small points are single years, large ones subsector means, and the vertical bar is the group mean." : "Cada linha é um grupo; pontos pequenos são anos, grandes são médias por subsetor, e a barra vertical é a média do grupo."}
+        {locale === "es" ? "Cada fila representa un grupo. Los puntos pequeños indican años, los grandes son medias por subsector y la barra vertical marca la media del grupo." : en ? "Each row is a group; small points are single years, large ones subsector means, and the vertical bar is the group mean." : "Cada linha é um grupo; pontos pequenos são anos, grandes são médias por subsetor, e a barra vertical é a média do grupo."}
       </p>
     </div>
   );

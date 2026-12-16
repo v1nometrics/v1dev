@@ -3,6 +3,7 @@
   "subsectors": [
     {
       "name": "Eletroeletrônico",
+      "nameEs": "Electrónica",
       "nameEn": "Electronics",
       "fat": 75872,
       "emp": 38654,
@@ -33,6 +34,7 @@
     },
     {
       "name": "Duas Rodas",
+      "nameEs": "Vehículos de dos ruedas",
       "nameEn": "Two-wheelers",
       "fat": 22633,
       "emp": 16838,
@@ -63,6 +65,7 @@
     },
     {
       "name": "Químico",
+      "nameEs": "Química",
       "nameEn": "Chemicals",
       "fat": 15068,
       "emp": 3790,
@@ -93,6 +96,7 @@
     },
     {
       "name": "Termoplástico",
+      "nameEs": "Termoplásticos",
       "nameEn": "Thermoplastics",
       "fat": 12371,
       "emp": 10454,
@@ -123,6 +127,7 @@
     },
     {
       "name": "Metalúrgico",
+      "nameEs": "Metalurgia",
       "nameEn": "Metallurgy",
       "fat": 12168,
       "emp": 6321,
@@ -153,6 +158,7 @@
     },
     {
       "name": "Mecânico",
+      "nameEs": "Mecánica",
       "nameEn": "Mechanical",
       "fat": 9737,
       "emp": 5932,
@@ -183,6 +189,7 @@
     },
     {
       "name": "Isqueiros, Canetas e Barbeadores",
+      "nameEs": "Mecheros, bolígrafos y maquinillas",
       "nameEn": "Lighters, pens & razors",
       "fat": 2966,
       "emp": 2599,
@@ -213,6 +220,7 @@
     },
     {
       "name": "Relojoeiro",
+      "nameEs": "Relojería",
       "nameEn": "Watchmaking",
       "fat": 1381,
       "emp": 2165,
@@ -243,6 +251,7 @@
     },
     {
       "name": "Bebidas",
+      "nameEs": "Bebidas",
       "nameEn": "Beverages",
       "fat": 1243,
       "emp": 2050,
@@ -273,6 +282,7 @@
     },
     {
       "name": "Papel e Papelão",
+      "nameEs": "Papel y cartón",
       "nameEn": "Paper & cardboard",
       "fat": 1027,
       "emp": 2582,
@@ -303,6 +313,7 @@
     },
     {
       "name": "Produtos Alimentícios",
+      "nameEs": "Alimentación",
       "nameEn": "Food products",
       "fat": 864,
       "emp": 1822,
@@ -333,6 +344,7 @@
     },
     {
       "name": "Ótico",
+      "nameEs": "Óptica",
       "nameEn": "Optical",
       "fat": 569,
       "emp": 542,
@@ -363,6 +375,7 @@
     },
     {
       "name": "Beneficiamento de Borracha",
+      "nameEs": "Caucho",
       "nameEn": "Rubber processing",
       "fat": 509,
       "emp": 365,
@@ -393,6 +406,7 @@
     },
     {
       "name": "Diversos",
+      "nameEs": "Varios",
       "nameEn": "Miscellaneous",
       "fat": 370,
       "emp": 119,
@@ -423,6 +437,7 @@
     },
     {
       "name": "Naval",
+      "nameEs": "Construcción naval",
       "nameEn": "Shipbuilding",
       "fat": 333,
       "emp": 1019,
@@ -453,6 +468,7 @@
     },
     {
       "name": "Têxtil",
+      "nameEs": "Textil",
       "nameEn": "Textiles",
       "fat": 273,
       "emp": 392,
@@ -483,6 +499,7 @@
     },
     {
       "name": "Brinquedos",
+      "nameEs": "Juguetes",
       "nameEn": "Toys",
       "fat": 255,
       "emp": 1387,
@@ -513,6 +530,7 @@
     },
     {
       "name": "Mobiliário",
+      "nameEs": "Muebles",
       "nameEn": "Furniture",
       "fat": 220,
       "emp": 825,
@@ -543,6 +561,7 @@
     },
     {
       "name": "Mineral Não Metálico",
+      "nameEs": "Minerales no metálicos",
       "nameEn": "Non-metallic minerals",
       "fat": 214,
       "emp": 374,
@@ -573,6 +592,7 @@
     },
     {
       "name": "Editorial e Gráfico",
+      "nameEs": "Edición e impresión",
       "nameEn": "Publishing & printing",
       "fat": 91,
       "emp": 827,
@@ -603,6 +623,7 @@
     },
     {
       "name": "Madeireiro",
+      "nameEs": "Madera",
       "nameEn": "Timber",
       "fat": 88,
       "emp": 812,
@@ -633,6 +654,7 @@
     },
     {
       "name": "Couros e Similares",
+      "nameEs": "Artículos de cuero",
       "nameEn": "Leather goods",
       "fat": 38,
       "emp": 81,
@@ -663,6 +685,7 @@
     },
     {
       "name": "Vestuário e Calçados",
+      "nameEs": "Ropa y calzado",
       "nameEn": "Apparel & footwear",
       "fat": 31,
       "emp": 283,

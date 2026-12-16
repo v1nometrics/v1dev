@@ -1,0 +1,101 @@
+---
+title: "Los LLM no han dejado obsoletos los sistemas de aprendizaje automático"
+date: "2026-07-27"
+tags: ["ml", "llm", "system-design", "mlops"]
+summary: "Al clasificar comentarios políticos, ¿qué justifica mantener modelos especializados, reglas y procesos de agrupación si un LLM puede resolver una muestra en una sola llamada?"
+readingTime: 10
+---
+
+*Ahora cuesta más justificar cada etapa.*
+
+Llevo meses trabajando en un sistema que analiza comentarios en redes sociales. A veces basta leer una frase para detectar su tono y hace falta reconstruir toda la conversación para entender a quién apoya.
+
+«Es un desastre, pero al menos no es el otro». El tono es negativo. La postura depende de quién sea «el otro», a quién se refiere el comentario y qué decía la publicación. Un modelo puede acertar con el sentimiento y equivocarse con el destinatario. Si la interfaz solo muestra una etiqueta, el error queda oculto.
+
+<Diagram caption="tres decisiones distintas a partir del mismo comentario">{`               comentario
+                    │
+        ┌───────────┴───────────┐
+        tono                 postura
+        └───────────┬───────────┘
+             etiqueta final`}</Diagram>
+
+Por eso separé el sentimiento lingüístico, la postura respecto a una persona y la decisión que llega al producto. Esta última incorpora el contexto político, las correcciones humanas y las versiones aprobadas de los modelos.
+
+## Cómo descubrir los temas
+
+Una vez clasificados los comentarios, aparece otra pregunta. ¿De qué habla la gente esta semana? Una lista de temas redactada por un modelo puede resultar convincente incluso cuando los grupos se solapan o dejan fuera buena parte de la conversación.
+
+<Flow
+  caption="del comentario al nombre del tema"
+  steps={[
+    { label: "vectores de 768 dimensiones", note: "represento cada comentario con su contexto cuando hace falta" },
+    { label: "reducción de dimensión", note: "UMAP permite trabajar con una representación más compacta" },
+    { label: "agrupación por densidad", note: "mido la cohesión y la separación y fusiono grupos casi idénticos" },
+    { label: "muestras pequeñas", note: "evito forzar varios temas si el intervalo contiene pocos datos" },
+    { label: "etiquetas legibles", note: "el LLM da nombre a los grupos ya definidos" },
+  ]}
+/>
+
+<ClusterStudy />
+
+Si un comentario no pertenece a ningún grupo, prefiero conservarlo como ruido. Asignarlo por obligación al tema más cercano puede inflar una tendencia. También importa la ventana temporal. Una conversación intensa de una tarde puede desaparecer en la media semanal.
+
+Los temas de una semana pueden perder peso al ampliar el periodo a un mes. Por eso cada tarea identifica a la persona, la plataforma y el intervalo que analiza. Puedo volver a calcular los temas de una semana sin procesar de nuevo todo el historial.
+
+## El cuaderno es la parte fácil
+
+En un cuaderno puedo repetir una llamada fallida y seguir trabajando. En producción hay varias colas, plazos de entrega y un proveedor compartido. Un cambio en la concurrencia puede alterar la latencia mucho más que una nueva versión del modelo.
+
+Una noche, varias tareas empezaron a la vez. Cada una abría sus propias conexiones al proveedor. Al investigar la ralentización, probé a ejecutarlas por separado y todas respondieron en pocos segundos. Juntas tardaban más de un minuto.
+
+<Delta label="latencia p50 de una llamada al LLM" from="~5" to="~64" unit="s" fromHint="aislada" toHint="con carga concurrente" caption="el modelo era el mismo. cambió la competencia por los recursos." />
+
+<Diagram caption="de varias colas compitiendo a un único punto de control">{`antes                       después
+tarea A → proveedor         tarea A ┐
+tarea B → proveedor         tarea B ├→ cola → proveedor
+tarea C → proveedor         tarea C ┘`}</Diagram>
+
+Centralizar las solicitudes permite limitar el ritmo y observar cuánto tiempo pasa cada tarea esperando. Si solo mido la duración de la inferencia, pierdo precisamente el tramo que explica la demora.
+
+A las siete de la mañana alguien espera un informe. Para esa persona importa tanto la hora de entrega como la calidad de cada clasificación. Si una tarea se interrumpe tras procesar miles de comentarios, necesito saber qué peticiones se completaron, cuánto presupuesto queda y desde qué punto puedo reanudarla sin pagar dos veces por lo mismo.
+
+## La pregunta incómoda
+
+¿Qué pasaría si enviara todos los comentarios al LLM y le pidiera directamente el resultado final? Es una comparación que merece hacerse. Si una sola llamada resuelve una tarea con la calidad, el coste y la estabilidad necesarios, mantener varias capas añade trabajo sin aportar valor.
+
+Para probarlo necesito la misma muestra, los mismos criterios de evaluación y una carga parecida a la real. También tengo que observar qué ocurre con las clases poco frecuentes, la ironía y los comentarios que mencionan a varias personas.
+
+## Una buena respuesta y un sistema fiable
+
+<Compare
+  caption="dos resultados parecidos pueden tener costes y garantías diferentes"
+  left={{ title: "demostración", items: ["temas plausibles en una muestra", "poco código", "coste unitario bajo", "variación entre ejecuciones"] }}
+  right={{ title: "producción", items: ["cobertura medible", "versiones identificables", "coste bajo carga", "resultados que se pueden auditar"] }}
+/>
+
+Un ejemplo bien resuelto no indica qué porcentaje de casos se quedará sin procesar. Cuando cambia una etiqueta quiero saber si cambió el texto, el contexto, el modelo o una regla editorial.
+
+## El coste va más allá de la inferencia
+
+El precio por token es solo una parte. Cuentan también los reintentos, las esperas, las revisiones manuales y el tiempo que cuesta investigar un fallo. Por otro lado, mantener modelos propios exige datos etiquetados, evaluaciones e infraestructura. La comparación tiene que incluir ambas partidas.
+
+## Dónde está el valor
+
+Lo más difícil de reproducir es el criterio acumulado. ¿Qué ejemplos provocaron desacuerdos? ¿Por qué una mención no implica apoyo? ¿En qué momento cambió la relación entre dos actores políticos? Registrar esas decisiones permite volver a evaluar el sistema cuando cambia una pieza.
+
+Cuando alguien corrige una clasificación, la decisión manual tiene prioridad. Después se consulta la memoria de correcciones, seguida de la postura calculada por la versión activa del modelo y, como último recurso, del sentimiento lingüístico. Si mañana cambio de modelo, el equipo sigue pudiendo explicar por qué aparece una etiqueta concreta en el informe.
+
+## La arquitectura ya es híbrida
+
+<Diagram caption="cada tarea tiene su propio criterio de evaluación">{`sentimiento → modelo especializado
+ambigüedad  → contexto y LLM
+temas       → agrupación y etiquetas
+publicación → revisión humana`}</Diagram>
+
+El modelo especializado absorbe el volumen habitual. El enrutador identifica los casos difíciles. El LLM aporta contexto y ayuda a describir grupos. Para saber si el enrutador está descartando casos importantes, evaluamos también una pequeña muestra de los que habría dejado pasar.
+
+## Qué merece la pena conservar
+
+Cada etapa debe justificar su presencia con una mejora que se pueda observar al retirarla o sustituirla. A veces será una mejor clasificación. Otras, menos esperas, un coste previsible o la posibilidad de explicar una decisión a quien lee el informe.
+
+En el [proyecto de clasificación de SIP](/es/lab/sip-stance) detallo las métricas y el funcionamiento de la cascada.

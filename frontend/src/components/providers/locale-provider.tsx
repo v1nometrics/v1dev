@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { localPath, plainPath } from "@/config/site";
 import type { Locale } from "@/i18n";
 
-// Import both locale files for instant client-side switching
+// Import all locale files for instant client-side switching
 import ptBR from "@/locales/pt-BR.json";
+import es from "@/locales/es.json";
 import en from "@/locales/en.json";
 
 type Messages = typeof ptBR;
@@ -14,7 +15,7 @@ type Messages = typeof ptBR;
 interface LocaleContextValue {
   locale: Locale;
   messages: Messages;
-  toggleLocale: () => void;
+  setLocale: (target: Locale) => void;
   t: (key: string) => string;
 }
 
@@ -22,7 +23,7 @@ const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 const MESSAGES: Record<Locale, Messages> = {
   "pt-BR": ptBR,
-  en: en,
+  en, es,
 };
 
 interface LocaleProviderProps {
@@ -32,10 +33,10 @@ interface LocaleProviderProps {
 
 const chapterLinks = ".mdx-content :is(h2,h3,h4)[id] > a[href^='#']";
 
-/** URL-backed, including browser history. The two translations are already on the page. */
+/** URL-backed, including browser history. All translations are already on the page. */
 export function LocaleProvider({ children, initialLocale }: LocaleProviderProps) {
   const pathname = usePathname();
-  const locale: Locale = !pathname ? initialLocale : /^\/pt-BR(?:\/|$)/.test(pathname) ? "pt-BR" : "en";
+  const locale: Locale = !pathname ? initialLocale : /^\/es(?:\/|$)/.test(pathname) ? "es" : /^\/pt-BR(?:\/|$)/.test(pathname) ? "pt-BR" : "en";
   const messages = MESSAGES[locale];
   const chapter = useRef(-1);
 
@@ -58,11 +59,12 @@ export function LocaleProvider({ children, initialLocale }: LocaleProviderProps)
     }
   }, [locale]);
 
-  const toggleLocale = useCallback(() => {
+  const setLocale = useCallback((target: Locale) => {
+    if (target === locale) return;
     const url = new URL(window.location.href);
     const links = document.querySelectorAll<HTMLAnchorElement>(chapterLinks);
     chapter.current = Array.from(links).findIndex((link) => link.hash === url.hash);
-    url.pathname = localPath(locale === "en" ? "pt-BR" : "en", plainPath(url.pathname));
+    url.pathname = localPath(target, plainPath(url.pathname));
     window.history.replaceState(null, "", url);
   }, [locale]);
 
@@ -86,7 +88,7 @@ export function LocaleProvider({ children, initialLocale }: LocaleProviderProps)
   );
 
   return (
-    <LocaleContext.Provider value={{ locale, messages, toggleLocale, t }}>
+    <LocaleContext.Provider value={{ locale, messages, setLocale, t }}>
       {children}
     </LocaleContext.Provider>
   );

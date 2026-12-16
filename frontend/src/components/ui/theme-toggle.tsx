@@ -12,7 +12,7 @@ export function ThemeToggle() {
   const [open, setOpen] = useState(false);
   const container = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  const label = locale === "en" ? "Change theme" : "Mudar tema";
+  const label = locale === "es" ? "Cambiar tema" : locale === "en" ? "Change theme" : "Mudar tema";
 
   useEffect(() => {
     if (!open) return;

@@ -9,10 +9,14 @@ export const profiles = [
 ];
 
 export function plainPath(path: string) {
-  return path.replace(/^\/(pt-BR|en)(?=\/|$)/, "") || "/";
+  return path.replace(/^\/(pt-BR|en|es)(?=\/|$)/, "") || "/";
 }
 
 export function localPath(locale: Locale, path: string) {
   if (locale === defaultLocale) return path;
   return path === "/" ? `/${locale}` : `/${locale}${path}`;
+}
+
+export function rssPath(locale: Locale) {
+  return locale === defaultLocale ? "/rss.xml" : "/rss.xml?lang=" + locale;
 }

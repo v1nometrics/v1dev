@@ -60,8 +60,10 @@
 .main-nav a[aria-current]::before { content: "›"; position: absolute; right: calc(100% + .35em); }
 .tools { justify-self: end; gap: 20px; }
 .tools button { min-height: 42px; color: var(--fg-muted); gap: .55rem; }
-.tools .lang-toggle { gap: 6px; font-size: 12px; }
-.lang-toggle span:nth-child(2) { color: var(--border-strong); }
+.tools .lang-toggle { display: flex; position: relative; align-items: center; font-size: 12px; }
+.lang-toggle button { justify-content: center; min-width: 28px; }
+.lang-toggle button + button::before { content: "/"; position: absolute; transform: translateX(-14px); color: var(--border-strong); }
+.lang-toggle .current, .lang-toggle select { display: none; }
 .search-trigger kbd {
   font: 400 11px/1.6 var(--font-mono);
   border: 1px solid var(--border-default);
@@ -288,7 +290,12 @@ html:has(.finder[open]) { overflow: hidden; }
   .finder-help { display: none; }
 }
 @media (max-width: 510px) {
-  .lang-toggle span:is(.selected, :nth-child(2)) { display: none; }
+  .tools .lang-toggle { min-height: 42px; }
+  .tools .lang-toggle button { display: none; }
+  .lang-toggle .current { display: block; }
+  .lang-toggle button + button::before { content: none; }
+  .lang-toggle select { display: block; position: absolute; inset: 0; width: 100%; opacity: 0; }
+  .lang-toggle:focus-within { outline: 1px dotted currentColor; }
   .tools { gap: 9px; }
   .main-nav { gap: 14px; }
   .work-link { grid-template-columns: 54px 1fr 14px; gap: 12px; }

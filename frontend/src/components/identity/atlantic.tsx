@@ -73,7 +73,7 @@ export function Atlantic() {
           select(null);
         }
       }}
-      aria-label={locale === "en" ? "Local time in both cities" : "Hora local nas duas cidades"}
+      aria-label={locale === "es" ? "Hora local en ambas ciudades" : locale === "en" ? "Local time in both cities" : "Hora local nas duas cidades"}
     >
       <picture>
         <source

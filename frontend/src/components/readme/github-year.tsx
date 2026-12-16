@@ -18,9 +18,9 @@ function cellsFor(data: GithubYear) {
 }
 
 export function GithubYearGraph({ data, locale }: { data: GithubYear; locale: Locale }) {
-  const total = new Intl.NumberFormat(locale === "en" ? "en-US" : "pt-BR").format(data.total);
+  const total = new Intl.NumberFormat(locale === "es" ? "es-ES" : locale === "en" ? "en-US" : "pt-BR").format(data.total);
   const label =
-    locale === "en"
+    locale === "es" ? `${total} contribuciones en ${data.year}` : locale === "en"
       ? `${total} contributions in ${data.year}`
       : `${total} contribuições em ${data.year}`;
   return (

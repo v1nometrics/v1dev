@@ -1,0 +1,40 @@
+---
+title: "Recogida de datos de redes sociales"
+group: "sip"
+org: "SIP · Santana Inteligência Política"
+role: "ingeniería de datos"
+status: "production"
+period: "2026 — actualidad"
+order: 3
+stack: ["Instagram", "Facebook", "Meta Graph API", "Ad Library", "Native Messaging", "workers"]
+summary: "Desarrollamos herramientas propias para Instagram y Facebook, la biblioteca de anuncios y el navegador. Medimos la cobertura real de cada fuente."
+metrics:
+  - value: "1.014.598"
+    label: "eventos de recogida en Instagram"
+  - value: "2.973.367"
+    label: "capturas de métricas de perfiles"
+  - value: "507"
+    label: "perfiles monitorizados"
+---
+
+## El problema
+
+Si faltan publicaciones o comentarios, una caída aparente de actividad puede deberse a la recogida de datos. Antes de interpretar un cambio hay que comprobar la cobertura.
+
+## Fuentes
+
+- Publicaciones, comentarios y métricas de perfiles de Instagram y Facebook.
+- Campañas de pago en la biblioteca de anuncios.
+- Datos que solo aparecen en una sesión del navegador, mediante [trecho](/es/lab/trecho-coletor) y Native Messaging.
+
+## Criterios de trabajo
+
+Contrastamos lo que devuelve cada fuente con lo que se ha guardado. Distinguimos el contenido orgánico del de pago y los datos incompletos de la ausencia de actividad.
+
+## Alcance
+
+Seguimos 507 perfiles. Los 1.014.598 eventos de recogida de Instagram y las 2.973.367 capturas de métricas de perfiles miden cosas distintas. Un mismo perfil puede aparecer en muchas capturas.
+
+<Callout type="decision" title="Cómo medimos la cobertura">
+Una tarea puede terminar sin errores y aun así dejar comentarios sin recoger. Comparamos el total obtenido con la cifra que indica la plataforma y mostramos la diferencia en el indicador de cobertura.
+</Callout>

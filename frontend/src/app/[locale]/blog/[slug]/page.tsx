@@ -30,7 +30,7 @@ export async function generateMetadata({
   const entry = getContentBySlug(slug, locale as Locale);
 
   if (!entry) {
-    return { title: locale === "en" ? "Post not found" : "Post não encontrado" };
+    return { title: locale === "es" ? "Artículo no encontrado" : locale === "en" ? "Post not found" : "Post não encontrado" };
   }
 
   return publicMetadata({
@@ -51,9 +51,10 @@ export default async function WritingSlugPage({
   setRequestLocale(locale);
 
   const entryPt = getContentBySlug(slug, "pt-BR");
+  const es = getContentBySlug(slug, "es");
   const entryEn = getContentBySlug(slug, "en");
 
-  if (!entryPt && !entryEn) {
+  if (!es || (!entryPt && !entryEn)) {
     notFound();
   }
 
@@ -65,9 +66,11 @@ export default async function WritingSlugPage({
       metaByLocale={{
         "pt-BR": toMeta(pt),
         en: toMeta(en),
+        es: toMeta(es),
       }}
       bodyByLocale={{
         "pt-BR": <MdxArticle source={pt.content} locale="pt-BR" />,
+        es: <MdxArticle source={es.content} locale="es" />,
         en: <MdxArticle source={en.content} locale="en" />,
       }}
     />

@@ -14,11 +14,11 @@ function featured(locale: Locale) {
 }
 
 export default async function HomePage() {
-  // Both locales so LanguageToggle can swap titles without refresh
+  // All locales so LanguageToggle can swap titles without refresh
   const recentPostsByLocale = {
     "pt-BR": getAllPosts("pt-BR").slice(0, 3),
-    en: getAllPosts("en").slice(0, 3),
+    en: getAllPosts("en").slice(0, 3), es: getAllPosts("es").slice(0, 3),
   };
-  const featuredByLocale = { "pt-BR": featured("pt-BR"), en: featured("en") };
+  const featuredByLocale = { "pt-BR": featured("pt-BR"), en: featured("en"), es: featured("es") };
   return <HomeContent recentPostsByLocale={recentPostsByLocale} featuredByLocale={featuredByLocale} />;
 }

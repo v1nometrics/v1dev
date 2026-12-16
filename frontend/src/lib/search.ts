@@ -17,7 +17,7 @@ export function normalizeSearch(text: string) {
 
 export function searchItems(query: string, items: SearchItem[], locale: Locale) {
   const pages: SearchItem[] = [
-    { type: "page", path: "/", title: locale === "en" ? "home" : "início" },
+    { type: "page", path: "/", title: locale === "es" ? "inicio" : locale === "en" ? "home" : "início" },
     ...sections.map((title) => ({ type: "page" as const, path: "/" + title, title })),
   ];
   const terms = normalizeSearch(query).trim().split(/\s+/);

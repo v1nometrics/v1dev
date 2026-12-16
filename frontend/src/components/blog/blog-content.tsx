@@ -8,7 +8,7 @@ import { PageIntro } from "@/components/ui/page-intro";
 import { ScrambleText } from "@/components/ui/scramble-text";
 import { Section } from "@/components/ui/section";
 import { T } from "@/components/ui/t";
-import { localPath } from "@/config/site";
+import { localPath, rssPath } from "@/config/site";
 import { formatDate } from "@/lib/utils";
 
 type LocalizedList = Record<Locale, ContentMeta[]>;
@@ -31,7 +31,7 @@ export function BlogContent({
         <Section
           title={<T k="blog.articles.title" />}
           action={
-            <a className="more-link" href="/rss.xml">
+            <a className="more-link" href={rssPath(locale)}>
               rss <span aria-hidden="true">↗</span>
             </a>
           }

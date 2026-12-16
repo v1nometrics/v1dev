@@ -1,0 +1,32 @@
+---
+title: "Objetivos de servicio para una API de búsqueda"
+date: "2026-01-14"
+tags: ["sre", "system-design"]
+summary: "Tres medidas para saber si el buscador cumple lo prometido."
+---
+
+## Objetivos mínimos para una API de búsqueda
+
+| Métrica | Objetivo | Ventana |
+|---|---|---|
+| Latencia p95 | Menos de 300 ms | 7 días |
+| Tasa de errores 5xx | Menos del 0,1 % | 7 días |
+| Disponibilidad | ≥ 99,9 % | 30 días |
+
+<Callout type="warning">
+Define los objetivos y cómo vas a medirlos antes de dar el servicio por bueno.
+</Callout>
+
+## Cómo medir la latencia
+
+```sql
+-- p95 latency (if you log into a table)
+SELECT percentile_cont(0.95) WITHIN GROUP (ORDER BY latency_ms)
+FROM api_logs
+WHERE endpoint = '/search'
+  AND created_at > NOW() - INTERVAL '7 days';
+```
+
+## Presupuesto de error
+
+Una disponibilidad del 99,9 % en 30 días permite unos 43 minutos de interrupción. Vigila también a qué ritmo se consume ese margen.

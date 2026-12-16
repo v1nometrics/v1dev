@@ -87,7 +87,7 @@ A largura útil máxima é **1120 px**. A margem lateral varia entre 20 e 72 px,
 - **Refs.** Busca por título, autor ou assunto, filtro, ordenação e exportação XML do conjunto visível. O link direto para uma referência revela e realça o item.
 - **Readme.** Biografia à esquerda. À direita, de cima para baixo: retrato, agora, contato, idiomas e princípios. A trajetória lista cada instituição com a marca alinhada ao nome. Abaixo da trajetória ficam a stack e o ano público do GitHub. Em idiomas, o inglês é B2 e o certificado Cambridge fica no cartão logo abaixo da lista. Manter a lista completa das tecnologias em [profile.ts](src/lib/profile.ts).
 
-Os pontos de quebra seguem a largura do conteúdo. Conferir os dois idiomas e ambos os temas, especialmente nas transições de 740, 780, 850 e 940 px. Os estilos ficam separados em [identidade e home](src/app/identity.css), [índices](src/app/indexes.css) e [leitura](src/app/reader.css).
+Os pontos de quebra seguem a largura do conteúdo. Conferir os três idiomas e ambos os temas, especialmente nas transições de 740, 780, 850 e 940 px. Os estilos ficam separados em [identidade e home](src/app/identity.css), [índices](src/app/indexes.css) e [leitura](src/app/reader.css).
 
 ## Ilustrações e dados
 
@@ -146,7 +146,7 @@ Inspecionar o resultado em tamanho cheio e em miniatura antes de copiar o PNG fi
 | Entrada | O arco aparece uma vez em 800 ms. |
 | Cursor da marca | O `_` de `›v1_` pisca sem parar: ciclo de 1,22 s em passos secos (`step-end`), metade visível. É o ritmo da primeira versão, escolhido depois de testar outros; não limitar as repetições nem mudar o tempo. Com movimento reduzido, fica fixo. |
 | Seções | Botão com `aria-expanded` e `aria-controls`. Indicador em 170 ms e abertura em 220 ms. Conteúdo fechado recebe `inert`. |
-| Idioma | `pt / en` no desktop e o idioma de destino em telas estreitas. A troca de idioma embaralha e decodifica o texto anterior para o novo em 900 ms (curva cúbica *ease-out*), preservando espaços e pontuação, em títulos, descrições, trajetória e listagens. O texto final fica sempre acessível via `sr-only` e a animação é desativada com `prefers-reduced-motion`. |
+| Idioma | `pt / en / es` no desktop e o idioma atual com seletor nativo em telas estreitas. A troca de idioma embaralha e decodifica o texto anterior para o novo em 900 ms (curva cúbica *ease-out*), preservando espaços e pontuação, em títulos, descrições, trajetória e listagens. O texto final fica sempre acessível via `sr-only` e a animação é desativada com `prefers-reduced-motion`. |
 | Busca geral | Lupa, ⌘ K ou Ctrl K. Setas percorrem resultados, Enter abre, Esc fecha e devolve o foco. A busca ignora diferenças de acentuação e caixa. |
 | Leitura | O sumário acompanha a posição de leitura e os títulos podem ser compartilhados como âncoras. |
 | Gráficos | A lista de subsetores complementa o apontamento no gráfico. As séries temporais aceitam as setas do teclado. |
@@ -155,9 +155,9 @@ Respeitar `prefers-reduced-motion`. Preservar foco visível, link para saltar a 
 
 ## Manutenção editorial
 
-- A URL determina o idioma. Inglês é o padrão universal e usa a raiz. Português usa `/pt-BR`. Entrar em v1torres.dev abre inglês, sem olhar o idioma do navegador. A chave `v1-locale` registra a escolha local. A troca preserva a página, a consulta e a seção equivalente quando disponível.
-- As mensagens vivem em [pt-BR.json](src/locales/pt-BR.json) e [en.json](src/locales/en.json). Os dados de perfil que aparecem em mais de um lugar vêm de [profile.ts](src/lib/profile.ts).
-- Ao selecionar um projeto para a home, revisar o título curto e a métrica nos dois idiomas. Guardar o valor numérico com o projeto, na abertura do MDX.
+- A URL determina o idioma. Inglês é o padrão universal e usa a raiz. Português usa `/pt-BR` e espanhol da Espanha usa `/es`. Entrar em v1torres.dev abre inglês, sem olhar o idioma do navegador. A chave `v1-locale` registra a escolha local. A troca preserva a página, a consulta e a seção equivalente quando disponível.
+- As mensagens vivem em [pt-BR.json](src/locales/pt-BR.json), [en.json](src/locales/en.json) e [es.json](src/locales/es.json). Manter a ordem das seções nos três arquivos MDX para preservar a posição na troca de idioma. Os dados de perfil que aparecem em mais de um lugar vêm de [profile.ts](src/lib/profile.ts).
+- Ao selecionar um projeto para a home, revisar o título curto e a métrica nos três idiomas. Guardar o valor numérico com o projeto, na abertura do MDX.
 - SIP: o time sustenta 9 grandes campanhas políticas no Brasil. Relatórios e rondas chegam a 9 equipes de candidatos, não a “pessoas”.
 - Innovatis: na bio, contar como Vinícius entrou como primeiro cientista de dados, formou a equipe com o aumento da demanda e assumiu a liderança técnica. Na trajetória e no Lab, manter a progressão de cientista de dados a tech lead. Apresentar a consultoria e o setor de dados antes do SAEP. O link da trajetória abre o grupo no Lab (`/lab#lab-innovatis`), não o projeto isolado.
 - CINEP: companhia estadual vinculada à secretaria de desenvolvimento econômico, que administra o fundo industrial e os distritos. O cargo é estágio como economista. O nome abre a apresentação oficial. Não citar o número da lei na interface.
@@ -166,7 +166,7 @@ Respeitar `prefers-reduced-motion`. Preservar foco visível, link para saltar a 
 - Preservar a mesma ordem dos títulos nas traduções MDX para que os links de capítulos continuem correspondentes. Usar `Callout`, `Diagram`, `Flow`, `Compare` e `Delta` para notas e figuras. O sumário usa os próprios títulos gerados na compilação. Declarar a linguagem de cada bloco de código para exibir a sintaxe em tons de cinza e a opção de copiar.
 - A busca e o mapa do site listam somente páginas públicas. As referências têm identificadores permanentes e URLs próprias na biblioteca. Rascunhos e propostas comerciais ficam fora desses índices.
 
-Antes de publicar, rodar `bun run lint`, `bun test`, `bun run build` e `./node_modules/.bin/tsc --noEmit`. Conferir telas pequenas, navegação pelo teclado, histórico nos dois idiomas, filtros, artigos, gráficos, RSS, prévias de link e acessibilidade. Após publicar, repetir os fluxos críticos no domínio público.
+Antes de publicar, rodar `bun run lint`, `bun test`, `bun run build` e `./node_modules/.bin/tsc --noEmit`. Conferir telas pequenas, navegação pelo teclado, histórico nos três idiomas, filtros, artigos, gráficos, RSS, prévias de link e acessibilidade. Após publicar, repetir os fluxos críticos no domínio público.
 
 ### Notch do timbr
 

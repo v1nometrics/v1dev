@@ -1,9 +1,10 @@
 "use client";
 
+import { rssPath } from "@/config/site";
 import { useLocale } from "@/components/providers/locale-provider";
 
 export function Footer() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   return (
     <footer className="site-foot frame">
       <span>{t("footer.copyright").replace("{year}", String(new Date().getFullYear()))}</span>
@@ -11,7 +12,7 @@ export function Footer() {
         <a href="https://github.com/v1nometrics/v1dev" target="_blank" rel="noopener noreferrer">
           {t("footer.source")} <span aria-hidden="true">↗</span>
         </a>
-        <a href="/rss.xml">rss</a>
+        <a href={rssPath(locale)}>rss</a>
         <a
           href="#top"
           className="to-top"

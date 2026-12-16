@@ -1,0 +1,65 @@
+---
+title: "SAEP · Búsqueda semántica de enmiendas presupuestarias"
+group: "innovatis"
+org: "Innovatis"
+role: "responsable técnico · desarrollo integral"
+status: "completed"
+period: "2025"
+order: 1
+stack: ["Python", "Sentence Transformers", "PostgreSQL", "pgvector", "Next.js", "AWS"]
+summary: "Las enmiendas parlamentarias son una de las principales vías de financiación de los proyectos públicos de Innovatis. Diseñé y desarrollé el SAEP (Sistema de Análises de Emendas Parlamentares) de principio a fin, desde la extracción diaria de datos públicos hasta la interfaz de búsqueda."
+metrics:
+  - value: "35.000+"
+    label: "registros procesados al día"
+  - value: "90%+"
+    label: "de precisión en la clasificación"
+  - value: "menos de 1 s"
+    label: "por búsqueda semántica"
+---
+
+## El problema
+
+El equipo revisaba a mano qué enmiendas podían financiar cada programa. Dos gabinetes parlamentarios podían describir la misma finalidad con palabras distintas. Buscar términos exactos dejaba fuera oportunidades.
+
+Combiné la búsqueda vectorial con un modelo de lenguaje pequeño y propio (SLM) que ajusté al vocabulario de las enmiendas brasileñas. Así podía reconocer paráfrasis como «adquisición de vehículos para transporte escolar» y «compra de autobuses para llevar al alumnado al colegio». Las reglas de negocio permiten comprobar si la coincidencia es pertinente y explicar el resultado.
+
+## ¿Qué ha cambiado desde ayer?
+
+Una enmienda puede conservar su identificador y cambiar solo en un campo. Basta una pequeña variación del importe o de la redacción para que el equipo tenga que revisar la oportunidad.
+
+Desarrollé un sistema de extracción tolerante a fallos que compara cada registro con su versión anterior, campo a campo. El reto era distinguir una modificación real de un fallo temporal. Que falte un campo en una respuesta incompleta no implica que se haya eliminado en origen.
+
+## Arquitectura
+
+1. **Extracción diaria**. El robot lee los datos directamente de las páginas públicas mediante scraping, sin utilizar una API.
+2. **Almacenamiento**. Guardo los datos originales en S3 antes de transformarlos.
+3. **ETL**. Extraigo los campos, comparo las versiones y normalizo el texto.
+4. **Vectorización**. Genero representaciones con Sentence Transformers y las guardo en PostgreSQL con pgvector y un índice HNSW.
+5. **Clasificación**. Combino similitud vectorial y reglas de negocio.
+6. **Interfaz**. El equipo puede buscar, filtrar y consultar el motivo de cada coincidencia.
+
+```python
+# simplified score
+def score_amendment(amendment, programs):
+    vec = encoder.encode(amendment.description)
+    return max(
+        0.7 * cosine(vec, p.embedding) + 0.3 * rules(amendment, p)
+        for p in programs
+    )
+```
+
+## Decisiones
+
+| Decisión | Alternativa | Motivo |
+|---|---|---|
+| Vectores y reglas | LLM generativo | Resultado reproducible, auditable y barato por registro |
+| HNSW | Búsqueda exacta | Menos de un segundo por consulta con cobertura suficiente |
+| Lote diario | Flujo continuo | La fuente se actualiza una vez al día |
+
+<Callout type="decision" title="Por qué elegí una puntuación reproducible">
+Una misma enmienda debe obtener la misma puntuación si se repite el cálculo con los mismos datos. La explicación muestra qué reglas han intervenido y qué matices escapan al vector.
+</Callout>
+
+## Lo que aprendí
+
+Las reglas recogen el conocimiento de quienes revisan las enmiendas. Mostrar cómo se calcula la puntuación permitió discutirla y mejorarla. Las correcciones del equipo sirven para ajustar los pesos y las reglas.

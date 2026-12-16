@@ -39,7 +39,7 @@ export function ProjectCaseContent({
         <dl className="case-meta">
           <dt>{en ? "for" : "para"}</dt>
           <dd>{meta.org}</dd>
-          <dt>{en ? "role" : "papel"}</dt>
+          <dt>{locale === "es" ? "función" : en ? "role" : "papel"}</dt>
           <dd>{meta.role}</dd>
           {meta.stack.length > 0 && (
             <>
@@ -49,7 +49,7 @@ export function ProjectCaseContent({
           )}
           {meta.links.length > 0 && (
             <>
-              <dt>links</dt>
+              <dt>{locale === "es" ? "enlaces" : "links"}</dt>
               <dd className="case-links">
                 {meta.links.map(({ href, label }) => (
                   <a
@@ -80,7 +80,7 @@ export function ProjectCaseContent({
         {bodyByLocale[locale]}
       </div>
       <Link href={labHref(locale)} className="back-link">
-        ← {en ? "all projects" : "todos os projetos"}
+        ← {locale === "es" ? "todos los proyectos" : en ? "all projects" : "todos os projetos"}
       </Link>
     </article>
   );

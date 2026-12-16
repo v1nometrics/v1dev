@@ -1,0 +1,30 @@
+---
+title: "Gestión de alquileres vacacionales y captación de propietarios"
+group: "independente"
+org: "cliente · gestor de alquileres vacacionales en EE. UU."
+role: "desarrollo integral"
+status: "development"
+period: "2026"
+order: 2
+stack: ["Python", "Firestore", "Cloud Run", "IAP", "Guesty", "Breezeway", "PriceLabs"]
+summary: "Desde el formulario firmado hasta la publicación del anuncio, y desde el registro de la propiedad hasta la lista de posibles clientes."
+metrics:
+  - value: "699"
+    label: "pruebas de backend"
+  - value: "55"
+    label: "pruebas en navegador"
+---
+
+## Dos líneas de trabajo
+
+Para dar de alta una vivienda, el sistema transforma las respuestas del propietario en los datos que necesitan Guesty, Breezeway y PriceLabs. El equipo revisa el contenido antes de publicar el anuncio.
+
+Para la captación, el punto de partida son los registros de propiedad de los condados de Estados Unidos. La aplicación organiza los datos para que el equipo pueda revisar a quién contactar.
+
+## Decisiones
+
+Separé la preparación de los datos de las acciones con efectos externos. Un error en un borrador se puede corregir antes de que llegue a un portal o a un propietario. El servicio se ejecuta en Cloud Run, con Firestore para el estado e IAP para controlar el acceso.
+
+<Callout type="decision" title="Cuándo detener el envío">
+La dirección y la referencia de la parcela deben coincidir de forma inequívoca. Si hay dudas, una persona revisa el caso antes de que se envíe una carta al propietario equivocado.
+</Callout>

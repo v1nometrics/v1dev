@@ -9,12 +9,12 @@ export default async function LabPage({ params }: { params: Promise<{ locale: st
   const { locale } = await params;
   setRequestLocale(locale);
 
-  // Both locales so the language toggle swaps without navigation.
+  // All locales so the language toggle swaps without navigation.
   return (
     <LabContent
       projectsByLocale={{
         "pt-BR": getAllProjects("pt-BR"),
-        en: getAllProjects("en"),
+        en: getAllProjects("en"), es: getAllProjects("es"),
       }}
     />
   );

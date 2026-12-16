@@ -1,0 +1,27 @@
+---
+title: "Consola central de administración y permisos"
+group: "innovatis"
+org: "Innovatis"
+role: "responsable técnico · arquitectura"
+status: "completed"
+period: "2025"
+order: 3
+stack: ["RBAC", "audit trail", "multi-platform"]
+summary: "Un único panel para gestionar el acceso a las plataformas de la empresa, con historial de cambios y reglas de exclusividad territorial."
+---
+
+## El problema
+
+Los permisos dependían tanto de la función de cada persona como del territorio asignado. Gestionarlos por separado en cada plataforma dificultaba saber quién podía acceder a qué.
+
+## Qué desarrollé
+
+Centralicé usuarios, roles y permisos en una consola con control de acceso basado en roles (RBAC). Las reglas territoriales limitan el ámbito de cada permiso y el registro de auditoría permite reconstruir los cambios.
+
+## Lo que aprendí
+
+Tan importante como conceder acceso es poder explicar por qué una persona lo tiene, para qué territorio y desde cuándo.
+
+<Callout type="note" title="Una regla común">
+La consola centraliza la regla de exclusividad. Si cada aplicación tuviera que comprobarla por su cuenta, bastaría con que una omitiera la comprobación para asignar el mismo territorio a dos equipos.
+</Callout>

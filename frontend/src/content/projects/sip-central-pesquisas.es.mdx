@@ -1,0 +1,46 @@
+---
+title: "Encuestas electorales · agregación y proyecciones reproducibles"
+group: "sip"
+org: "SIP · Santana Inteligência Política"
+role: "modelización estadística y producto"
+status: "production"
+period: "2026 — actualidad"
+order: 2
+stack: ["TypeScript", "NestJS", "Prisma", "PostgreSQL", "Monte Carlo", "React"]
+summary: "El panel distingue la media de las encuestas, la estimación actual y la proyección para el día de las elecciones."
+metrics:
+  - value: "3"
+    label: "magnitudes estimadas por separado"
+  - value: "20.000"
+    label: "simulaciones por escenario"
+  - value: "CI80 · CI95"
+    label: "calculados con las mismas muestras que la mediana"
+---
+
+## El problema
+
+Una encuesta describe el periodo en el que se hicieron las entrevistas. Si la presentamos como una predicción electoral, ocultamos la incertidumbre que queda hasta la votación.
+
+## Tres preguntas, tres cifras
+
+1. **Media ponderada**. ¿Qué dicen en conjunto las encuestas recientes?
+2. **Estimación actual**. ¿Qué pasaría si se votase hoy?
+3. **Proyección electoral**. ¿Qué cabe esperar el día de las elecciones?
+
+Cada cifra tiene su propia versión del modelo. La interfaz identifica cuál se está consultando.
+
+## Pesos y ventanas temporales
+
+El peso de cada encuesta es `min(n, 3000) / deff`. Limito el efecto del tamaño de la muestra y descuento la pérdida de información debida al diseño. La media incluye 90 días. Para estimar el sesgo de cada encuestadora uso 365 días.
+
+<Callout type="decision" title="Diagnóstico y corrección">
+Muestro los sesgos sin corregir automáticamente las encuestas. Así queda constancia de cualquier intervención editorial.
+</Callout>
+
+## Simulación reproducible
+
+Genero 20.000 escenarios con una normal multivariante para conservar las correlaciones entre candidatos. La semilla se deriva del propio escenario (FNV-1a → mulberry32 → Box-Muller). Al repetir el cálculo se obtiene el mismo resultado. La mediana y los intervalos del 80 % y del 95 % salen de las mismas simulaciones.
+
+## Reglas editoriales en el código
+
+La probabilidad de ir en cabeza hoy no equivale a la de ganar. Compruebo la elegibilidad de cada candidato antes de incluirlo, expreso los resultados en votos válidos y separo la segunda vuelta. Un protocolo de validación histórica contrasta las versiones con los resultados reales.
