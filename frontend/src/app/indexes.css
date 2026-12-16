@@ -136,8 +136,11 @@
 .timeline h3 { display: flex; align-items: flex-start; gap: 10px; font: 480 19px/1.24 var(--font-display); letter-spacing: -.023em; }
 .timeline h3 > a { min-width: 0; }
 .org-mark { width: 22px; height: 22px; margin-top: 1px; object-fit: contain; flex: none; }
-.dark .org-mark, .dark .portrait { filter: invert(1); }
-.portrait { width: 132px; height: auto; margin-top: 22px; image-rendering: pixelated; }
+.dark .org-mark { filter: invert(1); }
+.portrait-card { margin: 0; border: 1px dotted var(--border-strong); }
+.portrait-card .portrait { display: block; width: 100%; height: auto; background: radial-gradient(120% 90% at 50% 22%, #fafaf8, #dcdcd8); }
+.dark .portrait-card .portrait { background: radial-gradient(120% 90% at 50% 22%, #4a4a4a, #161616 78%); }
+.portrait-card figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 12px; border-top: 1px dotted var(--border-strong); font-size: 11px; color: var(--fg-muted); }
 .fold { min-width: 0; }
 .github-year { min-width: 0; max-width: 100%; padding-top: 16px; }
 .github-year a { font-size: 13px; }
@@ -188,8 +191,9 @@
   .profile-story > .fold:nth-child(2) { order: 2; }
   .profile-story > .fold:nth-child(3) { order: 3; }
   .profile-story > .fold:nth-child(4) { order: 3; }
-  .profile-aside > .fold:nth-child(1) { order: 1; }
-  .profile-aside > .fold:nth-child(n+2) { order: 4; }
+  .portrait-card { order: -1; width: min(100%, 320px); margin-inline: auto; }
+  .profile-aside > .fold:nth-child(2) { order: 1; }
+  .profile-aside > .fold:nth-child(n+3) { order: 4; }
   .filters { column-gap: 22px; }
   .project-row { position: relative; display: block; }
   .project-row .project-mark { width: 58px; float: left; margin: 0 20px 0 0; }

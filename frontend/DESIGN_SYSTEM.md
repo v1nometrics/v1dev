@@ -24,7 +24,7 @@ O nome abre a leitura, no peso 300, para não competir com o globo. A biografia 
 | `›v1_` | Retorno à página inicial. Usar em uma linha, com a seta de terminal, o número 1 e o cursor baixo. | [Wordmark](src/components/identity/wordmark.tsx) |
 | `v1_` | Versão para o espaço reduzido da aba do navegador. | [Ícone SVG](src/app/icon.svg) |
 | vinícius torres | Nome em texto selecionável, com acento e em uma linha quando houver largura. Peso 300. | [Home](src/components/home/home-content.tsx) |
-| Retrato | Pontilhamento de 78 × 96 da fotografia, preto sobre transparência. No tema escuro, inverter. Não trocar por foto contínua. | [PNG](public/portrait.png) |
+| Retrato | Fotografia real em preto e branco, fundo recortado, sobre um degradê cinza próprio de cada tema. Fica no topo da coluna direita do Readme (no celular, acima da biografia). Não pontilhar nem inverter. | [WebP](public/portrait.webp) |
 | Marcas da trajetória | 22 px, preto sobre transparência, uma por instituição em `public/marks/`. No tema escuro, inverter. A Infocus usa o hexágono enviado, também em tinta sobre transparência. | [Trajetória](src/app/[locale]/readme/readme-content.tsx) |
 | Atlântico | Ilustração principal. Preservar as duas cidades, o arco, os relógios e a proporção 540 × 400. | [Atlantic](src/components/identity/atlantic.tsx) |
 | Imagem de compartilhamento | 1200 × 630 px, com a assinatura, o domínio e as siglas dos países no lugar dos horários. | [PNG](public/v1torres.png) |

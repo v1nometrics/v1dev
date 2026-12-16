@@ -24,14 +24,6 @@ export function ReadmeContent({ github }: { github: GithubYear }) {
       <div className="profile-grid">
         <div className="profile-story">
           <Section title={<T k="readme.bio.title" />}>
-            <Image
-              className="portrait"
-              src="/portrait.png"
-              width={78}
-              height={96}
-              alt="vinícius torres"
-              unoptimized
-            />
             <div className="bio-copy">
               <p>
                 <T k="readme.bio.content" />
@@ -101,6 +93,21 @@ export function ReadmeContent({ github }: { github: GithubYear }) {
           </Section>
         </div>
         <aside className="profile-aside">
+          <figure className="portrait-card">
+            <Image
+              className="portrait"
+              src="/portrait.webp"
+              width={640}
+              height={800}
+              alt="vinícius torres"
+              priority
+              unoptimized
+            />
+            <figcaption>
+              <span>vinícius torres</span>
+              <span>joão pessoa → alicante</span>
+            </figcaption>
+          </figure>
           <Section
             title={<T k="readme.now.title" />}
             action={
