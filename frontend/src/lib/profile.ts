@@ -102,13 +102,13 @@ export const pathItems: Record<Locale, PathItem[]> = {
     },
     {
       period: "2024",
-      org: "cinep · companhia de desenvolvimento da paraíba",
+      org: "cinep · paraíba development company",
       role: "economics intern · joão pessoa",
-      note: "a year at the state agency that manages paraíba’s industrial districts and industrial development fund",
+      note: "a year at the state-owned company that manages paraíba’s industrial districts and industrial development fund",
     },
     {
       period: "2021 — 2026",
-      org: "ufpb",
+      org: "ufpb · federal university of paraíba",
       role: "economics",
       note: "thesis on tax-incentive efficiency in the manaus industrial pole",
       href: "/lab/tcc-pim",
