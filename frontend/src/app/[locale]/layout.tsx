@@ -13,6 +13,7 @@ import "../identity.css";
 import "../indexes.css";
 import "../reader.css";
 import "../marks.css";
+import "../notch.css";
 
 const geist = Geist({
   subsets: ["latin"],

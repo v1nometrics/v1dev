@@ -156,3 +156,7 @@ Respeitar `prefers-reduced-motion`. Preservar foco visível, link para saltar a 
 - A busca e o mapa do site listam somente páginas públicas. As referências têm identificadores permanentes e URLs próprias na biblioteca. Rascunhos e propostas comerciais ficam fora desses índices.
 
 Antes de publicar, rodar `bun run lint`, `bun test`, `bun run build` e `./node_modules/.bin/tsc --noEmit`. Conferir telas pequenas, navegação pelo teclado, histórico nos dois idiomas, filtros, artigos, gráficos, RSS, prévias de link e acessibilidade. Após publicar, repetir os fluxos críticos no domínio público.
+
+### Notch do timbr
+
+A miniatura mostra o ícone em repouso e, no hover, foco ou toque, abre como o app: a mesma forma cresce, o olho e as barras vão para as asas e os faders aparecem. A página do projeto traz um estudo interativo ([timbr-notch.tsx](src/components/lab/timbr-notch.tsx), [notch.css](src/app/notch.css)) com os cinco estados e os tempos do design system do timbr: pop imediato, espiada após 150 ms, abertura com mola de 420 ms e fechamento sem rebote. A ilha é preto puro nos dois temas. O estudo não toca áudio e precisa dizer isso.

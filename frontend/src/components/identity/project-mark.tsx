@@ -156,7 +156,8 @@ function roundRect(x: number, y: number, w: number, h: number, r: number) {
 
 /**
  * timbr's mark is the refined island from the app icon: the notch pill,
- * the steady eye, and the three level bars. The bars breathe; nothing scans across them.
+ * the steady eye, and the three level bars. On hover, focus or tap it does what the app does:
+ * one shape grows into the panel, eye and levels travel to the wings and the faders appear.
  * Proportions follow Resources/Brand/timbr-icon.svg.
  */
 function Notch() {
@@ -168,18 +169,32 @@ function Notch() {
   ];
   return (
     <>
-      <path fill="currentColor" stroke="none" d={roundRect(8, 12.85, 80, 30.3, 15.15)} />
-      <path fill={hole} stroke="none" d={roundRect(24.96, 19.76, 16.48, 16.48, 4.45)} />
-      {bars.map((bar, i) => (
-        <path
-          key={bar.x}
-          className="bar"
-          fill={hole}
-          stroke="none"
-          style={vars({ "--i": i, "--p": bar.p })}
-          d={roundRect(bar.x, bar.y, 5.09, bar.h, 2.54)}
-        />
-      ))}
+      <rect className="island" fill="currentColor" stroke="none" x="8" y="12.85" width="80" height="30.3" rx="15.15" />
+      <path className="eye" fill={hole} stroke="none" d={roundRect(24.96, 19.76, 16.48, 16.48, 4.45)} />
+      <g className="levels">
+        {bars.map((bar, i) => (
+          <path
+            key={bar.x}
+            className="bar"
+            fill={hole}
+            stroke="none"
+            style={vars({ "--i": i, "--p": bar.p })}
+            d={roundRect(bar.x, bar.y, 5.09, bar.h, 2.54)}
+          />
+        ))}
+      </g>
+      <g className="faders" fill={hole} stroke="none">
+        {[
+          [29, 0.72],
+          [39, 0.44],
+        ].map(([y, level], i) => (
+          <g key={y} style={vars({ "--i": i })}>
+            <path opacity=".3" d={roundRect(15, y, 66, 3, 1.5)} />
+            <path className="fill" d={roundRect(15, y, 66 * level, 3, 1.5)} />
+            <path className="thumb" d={roundRect(15 + 66 * level - 3, y - 1.5, 6, 6, 3)} />
+          </g>
+        ))}
+      </g>
     </>
   );
 }

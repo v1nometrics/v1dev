@@ -12,6 +12,7 @@ import { Callout } from "@/components/mdx/callout";
 import { Compare, Delta, Diagram, Flow } from "@/components/mdx/diagrams";
 import { PimClusters, PimExplorer, PimMalmquist, PimSeries } from "@/components/lab/pim-charts";
 import type { Locale } from "@/i18n";
+import { TimbrNotch } from "@/components/lab/timbr-notch";
 
 // Code always sits on dark paper, including in the light theme.
 const codeTheme = {
@@ -68,6 +69,7 @@ export async function MdxArticle({ source, locale = "pt-BR" }: { source: string;
     PimSeries: () => <PimSeries locale={locale} />,
     PimClusters: () => <PimClusters locale={locale} />,
     PimMalmquist: () => <PimMalmquist locale={locale} />,
+    TimbrNotch: () => <TimbrNotch locale={locale} />,
     pre: CodeSample,
     // Wide tables scroll inside their own box instead of widening the page.
     table: (props: ComponentProps<"table">) => (
