@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useLocale } from "@/components/providers/locale-provider";
 import { PageIntro } from "@/components/ui/page-intro";
+import { ScrambleText } from "@/components/ui/scramble-text";
 import { ProjectMark } from "@/components/identity/project-mark";
 import type { Locale } from "@/i18n";
 import {
@@ -34,7 +35,7 @@ export function LabContent({ projectsByLocale }: { projectsByLocale: Record<Loca
       >
         {(["all", ...groups] as Filter[]).map((key) => (
           <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>
-            {key === "all" ? t("common.all") : copy[key].name}
+            <ScrambleText text={key === "all" ? t("common.all") : copy[key].name} />
             <span>
               {key === "all" ? projects.length : projects.filter((p) => p.group === key).length}
             </span>
@@ -50,10 +51,20 @@ export function LabContent({ projectsByLocale }: { projectsByLocale: Record<Loca
           aria-labelledby={"group-" + key}
         >
           <div className="side-label">
-            <h2 id={"group-" + key}>{copy[key].name}</h2>
-            <p>{copy[key].role}</p>
-            <p>{copy[key].period}</p>
-            {copy[key].note && <p className="side-note">{copy[key].note}</p>}
+            <h2 id={"group-" + key}>
+              <ScrambleText text={copy[key].name} />
+            </h2>
+            <p>
+              <ScrambleText text={copy[key].role} />
+            </p>
+            <p>
+              <ScrambleText text={copy[key].period} />
+            </p>
+            {copy[key].note && (
+              <p className="side-note">
+                <ScrambleText text={copy[key].note} />
+              </p>
+            )}
           </div>
           <ul>
             {projects
@@ -69,7 +80,7 @@ export function LabContent({ projectsByLocale }: { projectsByLocale: Record<Loca
       <div className="lab-key">
         {projectStatuses.map((status) => (
           <span key={status}>
-            {statusGlyph[status]} {statusLabel[locale][status]}
+            {statusGlyph[status]} <ScrambleText text={statusLabel[locale][status]} />
           </span>
         ))}
       </div>
@@ -86,16 +97,22 @@ function ProjectRow({ project, locale }: { project: ProjectMeta; locale: Locale 
       <div className="row-body">
         <div className="row-meta">
           <span title={statusLabel[locale][status]}>
-            {statusGlyph[status]} {statusLabel[locale][status]}
+            {statusGlyph[status]} <ScrambleText text={statusLabel[locale][status]} />
           </span>
-          <span>{period}</span>
+          <span>
+            <ScrambleText text={period} />
+          </span>
         </div>
-        <h3>{title}</h3>
-        <p>{summary}</p>
+        <h3>
+          <ScrambleText text={title} />
+        </h3>
+        <p>
+          <ScrambleText text={summary} />
+        </p>
         <div className="row-foot">
           {lead && (
             <span>
-              {lead.value} {lead.label}
+              {lead.value} <ScrambleText text={lead.label} />
             </span>
           )}
           <span>

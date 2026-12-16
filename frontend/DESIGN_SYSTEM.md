@@ -138,7 +138,7 @@ Inspecionar o resultado em tamanho cheio e em miniatura antes de copiar o PNG fi
 | --- | --- |
 | Entrada | O arco aparece uma vez em 800 ms. O cursor pisca três vezes, a cada 1,22 s, e permanece visível. |
 | Seções | Botão com `aria-expanded` e `aria-controls`. Indicador em 170 ms e abertura em 220 ms. Conteúdo fechado recebe `inert`. |
-| Idioma | `pt / en` no desktop e o idioma de destino em telas estreitas. A troca de caracteres dura 420 ms em títulos curtos e preserva os espaços. |
+| Idioma | `pt / en` no desktop e o idioma de destino em telas estreitas. A troca de idioma embaralha e decodifica o texto anterior para o novo em 900 ms (curva cúbica *ease-out*), preservando espaços e pontuação, em títulos, descrições, trajetória e listagens. O texto final fica sempre acessível via `sr-only` e a animação é desativada com `prefers-reduced-motion`. |
 | Busca geral | Lupa, ⌘ K ou Ctrl K. Setas percorrem resultados, Enter abre, Esc fecha e devolve o foco. A busca ignora diferenças de acentuação e caixa. |
 | Leitura | O sumário acompanha a posição de leitura e os títulos podem ser compartilhados como âncoras. |
 | Gráficos | A lista de subsetores complementa o apontamento no gráfico. As séries temporais aceitam as setas do teclado. |

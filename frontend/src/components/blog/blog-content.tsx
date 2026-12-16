@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n";
 import type { ContentMeta } from "@/lib/content";
 import { useLocale } from "@/components/providers/locale-provider";
 import { PageIntro } from "@/components/ui/page-intro";
+import { ScrambleText } from "@/components/ui/scramble-text";
 import { Section } from "@/components/ui/section";
 import { T } from "@/components/ui/t";
 import { localPath } from "@/config/site";
@@ -60,16 +61,20 @@ function Posts({ posts }: { posts: ContentMeta[] }) {
             <div className="row-meta">
               <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
               <span>
-                {post.readingTime} {t("common.readingTime")}
+                {post.readingTime} <T k="common.readingTime" />
               </span>
             </div>
             <h3>
-              {post.title}{" "}
+              <ScrambleText text={post.title} />{" "}
               <span aria-hidden="true" className="open-arrow">
                 ↗
               </span>
             </h3>
-            {post.kind === "blog" && <p>{post.summary}</p>}
+            {post.kind === "blog" && (
+              <p>
+                <ScrambleText text={post.summary} />
+              </p>
+            )}
             <div className="row-foot">{post.tags.join(" · ")}</div>
           </Link>
         </li>

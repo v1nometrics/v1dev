@@ -7,11 +7,12 @@ import { localPath } from "@/config/site";
 import { ContactLinks } from "@/components/identity/contact-links";
 import { Now } from "@/components/home/now";
 import { PageIntro } from "@/components/ui/page-intro";
+import { ScrambleText } from "@/components/ui/scramble-text";
 import { Section } from "@/components/ui/section";
 import { T } from "@/components/ui/t";
 
 export function ReadmeContent() {
-  const { locale, t, messages } = useLocale();
+  const { locale, messages } = useLocale();
   const { languages, principles } = messages.readme;
 
   return (
@@ -21,29 +22,43 @@ export function ReadmeContent() {
         <div className="profile-story">
           <Section title={<T k="readme.bio.title" />}>
             <div className="bio-copy">
-              <p>{t("readme.bio.content")}</p>
-              <p>{t("readme.bio.contentMore")}</p>
-              <p>{t("readme.bio.engineering")}</p>
+              <p>
+                <T k="readme.bio.content" />
+              </p>
+              <p>
+                <T k="readme.bio.contentMore" />
+              </p>
+              <p>
+                <T k="readme.bio.engineering" />
+              </p>
             </div>
           </Section>
 
           <Section id="path" title={<T k="readme.path.title" />}>
             <ol className="timeline">
-              {pathItems[locale].map(({ period, org, role, note, href }) => (
-                <li key={period + org}>
-                  <span>{period}</span>
+              {pathItems[locale].map(({ period, org, role, note, href }, index) => (
+                <li key={index}>
+                  <span>
+                    <ScrambleText text={period} />
+                  </span>
                   <div>
                     <h3>
                       {href ? (
                         <Link href={localPath(locale, href)}>
-                          {org} <span aria-hidden="true">↗</span>
+                          <ScrambleText text={org} /> <span aria-hidden="true">↗</span>
                         </Link>
                       ) : (
-                        org
+                        <ScrambleText text={org} />
                       )}
                     </h3>
-                    <p>{role}</p>
-                    {note && <p className="timeline-note">{note}</p>}
+                    <p>
+                      <ScrambleText text={role} />
+                    </p>
+                    {note && (
+                      <p className="timeline-note">
+                        <ScrambleText text={note} />
+                      </p>
+                    )}
                   </div>
                 </li>
               ))}
@@ -54,7 +69,9 @@ export function ReadmeContent() {
             <dl className="stack-index">
               {stack.map((group) => (
                 <div key={group.key}>
-                  <dt>{group.label[locale]}</dt>
+                  <dt>
+                    <ScrambleText text={group.label[locale]} />
+                  </dt>
                   <dd>
                     {group.items.map((item) => (
                       <span key={item}>{item}</span>
@@ -68,7 +85,11 @@ export function ReadmeContent() {
         <aside className="profile-aside">
           <Section
             title={<T k="readme.now.title" />}
-            action={<span className="profile-date">{t("readme.now.edition")}</span>}
+            action={
+              <span className="profile-date">
+                <T k="readme.now.edition" />
+              </span>
+            }
           >
             <Now />
           </Section>
@@ -77,20 +98,24 @@ export function ReadmeContent() {
               <ContactLinks extended />
             </div>
             <a className="download-cv" href="/cv.pdf" download="Vinicius_Torres_CV.pdf">
-              {t("readme.contact.downloadCV")} <span aria-hidden="true">↓</span>
+              <T k="readme.contact.downloadCV" /> <span aria-hidden="true">↓</span>
             </a>
           </Section>
           <Section title={<T k="readme.languages.title" />}>
             <ul className="now-list">
-              {languages.items.map((item) => (
-                <li key={item}>{item}</li>
+              {languages.items.map((item, index) => (
+                <li key={index}>
+                  <ScrambleText text={item} />
+                </li>
               ))}
             </ul>
           </Section>
           <Section title={<T k="readme.principles.title" />}>
             <ul className="now-list">
-              {principles.items.map((item) => (
-                <li key={item}>{item}</li>
+              {principles.items.map((item, index) => (
+                <li key={index}>
+                  <ScrambleText text={item} />
+                </li>
               ))}
             </ul>
           </Section>

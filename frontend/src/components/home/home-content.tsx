@@ -11,6 +11,7 @@ import { ContactLinks } from "@/components/identity/contact-links";
 import { ProjectMark } from "@/components/identity/project-mark";
 import { labHref, statusGlyph, statusLabel } from "@/components/lab/lab-shared";
 import { Section } from "@/components/ui/section";
+import { ScrambleText } from "@/components/ui/scramble-text";
 import { T } from "@/components/ui/t";
 import { Now } from "./now";
 
@@ -35,11 +36,13 @@ export function HomeContent({
           </p>
           <h1 id="name">{t("home.name")}</h1>
           <p className="intro-bio">
-            {t("home.bio")}
-            <Link href={localPath(locale, "/readme")}>{t("home.degree")}</Link>
-            {t("home.abroad")}
+            <T k="home.bio" />
+            <Link href={localPath(locale, "/readme")}>
+              <T k="home.degree" />
+            </Link>
+            <T k="home.abroad" />
             <Link href={labHref(locale) + "#lab-sip"}>santana inteligência política</Link>
-            {t("home.team")}
+            <T k="home.team" />
           </p>
           <div className="contact-links">
             <ContactLinks />
@@ -53,7 +56,7 @@ export function HomeContent({
           title={<T k="home.featured.title" />}
           action={
             <Link className="more-link" href={labHref(locale)}>
-              {t("home.featured.viewAll")} <span aria-hidden="true">→</span>
+              <T k="home.featured.viewAll" /> <span aria-hidden="true">→</span>
             </Link>
           }
         >
@@ -73,11 +76,17 @@ export function HomeContent({
                   >
                     <ProjectMark slug={slug} />
                     <span className="work-type">
-                      <span className="work-name">{copy?.title ?? title}</span>
+                      <span className="work-name">
+                        <ScrambleText text={copy?.title ?? title} />
+                      </span>
                       <span className="work-description">
-                        {caption.includes("{value}") && !metric
-                          ? project.summary
-                          : caption.replace("{value}", metric?.value ?? "")}
+                        <ScrambleText
+                          text={
+                            caption.includes("{value}") && !metric
+                              ? project.summary
+                              : caption.replace("{value}", metric?.value ?? "")
+                          }
+                        />
                       </span>
                     </span>
                     <span className="work-org" title={statusLabel[locale][status]}>
@@ -121,10 +130,12 @@ export function HomeContent({
                   href={localPath(locale, "/blog/" + post.slug)}
                   prefetch={false}
                 >
-                  <span>{post.title}</span>
+                  <span>
+                    <ScrambleText text={post.title} />
+                  </span>
                   <span>
                     <time dateTime={post.date}>{post.date}</time> · {post.readingTime}{" "}
-                    {t("common.readingTime")}
+                    <T k="common.readingTime" />
                   </span>
                 </Link>
               ))

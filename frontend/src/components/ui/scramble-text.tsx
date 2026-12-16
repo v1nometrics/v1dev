@@ -11,7 +11,7 @@ interface ScrambleTextProps {
   as?: ElementType;
 }
 
-export function ScrambleText({ text, className, duration = 420, as: Tag = "span" }: ScrambleTextProps) {
+export function ScrambleText({ text, className, duration = 900, as: Tag = "span" }: ScrambleTextProps) {
   const { locale } = useLocale();
   const [frame, setFrame] = useState<string | null>(null);
   const previous = useRef({ text, locale });
@@ -23,17 +23,17 @@ export function ScrambleText({ text, className, duration = 420, as: Tag = "span"
       from.locale === locale ||
       from.text === text ||
       duration <= 0 ||
-      text.length > 64 ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     )
       return;
 
-    // Keep word boundaries and line breaks stable through the language change.
+    const fromText = from.text;
     const start = performance.now();
     let id: number;
     function draw(now: number) {
       const t = Math.min(1, (now - start) / duration);
-      setFrame(t < 1 ? scrambleFrame(text, text, 1 - (1 - t) ** 2) : null);
+      const eased = 1 - (1 - t) ** 3;
+      setFrame(t < 1 ? scrambleFrame(fromText, text, eased) : null);
       if (t < 1) id = requestAnimationFrame(draw);
     }
     id = requestAnimationFrame(draw);
