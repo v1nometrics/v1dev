@@ -134,8 +134,15 @@
 }
 .timeline li:first-child > div::after { background: var(--fg-primary); }
 .timeline h3 { display: flex; align-items: flex-start; gap: 10px; font: 480 19px/1.24 var(--font-display); letter-spacing: -.023em; }
-.timeline h3 > a { min-width: 0; }
-.org-mark { width: 22px; height: 22px; margin-top: 1px; object-fit: contain; flex: none; }
+.timeline h3 > a, .timeline h3 > span { min-width: 0; }
+.org-mark {
+  width: 1.16em;
+  height: 1.16em;
+  margin-top: calc((1.24em - 1.16em) / 2);
+  object-fit: contain;
+  object-position: center;
+  flex: none;
+}
 .dark .org-mark { filter: invert(1); }
 .portrait-card { margin: 0; border: 1px dotted var(--border-strong); }
 .portrait-card .portrait { display: block; width: 100%; height: auto; background: radial-gradient(120% 90% at 50% 22%, #fafaf8, #dcdcd8); }
