@@ -1,4 +1,4 @@
-import type { Locale } from "@/i18n";
+import { defaultLocale, type Locale } from "@/i18n";
 
 export const sections = ["blog", "lab", "refs", "readme"] as const;
 
@@ -13,5 +13,6 @@ export function plainPath(path: string) {
 }
 
 export function localPath(locale: Locale, path: string) {
-  return locale === "en" ? (path === "/" ? "/en" : "/en" + path) : path;
+  if (locale === defaultLocale) return path;
+  return path === "/" ? `/${locale}` : `/${locale}${path}`;
 }

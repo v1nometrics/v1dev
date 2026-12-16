@@ -8,6 +8,7 @@ export function languageUrls(path: string) {
   return {
     "pt-BR": getAbsoluteUrl(localPath("pt-BR", path)),
     en: getAbsoluteUrl(localPath("en", path)),
+    "x-default": getAbsoluteUrl(localPath("en", path)),
   };
 }
 

@@ -35,7 +35,7 @@ const chapterLinks = ".mdx-content :is(h2,h3,h4)[id] > a[href^='#']";
 /** URL-backed, including browser history. The two translations are already on the page. */
 export function LocaleProvider({ children, initialLocale }: LocaleProviderProps) {
   const pathname = usePathname();
-  const locale: Locale = !pathname ? initialLocale : /^\/en(?:\/|$)/.test(pathname) ? "en" : "pt-BR";
+  const locale: Locale = !pathname ? initialLocale : /^\/pt-BR(?:\/|$)/.test(pathname) ? "pt-BR" : "en";
   const messages = MESSAGES[locale];
   const chapter = useRef(-1);
 

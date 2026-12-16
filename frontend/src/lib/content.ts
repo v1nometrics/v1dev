@@ -59,7 +59,7 @@ function resolveFilename(kind: ContentKind, slug: string, locale: Locale): strin
   const preferredPath = join(dirFor(kind), preferred);
   if (existsSync(preferredPath)) return preferred;
 
-  // Fallback to default locale so /en never 404s if a translation is missing
+  // English files are slug.en.mdx. A missing translation falls back to the Portuguese source.
   return `${slug}.mdx`;
 }
 

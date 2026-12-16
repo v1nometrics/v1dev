@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n";
+import { localPath } from "@/config/site";
 import type { ProjectGroup, ProjectStatus } from "@/lib/project-meta";
 
 export const statusGlyph: Record<ProjectStatus, string> = {
@@ -89,6 +90,6 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
 };
 
 export function labHref(locale: Locale, slug?: string): string {
-  const base = locale === "en" ? "/en/lab" : "/lab";
+  const base = localPath(locale, "/lab");
   return slug ? `${base}/${slug}` : base;
 }

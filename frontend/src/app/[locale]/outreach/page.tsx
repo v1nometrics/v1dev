@@ -29,7 +29,7 @@ export async function generateMetadata({
       description: portuguese
         ? "Fase 1 da prospecção de donos da Hoste. Usa a conta AirDNA já paga. US$ 1.680 fechado."
         : "Phase 1 panel for Hoste owner outreach. Uses the AirDNA account already paid for. US$ 1,680 fixed.",
-      url: portuguese ? "https://v1torres.dev/outreach" : "https://v1torres.dev/en/outreach",
+      url: portuguese ? "https://v1torres.dev/pt-BR/outreach" : "https://v1torres.dev/outreach",
       type: "website",
     },
   };

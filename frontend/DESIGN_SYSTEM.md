@@ -150,7 +150,7 @@ Respeitar `prefers-reduced-motion`. Preservar foco visível, link para saltar a 
 
 ## Manutenção editorial
 
-- A URL determina o idioma. Português usa a raiz e inglês usa `/en`. A chave `v1-locale` registra a escolha local. A troca preserva a página, a consulta e a seção equivalente quando disponível.
+- A URL determina o idioma. Inglês é o padrão universal e usa a raiz. Português usa `/pt-BR`. Entrar em v1torres.dev abre inglês, sem olhar o idioma do navegador. A chave `v1-locale` registra a escolha local. A troca preserva a página, a consulta e a seção equivalente quando disponível.
 - As mensagens vivem em [pt-BR.json](src/locales/pt-BR.json) e [en.json](src/locales/en.json). Os dados de perfil que aparecem em mais de um lugar vêm de [profile.ts](src/lib/profile.ts).
 - Ao selecionar um projeto para a home, revisar o título curto e a métrica nos dois idiomas. Guardar o valor numérico com o projeto, na abertura do MDX.
 - Preservar a mesma ordem dos títulos nas traduções MDX para que os links de capítulos continuem correspondentes. Usar `Callout`, `Diagram`, `Flow`, `Compare` e `Delta` para notas e figuras. O sumário usa os próprios títulos gerados na compilação. Declarar a linguagem de cada bloco de código para exibir a sintaxe em tons de cinza e a opção de copiar.

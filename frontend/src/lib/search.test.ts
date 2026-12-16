@@ -25,9 +25,9 @@ test("both locales omit drafts, proposals and deleted sections", () => {
         /cache-hierarquico-swr|embeddings-producao|hoste|outreach|prompts/.test(path),
       ),
     );
-    assert.equal(localPath(locale, "/"), locale === "en" ? "/en" : "/");
+    assert.equal(localPath(locale, "/"), locale === "pt-BR" ? "/pt-BR" : "/");
   }
-  assert.equal(localPath("en", "/lab#lab-sip"), "/en/lab#lab-sip");
+  assert.equal(localPath("pt-BR", "/lab#lab-sip"), "/pt-BR/lab#lab-sip");
 });
 
 test("language switches round-trip the full site without consuming similar prefixes", () => {

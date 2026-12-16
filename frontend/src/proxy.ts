@@ -5,8 +5,8 @@ export default createMiddleware({
   locales,
   defaultLocale,
   localePrefix: "as-needed",
-  // URL is the source of truth. Do not redirect /blog/... to /en/...
-  // based on Accept-Language or NEXT_LOCALE cookie.
+  // URL is the source of truth. English is the unprefixed entrance.
+  // Do not redirect / or /blog/... from Accept-Language or the NEXT_LOCALE cookie.
   localeDetection: false,
 });
 
