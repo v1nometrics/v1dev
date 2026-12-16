@@ -138,7 +138,8 @@ Inspecionar o resultado em tamanho cheio e em miniatura antes de copiar o PNG fi
 
 | Interação | Comportamento |
 | --- | --- |
-| Entrada | O arco aparece uma vez em 800 ms. O cursor pisca três vezes, a cada 1,22 s, e permanece visível. |
+| Entrada | O arco aparece uma vez em 800 ms. |
+| Cursor da marca | O `_` de `›v1_` pisca sem parar: ciclo de 1,22 s em passos secos (`step-end`), metade visível. É o ritmo da primeira versão, escolhido depois de testar outros; não limitar as repetições nem mudar o tempo. Com movimento reduzido, fica fixo. |
 | Seções | Botão com `aria-expanded` e `aria-controls`. Indicador em 170 ms e abertura em 220 ms. Conteúdo fechado recebe `inert`. |
 | Idioma | `pt / en` no desktop e o idioma de destino em telas estreitas. A troca de idioma embaralha e decodifica o texto anterior para o novo em 900 ms (curva cúbica *ease-out*), preservando espaços e pontuação, em títulos, descrições, trajetória e listagens. O texto final fica sempre acessível via `sr-only` e a animação é desativada com `prefers-reduced-motion`. |
 | Busca geral | Lupa, ⌘ K ou Ctrl K. Setas percorrem resultados, Enter abre, Esc fecha e devolve o foco. A busca ignora diferenças de acentuação e caixa. |

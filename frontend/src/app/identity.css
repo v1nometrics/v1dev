@@ -47,7 +47,7 @@
   color: var(--fg-primary);
 }
 .wordmark > :first-child { margin-right: .07em; font-weight: 400; }
-.wordmark .cursor { animation: blink 1.22s step-end 3; }
+.wordmark .cursor { animation: blink 1.22s step-end infinite; }
 .brand-link, .main-nav, .main-nav a, .tools, .tools button, .site-foot, .site-foot div {
   display: flex;
   align-items: center;
