@@ -1,88 +1,151 @@
 "use client";
 
 import Image from "next/image";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { BriefContext, useOpenBrief } from "./brief-context";
+import { FluidCanvas } from "./fluid-canvas";
 import { Arrow, Bars, Wordmark } from "./marks";
-import { Pigment } from "./pigment";
+import { Oscilloscope } from "./oscilloscope";
 import { ContactDialog } from "./project";
 
 const pieces = [
-  { title: "Confluence", material: "Pigment in water", id: "confluence" },
-  { title: "Resonance", material: "Light through glass", id: "resonance" },
-  { title: "Afterglow", material: "Ripples on ink", id: "afterglow" },
+  {
+    title: "Confluence",
+    material: "Pigment in dark water",
+    voicing: "E add9 · Finger-plucked dispersion",
+    id: "confluence",
+  },
+  {
+    title: "Resonance",
+    material: "Caustic light through glass",
+    voicing: "B7 sus4 · Fluted harmonic delay",
+    id: "resonance",
+  },
+  {
+    title: "Afterglow",
+    material: "Harmonic ripples on ink",
+    voicing: "F#m11 · Sub-octave decay tail",
+    id: "afterglow",
+  },
 ];
-const asset = "/brothers-in-arms/";
-const sections = ["Work", "Studio", "Lab"];
-const OpenBrief = createContext<() => void>(() => {});
 
-export function StartProject({ outline = false }: { outline?: boolean }) {
-  const open = useContext(OpenBrief);
+const asset = "/brothers-in-arms/";
+const navItems = [
+  { label: "Work", href: "#work" },
+  { label: "Capabilities", href: "#capabilities" },
+  { label: "Method", href: "#method" },
+  { label: "Studio", href: "#studio" },
+  { label: "Lab", href: "#lab" },
+];
+
+export function StartProject({
+  outline = false,
+  label = "Book a 20-min Meet",
+  shortLabel = "Book Meet",
+  topic,
+}: {
+  outline?: boolean;
+  label?: string;
+  shortLabel?: string;
+  topic?: string;
+}) {
+  const open = useOpenBrief();
   return (
     <button
       type="button"
       className={outline ? "bia-cta bia-outline" : "bia-cta"}
-      onClick={open}
+      onClick={() => open(topic)}
       aria-haspopup="dialog"
     >
-      <span>Start a project</span>
-      {outline && <span className="bia-short">Contact</span>} <Arrow angle={-45} />
+      <span>{label}</span>
+      {outline && <span className="bia-short">{shortLabel}</span>}
+      <Arrow angle={-45} />
     </button>
   );
 }
 
-function Header() {
+function Header({
+  scrolled,
+  playing,
+  onToggleSound,
+}: {
+  scrolled: boolean;
+  playing: boolean;
+  onToggleSound: () => void;
+}) {
   const [expanded, setExpanded] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     if (!expanded) return;
     const outside = (e: Event) => {
-      if (!(e.target instanceof Element && e.target.closest(".bia-menu"))) setExpanded(false);
+      if (!(e.target instanceof Element && e.target.closest(".bia-header"))) setExpanded(false);
     };
     document.addEventListener("click", outside);
     return () => document.removeEventListener("click", outside);
   }, [expanded]);
 
   return (
-    <header
-      className="bia-header"
-      data-open={expanded}
-      onKeyDown={(e) => {
-        if (e.key === "Escape" && expanded) {
-          setExpanded(false);
-          menu.current?.focus();
-        }
-      }}
-      onBlur={(e) => {
-        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setExpanded(false);
-      }}
-    >
-      <Wordmark />
-      <button
-        type="button"
-        aria-expanded={expanded}
-        aria-controls="bia-nav"
-        aria-label="Menu"
-        className="bia-menu"
-        ref={menu}
-        onClick={() => setExpanded(!expanded)}
+    <div className="bia-header-wrap" data-scrolled={scrolled}>
+      <header
+        className="bia-header bia-shell"
+        data-open={expanded}
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && expanded) {
+            setExpanded(false);
+            menu.current?.focus();
+          }
+        }}
+        onBlur={(e) => {
+          if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setExpanded(false);
+        }}
       >
-        <span />
-        <span />
-      </button>
-      <nav id="bia-nav" aria-label="Studio">
-        {sections.map((s) => (
-          <a key={s} href={"#" + s.toLowerCase()} onClick={() => setExpanded(false)}>
-            {s}
-          </a>
-        ))}
-      </nav>
-      <StartProject outline />
-    </header>
+        <div className="bia-brand-cluster">
+          <Wordmark />
+          <span className="bia-availability" aria-label="Q1 pilot slot available">
+            <i aria-hidden="true" /> Q1 Pilot Open
+          </span>
+        </div>
+
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls="bia-nav"
+          aria-label="Menu"
+          className="bia-menu"
+          ref={menu}
+          onClick={() => setExpanded(!expanded)}
+        >
+          <span />
+          <span />
+        </button>
+
+        <nav id="bia-nav" aria-label="Studio">
+          {navItems.map(({ label, href }) => (
+            <a key={label} href={href} onClick={() => setExpanded(false)}>
+              {label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="bia-header-actions">
+          <button
+            type="button"
+            className="bia-header-sound"
+            aria-pressed={playing}
+            aria-label={playing ? "Mute studio audio" : "Enable studio audio"}
+            onClick={onToggleSound}
+          >
+            <Bars on={playing} />
+          </button>
+          <StartProject outline label="Book a 20-min Meet" shortLabel="Book Meet" />
+        </div>
+      </header>
+    </div>
   );
 }
 
 function Visual({ index, children }: { index: number; children: React.ReactNode }) {
-  // Retain already loaded plates, but defer the other two until a visitor asks.
   const [loaded, setLoaded] = useState([0]);
   if (!loaded.includes(index)) setLoaded([...loaded, index]);
   return (
@@ -92,8 +155,8 @@ function Visual({ index, children }: { index: number; children: React.ReactNode 
           <source media="(max-width: 700px)" srcSet={asset + pieces[i].id + "-small.webp"} />
           <Image
             unoptimized
-            fetchPriority="high"
-            loading="eager"
+            fetchPriority={i === 0 ? "high" : "auto"}
+            loading={i === 0 ? "eager" : "lazy"}
             fill
             alt=""
             src={asset + pieces[i].id + ".webp"}
@@ -105,11 +168,17 @@ function Visual({ index, children }: { index: number; children: React.ReactNode 
   );
 }
 
+function formatClockSeconds(sec: number) {
+  const s = Math.max(0, Math.min(32, Math.floor(sec)));
+  return "00:" + String(s).padStart(2, "0");
+}
+
 function useScore() {
   const [selected, setSelected] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
+  const [progress, setProgress] = useState(0);
   const player = useRef<HTMLAudioElement>(null);
   const request = useRef(0);
 
@@ -146,7 +215,10 @@ function useScore() {
     setError(false);
     const i = (index + pieces.length) % pieces.length;
     if (playing || loading) void play(i);
-    else setSelected(i);
+    else {
+      setSelected(i);
+      setProgress(0);
+    }
   }
 
   function toggle(i: number) {
@@ -163,12 +235,20 @@ function useScore() {
   }, []);
 
   useEffect(() => {
+    if (!playing) return;
+    const id = setInterval(() => {
+      setProgress(player.current?.currentTime ?? 0);
+    }, 250);
+    return () => clearInterval(id);
+  }, [playing]);
+
+  useEffect(() => {
     if (!error) return;
     const timeout = setTimeout(() => setError(false), 5000);
     return () => clearTimeout(timeout);
   }, [error]);
 
-  return { player, playing, loading, error, selected, select, toggle, stop };
+  return { player, playing, loading, error, progress, selected, select, toggle, stop };
 }
 
 export function StudioExperience({
@@ -181,7 +261,9 @@ export function StudioExperience({
   const dialog = useRef<HTMLDialogElement>(null);
   const hero = useRef<HTMLElement>(null);
   const [away, setAway] = useState(false);
-  const { player, playing, loading, error, selected, select, toggle, stop } = useScore();
+  const [scrolled, setScrolled] = useState(false);
+  const [briefTopic, setBriefTopic] = useState<string | undefined>(undefined);
+  const { player, playing, loading, error, progress, selected, select, toggle, stop } = useScore();
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setAway(!entry.isIntersecting));
@@ -189,10 +271,22 @@ export function StudioExperience({
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 48);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  function openBrief(topic?: string) {
+    if (topic) setBriefTopic(topic);
+    dialog.current?.showModal();
+  }
+
   return (
-    <OpenBrief.Provider value={() => dialog.current?.showModal()}>
+    <BriefContext.Provider value={openBrief}>
       <a className="bia-skip" href="#work">
-        Skip to work
+        Skip to live system
       </a>
       <audio
         ref={player}
@@ -205,28 +299,58 @@ export function StudioExperience({
           if (event.currentTarget.paused && playing && !loading) stop();
         }}
       />
+
+      <Header scrolled={scrolled} playing={playing} onToggleSound={() => toggle(selected)} />
+
       <main>
         <section id="top" className="bia-hero" aria-labelledby="bia-heading" ref={hero}>
           <Visual index={selected}>
-            <Pigment index={selected} playing={playing} score={player} />
+            <FluidCanvas index={selected} playing={playing} score={player} />
           </Visual>
+
           <div className="bia-shell bia-frame">
-            <Header />
             <div className="bia-intro">
-              <div className="bia-label">Independent software &amp; AI studio</div>
+              <div className="bia-eyebrow-row">
+                <div className="bia-label">Independent Software &amp; AI Engineering Studio</div>
+                <span className="bia-coords bia-mono">ES 38.34°N · BR 07.11°S</span>
+              </div>
+
               <h1 id="bia-heading">
                 Engineering,
                 <br />
                 <em>in good company.</em>
               </h1>
-              <p>
-                Two brothers and a close friend building custom software, AI systems and automations between
-                Spain and Brazil.
+
+              <p className="bia-lead">
+                Two brothers and a close friend building custom internal software, source-grounded AI pipelines,
+                and resilient automations for operators across Europe and the US. The engineers on your first call
+                are the ones who build your system.
               </p>
-              <a className="bia-cta" href="#work">
-                Explore our work <Arrow angle={90} />
-              </a>
+
+              <div className="bia-hero-actions">
+                <StartProject label="Book a 20-min Meet" />
+                <a className="bia-cta bia-glass" href="#work">
+                  <span>Test live system</span>
+                  <Arrow angle={90} />
+                </a>
+              </div>
+
+              <dl className="bia-proof-strip">
+                <div>
+                  <dt className="bia-mono">01 / Pilot Cadence</dt>
+                  <dd>2–3 weeks fixed-scope build</dd>
+                </div>
+                <div>
+                  <dt className="bia-mono">02 / Seniority</dt>
+                  <dd>3 founder-engineers · Zero handoffs</dd>
+                </div>
+                <div>
+                  <dt className="bia-mono">03 / Coverage</dt>
+                  <dd>Spain (CET) &amp; Brazil (BRT) · EU + US</dd>
+                </div>
+              </dl>
             </div>
+
             <div className="bia-deck">
               <button
                 type="button"
@@ -235,14 +359,17 @@ export function StudioExperience({
                 onClick={() => toggle(selected)}
               >
                 <Bars on={playing} />
-                {loading ? "Loading" : playing ? "Sound on" : "Sound off"}
+                <span>{loading ? "Loading" : playing ? "Sound on" : "Sound off"}</span>
+                {playing && <small className="bia-mono">{formatClockSeconds(progress)} / 00:32</small>}
               </button>
+
               <div className="bia-track">
                 <span className="bia-now" aria-live="polite" aria-atomic="true">
                   <span className="bia-mono">
                     0{selected + 1} <span>/</span> 03
                   </span>
                   <span>{pieces[selected].title}</span>
+                  <em className="bia-track-mat">{pieces[selected].material}</em>
                 </span>
                 <button
                   className="bia-round"
@@ -264,28 +391,59 @@ export function StudioExperience({
             </div>
           </div>
         </section>
+
         {children}
+
         <section className="bia-lab bia-shell" id="lab" aria-labelledby="lab-heading">
-          <div className="bia-label">The Lab · Study 01</div>
+          <div className="bia-section-meta">
+            <div className="bia-label">05 // The Lab · Acoustic &amp; Visual Study</div>
+            <span className="bia-mono">PHYSICAL-MODEL DSP · 44.1 KHZ · ZERO SAMPLES</span>
+          </div>
+
           <div className="bia-lab-head">
             <h2 id="lab-heading">
               After <em>the Note.</em>
             </h2>
             <p>
-              How long can a note last after the strings go quiet? Three studies in light, liquid and sound.
-              Listen to the original scores behind the opening images.
+              How long can a plucked note hold tension in a room after the strings go quiet? Our internal research
+              space explores fluid shaders, physical audio synthesis, and independent developer tools.
             </p>
           </div>
+
+          <div className="bia-scope-panel">
+            <div className="bia-scope-bar">
+              <span className="bia-mono">
+                ACTIVE STUDY · 0{selected + 1} {pieces[selected].title.toUpperCase()} ({pieces[selected].voicing})
+              </span>
+              <button
+                type="button"
+                className="bia-scope-toggle bia-mono"
+                onClick={() => toggle(selected)}
+                aria-pressed={playing}
+              >
+                {playing ? `PAUSE · ${formatClockSeconds(progress)}` : "LISTEN TO SCORE ▶"}
+              </button>
+            </div>
+            <Oscilloscope selected={selected} playing={playing} score={player} />
+          </div>
+
           <div className="bia-albums">
-            {pieces.map(({ id, title, material }, i) => {
+            {pieces.map(({ id, title, material, voicing }, i) => {
               const on = (playing || loading) && selected === i;
               return (
-                <button type="button" key={id} onClick={() => toggle(i)} aria-pressed={on}>
+                <button
+                  type="button"
+                  key={id}
+                  className="bia-album-card"
+                  data-active={selected === i}
+                  onClick={() => toggle(i)}
+                  aria-pressed={on}
+                >
                   <span className="sr-only">{on ? "Pause " : "Play "}</span>
                   <span className="bia-art">
                     <Image
                       unoptimized
-                      loading="lazy"
+                      loading="eager"
                       src={asset + id + "-small.webp"}
                       width={1000}
                       height={563}
@@ -306,13 +464,16 @@ export function StudioExperience({
                   </span>
                   <span className="bia-art-title">{title}</span>
                   <span className="bia-note">{material}</span>
+                  <span className="bia-voicing bia-mono">{voicing}</span>
                 </button>
               );
             })}
           </div>
         </section>
       </main>
+
       {footer}
+
       {away && (playing || loading) && (
         <button
           className="bia-playing"
@@ -321,7 +482,8 @@ export function StudioExperience({
           aria-label={"Stop music · " + pieces[selected].title}
         >
           <Bars on={playing} />
-          {pieces[selected].title}
+          <span>{pieces[selected].title}</span>
+          <span className="bia-mono">{formatClockSeconds(progress)}</span>
           <span aria-hidden="true">Ⅱ</span>
         </button>
       )}
@@ -330,7 +492,7 @@ export function StudioExperience({
           Audio unavailable. Press play to retry.
         </span>
       )}
-      <ContactDialog dialog={dialog} />
-    </OpenBrief.Provider>
+      <ContactDialog dialog={dialog} initialTopic={briefTopic} />
+    </BriefContext.Provider>
   );
 }
