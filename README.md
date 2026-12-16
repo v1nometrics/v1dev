@@ -6,11 +6,11 @@ Site pessoal e blog de Vinicius Torres — Economista, Tech Lead em Dados, IA e 
 
 - **Framework:** Next.js 16 (App Router)
 - **Runtime:** Bun
-- **Styling:** Tailwind CSS 3 + CSS variables (design tokens)
-- **Conteúdo:** MDX (`next-mdx-remote/rsc`) + frontmatter Zod
-- **i18n:** next-intl (PT-BR / EN) + LocaleProvider (troca client-side)
+- **Styling:** CSS próprio (`identity.css`, `indexes.css`, `reader.css`, `marks.css`, `notch.css`) e variáveis em `globals.css`
+- **Conteúdo:** MDX + frontmatter Zod
+- **i18n:** next-intl. Inglês na raiz. Português em `/pt-BR`
 - **Tema:** next-themes (dark/light/system)
-- **Font:** Geist Mono
+- **Font:** Geist nos títulos, Geist Mono na interface
 - **Highlight:** Shiki via `rehype-pretty-code`
 
 ## Estrutura
@@ -18,16 +18,18 @@ Site pessoal e blog de Vinicius Torres — Economista, Tech Lead em Dados, IA e 
 ```
 frontend/src/
 ├── app/
-│   ├── globals.css              # Design tokens + MDX/diagram styles
-│   ├── rss.xml/route.ts         # Feed RSS (só conteúdo publicado)
+│   ├── globals.css              # Tokens
+│   ├── identity.css             # Home, marca, globo
+│   ├── indexes.css              # Lab, blog, readme, trajetória
+│   ├── reader.css               # Artigos e páginas de projeto
+│   ├── marks.css                # Cenas das miniaturas
+│   ├── notch.css                # Estudo do notch na página do timbr
+│   ├── rss.xml/route.ts         # Feed do conteúdo publicado
 │   └── [locale]/
-│       ├── page.tsx             # Home (recentes via content loader)
+│       ├── page.tsx             # Home
 │       ├── blog/
-│       │   ├── page.tsx         # Listagem artigos + notas
-│       │   └── [slug]/page.tsx  # Post/nota MDX
-│       ├── lab/                 # Projetos (modal)
+│       ├── lab/                 # Índice e página de cada projeto
 │       ├── refs/
-│       ├── prompts/
 │       └── readme/
 ├── components/
 │   ├── blog/                    # UI da listagem
@@ -53,19 +55,17 @@ frontend/src/
 
 | Rota | Descrição |
 |------|-----------|
-| `/`, `/en` | Home com bio e posts recentes |
-| `/blog`, `/en/blog` | Artigos + notas (collapsible) |
-| `/blog/[slug]`, `/en/blog/[slug]` | Conteúdo MDX no locale ativo |
-| `/lab` | Projetos e experimentos (modal) |
-| `/refs` | Biblioteca de referências |
-| `/prompts` | Templates de prompts XML |
-| `/readme` | Sobre |
-| `/rss.xml` | Feed RSS dinâmico |
+| `/` | Home em inglês, o padrão de quem entra |
+| `/pt-BR` | A mesma home em português |
+| `/blog`, `/lab`, `/refs`, `/readme` | Índices e leitura em inglês |
+| `/pt-BR/blog`, `/pt-BR/lab`, `/pt-BR/refs`, `/pt-BR/readme` | Os mesmos índices em português |
+| `/en/...` | Redireciona para a rota inglesa sem prefixo |
+| `/rss.xml` | Feed do conteúdo publicado |
 
 ## Conteúdo (MDX)
 
 - Arquivos em `frontend/src/content/{blog,notes,projects}/`
-- **pt-BR:** `slug.mdx` (default)
+- **pt-BR:** `slug.mdx` (arquivo base; se faltar a versão em inglês, o site usa este)
 - **EN:** `slug.en.mdx` (fallback para pt-BR se faltar tradução)
 - Frontmatter validado com Zod: `title`, `date`, `tags`, `summary`, `draft?`, `readingTime?`
 - `draft: true` oculta de listagem, home, slug (404), RSS e `generateStaticParams`
@@ -83,18 +83,19 @@ frontend/src/
 ## Features
 
 ### i18n
-- Português brasileiro (default, sem prefixo na URL)
-- Inglês (`/en` prefix)
-- `localePrefix: "as-needed"`
-- UI via next-intl + `<T>` com scramble ao trocar idioma
-- **Conteúdo do blog/notas** também muda com o locale
+- Inglês é o padrão universal e não tem prefixo. Entrar em `v1torres.dev` abre inglês
+- Português fica em `/pt-BR`
+- `/en/...` redireciona para a rota inglesa sem prefixo
+- O endereço decide o idioma. O navegador não escolhe
+- A troca embaralha o texto anterior até o novo, em 900 ms
+- O manual completo é [frontend/DESIGN_SYSTEM.md](./frontend/DESIGN_SYSTEM.md)
 
 ### Design System
 - Monocromático: preto, branco, cinza
-- Tipografia: Geist Mono (lowercase)
-- Bordas pontilhadas (`border-dotted`)
-- Símbolos: `› · - | / ● ○ ◐ □`
-- Detalhes: [frontend/DESIGN_SYSTEM.md](./frontend/DESIGN_SYSTEM.md)
+- Geist nos títulos, Geist Mono na interface, em minúsculas
+- Bordas pontilhadas
+- Miniaturas reagem com uma cena ao passar o mouse, não só com um realce
+- Detalhes, movimento, notch, clusters e trajetória: [frontend/DESIGN_SYSTEM.md](./frontend/DESIGN_SYSTEM.md)
 
 ### Blog
 - Pipeline MDX real (não placeholder)

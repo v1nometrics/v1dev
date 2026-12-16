@@ -1,6 +1,6 @@
 # v1torres.dev
 
-**Manual de identidade e interface · v4.0 · dezembro de 2026**
+**Manual de identidade e interface · v4.1 · dezembro de 2026**
 
 ![Vinícius Torres, de João Pessoa a Alicante](public/v1torres.png)
 
@@ -25,9 +25,9 @@ O nome abre a leitura, no peso 300, para não competir com o globo. A biografia 
 | `v1_` | Versão para o espaço reduzido da aba do navegador. | [Ícone SVG](src/app/icon.svg) |
 | vinícius torres | Nome em texto selecionável, com acento e em uma linha quando houver largura. Peso 300. | [Home](src/components/home/home-content.tsx) |
 | Retrato | Fotografia real em preto e branco, fundo recortado, sobre um degradê cinza próprio de cada tema. Fica no topo da coluna direita do Readme (no celular, acima da biografia). Não pontilhar nem inverter. | [WebP](public/portrait.webp) |
-| Marcas da trajetória | 22 px, preto sobre transparência, uma por instituição em `public/marks/`. No tema escuro, inverter. A Infocus usa o hexágono enviado, também em tinta sobre transparência. | [Trajetória](src/app/[locale]/readme/readme-content.tsx) |
+| Marcas da trajetória | 22 px. O desenho fica centrado no quadrado e a caixa fica no centro da primeira linha do nome, com o mesmo deslocamento em todas. Preto sobre transparência; no tema escuro, inverter. | [Trajetória](src/app/[locale]/readme/readme-content.tsx) |
 | Atlântico | Ilustração principal. Preservar as duas cidades, o arco, os relógios e a proporção 540 × 400. | [Atlantic](src/components/identity/atlantic.tsx) |
-| Imagem de compartilhamento | 1200 × 630 px, com a assinatura, o domínio e as siglas dos países no lugar dos horários. | [PNG](public/v1torres.png) |
+| Imagem de compartilhamento | 1200 × 630 px. O quadrado central, o recorte do WhatsApp, contém o nome e o globo inteiros. | [PNG](public/v1torres-card.png) |
 
 Usar fundo sólido, elementos planos e traço fino. Manter espaço livre em torno da assinatura. Evitar molduras, gradientes, brilhos, sombras, cartões arredondados, emojis e bibliotecas de ícones. O contraste vem da escala do texto, da densidade dos pontos, da espessura das linhas e do espaço em branco.
 
@@ -85,13 +85,13 @@ A largura útil máxima é **1120 px**. A margem lateral varia entre 20 e 72 px,
 - **Lab.** Filtros por grupo e contagem. Cada grupo reúne contexto, função, período e projetos. A página de um projeto oferece resumo, atribuições, tecnologia, links e métricas antes da leitura aprofundada.
 - **Blog.** Artigos e notas têm entradas distintas e datas localizadas. Textos com dois ou mais títulos de segundo nível ganham sumário. A coluna de leitura chega a 755 px. Até 940 px, o sumário fica recolhido acima do texto.
 - **Refs.** Busca por título, autor ou assunto, filtro, ordenação e exportação XML do conjunto visível. O link direto para uma referência revela e realça o item.
-- **Readme.** Biografia, trajetória, tecnologias, atividades atuais, contato, idiomas e princípios. Manter a lista completa das tecnologias em [profile.ts](src/lib/profile.ts).
+- **Readme.** Biografia à esquerda. À direita, de cima para baixo: retrato, agora, contato, idiomas e princípios. A trajetória lista cada instituição com a marca alinhada ao nome. Abaixo da trajetória ficam a stack e o ano público do GitHub. Em idiomas, o inglês é B2 e o certificado Cambridge fica no cartão logo abaixo da lista. Manter a lista completa das tecnologias em [profile.ts](src/lib/profile.ts).
 
 Os pontos de quebra seguem a largura do conteúdo. Conferir os dois idiomas e ambos os temas, especialmente nas transições de 740, 780, 850 e 940 px. Os estilos ficam separados em [identidade e home](src/app/identity.css), [índices](src/app/indexes.css) e [leitura](src/app/reader.css).
 
 ## Ilustrações e dados
 
-As [marcas dos projetos](src/components/identity/project-mark.tsx) usam uma área de 96 × 56, traço fino, fundo transparente e `currentColor`. Escolher uma forma ligada ao assunto. A rede representa o classificador de comentários, as curvas representam a simulação eleitoral e a onda representa o Timbr. São ilustrações. O desenho do estudo de Manaus é uma exceção e usa as coordenadas da PCA dos 23 subsetores em [pim-dea.json](src/data/pim-dea.json) e das 137 observações anuais em [pim-obs.json](src/data/pim-obs.json), calculadas do painel público do TCC com a mesma padronização das médias. Onde há agrupamento, os pontos são densos e alternam entre espalhados e agrupados (`--mix`); hover, foco ou toque os mantêm nos grupos. Em gráfico de pesquisa, todo ponto é observação real. Animações com pontos sintéticos, como o [estudo de tópicos](src/components/lab/cluster-study.tsx), dizem isso na própria figura. Para consultar valores, usar os gráficos interativos do estudo.
+As [marcas dos projetos](src/components/identity/project-mark.tsx) usam uma área de 96 × 56, traço fino, fundo transparente e `currentColor`. A forma segue o assunto. A rede é o classificador de comentários. As curvas são a simulação eleitoral. O timbr é a ilha do notch do ícone do app, com o olho e as três barras, e não um equalizador. O SAEP são três nuvens irregulares de registros, com pontos soltos ao redor. O TCC usa as observações reais. O mapa interativo do estudo usa a PCA dos 23 subsetores em [pim-dea.json](src/data/pim-dea.json) e as 137 observações anuais em [pim-obs.json](src/data/pim-obs.json), calculadas do painel público com a mesma padronização das médias. A projeção das médias tem de continuar batendo com os 23 pontos publicados. No mapa, os pontos entram espalhados e o botão forma ou desfaz os grupos. O hover desse mapa não desfaz a leitura. Na miniatura, os mesmos pontos alternam entre espalhados e agrupados. Em gráfico de pesquisa, todo ponto é observação real. O [estudo de tópicos](src/components/lab/cluster-study.tsx) usa pontos sintéticos e a figura diz isso. Para consultar valores, usar os gráficos interativos.
 
 A ilustração do Atlântico usa uma projeção ortográfica e uma malha de pontos sobre [Natural Earth Land em escala 1:50 milhões](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/), em [domínio público](https://www.naturalearthdata.com/about/terms-of-use/). Os pontos de [João Pessoa](https://www.geonames.org/3397277/joao-pessoa.html) e [Alicante](https://www.geonames.org/2521978/alicante.html) usam a mesma projeção do mapa. O arco representa a mudança de cidade. Os relógios usam `America/Fortaleza` e `Europe/Madrid`, com atualização a cada minuto quando a página está visível.
 
@@ -103,7 +103,7 @@ Passar o cursor, tocar ou ativar cada cidade pelo teclado revela as coordenadas.
 
 ### Desenhos vivos dos projetos
 
-Cada projeto tem um desenho próprio em SVG ([`ProjectMark`](src/components/identity/project-mark.tsx)) e o movimento fica em [`marks.css`](src/app/marks.css). A personalidade vem do assunto: a rede da SIP pulsa e recebe um sinal, as curvas da central de pesquisas respiram como um intervalo de confiança, os subsetores do TCC flutuam em camadas de profundidade, o timbr desenha a ilha do notch, com o olho parado e as três barras do ícone respirando como controle de nível, o SAEP junta registros soltos em três nuvens e os demais traçam o desenho uma vez e passam um sinal por ele.
+Cada projeto tem um desenho próprio em SVG ([`ProjectMark`](src/components/identity/project-mark.tsx)) e o movimento fica em [`marks.css`](src/app/marks.css). A personalidade vem do assunto: a rede da SIP pulsa e recebe um sinal, as curvas da central de pesquisas respiram como um intervalo de confiança, os subsetores do TCC flutuam em camadas de profundidade, o timbr mostra a ilha do notch e na cena abre como o app, o SAEP junta registros soltos em três nuvens irregulares e os demais traçam o desenho uma vez e passam um sinal por ele.
 
 - **Entrada:** o desenho se traça uma vez, quando entra na tela. Sem JavaScript, ou se a hidratação falhar, aparece inteiro após 2,5 s.
 - **Repouso:** laços lentos, só com `transform` e `opacity`, pausados fora da tela e com a aba oculta.
@@ -158,6 +158,11 @@ Respeitar `prefers-reduced-motion`. Preservar foco visível, link para saltar a 
 - A URL determina o idioma. Inglês é o padrão universal e usa a raiz. Português usa `/pt-BR`. Entrar em v1torres.dev abre inglês, sem olhar o idioma do navegador. A chave `v1-locale` registra a escolha local. A troca preserva a página, a consulta e a seção equivalente quando disponível.
 - As mensagens vivem em [pt-BR.json](src/locales/pt-BR.json) e [en.json](src/locales/en.json). Os dados de perfil que aparecem em mais de um lugar vêm de [profile.ts](src/lib/profile.ts).
 - Ao selecionar um projeto para a home, revisar o título curto e a métrica nos dois idiomas. Guardar o valor numérico com o projeto, na abertura do MDX.
+- SIP: o time sustenta 9 grandes campanhas políticas no Brasil. Relatórios e rondas chegam a 9 equipes de candidatos, não a “pessoas”.
+- Innovatis: apresentar a consultoria e o setor de dados antes do SAEP. O link da trajetória abre o grupo no Lab (`/lab#lab-innovatis`), não o projeto isolado.
+- CINEP: companhia estadual vinculada à secretaria de desenvolvimento econômico, que administra o fundo industrial e os distritos. O cargo é estágio como economista. O nome abre a apresentação oficial. Não citar o número da lei na interface.
+- Inglês: B2, Cambridge English First. O cartão em idiomas mostra miniatura, emissor, data e código, e abre [cambridge-fce-b2.webp](public/cambridge-fce-b2.webp). A miniatura fica em tons de cinza e ganha cor no hover.
+- Trajetória: cada instituição tem marca em `public/marks/`. Ao trocar um arquivo, recentrar o desenho no quadrado. A caixa de 22 px fica no centro da primeira linha do nome.
 - Preservar a mesma ordem dos títulos nas traduções MDX para que os links de capítulos continuem correspondentes. Usar `Callout`, `Diagram`, `Flow`, `Compare` e `Delta` para notas e figuras. O sumário usa os próprios títulos gerados na compilação. Declarar a linguagem de cada bloco de código para exibir a sintaxe em tons de cinza e a opção de copiar.
 - A busca e o mapa do site listam somente páginas públicas. As referências têm identificadores permanentes e URLs próprias na biblioteca. Rascunhos e propostas comerciais ficam fora desses índices.
 

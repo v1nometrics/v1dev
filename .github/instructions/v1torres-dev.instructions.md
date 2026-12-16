@@ -4,6 +4,8 @@ applyTo: "frontend/**"
 
 # v1torres.dev — Development Guidelines
 
+Identidade, movimento, cenas das miniaturas, notch, clusters, trajetória e o idioma vigente estão em [frontend/DESIGN_SYSTEM.md](../../frontend/DESIGN_SYSTEM.md). Quando este arquivo discordar desse manual, vale o manual.
+
 > **Versao:** 3.0 — Janeiro 2026  
 > **Autor:** Vinicius Torres
 
@@ -73,9 +75,8 @@ src/
 │   └── [locale]/
 │       ├── page.tsx         # Home
 │       ├── blog/            # Artigos e notas
-│       ├── lab/             # Projetos (modal)
+│       ├── lab/             # Índice e página de cada projeto
 │       ├── refs/            # Referencias (filtros + sort)
-│       ├── prompts/         # Templates XML
 │       └── readme/          # Sobre
 ├── components/
 │   ├── layout/              # Header, Footer
@@ -338,8 +339,8 @@ LocaleProvider (Context)
 
 ### 7.2 Configuracao
 
-- Locales: `pt-BR` (default), `en`
-- Prefix: `as-needed` (sem /pt-BR na URL default)
+- Locales: `en` (default, sem prefixo), `pt-BR` (prefixo `/pt-BR`)
+- Prefix: `as-needed`. Entrar na raiz abre inglês. `/en/...` redireciona para a rota sem prefixo
 - Persistencia: `localStorage` key `v1-locale`
 - URL sync: `history.replaceState` (sem navegacao)
 
@@ -356,7 +357,7 @@ LocaleProvider (Context)
 interface TProps {
   k: string;         // Chave de traducao (dot notation)
   className?: string;
-  duration?: number; // Duracao da animacao (default: 2500ms)
+  duration?: number; // Duracao da animacao (default: 900ms)
   as?: ElementType;  // Tag HTML (default: "span")
 }
 ```
@@ -373,17 +374,15 @@ interface TProps {
 ### 7.5 Language Toggle
 
 ```tsx
-// Mostra bandeira do idioma destino (para onde vai mudar)
+// Mostra pt / en. O idioma ativo fica marcado.
 <LanguageToggle />
-// pt-BR ativo -> mostra bandeira USA
-// en ativo -> mostra bandeira Brasil
 ```
 
 ### 7.6 Matrix Scramble Animation
 
 Efeito de troca de caracteres estilo "matrix/hacker" ao trocar idioma:
 
-- **Duracao:** 2500ms (2.5 segundos)
+- **Duracao:** 900ms
 - **Charset:** `ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*!?<>[]{}`
 - **Easing:** ease-out cubico
 - **Preserva:** espacos e pontuacao durante animacao
