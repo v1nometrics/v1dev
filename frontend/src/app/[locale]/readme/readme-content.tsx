@@ -140,6 +140,21 @@ export function ReadmeContent({ github }: { github: GithubYear }) {
                 </li>
               ))}
             </ul>
+            <a className="certificate" href="/cambridge-fce-b2.webp" target="_blank" rel="noopener noreferrer">
+              <Image src="/cambridge-fce-b2.webp" width={72} height={102} alt="" unoptimized loading="lazy" />
+              <span>
+                <strong>{languages.certificate.title}</strong>
+                <span>
+                  {languages.certificate.issuer} · <ScrambleText text={languages.certificate.issued} />
+                </span>
+                <span>
+                  <ScrambleText text={languages.certificate.code} />
+                </span>
+                <span className="certificate-open">
+                  <ScrambleText text={languages.certificate.open} /> <span aria-hidden="true">↗</span>
+                </span>
+              </span>
+            </a>
           </Section>
           <Section title={<T k="readme.principles.title" />}>
             <ul className="now-list">

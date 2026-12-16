@@ -148,6 +148,13 @@
 .portrait-card .portrait { display: block; width: 100%; height: auto; background: radial-gradient(120% 90% at 50% 22%, #fafaf8, #dcdcd8); }
 .dark .portrait-card .portrait { background: radial-gradient(120% 90% at 50% 22%, #4a4a4a, #161616 78%); }
 .portrait-card figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 12px; border-top: 1px dotted var(--border-strong); font-size: 11px; color: var(--fg-muted); }
+.certificate { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; margin-top: 18px; padding: 10px; border: 1px dotted var(--border-strong); }
+.certificate img { width: 72px; height: auto; filter: grayscale(1); transition: filter .2s; }
+.certificate > span { display: flex; flex-direction: column; gap: 3px; font-size: 11px; line-height: 1.5; color: var(--fg-muted); }
+.certificate strong { font-size: 12px; font-weight: 500; color: var(--fg-primary); }
+.certificate-open { text-decoration: underline dotted var(--border-strong); text-underline-offset: 4px; }
+.certificate:hover { border-style: solid; }
+.certificate:hover img, .certificate:focus-visible img { filter: none; }
 .fold { min-width: 0; }
 .github-year { min-width: 0; max-width: 100%; padding-top: 16px; }
 .github-year a { font-size: 13px; }

@@ -122,9 +122,16 @@
       "title": "idiomas",
       "items": [
         "português (nativo)",
-        "inglês (c1 · cambridge)",
+        "inglês (b2 · cambridge)",
         "espanhol (fluente · intercâmbio na argentina por 1 ano)"
-      ]
+      ],
+      "certificate": {
+        "title": "Cambridge English: First (FCE) – CEFR Level B2",
+        "issuer": "Cambridge English",
+        "issued": "emitido em jan. de 2018",
+        "code": "código da credencial 0060261916",
+        "open": "ver certificado"
+      }
     },
     "principles": {
       "title": "princípios",

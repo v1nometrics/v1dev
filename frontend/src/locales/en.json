@@ -122,9 +122,16 @@
       "title": "languages",
       "items": [
         "portuguese (native)",
-        "english (c1 · cambridge)",
+        "english (b2 · cambridge)",
         "spanish (fluent · exchange student in argentina for 1 year)"
-      ]
+      ],
+      "certificate": {
+        "title": "Cambridge English: First (FCE) – CEFR Level B2",
+        "issuer": "Cambridge English",
+        "issued": "issued jan 2018",
+        "code": "credential id 0060261916",
+        "open": "view certificate"
+      }
     },
     "principles": {
       "title": "principles",
