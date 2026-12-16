@@ -47,7 +47,7 @@
   color: var(--fg-primary);
 }
 .wordmark > :first-child { margin-right: .07em; font-weight: 400; }
-.wordmark .cursor, .clock-colon { animation: blink 1.22s step-end infinite; }
+.wordmark .cursor, .clock-colon, .pin-you { animation: blink 1.22s step-end infinite; }
 .brand-link, .main-nav, .main-nav a, .tools, .tools button, .site-foot, .site-foot div {
   display: flex;
   align-items: center;
@@ -316,7 +316,7 @@ html:has(.finder[open]) { overflow: hidden; }
   .fold-bar button { gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wordmark .cursor, .clock-colon { animation: none; }
+  .wordmark .cursor, .clock-colon, .pin-you { animation: none; }
   .fold-marker, .fold-body { transition: none; }
 }
 
@@ -347,10 +347,11 @@ html:has(.finder[open]) { overflow: hidden; }
 .atlas-viewer { --line:82.475%; }
 .atlas .viewer-name { font-weight:500; cursor:default; }
 .atlas time[data-match=true] { color:var(--fg-primary); }
-.atlas time[data-match=true]::before { content:"="; position:absolute; right:calc(100% + .55em); }
-.atlas-place:first-child time[data-match=true]::before { right:auto; left:calc(100% + .55em); }
+.atlas .pin-you { visibility:hidden; }
+.atlas [data-you=true] .pin-you { visibility:visible; }
+.atlas .you-tag { color:var(--fg-muted); font-weight:400; }
 .atlas-sweep { display:none; transform-origin:270px 200px; }
 @keyframes atlas-sweep { to { transform:rotate(360deg); } }
 @media (prefers-reduced-motion:no-preference) {
-  .orbit-ready .atlas-sweep { display:block; animation:atlas-sweep 54s linear infinite; }
+  .orbit-ready .atlas-sweep { display:block; animation:atlas-sweep 60s steps(120) infinite; }
 }

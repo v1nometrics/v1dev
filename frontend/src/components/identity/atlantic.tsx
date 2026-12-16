@@ -26,9 +26,9 @@ const places = [
 ];
 
 const labels = {
-  en: { you: "you", caption: "Your local time, João Pessoa and Alicante", same: "Same time as" },
-  es: { you: "tú", caption: "Tu hora local, João Pessoa y Alicante", same: "Misma hora que en" },
-  "pt-BR": { you: "você", caption: "Seu horário, João Pessoa e Alicante", same: "Mesmo horário de" },
+  en: { you: "you", yours: "your time", caption: "Your local time, João Pessoa and Alicante", same: "Same time as" },
+  es: { you: "tú", yours: "tu hora", caption: "Tu hora local, João Pessoa y Alicante", same: "Misma hora que en" },
+  "pt-BR": { you: "você", yours: "seu horário", caption: "Seu horário, João Pessoa e Alicante", same: "Mesmo horário de" },
 };
 
 function Clock({ value, match }: { value: string; match: boolean }) {
@@ -68,7 +68,7 @@ export function Atlantic() {
     if (!cursor || !figure) return;
     void cursor.ready.then(() => {
       if (cursor.startTime === null || !figure.isConnected) return;
-      figure.querySelectorAll(".clock-colon").forEach((colon) => {
+      figure.querySelectorAll(".clock-colon, .pin-you").forEach((colon) => {
         const blink = colon.getAnimations()[0];
         if (blink) blink.startTime = cursor.startTime;
       });
@@ -125,12 +125,12 @@ export function Atlantic() {
       </picture>
       <canvas ref={surface} width={1080} height={800} aria-hidden="true" />
       <svg viewBox="0 0 540 400" fill="none" aria-hidden="true">
-        <g className="atlas-sweep" stroke="currentColor" strokeWidth="1.25">
-          {[0.08, 0.14, 0.22, 0.32, 0.46, 0.65, 0.85].map((opacity, i) => (
-            <path key={i} d="M270 16v-4" opacity={opacity} transform={`rotate(${i * 3} 270 200)`} />
+        <g className="atlas-sweep" stroke="currentColor" strokeWidth=".65">
+          {[0.08, 0.16, 0.26, 0.4, 0.58, 0.8, 1].map((opacity, i) => (
+            <path key={i} d="M270 16v-1.6" opacity={opacity} transform={`rotate(${i * 3} 270 200)`} />
           ))}
         </g>
-        <path className="viewer-rule" d="M431 329.9H539" strokeDasharray="2 3" />
+        {match < 0 && <path className="viewer-rule" d="M431 329.9H539" strokeDasharray="2 3" />}
         <path className="atlas-callout" d="M212.65 251.9l-78 78H1 M331.28 136.03l65-65H539" />
         <path
           className="atlas-route"
@@ -149,8 +149,9 @@ export function Atlantic() {
           stroke="var(--bg-primary)"
           strokeWidth="1.2"
         />
-        {places.map(({ name, x, y }) => (
-          <g data-pin="" key={name} transform={`translate(${x} ${y})`}>
+        {places.map(({ name, x, y }, i) => (
+          <g data-pin="" data-you={match === i} key={name} transform={`translate(${x} ${y})`}>
+            <circle className="pin-you" r="14" stroke="currentColor" strokeWidth=".9" />
             <circle
               r="9"
               stroke="currentColor"
@@ -186,6 +187,7 @@ export function Atlantic() {
               ></button>
               <label htmlFor={"city-" + i} className="city-name">
                 {name}
+                {match === i && <span className="you-tag"> · {copy.yours}</span>}
               </label>
               <Clock value={times[i]} match={match === i} />
               <span id={"coords-" + i} className="city-coords">
@@ -194,11 +196,17 @@ export function Atlantic() {
             </div>
           );
         })}
-        <div className="atlas-viewer">
-          <span className="viewer-name">{copy.you}</span>
-          <Clock value={local} match={match >= 0} />
-          {match >= 0 && <span className="sr-only">{copy.same} {places[match].name}</span>}
-        </div>
+        {match < 0 && (
+          <div className="atlas-viewer">
+            <span className="viewer-name">{copy.you}</span>
+            <Clock value={local} match={false} />
+          </div>
+        )}
+        {match >= 0 && (
+          <span className="sr-only">
+            {copy.same} {places[match].name}
+          </span>
+        )}
       </figcaption>
     </figure>
   );
