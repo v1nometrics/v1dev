@@ -4,9 +4,9 @@
  */
 export const projectGroups = [
   "sip",
+  "innovatis",
   "academico",
   "independente",
-  "innovatis",
   "colaboracao",
 ] as const;
 export type ProjectGroup = (typeof projectGroups)[number];

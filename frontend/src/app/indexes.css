@@ -33,6 +33,25 @@
 .side-label h2 { font-size: 21px; font-weight: 450; letter-spacing: -.05em; }
 .side-label > p { font-size: 13px; color: var(--fg-muted); margin-top: 10px; text-wrap: pretty; }
 .side-label > .side-note { font-size: 12px; color: var(--fg-subtle); margin-top: 20px; }
+.lab-group .side-label { --entry-line: 26px; --entry-mark: 22px; }
+.lab-group .side-label h2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: var(--entry-line);
+  letter-spacing: -.04em;
+}
+.lab-group .side-label h2 > span { min-width: 0; }
+.lab-group .side-label > .side-role { font-size: 13px; line-height: 1.5; color: var(--fg-secondary); margin-top: 10px; }
+.lab-group .side-label > .side-period { font-size: 12px; line-height: 1.4; color: var(--fg-muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.lab-group .side-label > .side-note {
+  font-size: 12.5px;
+  line-height: 1.72;
+  color: var(--fg-muted);
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dotted var(--border-dotted);
+}
 .lab > .filters { padding-bottom: 12px; }
 .lab-group { padding-block: 40px 58px; border-top: 1px solid var(--border-default); }
 .lab-group li + li, .posts li + li, .shelf li + li { border-top: 1px dotted var(--border-dotted); }
@@ -199,6 +218,7 @@
   .side-label { position: static; }
   .side-label > p { margin-top: 6px; }
   .side-label > .side-note { margin-top: 10px; }
+  .lab-group .side-label > .side-note { margin-top: 12px; padding-top: 12px; }
   .lab-group { row-gap: 26px; padding-block: 30px 44px; }
   .library { row-gap: 14px; padding-top: 20px; }
   .library-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 26px; }

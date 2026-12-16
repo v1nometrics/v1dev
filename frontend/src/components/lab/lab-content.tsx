@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useLocale } from "@/components/providers/locale-provider";
@@ -52,19 +53,28 @@ export function LabContent({ projectsByLocale }: { projectsByLocale: Record<Loca
         >
           <div className="side-label">
             <h2 id={"group-" + key}>
+              {copy[key].mark && (
+                <Image
+                  className="org-mark"
+                  src={`/marks/${copy[key].mark}.png`}
+                  alt=""
+                  width={22}
+                  height={22}
+                  loading="eager"
+                  unoptimized
+                />
+              )}
               <ScrambleText text={copy[key].name} />
             </h2>
-            <p>
+            <p className="side-role">
               <ScrambleText text={copy[key].role} />
             </p>
-            <p>
+            <p className="side-period">
               <ScrambleText text={copy[key].period} />
             </p>
-            {copy[key].note && (
-              <p className="side-note">
-                <ScrambleText text={copy[key].note} />
-              </p>
-            )}
+            <p className="side-note">
+              <ScrambleText text={copy[key].note} />
+            </p>
           </div>
           <ul>
             {projects
