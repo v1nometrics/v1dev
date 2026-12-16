@@ -50,9 +50,15 @@ export function ReadmeContent({ github }: { github: GithubYear }) {
                         <Image className="org-mark" src={`/marks/${mark}.png`} alt="" width={22} height={22} unoptimized />
                       )}
                       {href ? (
-                        <Link href={localPath(locale, href)}>
-                          <ScrambleText text={org} /> <span aria-hidden="true">↗</span>
-                        </Link>
+                        href.startsWith("http") ? (
+                          <a href={href} target="_blank" rel="noopener noreferrer">
+                            <ScrambleText text={org} /> <span aria-hidden="true">↗</span>
+                          </a>
+                        ) : (
+                          <Link href={localPath(locale, href)}>
+                            <ScrambleText text={org} /> <span aria-hidden="true">↗</span>
+                          </Link>
+                        )
                       ) : (
                         <ScrambleText text={org} />
                       )}
