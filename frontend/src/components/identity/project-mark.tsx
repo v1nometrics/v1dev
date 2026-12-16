@@ -136,25 +136,50 @@ function Scatter() {
   );
 }
 
-function Frequency() {
+/** Rounded rectangle in the mark's 96 × 56 space. */
+function roundRect(x: number, y: number, w: number, h: number, r: number) {
+  const radius = Math.min(r, w / 2, h / 2);
+  const right = x + w;
+  const bottom = y + h;
+  return [
+    `M${(x + radius).toFixed(2)} ${y.toFixed(2)}`,
+    `H${(right - radius).toFixed(2)}`,
+    `A${radius.toFixed(2)} ${radius.toFixed(2)} 0 0 1 ${right.toFixed(2)} ${(y + radius).toFixed(2)}`,
+    `V${(bottom - radius).toFixed(2)}`,
+    `A${radius.toFixed(2)} ${radius.toFixed(2)} 0 0 1 ${(right - radius).toFixed(2)} ${bottom.toFixed(2)}`,
+    `H${(x + radius).toFixed(2)}`,
+    `A${radius.toFixed(2)} ${radius.toFixed(2)} 0 0 1 ${x.toFixed(2)} ${(bottom - radius).toFixed(2)}`,
+    `V${(y + radius).toFixed(2)}`,
+    `A${radius.toFixed(2)} ${radius.toFixed(2)} 0 0 1 ${(x + radius).toFixed(2)} ${y.toFixed(2)}Z`,
+  ].join("");
+}
+
+/**
+ * timbr's mark is the refined island from the app icon: the notch pill,
+ * the steady eye, and the three level bars. The bars breathe; nothing scans across them.
+ * Proportions follow Resources/Brand/timbr-icon.svg.
+ */
+function Notch() {
+  const hole = "var(--bg-primary)";
+  const bars = [
+    { x: 48.48, y: 22.33, h: 11.33, p: "2.7" },
+    { x: 57.21, y: 17.7, h: 20.6, p: "3.5" },
+    { x: 65.94, y: 20.58, h: 14.85, p: "3.1" },
+  ];
   return (
     <>
-      <g strokeWidth="1.45">
-        {sequence(47).map((i) => {
-          const t = (i - 23) / 23;
-          const h =
-            1.5 + 21 * (1 - t * t) * (0.17 + 0.83 * Math.abs(Math.sin(i * 0.35) * Math.cos(i * 1.6)));
-          return (
-            <path
-              key={i}
-              className="bar"
-              style={vars({ "--i": i, "--p": (3.1 + (i % 7) * 0.37).toFixed(2) })}
-              d={`M${2 + i * 2} ${(28 - h).toFixed(2)}v${(2 * h).toFixed(2)}`}
-            />
-          );
-        })}
-      </g>
-      <path className="playhead" d="M2 3V53" />
+      <path fill="currentColor" stroke="none" d={roundRect(8, 12.85, 80, 30.3, 15.15)} />
+      <path fill={hole} stroke="none" d={roundRect(24.96, 19.76, 16.48, 16.48, 4.45)} />
+      {bars.map((bar, i) => (
+        <path
+          key={bar.x}
+          className="bar"
+          fill={hole}
+          stroke="none"
+          style={vars({ "--i": i, "--p": bar.p })}
+          d={roundRect(bar.x, bar.y, 5.09, bar.h, 2.54)}
+        />
+      ))}
     </>
   );
 }
@@ -228,7 +253,7 @@ function Drawing({ slug }: { slug: string }) {
     case "tcc-pim":
       return <Scatter />;
     case "timbr":
-      return <Frequency />;
+      return <Notch />;
     case "saep":
       return <Vectors />;
     default:

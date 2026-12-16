@@ -103,7 +103,7 @@ Passar o cursor, tocar ou ativar cada cidade pelo teclado revela as coordenadas.
 
 ### Desenhos vivos dos projetos
 
-Cada projeto tem um desenho próprio em SVG ([`ProjectMark`](src/components/identity/project-mark.tsx)) e o movimento fica em [`marks.css`](src/app/marks.css). A personalidade vem do assunto: a rede da SIP pulsa e recebe um sinal, as curvas da central de pesquisas respiram como um intervalo de confiança, os subsetores do TCC flutuam em camadas de profundidade, o timbr vira equalizador com um cursor de leitura, o SAEP gira três nuvens de vetores em torno do próprio centro (a do meio no sentido contrário) e os demais traçam o desenho uma vez e passam um sinal por ele.
+Cada projeto tem um desenho próprio em SVG ([`ProjectMark`](src/components/identity/project-mark.tsx)) e o movimento fica em [`marks.css`](src/app/marks.css). A personalidade vem do assunto: a rede da SIP pulsa e recebe um sinal, as curvas da central de pesquisas respiram como um intervalo de confiança, os subsetores do TCC flutuam em camadas de profundidade, o timbr desenha a ilha do notch, com o olho parado e as três barras do ícone respirando como controle de nível, o SAEP gira três nuvens de vetores em torno do próprio centro (a do meio no sentido contrário) e os demais traçam o desenho uma vez e passam um sinal por ele.
 
 - **Entrada:** o desenho se traça uma vez, quando entra na tela. Sem JavaScript, ou se a hidratação falhar, aparece inteiro após 2,5 s.
 - **Repouso:** laços lentos, só com `transform` e `opacity`, pausados fora da tela e com a aba oculta.
