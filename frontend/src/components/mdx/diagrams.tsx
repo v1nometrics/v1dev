@@ -101,8 +101,10 @@ export function Compare({
         <div className="mdx-compare-side" style={step(0)}>
           <div className="mdx-compare-title">{left.title}</div>
           <ul className="mdx-compare-list">
-            {left.items.map((item) => (
-              <li key={item}>{item}</li>
+            {left.items.map((item, n) => (
+              <li key={item} style={{ "--n": n } as CSSProperties}>
+                {item}
+              </li>
             ))}
           </ul>
         </div>
@@ -112,8 +114,10 @@ export function Compare({
         <div className="mdx-compare-side mdx-compare-side-emphasis" style={step(2)}>
           <div className="mdx-compare-title">{right.title}</div>
           <ul className="mdx-compare-list">
-            {right.items.map((item) => (
-              <li key={item}>{item}</li>
+            {right.items.map((item, n) => (
+              <li key={item} style={{ "--n": n } as CSSProperties}>
+                {item}
+              </li>
             ))}
           </ul>
         </div>

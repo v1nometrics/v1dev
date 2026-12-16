@@ -103,12 +103,17 @@ Passar o cursor, tocar ou ativar cada cidade pelo teclado revela as coordenadas.
 
 ### Desenhos vivos dos projetos
 
-Cada projeto tem um desenho próprio em SVG ([`ProjectMark`](src/components/identity/project-mark.tsx)) e o movimento fica em [`marks.css`](src/app/marks.css). A personalidade vem do assunto: a rede da SIP pulsa e recebe um sinal, as curvas da central de pesquisas respiram como um intervalo de confiança, os subsetores do TCC flutuam em camadas de profundidade, o timbr desenha a ilha do notch, com o olho parado e as três barras do ícone respirando como controle de nível, o SAEP gira três nuvens de vetores em torno do próprio centro (a do meio no sentido contrário) e os demais traçam o desenho uma vez e passam um sinal por ele.
+Cada projeto tem um desenho próprio em SVG ([`ProjectMark`](src/components/identity/project-mark.tsx)) e o movimento fica em [`marks.css`](src/app/marks.css). A personalidade vem do assunto: a rede da SIP pulsa e recebe um sinal, as curvas da central de pesquisas respiram como um intervalo de confiança, os subsetores do TCC flutuam em camadas de profundidade, o timbr desenha a ilha do notch, com o olho parado e as três barras do ícone respirando como controle de nível, o SAEP junta registros soltos em três nuvens e os demais traçam o desenho uma vez e passam um sinal por ele.
 
 - **Entrada:** o desenho se traça uma vez, quando entra na tela. Sem JavaScript, ou se a hidratação falhar, aparece inteiro após 2,5 s.
 - **Repouso:** laços lentos, só com `transform` e `opacity`, pausados fora da tela e com a aba oculta.
-- **Cursor:** as camadas deslocam até 3,4 unidades do desenho, as mais próximas mais que as distantes. Passar o cursor ou focar o cartão com o teclado aumenta a amplitude por transição e nunca reinicia a animação. No toque, o cartão reage por 0,9 s.
-- **Diagramas dos textos:** `Flow`, `Compare`, `Delta` e `Diagram` entram em sequência ao serem lidos. Os passos do `Flow` reagem ao cursor.
+- **Cena:** passar o cursor, focar com o teclado ou tocar dispara uma cena de 2,4 s do começo. O desenho reage, não apenas realça. Enquanto o cursor fica, a cena se repete; ao sair, a volta em curso termina antes de parar, sem salto. O timbr é a exceção: abre e fecha a ilha como o app.
+  - Agrupamentos (TCC, SAEP): os grupos explodem e se remontam em sequência.
+  - Classificador (SIP): as arestas se ligam coluna a coluna e um sinal atravessa os nós.
+  - Previsão eleitoral: as simulações se juntam numa linha e abrem de novo.
+  - Demais desenhos: reconstruídos parte a parte; barras crescem nos relatórios, camadas caem na infraestrutura, anúncios e permissões saltam.
+- **Cursor:** as camadas deslocam até 3,4 unidades do desenho, as mais próximas mais que as distantes.
+- **Diagramas dos textos:** `Flow`, `Compare`, `Delta` e `Diagram` entram em sequência ao serem lidos. `Flow`, `Compare` e `Delta` repetem a sequência no hover. O estudo de tópicos solta e reagrupa os pontos quando o cursor chega. O mapa do TCC não se desfaz sozinho no hover, para não atrapalhar a leitura; usa o botão.
 - **Movimento reduzido:** os desenhos ficam estáticos e completos.
 
 ### Regenerar as peças

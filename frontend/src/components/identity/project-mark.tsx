@@ -38,6 +38,8 @@ function Network() {
           {columns.slice(0, -1).map((ys, i) => (
             <path
               key={i}
+              pathLength="1"
+              style={vars({ "--col": i })}
               opacity=".42"
               d={ys
                 .map((y) => columns[i + 1].map((to) => `M${x[i]} ${y}L${x[i + 1]} ${to}`).join(""))
@@ -54,7 +56,7 @@ function Network() {
             <circle
               key={i + "-" + y}
               className="node"
-              style={vars({ "--i": n++ })}
+              style={vars({ "--i": n++, "--col": i })}
               cx={x[i]}
               cy={y}
               r={i === 3 ? 3.2 : 2.6}
@@ -285,7 +287,9 @@ function Drawing({ slug }: { slug: string }) {
     default:
       return linework[slug] ? (
         <Layer depth={1.4}>
-          <path className="draw" pathLength="1" d={linework[slug]} strokeWidth="1.35" />
+          {linework[slug].split(/(?=M)/).map((d, i) => (
+            <path key={i} className="draw part" style={vars({ "--i": i })} pathLength="1" d={d} strokeWidth="1.35" />
+          ))}
           <path className="comet" pathLength="100" d={linework[slug]} strokeWidth="1.35" />
         </Layer>
       ) : (
@@ -307,20 +311,40 @@ export function ProjectMark({ slug }: { slug: string }) {
     let tap = 0;
 
     const sync = () => el.toggleAttribute("data-live", inView && !document.hidden && !calm.matches);
+    // One scene lasts 2.4 s. Leaving lets the current one finish, so nothing snaps back.
+    const scene = slug === "timbr" ? 0 : 2400;
+    let began = 0;
+    let ending = 0;
+    let settle = 0;
     const rest = () => {
       cancelAnimationFrame(frame);
       el.style.setProperty("--mx", "0");
       el.style.setProperty("--my", "0");
     };
+    const cool = () => el.removeAttribute("data-hot");
     const heat = (on: boolean) => {
-      el.toggleAttribute("data-hot", on && !calm.matches);
-      if (!on) rest();
+      window.clearTimeout(ending);
+      if (on) {
+        if (calm.matches) return;
+        if (!el.hasAttribute("data-hot")) began = performance.now();
+        el.setAttribute("data-settled", "");
+        el.setAttribute("data-hot", "");
+        return;
+      }
+      rest();
+      if (!el.hasAttribute("data-hot")) return;
+      if (scene) ending = window.setTimeout(cool, scene - ((performance.now() - began) % scene));
+      else cool();
     };
 
     const seen = new IntersectionObserver(
       ([entry]) => {
         inView = entry.isIntersecting;
-        if (inView) el.setAttribute("data-seen", "");
+        if (inView && !el.hasAttribute("data-seen")) {
+          el.setAttribute("data-seen", "");
+          // Entrance animations run once; afterwards they must not replay when a scene ends.
+          settle = window.setTimeout(() => el.setAttribute("data-settled", ""), 3000);
+        }
         sync();
       },
       { rootMargin: "0px 0px -6% 0px" },
@@ -345,7 +369,7 @@ export function ProjectMark({ slug }: { slug: string }) {
       if (e.pointerType === "mouse") return;
       heat(true);
       window.clearTimeout(tap);
-      tap = window.setTimeout(() => heat(false), 900);
+      tap = window.setTimeout(() => heat(false), 200);
     };
     const focus = () => heat(true);
     const blur = () => heat(false);
@@ -362,6 +386,8 @@ export function ProjectMark({ slug }: { slug: string }) {
       seen.disconnect();
       cancelAnimationFrame(frame);
       window.clearTimeout(tap);
+      window.clearTimeout(ending);
+      window.clearTimeout(settle);
       host.removeEventListener("pointerenter", enter);
       host.removeEventListener("pointermove", move);
       host.removeEventListener("pointerleave", leave);
@@ -371,7 +397,7 @@ export function ProjectMark({ slug }: { slug: string }) {
       document.removeEventListener("visibilitychange", sync);
       calm.removeEventListener("change", sync);
     };
-  }, []);
+  }, [slug]);
 
   return (
     <svg

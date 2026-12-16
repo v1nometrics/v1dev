@@ -144,6 +144,21 @@ export function ClusterStudy({ locale = "pt-BR" }: { locale?: Locale }) {
     const leave = () => {
       pointer.x = pointer.y = -999;
     };
+    // Arriving replays it: the points come loose, then regroup.
+    let replay = 0;
+    const enter = () => {
+      if (calm.matches) return;
+      target.current = 0;
+      setFormed(false);
+      since = 0;
+      window.clearTimeout(replay);
+      replay = window.setTimeout(() => {
+        target.current = 1;
+        setFormed(true);
+        since = 0;
+      }, 800);
+    };
+    el.addEventListener("pointerenter", enter);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerdown", move);
     el.addEventListener("pointerleave", leave);
@@ -152,7 +167,9 @@ export function ClusterStudy({ locale = "pt-BR" }: { locale?: Locale }) {
     document.addEventListener("visibilitychange", wake);
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(replay);
       size.disconnect();
+      el.removeEventListener("pointerenter", enter);
       seen.disconnect();
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerdown", move);

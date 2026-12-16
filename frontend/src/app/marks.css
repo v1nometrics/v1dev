@@ -1,10 +1,11 @@
 /* Living project drawings and diagrams.
-   Rules of the house: transform and opacity only, loops pause off-screen, hover and
-   focus change state through transitions (never by restarting an animation), and
-   nothing moves under prefers-reduced-motion. */
+   Rules of the house: loops pause off-screen; hover, focus or tap plays a scene from
+   its beginning (the drawing reacts, it does not just highlight) and the scene always
+   finishes; nothing moves under prefers-reduced-motion. */
 
 @property --amp { syntax: "<number>"; inherits: true; initial-value: 1; }
 @property --mix { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --burst { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --form { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --lo { syntax: "<number>"; inherits: true; initial-value: .62; }
 
@@ -51,8 +52,8 @@
   .project-mark .p {
     /* --tx/--ty, where given, draw each point towards its cloud's core while held. */
     transform: translate(
-      calc((var(--sx) * var(--mix) * (1 - var(--form)) + var(--tx, 0) * var(--form)) * 1px),
-      calc((var(--sy) * var(--mix) * (1 - var(--form)) + var(--ty, 0) * var(--form)) * 1px)
+      calc((var(--sx) * (var(--mix) * (1 - var(--form)) + var(--burst)) + var(--tx, 0) * var(--form)) * 1px),
+      calc((var(--sy) * (var(--mix) * (1 - var(--form)) + var(--burst)) + var(--ty, 0) * var(--form)) * 1px)
     );
   }
   /* SAEP arrives mid-scatter, so the first thing seen is the clouds assembling. */
@@ -67,6 +68,7 @@
   .project-mark :is(.swarm, .playhead, .comet) { animation-play-state: paused; }
   .project-mark[data-live] :is(.node, .band, .dot, .bar) { animation-play-state: running, running; }
   .project-mark[data-live] :is(.swarm, .playhead, .comet) { animation-play-state: running; }
+  .project-mark[data-hot] .swarm { animation-play-state: running, running; }
 
   @keyframes mark-in { from { opacity: 0; transform: scale(.6); } }
   @keyframes mark-fade { from { opacity: 0; } }
@@ -78,6 +80,58 @@
   @keyframes mark-eq { 50% { transform: scaleY(var(--lo)); } }
   @keyframes mark-sweep { 0%, 8% { opacity: 0; transform: translateX(0); } 18%, 78% { opacity: .5; } 88%, 100% { opacity: 0; transform: translateX(94px); } }
   @keyframes mark-comet { 0% { stroke-dashoffset: 8; opacity: 0; } 6% { opacity: 1; } 54% { opacity: 1; } 62%, 100% { stroke-dashoffset: -92; opacity: 0; } }
+
+  /* Entrances are one-off: once settled, ending a scene resumes only the ambient loop. */
+  .project-mark[data-settled] :is(circle, rect):not(.node, .dot, .p) { animation: none; }
+  .project-mark[data-settled] path:not(.draw, .comet, .playhead, .bar, .band) { animation: none; }
+  .project-mark[data-settled] .draw { stroke-dasharray: 1; animation: none; }
+  .project-mark[data-settled] .node { animation-name: none, mark-pulse; }
+  .project-mark[data-settled] .band { animation-name: none, mark-breathe; }
+
+  /* Scenes: 2.4 s, restarted from zero every time the pointer arrives. */
+  /* Clustering: the groups blow apart and reassemble, one after another. */
+  /* The ambient gather stays first in the list, so it keeps its place instead of snapping. */
+  .project-mark[data-hot] .swarm { animation: mark-gather 9s cubic-bezier(.45, .05, .35, 1) infinite, scene-burst 2.4s cubic-bezier(.5, 0, .2, 1) infinite; }
+  .project-mark[data-mark="saep"][data-hot] .swarm { animation-delay: -5.4s, 0s; }
+  .project-mark[data-hot] .layer:nth-child(3) .swarm { animation-name: mark-gather, scene-burst-late; }
+  .project-mark[data-hot] .layer:nth-child(4) .swarm { animation-name: mark-gather, scene-burst-last; }
+  @keyframes scene-burst { 0% { --burst: 0; } 24%, 30% { --burst: 1; } 66%, 100% { --burst: 0; } }
+  @keyframes scene-burst-late { 0%, 6% { --burst: 0; } 30%, 40% { --burst: 1; } 76%, 100% { --burst: 0; } }
+  @keyframes scene-burst-last { 0%, 12% { --burst: 0; } 36%, 50% { --burst: 1; } 86%, 100% { --burst: 0; } }
+
+  /* Classifier: the edges wire up column by column and a signal fires through the nodes. */
+  .project-mark[data-hot] .edges path { stroke-dasharray: 1; animation: scene-wire 2.4s calc(var(--col) * .2s) ease-out infinite; }
+  .project-mark[data-hot] .node { animation: scene-fire 2.4s calc(var(--col) * .22s + .12s) cubic-bezier(.3, 1.4, .5, 1) infinite; }
+  .project-mark[data-mark="sip-stance"][data-hot] .comet { animation: mark-comet 1.2s linear infinite; }
+  @keyframes scene-wire { 0% { stroke-dashoffset: 1; } 28%, 100% { stroke-dashoffset: 0; } }
+  @keyframes scene-fire { 0%, 34%, 100% { transform: scale(1); } 12% { transform: scale(2.1); } }
+
+  /* Forecast: the simulations collapse to one line and fan out again. */
+  .project-mark[data-hot] .band { animation: scene-fan 2.4s calc(var(--i) * .035s) cubic-bezier(.3, 1.25, .4, 1) infinite; }
+  @keyframes scene-fan { 0% { transform: none; } 16%, 24% { transform: translateY(calc((5.5 - var(--i)) * 2.2px)) scaleY(.08); } 60%, 100% { transform: none; } }
+
+  /* Line drawings: rebuilt piece by piece. */
+  .project-mark[data-hot] .part { stroke-dasharray: 1; animation: scene-draw 2.4s calc(var(--i) * .11s) cubic-bezier(.5, 0, .2, 1) infinite; }
+  @keyframes scene-draw { 0% { stroke-dashoffset: 0; opacity: 1; } 8% { stroke-dashoffset: 0; opacity: 0; } 9% { stroke-dashoffset: 1; opacity: 0; } 12% { opacity: 1; } 44%, 100% { stroke-dashoffset: 0; opacity: 1; } }
+  /* Reports: the bars grow. Infrastructure: the layers drop into place. Sites: the listings pop up. */
+  .project-mark[data-mark="sip-relatorios"][data-hot] .part { transform-origin: bottom; animation-name: scene-grow; }
+  .project-mark[data-mark="infra-aws"][data-hot] .part { animation-name: scene-drop; }
+  .project-mark[data-mark="operacao-anuncios"][data-hot] .part, .project-mark[data-mark="rbac-console"][data-hot] .part { animation-name: scene-pop; }
+  @keyframes scene-grow { 0% { transform: none; } 12% { transform: scaleY(0); } 40% { transform: scaleY(1.18); } 52%, 100% { transform: none; } }
+  @keyframes scene-drop { 0% { transform: none; opacity: 1; } 10% { transform: translateY(-14px); opacity: 0; } 34% { transform: translateY(1.5px); opacity: 1; } 44%, 100% { transform: none; opacity: 1; } }
+  @keyframes scene-pop { 0% { transform: none; opacity: 1; } 10% { transform: scale(.2); opacity: 0; } 34% { transform: scale(1.14); opacity: 1; } 46%, 100% { transform: none; opacity: 1; } }
+  .project-mark[data-hot] .part + .comet, .project-mark[data-hot] .part ~ .comet { animation-duration: 1.2s; }
+
+  /* Diagrams inside articles: hovering replays the sequence. */
+  .reveal[data-seen] .mdx-flow:hover .mdx-flow-dot { animation: scene-step 1.6s calc(var(--i, 0) * .18s) ease-in-out infinite; }
+  .reveal[data-seen] .mdx-flow:hover .mdx-flow-line { animation: scene-flow 1.6s calc(var(--i, 0) * .18s + .06s) ease-in-out infinite; }
+  .reveal[data-seen] .mdx-compare-side:hover li { animation: scene-item .5s calc(var(--n, 0) * 70ms) cubic-bezier(.2, .7, .2, 1) backwards; }
+  .reveal[data-seen] .mdx-delta:hover .mdx-delta-value { animation: scene-item .5s calc(var(--i, 0) * 260ms) cubic-bezier(.3, 1.4, .5, 1) backwards; }
+  .reveal[data-seen] .mdx-delta:hover .mdx-delta-arrow { animation: scene-slide .5s .18s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+  @keyframes scene-step { 0%, 40%, 100% { transform: scale(1); } 16% { transform: scale(1.8); } }
+  @keyframes scene-flow { 0% { transform: scaleY(1); } 2% { transform: scaleY(0); } 30%, 100% { transform: scaleY(1); } }
+  @keyframes scene-item { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes scene-slide { from { opacity: 0; transform: translateX(-22px); } }
 
   /* Diagrams inside articles: elements arrive in order, then respond to the pointer. */
   .reveal:not([data-seen]) :is(.mdx-flow-step, .mdx-compare-side, .mdx-delta-value, .mdx-delta-arrow, .mdx-diagram-frame) { opacity: 0; animation: mark-failsafe 1ms 2.5s forwards; }
