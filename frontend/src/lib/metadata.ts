@@ -28,7 +28,7 @@ export function publicMetadata({
   const url = languages[locale];
   const images = [
     {
-      url: getAbsoluteUrl("/v1torres.png"),
+      url: getAbsoluteUrl("/v1torres-card.png"),
       width: 1200,
       height: 630,
       alt:

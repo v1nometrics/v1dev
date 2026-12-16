@@ -130,7 +130,7 @@ Conferir os dois AVIF, a amostra de terra `atlantic-land.bin` e os pontos impres
 (cd "$studio" && node share.mjs http://localhost:3000/)
 ```
 
-Inspecionar o resultado em tamanho cheio e em miniatura antes de copiar o PNG final para `public/v1torres.png`.
+Inspecionar o resultado em tamanho cheio e em miniatura antes de copiar o PNG final para `public/v1torres-card.png`. O recorte quadrado central (miniatura do WhatsApp) precisa conter o nome e o globo inteiros.
 
 ## Interação e movimento
 
