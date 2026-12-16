@@ -24,7 +24,7 @@ export type PathItem = {
   role: string;
   note?: string;
   href?: string;
-  mark?: "ua" | "sip" | "innovatis" | "cinep" | "ufpb" | "v1" | "nacional";
+  mark?: "ua" | "sip" | "innovatis" | "cinep" | "ufpb" | "v1" | "nacional" | "infocus";
 };
 
 export const pathItems: Record<Locale, PathItem[]> = {
@@ -85,6 +85,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
       period: "2021",
       org: "infocus digital marketing",
       role: "gerente de operações",
+      mark: "infocus",
     },
   ],
   en: [
@@ -144,6 +145,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
       period: "2021",
       org: "infocus digital marketing",
       role: "operations manager",
+      mark: "infocus",
     },
   ],
 };
