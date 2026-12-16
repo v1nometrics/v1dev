@@ -57,7 +57,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
       org: "cinep · companhia de desenvolvimento da paraíba",
       role: "estágio em economia · joão pessoa",
       mark: "cinep",
-      note: "companhia estadual criada pela lei 6.307/1996 e vinculada à secretaria de desenvolvimento econômico. promove a indústria da paraíba: administra o fundo de apoio ao desenvolvimento industrial e os distritos industriais",
+      note: "companhia estadual vinculada à secretaria de desenvolvimento econômico. promove a indústria da paraíba: administra o fundo de apoio ao desenvolvimento industrial e os distritos industriais",
       href: "https://www.cinep.pb.gov.br/portal/?page_id=219",
     },
     {
@@ -118,7 +118,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
       org: "cinep · paraíba development company",
       role: "economics intern · joão pessoa",
       mark: "cinep",
-      note: "the state company created by law 6,307 of 1996 and tied to the economic development secretariat. it promotes industry in paraíba, running the industrial development fund and the industrial districts",
+      note: "the state company tied to the economic development secretariat. it promotes industry in paraíba, running the industrial development fund and the industrial districts",
       href: "https://www.cinep.pb.gov.br/portal/?page_id=219",
     },
     {
