@@ -187,9 +187,9 @@ export function Atlantic() {
               ></button>
               <label htmlFor={"city-" + i} className="city-name">
                 {name}
-                {match === i && <span className="you-tag"> · {copy.yours}</span>}
               </label>
               <Clock value={times[i]} match={match === i} />
+              {match === i && <span className="you-tag">{copy.yours}</span>}
               <span id={"coords-" + i} className="city-coords">
                 {coords}
               </span>
