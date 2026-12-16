@@ -49,8 +49,14 @@
   /* Clustering: --mix scatters and regroups the points; hover or focus (--form) holds them in their groups. */
   .project-mark .swarm { animation: mark-gather 9s cubic-bezier(.45, .05, .35, 1) infinite; }
   .project-mark .p {
-    transform: translate(calc(var(--sx) * var(--mix) * (1 - var(--form)) * 1px), calc(var(--sy) * var(--mix) * (1 - var(--form)) * 1px));
+    /* --tx/--ty, where given, draw each point towards its cloud's core while held. */
+    transform: translate(
+      calc((var(--sx) * var(--mix) * (1 - var(--form)) + var(--tx, 0) * var(--form)) * 1px),
+      calc((var(--sy) * var(--mix) * (1 - var(--form)) + var(--ty, 0) * var(--form)) * 1px)
+    );
   }
+  /* SAEP arrives mid-scatter, so the first thing seen is the clouds assembling. */
+  .project-mark[data-mark="saep"] .swarm { animation-delay: -5.4s; }
   @keyframes mark-gather { 0%, 34% { --mix: 0; } 56%, 66% { --mix: .82; } 90%, 100% { --mix: 0; } }
   .project-mark .playhead { stroke: var(--fg-primary); stroke-width: 1; animation: mark-sweep 7s ease-in-out infinite; }
   .project-mark .comet { animation: mark-comet 6.5s cubic-bezier(.4, 0, .2, 1) infinite; }

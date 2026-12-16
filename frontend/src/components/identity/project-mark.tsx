@@ -206,34 +206,44 @@ function Notch() {
 }
 
 function Vectors() {
-  const centres = [
-    [20, 19],
-    [50, 37],
-    [77, 18],
+  // Three uneven, grainy clouds and the loose records that match none of them.
+  const clouds = [
+    { x: 21, y: 20, rx: 9.5, ry: 8.5, n: 95 },
+    { x: 53, y: 38, rx: 11, ry: 7, n: 75 },
+    { x: 77, y: 16, rx: 7, ry: 6.5, n: 50 },
   ];
+  const point = (key: number, x: number, y: number, r: number, opacity: number, pull?: [number, number]) => (
+    <circle
+      key={key}
+      className="p"
+      style={{ ...away(key, x, y), ...(pull && vars({ "--tx": pull[0].toFixed(2), "--ty": pull[1].toFixed(2) })) }}
+      cx={x.toFixed(2)}
+      cy={y.toFixed(2)}
+      r={r}
+      opacity={opacity}
+    />
+  );
   return (
     <>
       <Layer depth={0.6}>
-        <path className="route" opacity=".35" d="M20 19 50 37 77 18" strokeDasharray="2 3" />
+        <g className="swarm" fill="currentColor" stroke="none">
+          {sequence(45).map((i) => point(900 + i, 3 + spread(i, 8) * 90, 3 + spread(i, 9) * 50, 0.7, 0.35))}
+        </g>
       </Layer>
-      {centres.map(([x, y], c) => (
-        <Layer key={x} depth={1.4 + c * 0.9}>
+      {clouds.map((cloud, c) => (
+        <Layer key={cloud.x} depth={1.4 + c * 0.9}>
           <g className="swarm" fill="currentColor" stroke="none">
-            {sequence(70).map((i) => {
-              // Sunflower fill: dense core, loose rim.
-              const r = Math.sqrt(i) * 1.75 + spread(i + c * 97, 3) * 1.4;
-              const cx = +(x + Math.sin(i * 2.4) * r).toFixed(2);
-              const cy = +(y + Math.cos(i * 2.4) * r * 0.85).toFixed(2);
-              return (
-                <circle
-                  key={i}
-                  className="p"
-                  style={away(i + c * 200, cx, cy)}
-                  cx={cx}
-                  cy={cy}
-                  r={i % 9 === 0 ? 1.25 : 0.75}
-                />
-              );
+            {sequence(cloud.n).map((i) => {
+              const key = i + c * 200;
+              // Gaussian-like radius: thick core, sparse rim.
+              const radius = Math.sqrt(-2 * Math.log(1 - spread(key, 4) * 0.97)) * 0.48;
+              const angle = spread(key, 5) * Math.PI * 2;
+              const x = cloud.x + Math.cos(angle) * radius * cloud.rx;
+              const y = cloud.y + Math.sin(angle) * radius * cloud.ry;
+              return point(key, x, y, i % 11 === 0 ? 1.4 : 0.8, i % 3 ? 1 : 0.6, [
+                (cloud.x - x) * 0.28,
+                (cloud.y - y) * 0.28,
+              ]);
             })}
           </g>
         </Layer>
