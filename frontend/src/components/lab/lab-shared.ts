@@ -31,7 +31,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       name: "innovatis",
       role: "tech lead · dados, ia e engenharia de produto",
       period: "2025",
-      note: "dados para captação de recursos e execução de projetos públicos. 1º lugar no programa de reconhecimento interno.",
+      note: "consultoria de captação de recursos e execução de projetos públicos, onde criei o setor de dados. 1º lugar no programa de reconhecimento interno.",
     },
     sip: {
       name: "santana inteligência política",
@@ -61,7 +61,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       name: "innovatis",
       role: "tech lead · data, ai & product engineering",
       period: "2025",
-      note: "data tools for funding and delivering public projects. first place in the company’s recognition program.",
+      note: "a public funding and project delivery consultancy, where i founded the data function. first place in the company’s recognition program.",
     },
     sip: {
       name: "santana inteligência política",

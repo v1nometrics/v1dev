@@ -49,8 +49,8 @@ export const pathItems: Record<Locale, PathItem[]> = {
       org: "innovatis",
       role: "tech lead · dados, ia e engenharia de produto",
       mark: "innovatis",
-      note: "no saep, automatizei a triagem de emendas parlamentares. o sistema processa mais de 35 mil registros por dia e explica a relação de cada emenda com os programas analisados",
-      href: "/lab/saep",
+      note: "consultoria que capta recursos públicos e executa projetos de governo. criei e desenvolvi ali o setor de dados, até então inédito, que segue como peça central da inteligência da operação. um dos resultados é o saep, que faz a triagem de mais de 35 mil registros de emendas parlamentares por dia",
+      href: "/lab#lab-innovatis",
     },
     {
       period: "2024",
@@ -109,8 +109,8 @@ export const pathItems: Record<Locale, PathItem[]> = {
       org: "innovatis",
       role: "tech lead · data, ai and product engineering",
       mark: "innovatis",
-      note: "i automated the screening of congressional budget amendments. saep processes over 35,000 records a day and explains how each amendment relates to the programs under review",
-      href: "/lab/saep",
+      note: "a consultancy that raises public funding and delivers government projects. i founded and built its data function, the first it had, which remains central to how the operation makes decisions. one result is saep, which screens over 35,000 congressional budget amendment records a day",
+      href: "/lab#lab-innovatis",
     },
     {
       period: "2024",
