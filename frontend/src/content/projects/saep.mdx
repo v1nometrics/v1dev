@@ -7,7 +7,7 @@ status: "completed"
 period: "2025"
 order: 1
 stack: ["Python", "Sentence Transformers", "PostgreSQL", "pgvector", "Next.js", "AWS"]
-summary: "Na Innovatis, as emendas parlamentares estão entre as principais fontes de captação de recursos públicos. Projetei e desenvolvi o SAEP de ponta a ponta, da coleta no SIOP à interface de busca. O sistema mostra à equipe quais emendas podem financiar cada programa e por quê."
+summary: "Na Innovatis, as emendas parlamentares estão entre as principais fontes de captação de recursos públicos. Projetei e desenvolvi o SAEP de ponta a ponta, do scraping diário de dados públicos à interface de busca. O sistema mostra à equipe quais emendas podem financiar cada programa e por quê."
 metrics:
   - value: "35 mil+"
     label: "registros processados por dia"
@@ -29,13 +29,19 @@ Três restrições moldaram o desenho:
 2. **Volume**: mais de 35 mil registros por dia passam pelo pipeline.
 3. **Auditabilidade**: quem usa precisa entender por que uma emenda foi associada a um programa.
 
+## O que mudou desde ontem?
+
+Uma emenda pode manter o mesmo identificador e mudar em um único campo. Uma pequena revisão no valor ou na descrição, por exemplo, pode levar a equipe de captação a reavaliar uma oportunidade.
+
+Desenvolvi uma rotina resiliente de scraping para comparar os dados públicos de cada emenda com a versão anterior, campo a campo. O desafio era distinguir uma alteração real de uma falha temporária na coleta. Um campo ausente em uma resposta incompleta não significa que o dado foi removido na origem.
+
 ## Arquitetura
 
 O fluxo roda uma vez por dia:
 
-1. **Coleta**: um robô consulta a API do SIOP (Sistema Integrado de Planejamento e Orçamento).
+1. **Coleta**: a rotina diária inclui scraping de dados públicos e consultas à API do SIOP (Sistema Integrado de Planejamento e Orçamento).
 2. **Landing**: os dados brutos vão para o S3, sem transformação.
-3. **ETL**: limpeza, normalização de texto e extração de campos.
+3. **ETL**: extração de campos, comparação com a versão anterior e normalização do texto.
 4. **Vetorização**: embeddings com Sentence Transformers, guardados no PostgreSQL com pgvector e índice HNSW.
 5. **Matching**: similaridade vetorial combinada com regras de negócio.
 6. **Interface**: busca e filtros sobre o resultado.

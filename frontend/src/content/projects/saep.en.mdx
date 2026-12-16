@@ -7,7 +7,7 @@ status: "completed"
 period: "2025"
 order: 1
 stack: ["Python", "Sentence Transformers", "PostgreSQL", "pgvector", "Next.js", "AWS"]
-summary: "Parliamentary budget amendments are a major source of funding for the government projects Innovatis delivers. I designed and built SAEP (Sistema de Análises de Emendas Parlamentares) end to end, from ingesting federal budget data to building the search interface. The system shows the team which amendments could fund each program and why."
+summary: "Parliamentary budget amendments are a major source of funding for the government projects Innovatis delivers. I designed and built SAEP (Sistema de Análises de Emendas Parlamentares) end to end, from the daily web scraper to the search interface. The system shows the team which amendments could fund each program and why."
 metrics:
   - value: "35k+"
     label: "records processed per day"
@@ -29,13 +29,19 @@ Three constraints shaped the design:
 2. **Volume**: more than 35k records a day go through the pipeline.
 3. **Auditability**: users need to understand why an amendment was matched to a program.
 
+## What changed since yesterday?
+
+An amendment can keep the same ID while a single field changes. Even a small revision to the amount or wording can prompt the funding team to reassess an opportunity.
+
+I built a resilient scraper to compare each amendment’s public record with its previous version, field by field. The challenge was telling a real change from a temporary collection failure. A field missing from a partial response does not necessarily mean the source removed it.
+
 ## Architecture
 
 The flow runs once a day:
 
-1. **Collection**: a bot queries the SIOP API (Brazil's federal budget planning system).
+1. **Collection**: the daily pipeline scrapes public records and queries the SIOP API (Brazil's federal budget planning system).
 2. **Landing**: raw data goes to S3, untransformed.
-3. **ETL**: cleaning, text normalisation and field extraction.
+3. **ETL**: field extraction, comparison with the previous version and text normalisation.
 4. **Vectorisation**: Sentence Transformers embeddings, stored in PostgreSQL with pgvector and an HNSW index.
 5. **Matching**: vector similarity combined with business rules.
 6. **Interface**: search and filters over the result.

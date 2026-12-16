@@ -49,7 +49,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
       org: "innovatis",
       role: "cientista de dados → tech lead",
       mark: "innovatis",
-      note: "a innovatis capta recursos públicos e executa projetos de governo. as emendas parlamentares estão entre suas principais fontes de captação. projetei e desenvolvi o saep (sistema de análises de emendas parlamentares) de ponta a ponta, da coleta diária à interface de busca. o sistema usa busca vetorial e um modelo de linguagem proprietário (slm) ajustado ao setor para relacionar emendas a programas públicos em mais de 35 mil registros por dia",
+      note: "a innovatis capta recursos públicos e executa projetos de governo. as emendas parlamentares estão entre suas principais fontes de captação. projetei e desenvolvi o saep (sistema de análises de emendas parlamentares) de ponta a ponta. a rotina de scraping que criei tolera falhas de coleta, compara mais de 35 mil registros públicos por dia e detecta mudanças sutis em qualquer campo de uma emenda. combinei busca vetorial e um modelo de linguagem proprietário (slm) ajustado ao setor para identificar programas compatíveis",
       href: "/lab#lab-innovatis",
     },
     {
@@ -110,7 +110,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
       org: "innovatis",
       role: "data scientist → tech lead",
       mark: "innovatis",
-      note: "innovatis helps clients secure public funding and carry out government projects. parliamentary budget amendments are a major source of funding for these projects. i designed and built saep end to end, from daily data collection to the search interface. the system uses vector search and a proprietary small language model fine-tuned for this task to match amendments to public programs across more than 35,000 records a day",
+      note: "innovatis helps clients secure public funding and carry out government projects. parliamentary budget amendments are a major source of funding for these projects. i designed and built saep end to end. its fault-tolerant web scraper compares over 35,000 public records daily and flags even minor changes to any field in an amendment. i combined vector search with a fine-tuned proprietary small language model to match amendments to public programs",
       href: "/lab#lab-innovatis",
     },
     {
