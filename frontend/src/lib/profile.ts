@@ -49,7 +49,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
       org: "innovatis",
       role: "cientista de dados → tech lead",
       mark: "innovatis",
-      note: "a innovatis capta recursos públicos e executa projetos de governo. as emendas parlamentares estão entre suas principais fontes de captação. o saep (sistema de análises de emendas parlamentares) cruza mais de 35 mil registros por dia com programas públicos. para isso, combinamos busca vetorial e um modelo de linguagem proprietário (slm) ajustado ao vocabulário das emendas",
+      note: "a innovatis capta recursos públicos e executa projetos de governo. as emendas parlamentares estão entre suas principais fontes de captação. projetei e desenvolvi o saep (sistema de análises de emendas parlamentares) de ponta a ponta, da coleta diária à interface de busca. o sistema usa busca vetorial e um modelo de linguagem proprietário (slm) ajustado ao setor para relacionar emendas a programas públicos em mais de 35 mil registros por dia",
       href: "/lab#lab-innovatis",
     },
     {
@@ -110,7 +110,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
       org: "innovatis",
       role: "data scientist → tech lead",
       mark: "innovatis",
-      note: "innovatis helps clients secure public funding and carry out government projects. parliamentary budget amendments are a major source of funding for these projects. saep screens more than 35,000 records a day to match amendments to public programs. we combined vector search with a proprietary small language model fine-tuned for this task",
+      note: "innovatis helps clients secure public funding and carry out government projects. parliamentary budget amendments are a major source of funding for these projects. i designed and built saep end to end, from daily data collection to the search interface. the system uses vector search and a proprietary small language model fine-tuned for this task to match amendments to public programs across more than 35,000 records a day",
       href: "/lab#lab-innovatis",
     },
     {

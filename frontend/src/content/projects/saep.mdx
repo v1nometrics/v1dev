@@ -2,12 +2,12 @@
 title: "SAEP · Sistema de Análises de Emendas Parlamentares"
 group: "innovatis"
 org: "Innovatis"
-role: "tech lead · arquitetura, dados e ml"
+role: "tech lead · desenvolvimento de ponta a ponta"
 status: "completed"
 period: "2025"
 order: 1
 stack: ["Python", "Sentence Transformers", "PostgreSQL", "pgvector", "Next.js", "AWS"]
-summary: "Na Innovatis, as emendas parlamentares estão entre as principais fontes de captação de recursos públicos. Criamos o SAEP para mostrar à equipe quais emendas podem financiar cada programa e por quê."
+summary: "Na Innovatis, as emendas parlamentares estão entre as principais fontes de captação de recursos públicos. Projetei e desenvolvi o SAEP de ponta a ponta, da coleta no SIOP à interface de busca. O sistema mostra à equipe quais emendas podem financiar cada programa e por quê."
 metrics:
   - value: "35 mil+"
     label: "registros processados por dia"
@@ -21,7 +21,7 @@ metrics:
 
 A equipe comparava manualmente as descrições das emendas com as dos programas. Duas assessorias podiam descrever a mesma finalidade com palavras diferentes. Uma busca por termos exatos deixava passar oportunidades.
 
-Combinamos busca vetorial com um modelo de linguagem pequeno e proprietário (SLM), que ajustamos ao vocabulário das emendas. O objetivo era reconhecer paráfrases. Por exemplo, “aquisição de veículos para transporte escolar” e “compra de ônibus para levar alunos à escola” podem apontar para o mesmo programa. As regras de negócio ajudam a decidir se a correspondência faz sentido.
+Combinei busca vetorial com um modelo de linguagem pequeno e proprietário (SLM), que ajustei ao vocabulário das emendas. O objetivo era reconhecer paráfrases. Por exemplo, “aquisição de veículos para transporte escolar” e “compra de ônibus para levar alunos à escola” podem apontar para o mesmo programa. As regras de negócio ajudam a decidir se a correspondência faz sentido.
 
 Três restrições moldaram o desenho:
 
