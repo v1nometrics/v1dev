@@ -44,7 +44,11 @@
   .project-mark .band { animation: mark-fade .8s calc(var(--i, 0) * 40ms) backwards, mark-breathe 6.4s calc(var(--i, 0) * -.55s) ease-in-out infinite; }
   .project-mark .dot { animation: mark-in .6s calc(var(--i, 0) * 14ms) backwards, mark-drift 7s calc(var(--i, 0) * -.31s) ease-in-out infinite; }
   .project-mark .bar { animation: mark-fade .5s calc(var(--i, 0) * 12ms) backwards, mark-eq calc(var(--p) * 1s) calc(var(--i, 0) * -.23s) ease-in-out infinite; }
-  .project-mark .cluster { animation: mark-spin var(--t) linear infinite; }
+  .project-mark .cluster {
+    transform-box: view-box;
+    animation: mark-spin var(--t) linear infinite;
+    animation-direction: var(--dir, normal);
+  }
   .project-mark .playhead { stroke: var(--fg-primary); stroke-width: 1; animation: mark-sweep 7s ease-in-out infinite; }
   .project-mark .comet { animation: mark-comet 6.5s cubic-bezier(.4, 0, .2, 1) infinite; }
   .project-mark[data-mark="sip-stance"] .comet { animation-duration: 4.8s; }

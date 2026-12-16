@@ -46,7 +46,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
     independente: {
       name: "independente",
       role: "produtos próprios e trabalho para clientes",
-      period: "2024 — hoje",
+      period: "2023 — hoje",
     },
     colaboracao: {
       name: "colaborações",
@@ -75,7 +75,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
     independente: {
       name: "independent",
       role: "my own products and client work",
-      period: "2024 — now",
+      period: "2023 — now",
     },
     colaboracao: {
       name: "collaborations",

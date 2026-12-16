@@ -42,13 +42,6 @@ export const pathItems: Record<Locale, PathItem[]> = {
       href: "/lab",
     },
     {
-      period: "2024 — hoje",
-      org: "independente",
-      role: "produtos próprios e projetos para clientes",
-      note: "entre os mais recentes, o timbr (código aberto) e uma plataforma de operação de anúncios",
-      href: "/lab/timbr",
-    },
-    {
       period: "2025",
       org: "innovatis",
       role: "tech lead · dados, ia e engenharia de produto",
@@ -61,6 +54,13 @@ export const pathItems: Record<Locale, PathItem[]> = {
       role: "ciências econômicas",
       note: "tcc sobre eficiência dos incentivos fiscais no polo industrial de manaus",
       href: "/lab/tcc-pim",
+    },
+    {
+      period: "2023 — hoje",
+      org: "independente",
+      role: "produtos próprios e projetos para clientes",
+      note: "entre os mais recentes, o timbr (código aberto) e uma plataforma de operação de anúncios",
+      href: "/lab/timbr",
     },
     {
       period: "2021 — 2023",
@@ -88,13 +88,6 @@ export const pathItems: Record<Locale, PathItem[]> = {
       href: "/lab",
     },
     {
-      period: "2024 — now",
-      org: "independent",
-      role: "own products and client projects",
-      note: "most recently timbr (open source) and a listing-operations platform",
-      href: "/lab/timbr",
-    },
-    {
       period: "2025",
       org: "innovatis",
       role: "tech lead · data, ai and product engineering",
@@ -107,6 +100,13 @@ export const pathItems: Record<Locale, PathItem[]> = {
       role: "economics",
       note: "thesis on tax-incentive efficiency in the manaus industrial pole",
       href: "/lab/tcc-pim",
+    },
+    {
+      period: "2023 — now",
+      org: "independent",
+      role: "own products and client projects",
+      note: "most recently timbr (open source) and a listing-operations platform",
+      href: "/lab/timbr",
     },
     {
       period: "2021 — 2023",
