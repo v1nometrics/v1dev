@@ -47,9 +47,9 @@ export const pathItems: Record<Locale, PathItem[]> = {
     {
       period: "2025",
       org: "innovatis",
-      role: "tech lead · dados, ia e engenharia de produto",
+      role: "cientista de dados → tech lead",
       mark: "innovatis",
-      note: "consultoria que capta recursos públicos e executa projetos de governo. criei e desenvolvi ali o setor de dados, até então inédito, que segue como peça central da inteligência da operação. um dos resultados é o saep, que faz a triagem de mais de 35 mil registros de emendas parlamentares por dia",
+      note: "consultoria que capta recursos públicos e executa projetos de governo. no início, eu era o único cientista de dados. com a demanda crescente por análises, formei e passei a liderar a equipe que hoje orienta decisões da operação. um dos resultados é o saep, que faz a triagem de mais de 35 mil registros de emendas parlamentares por dia",
       href: "/lab#lab-innovatis",
     },
     {
@@ -108,9 +108,9 @@ export const pathItems: Record<Locale, PathItem[]> = {
     {
       period: "2025",
       org: "innovatis",
-      role: "tech lead · data, ai and product engineering",
+      role: "data scientist → tech lead",
       mark: "innovatis",
-      note: "a consultancy that raises public funding and delivers government projects. i founded and built its data function, the first it had, which remains central to how the operation makes decisions. one result is saep, which screens over 35,000 congressional budget amendment records a day",
+      note: "a consultancy that raises public funding and delivers government projects. i started as the sole data scientist. as demand for analysis grew, i built and led the team that still informs operational decisions today. one result is saep, which screens over 35,000 congressional budget amendment records a day",
       href: "/lab#lab-innovatis",
     },
     {
