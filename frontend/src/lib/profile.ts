@@ -55,7 +55,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
     {
       period: "2024",
       org: "cinep · companhia de desenvolvimento da paraíba",
-      role: "estágio em economia · joão pessoa",
+      role: "estágio como economista · joão pessoa",
       mark: "cinep",
       note: "companhia estadual vinculada à secretaria de desenvolvimento econômico. promove a indústria da paraíba: administra o fundo de apoio ao desenvolvimento industrial e os distritos industriais",
       href: "https://www.cinep.pb.gov.br/portal/?page_id=219",
@@ -116,7 +116,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
     {
       period: "2024",
       org: "cinep · paraíba development company",
-      role: "economics intern · joão pessoa",
+      role: "intern as an economist · joão pessoa",
       mark: "cinep",
       note: "the state company tied to the economic development secretariat. it promotes industry in paraíba, running the industrial development fund and the industrial districts",
       href: "https://www.cinep.pb.gov.br/portal/?page_id=219",
