@@ -58,7 +58,7 @@ export function startOrbit(root: HTMLElement, canvas: HTMLCanvasElement, cities:
   const leaders = root.querySelector<SVGPathElement>(".atlas-callout")!;
   const markers = root.querySelectorAll<SVGGElement>("[data-pin]");
   const targets = root.querySelectorAll<HTMLElement>(".atlas-place");
-  const signal = root.querySelector<SVGCircleElement>(".atlas-signal")!;
+  const signal = root.querySelector<SVGPathElement>(".atlas-signal")!;
   const lines = graticule();
   let points: Point[] = [];
   let x = 0,
@@ -87,8 +87,10 @@ export function startOrbit(root: HTMLElement, canvas: HTMLCanvasElement, cities:
     });
     const t = progress,
       u = 1 - t;
-    signal.setAttribute("cx", String(u * u * ax + 2 * t * u * cx + t * t * bx));
-    signal.setAttribute("cy", String(u * u * ay + 2 * t * u * cy + t * t * by));
+    const sx = u * u * ax + 2 * t * u * cx + t * t * bx;
+    const sy = u * u * ay + 2 * t * u * cy + t * t * by;
+    const angle = Math.atan2(u * (cy - ay) + t * (by - cy), u * (cx - ax) + t * (bx - cx));
+    signal.setAttribute("transform", `translate(${sx} ${sy}) rotate(${angle / rad})`);
     signal.setAttribute("opacity", String(Math.sin(t * Math.PI) ** 2));
     ctx.setTransform(canvas.width / 540, 0, 0, canvas.height / 400, 0, 0);
     ctx.clearRect(0, 0, 540, 400);
@@ -166,7 +168,7 @@ export function startOrbit(root: HTMLElement, canvas: HTMLCanvasElement, cities:
   function pulse() {
     started = performance.now();
     wake();
-    timer = window.setTimeout(pulse, 60000);
+    timer = window.setTimeout(pulse, 12000);
   }
   function sync() {
     clearTimeout(timer);

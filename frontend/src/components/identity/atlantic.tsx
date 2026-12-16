@@ -6,7 +6,7 @@ import { useLocale } from "@/components/providers/locale-provider";
 
 import { sphere, startOrbit } from "./orbit";
 
-const clock = (timeZone: string) =>
+const clock = (timeZone?: string) =>
   new Intl.DateTimeFormat("en-GB", {
     hour: "2-digit",
     minute: "2-digit",
@@ -25,8 +25,23 @@ const places = [
   { name: "alicante", time: clock("Europe/Madrid"), lon: -0.481, lat: 38.345, x: 331.28, y: 136.03 },
 ];
 
+const labels = {
+  en: { you: "you", caption: "Your local time, João Pessoa and Alicante", same: "Same time as" },
+  es: { you: "tú", caption: "Tu hora local, João Pessoa y Alicante", same: "Misma hora que en" },
+  "pt-BR": { you: "você", caption: "Seu horário, João Pessoa e Alicante", same: "Mesmo horário de" },
+};
+
+function Clock({ value, match }: { value: string; match: boolean }) {
+  return (
+    <time dateTime={value || undefined} data-match={match}>
+      {value.slice(0, 2) || "––"}<span className="clock-colon">:</span>{value.slice(3) || "––"}
+    </time>
+  );
+}
+
 export function Atlantic() {
   const { locale } = useLocale();
+  const copy = labels[locale];
   const root = useRef<HTMLElement>(null);
   const surface = useRef<HTMLCanvasElement>(null);
   const [selected, select] = useState<number | null>(null);
@@ -46,6 +61,20 @@ export function Atlantic() {
     document.addEventListener("pointerdown", dismiss);
     return () => document.removeEventListener("pointerdown", dismiss);
   }, [selected]);
+  // The header can already be blinking when client navigation mounts the globe.
+  useEffect(() => {
+    const cursor = document.querySelector(".wordmark .cursor")?.getAnimations()[0];
+    const figure = root.current;
+    if (!cursor || !figure) return;
+    void cursor.ready.then(() => {
+      if (cursor.startTime === null || !figure.isConnected) return;
+      figure.querySelectorAll(".clock-colon").forEach((colon) => {
+        const blink = colon.getAnimations()[0];
+        if (blink) blink.startTime = cursor.startTime;
+      });
+    }).catch(() => {}); // Reduced motion can cancel a pending animation.
+  }, []);
+
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
@@ -64,6 +93,9 @@ export function Atlantic() {
     };
   }, []);
 
+  const local = now ? clock().format(now) : "";
+  const times = places.map(({ time }) => now ? time.format(now) : "");
+  const match = local ? times.indexOf(local) : -1;
   return (
     <figure
       ref={root}
@@ -73,7 +105,7 @@ export function Atlantic() {
           select(null);
         }
       }}
-      aria-label={locale === "es" ? "Hora local en ambas ciudades" : locale === "en" ? "Local time in both cities" : "Hora local nas duas cidades"}
+      aria-label={copy.caption}
     >
       <picture>
         <source
@@ -93,6 +125,12 @@ export function Atlantic() {
       </picture>
       <canvas ref={surface} width={1080} height={800} aria-hidden="true" />
       <svg viewBox="0 0 540 400" fill="none" aria-hidden="true">
+        <g className="atlas-sweep" stroke="currentColor" strokeWidth="1.25">
+          {[0.08, 0.14, 0.22, 0.32, 0.46, 0.65, 0.85].map((opacity, i) => (
+            <path key={i} d="M270 16v-4" opacity={opacity} transform={`rotate(${i * 3} 270 200)`} />
+          ))}
+        </g>
+        <path className="viewer-rule" d="M431 329.9H539" strokeDasharray="2 3" />
         <path className="atlas-callout" d="M212.65 251.9l-78 78H1 M331.28 136.03l65-65H539" />
         <path
           className="atlas-route"
@@ -101,9 +139,11 @@ export function Atlantic() {
           stroke="currentColor"
           strokeWidth="1.55"
         />
-        <circle
+        <path
           className="atlas-signal"
-          r="3"
+          d="M6 0L-5 -4L-2 0L-5 4Z"
+          paintOrder="stroke"
+          strokeLinejoin="round"
           opacity="0"
           fill="currentColor"
           stroke="var(--bg-primary)"
@@ -123,7 +163,7 @@ export function Atlantic() {
         ))}
       </svg>
       <figcaption>
-        {places.map(({ name, time, lat, lon }, i) => {
+        {places.map(({ name, lat, lon }, i) => {
           const coords =
             Math.abs(lat).toFixed(3) +
             "°" +
@@ -147,13 +187,18 @@ export function Atlantic() {
               <label htmlFor={"city-" + i} className="city-name">
                 {name}
               </label>
-              <time>{now ? time.format(now) : "––:––"}</time>
+              <Clock value={times[i]} match={match === i} />
               <span id={"coords-" + i} className="city-coords">
                 {coords}
               </span>
             </div>
           );
         })}
+        <div className="atlas-viewer">
+          <span className="viewer-name">{copy.you}</span>
+          <Clock value={local} match={match >= 0} />
+          {match >= 0 && <span className="sr-only">{copy.same} {places[match].name}</span>}
+        </div>
       </figcaption>
     </figure>
   );
