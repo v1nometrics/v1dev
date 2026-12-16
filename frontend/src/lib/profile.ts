@@ -49,7 +49,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
       org: "innovatis",
       role: "cientista de dados → tech lead",
       mark: "innovatis",
-      note: "a innovatis capta recursos públicos e executa projetos de governo. a equipe de dados que criei segue orientando a captação e o planejamento do trabalho de campo. uma das nossas ferramentas, o saep, analisa mais de 35 mil registros por dia para relacionar emendas parlamentares a programas públicos",
+      note: "a innovatis capta recursos públicos e executa projetos de governo. as emendas parlamentares estão entre suas principais fontes de captação. o saep (sistema de análises de emendas parlamentares) cruza mais de 35 mil registros por dia com programas públicos. para isso, combinamos busca vetorial e um modelo de linguagem proprietário (slm) ajustado ao vocabulário das emendas",
       href: "/lab#lab-innovatis",
     },
     {
@@ -110,7 +110,7 @@ export const pathItems: Record<Locale, PathItem[]> = {
       org: "innovatis",
       role: "data scientist → tech lead",
       mark: "innovatis",
-      note: "innovatis helps clients secure public funding and carry out government projects. the data team i built still helps identify funding opportunities and plan fieldwork. one of our tools, saep, screens over 35,000 records a day for matches between budget amendments and public programs",
+      note: "innovatis helps clients secure public funding and carry out government projects. parliamentary budget amendments are a major source of funding for these projects. saep screens more than 35,000 records a day to match amendments to public programs. we combined vector search with a proprietary small language model fine-tuned for this task",
       href: "/lab#lab-innovatis",
     },
     {

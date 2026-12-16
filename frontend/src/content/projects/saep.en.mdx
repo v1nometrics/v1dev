@@ -1,5 +1,5 @@
 ---
-title: "SAEP: semantic matching of parliamentary amendments"
+title: "SAEP · Finding funding in Brazil’s budget amendments"
 group: "innovatis"
 org: "Innovatis"
 role: "tech lead · architecture, data and ml"
@@ -7,7 +7,7 @@ status: "completed"
 period: "2025"
 order: 1
 stack: ["Python", "Sentence Transformers", "PostgreSQL", "pgvector", "Next.js", "AWS"]
-summary: "Daily collection, vector search and business rules to say which parliamentary amendments match which programs, and why."
+summary: "Parliamentary budget amendments are a major source of funding for the government projects Innovatis delivers. We built SAEP (Sistema de Análises de Emendas Parlamentares) to show the team which amendments could fund each program and why."
 metrics:
   - value: "35k+"
     label: "records processed per day"
@@ -19,7 +19,9 @@ metrics:
 
 ## The problem
 
-New parliamentary amendments arrive every day, written by different staff offices, with wildly varying vocabulary and detail. The team needed to know which ones fit the programs it serves, and that triage was manual.
+The team used to compare amendment descriptions with program requirements by hand. Different congressional offices often described the same goal in different words, so exact keyword searches missed potential matches.
+
+We combined vector search with a proprietary small language model (SLM) that we fine-tuned on the language of Brazilian budget amendments. The goal was to recognise paraphrases. For example, “purchasing vehicles for school transport” and “buying buses to take children to school” could point to the same program. Business rules help determine whether the match makes sense.
 
 Three constraints shaped the design:
 
