@@ -73,7 +73,7 @@
 .post-link.notes h3 { font-size: 20px; }
 .post-link.notes .row-meta { font-size: 11px; gap: 4px 14px; }
 .post-link.notes .row-foot { margin-top: .65rem; }
-.post-link h3 span, .shelf h2 span, .timeline h3 span { font-size: .75em; color: var(--fg-muted); }
+.post-link h3 span, .shelf h2 span { font-size: .75em; color: var(--fg-muted); }
 
 /* Library */
 .library { padding-block-start: 2rem; border-top: 1px solid var(--border-default); }
@@ -108,39 +108,48 @@
 .profile-aside .contact-links { margin-block: 14px 5px; gap: 0 20px; }
 .download-cv { display: inline-flex; gap: 14px; align-items: center; min-height: 40px; font-size: 13px; text-decoration: underline dotted var(--border-strong); text-underline-offset: 5px; }
 .download-cv:hover { text-decoration-style: solid; }
-.timeline { padding-top: 30px; }
+/* Shared first-line axis, including wrapped names and the stacked date on mobile. */
+.timeline { --entry-line: 24px; --entry-mark: 22px; padding-top: 30px; }
 .timeline li { display: grid; grid-template-columns: 125px minmax(0, 1fr); gap: 8px; }
-.timeline li > span { font-size: 12px; color: var(--fg-muted); padding-top: 3px; }
+.timeline li > span { font-size: 12px; line-height: var(--entry-line); color: var(--fg-muted); }
 .timeline li > div { position: relative; padding-left: 26px; }
 .timeline li:not(:last-child) > div { padding-bottom: 34px; }
 .timeline li:not(:last-child) > div::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 12px;
+  top: calc(var(--entry-line) / 2);
   height: 100%;
   border-left: 1px dotted var(--border-dotted);
 }
 .timeline li > div::after {
   content: "";
   position: absolute;
-  top: 8px;
+  top: calc(var(--entry-line) / 2 - 4px);
   left: -3px;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   background: var(--bg-primary);
   box-shadow: 0 0 0 4px var(--bg-primary);
   border: 1px solid var(--fg-muted);
 }
 .timeline li:first-child > div::after { background: var(--fg-primary); }
-.timeline h3 { display: flex; align-items: flex-start; gap: 10px; font: 480 19px/1.24 var(--font-display); letter-spacing: -.023em; }
+/* Set type on the heading itself. A link or a scramble span must not change its baseline. */
+.timeline h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font: 480 14.25px/var(--entry-line) var(--font-display);
+  letter-spacing: -.03em;
+  color: var(--fg-muted);
+}
 .timeline h3 > a, .timeline h3 > span { min-width: 0; }
+.timeline h3 > a:hover { color: var(--fg-primary); }
 .org-mark {
-  width: 1.16em;
-  height: 1.16em;
-  margin-top: calc((1.24em - 1.16em) / 2);
+  width: var(--entry-mark);
+  height: var(--entry-mark);
+  margin-top: calc((var(--entry-line) - var(--entry-mark)) / 2);
   object-fit: contain;
-  object-position: center;
   flex: none;
 }
 .dark .org-mark { filter: invert(1); }
@@ -223,8 +232,6 @@
   .library-order > span { display: none; }
   .timeline li { grid-template-columns: 1fr; padding-left: 18px; position: relative; }
   .timeline li > div { position: static; padding-left: 0; }
-  .timeline li > div::before { top: 8px; }
-  .timeline li > div::after { left: -2px; }
   .post-link.blog h3 { font-size: 30px; }
   .post-link.blog p { font-size: 16px; }
   .bio-copy p { font-size: 14px; }
