@@ -29,7 +29,7 @@
     },
     "degree": "máster en economics with data science",
     "abroad": " en la universidad de alicante. desde aquí dirijo el equipo de datos, ia y producto de ",
-    "team": ". damos apoyo a 9 grandes campañas electorales en brasil.",
+    "team": ". desarrollamos y mantenemos los sistemas que dan soporte a 9 grandes campañas electorales en brasil.",
     "projects": {
       "sip-stance": {
         "title": "clasificación de comentarios",
@@ -68,7 +68,7 @@
   },
   "lab": {
     "title": "lab",
-    "description": "proyectos que he desarrollado en producción, en investigación y en colaboración. cada uno incluye el contexto, las decisiones y las cifras que puedes contrastar.",
+    "description": "cómo contrasto hipótesis, evalúo modelos y diseño la infraestructura para que funcionen a gran escala.",
     "status": {
       "production": "en producción",
       "completed": "finalizado",
@@ -101,7 +101,8 @@
     "bio": {
       "title": "quién soy",
       "content": "soy de joão pessoa, donde estudié economía en la universidad federal de paraíba (ufpb). durante la carrera hice un año de prácticas como economista en la cinep, la empresa pública que impulsa el desarrollo industrial del estado.",
-      "contentMore": "después me incorporé a innovatis, una consultora que consigue financiación pública y ejecuta proyectos gubernamentales. fui el primer científico de datos de la empresa. analizaba oportunidades de financiación y ayudaba a planificar el trabajo de campo. al crecer la demanda de análisis, formé el equipo de datos y asumí la dirección técnica.",
+      "contentMore": "después me incorporé a innovatis, una consultora que consigue financiación pública y ejecuta proyectos gubernamentales. fui el primer científico de datos de la empresa. analizaba oportunidades de financiación y ayudaba a planificar el trabajo de campo. al crecer la demanda de análisis, formé el equipo de datos y asumí la dirección técnica. también migré nuestros servicios a una red propia en aws y automaticé los despliegues para poder recuperar una versión anterior.",
+      "method": "la economía me enseñó a preguntarme qué mide realmente una comparación. en sip, evaluamos cada clasificador nuevo y la versión anterior con los mismos comentarios etiquetados por personas. después, comprobamos cómo responden bajo carga. al pasar las llamadas al llm a una cola independiente, conseguimos que la fase principal de clasificación fuera entre 4 y 5 veces más rápida.",
       "engineering": "al graduarme en 2026, me mudé a alicante para cursar el máster. compagino los estudios con la dirección del equipo de datos, ia y producto de santana inteligência política (sip). trabajo directamente con joão santana. fue el estratega de las campañas que llevaron a lula a la presidencia de brasil en 2006 y a dilma rousseff en 2010 y 2014. nuestras herramientas ayudan a 9 grandes campañas a seguir las encuestas y analizar la respuesta del público en las redes sociales."
     },
     "now": {

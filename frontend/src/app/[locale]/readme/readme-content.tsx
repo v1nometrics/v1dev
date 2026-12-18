@@ -34,6 +34,9 @@ export function ReadmeContent({ github }: { github: GithubYear }) {
               <p>
                 <T k="readme.bio.engineering" />
               </p>
+              <p>
+                <T k="readme.bio.method" />
+              </p>
             </div>
           </Section>
 

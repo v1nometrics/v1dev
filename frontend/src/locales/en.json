@@ -29,7 +29,7 @@
     },
     "degree": "master’s in economics with data science",
     "abroad": " at the university of alicante. from here, i lead the data, ai and product team at ",
-    "team": ". we support 9 major political campaigns across brazil.",
+    "team": ". we build and run the systems that support 9 major political campaigns across brazil.",
     "projects": {
       "sip-stance": {
         "title": "comment classification pipeline",
@@ -68,7 +68,7 @@
   },
   "lab": {
     "title": "lab",
-    "description": "what i've built in production, in research and with others. each project with context, decisions and numbers you can check.",
+    "description": "how i test assumptions, evaluate models and build the infrastructure to run them at scale.",
     "status": {
       "production": "in production",
       "completed": "completed",
@@ -101,7 +101,8 @@
     "bio": {
       "title": "who i am",
       "content": "i’m from joão pessoa, where i studied economics at the federal university of paraíba (ufpb). as an undergraduate, i spent a year interning at cinep, the state agency that supports industrial development.",
-      "contentMore": "i then joined innovatis, a consultancy that helps clients secure public funding and carry out government projects. as its first data scientist, i identified funding opportunities and helped plan fieldwork. as demand for analysis grew, i built the data team and became its tech lead.",
+      "contentMore": "i then joined innovatis, a consultancy that helps clients secure public funding and carry out government projects. as its first data scientist, i identified funding opportunities and helped plan fieldwork. as demand for analysis grew, i built the data team and became its tech lead. i also moved our services into a private aws network and automated deployments so we could roll back to a known version.",
+      "method": "economics taught me to ask what a comparison actually measures. at sip, we test each new classifier against the previous one on the same set of comments labelled by people. then we check what happens under load. moving llm calls to a separate queue made the main classification pipeline 4 to 5 times faster.",
       "engineering": "after graduating in 2026, i moved to alicante, spain, for my master’s. alongside my studies, i lead the data, ai and product team at santana inteligência política (sip). i work directly with joão santana. he was the strategist behind lula’s victory in brazil’s 2006 presidential election and dilma rousseff’s wins in 2010 and 2014. our tools help 9 major campaigns across brazil track polls and understand how people respond on social media."
     },
     "now": {
