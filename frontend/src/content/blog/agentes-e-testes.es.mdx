@@ -1,0 +1,43 @@
+---
+title: "Qué queda en el repositorio tras una sesión con IA"
+date: "2026-12-18"
+tags: ["agentes de IA", "pruebas", "T3 Code", "MCP"]
+summary: "El selector de idioma de esta web y un clasificador en producción me ayudan a decidir cuándo conviene convertir una instrucción en una prueba."
+---
+
+Cuando tengo que explicar el mismo fallo a un segundo agente, vuelvo al repositorio para ver qué dejé allí después de la primera conversación.
+
+A veces basta con una frase en las instrucciones del proyecto. Otras veces puedo darle al siguiente agente una forma de demostrar que me equivoco.
+
+## Dos rutas, una regla
+
+Pensemos en el selector de idioma de esta página. En `/es/lab`, los tres primeros caracteres indican que la web debe abrirse en español. En una ruta como `/espanol`, esos mismos caracteres forman parte del nombre.
+
+«Elimina el prefijo del idioma» parece una instrucción precisa. Es razonable que alguien recurra a `startsWith("/es")`. TypeScript lo acepta. La portada funciona. Puedes pasarte la tarde cambiando de idioma sin detectar el error.
+
+Esta es la diferencia que quiero que vea el siguiente agente, resumida en dos líneas.
+
+```ts
+assert.equal(plainPath("/es/lab"), "/lab")
+assert.equal(plainPath("/espanol"), "/espanol")
+```
+
+Aquí están las [pruebas de esta web](https://github.com/v1nometrics/v1dev/blob/main/frontend/src/lib/search.test.ts) y la [función que comprueban](https://github.com/v1nometrics/v1dev/blob/b826cec1207ae19f6f68b08e9ac942f416f7ff02/frontend/src/config/site.ts). La segunda línea es la que más me interesa. Le indica a quien modifique el código qué debe dejar intacto.
+
+## Cómo reparto el trabajo
+
+Uso T3 Code para elegir el modelo según la tarea. Un modelo rápido puede aplicar un cambio conocido en varios archivos. Prefiero dedicar más tiempo y recursos a preguntas como «¿qué enlaces podrían dejar de funcionar?». Suelo pasar los cambios a otro agente y pedirle que encuentre un contraejemplo.
+
+Uso tipos para definir qué acepta una función y pruebas para precisar cómo debe comportarse. En las instrucciones del repositorio explico por qué importa esa distinción. Cuando repito un procedimiento a menudo, lo convierto en una skill para poder cambiar de modelo sin tener que enseñárselo todo de nuevo.
+
+Para investigar una incidencia en producción, el agente puede consultar un plan de ejecución o un registro mediante MCP o desde la línea de comandos. Quiero ver la consulta, las líneas relevantes y el comando que puedo ejecutar para comprobar el diagnóstico.
+
+## Hasta dónde llega la prueba
+
+En el [clasificador de comentarios que desarrollé en SIP](/es/lab/sip-stance), el modelo tiene que citar el fragmento en el que basa su decisión. Si la cita no aparece literalmente en el comentario, descartamos la respuesta.
+
+Imaginemos el comentario **«Nunca he dicho que confío en ella»**. El fragmento **«confío en ella»** aparece tal cual. La cita pasa la prueba. Deducir que el autor la apoya ya exige otra lectura.
+
+Ahí vuelvo a los ejemplos etiquetados por personas. Comparamos cinco modelos nuevos con el que estaba en producción. El mejor de los cinco obtuvo mejores resultados en los comentarios neutros y peores en los positivos y negativos. Mantuvimos el modelo que ya usábamos.
+
+La prueba confirma que esas palabras aparecen en el texto. ¿Cuánto vale mejorar en una clase a costa de otra? Prefiero acordarlo con el equipo antes de ver los resultados.

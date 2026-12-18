@@ -123,6 +123,7 @@
 .bio-copy { padding-top: 24px; }
 .bio-copy p { font-size: 15px; line-height: 1.85; text-wrap: pretty; }
 .bio-copy p + p { margin-top: 1rem; }
+.workflow-link { margin-top: 12px; }
 .profile-date { font-size: 12px; color: var(--fg-muted); }
 .profile-aside .contact-links { margin-block: 14px 5px; gap: 0 20px; }
 .download-cv { display: inline-flex; gap: 14px; align-items: center; min-height: 40px; font-size: 13px; text-decoration: underline dotted var(--border-strong); text-underline-offset: 5px; }

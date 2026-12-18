@@ -237,7 +237,8 @@ html:has(.finder[open]) { overflow: hidden; }
 .now-list { display: grid; gap: 18px; padding-top: 25px; }
 .now-list li { position: relative; padding-left: 20px; font-size: 14px; color: var(--fg-secondary); line-height: 1.7; }
 .now-list li::before { content: "·"; position: absolute; left: 0; color: var(--fg-muted); }
-.recent-post { gap: 12px; padding-top: 24px; }
+.recent-post { gap: 8px; padding-top: 20px; }
+.recent-post:not(:last-child) { padding-bottom: 20px; }
 .recent-post > :first-child { line-height: 1.4; }
 .recent-post > :last-child { color: var(--fg-muted); }
 

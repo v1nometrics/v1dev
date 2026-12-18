@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "v1 torres",
-    "description": "Economista brasileño en Alicante. Estudio el máster en Economics with Data Science en la Universidad de Alicante y dirijo el equipo de datos, IA y producto de Santana Inteligência Política."
+    "description": "Vinícius Torres, ingeniero de IA y economista en Alicante. Dirijo el equipo de datos, IA y producto de Santana Inteligência Política y curso el máster en Economics with Data Science."
   },
   "nav": {
     "home": "inicio",
@@ -15,7 +15,7 @@
   "home": {
     "greeting": "hola, soy",
     "name": "vinícius torres",
-    "bio": "soy economista brasileño, de joão pessoa. vine a españa para cursar el ",
+    "bio": "soy economista e ingeniero de ia. me mudé de joão pessoa, brasil, a españa para cursar el ",
     "now": {
       "title": "ahora",
       "description": "en qué estoy trabajando"
@@ -29,7 +29,7 @@
     },
     "degree": "máster en economics with data science",
     "abroad": " en la universidad de alicante. desde aquí dirijo el equipo de datos, ia y producto de ",
-    "team": ". desarrollamos y mantenemos los sistemas que dan soporte a 9 grandes campañas electorales en brasil.",
+    "team": ". nuestros sistemas dan soporte a 9 grandes campañas electorales en brasil.",
     "projects": {
       "sip-stance": {
         "title": "clasificación de comentarios",
@@ -68,7 +68,7 @@
   },
   "lab": {
     "title": "lab",
-    "description": "cómo contrasto hipótesis, evalúo modelos y diseño la infraestructura para que funcionen a gran escala.",
+    "description": "cómo contrasto hipótesis, evalúo si la mejora de precisión compensa el coste y preparo la infraestructura para los picos de demanda.",
     "status": {
       "production": "en producción",
       "completed": "finalizado",
@@ -102,7 +102,8 @@
       "title": "quién soy",
       "content": "soy de joão pessoa, donde estudié economía en la universidad federal de paraíba (ufpb). durante la carrera hice un año de prácticas como economista en la cinep, la empresa pública que impulsa el desarrollo industrial del estado.",
       "contentMore": "después me incorporé a innovatis, una consultora que consigue financiación pública y ejecuta proyectos gubernamentales. fui el primer científico de datos de la empresa. analizaba oportunidades de financiación y ayudaba a planificar el trabajo de campo. al crecer la demanda de análisis, formé el equipo de datos y asumí la dirección técnica. también migré nuestros servicios a una red propia en aws y automaticé los despliegues para poder recuperar una versión anterior.",
-      "method": "la economía me enseñó a preguntarme qué mide realmente una comparación. en sip, evaluamos cada clasificador nuevo y la versión anterior con los mismos comentarios etiquetados por personas. después, comprobamos cómo responden bajo carga. al pasar las llamadas al llm a una cola independiente, conseguimos que la fase principal de clasificación fuera entre 4 y 5 veces más rápida.",
+      "method": "la economía me enseñó a preguntarme qué mide realmente una comparación. en sip evaluamos los modelos con los mismos comentarios etiquetados por personas. cuando el sistema empezó a ir lento bajo carga, mantuvimos el modelo y pasamos las llamadas al llm a una cola independiente. la fase principal de clasificación pasó a ser entre 4 y 5 veces más rápida.",
+      "case": "cómo funciona el clasificador",
       "engineering": "al graduarme en 2026, me mudé a alicante para cursar el máster. compagino los estudios con la dirección del equipo de datos, ia y producto de santana inteligência política (sip). trabajo directamente con joão santana. fue el estratega de las campañas que llevaron a lula a la presidencia de brasil en 2006 y a dilma rousseff en 2010 y 2014. nuestras herramientas ayudan a 9 grandes campañas a seguir las encuestas y analizar la respuesta del público en las redes sociales."
     },
     "now": {
@@ -135,20 +136,19 @@
       }
     },
     "principles": {
-      "title": "principios",
+      "title": "cómo trabajo",
       "items": [
-        "resolver el problema antes de escalar",
-        "publicar > buscar la perfección",
-        "la sencillez es sofisticación",
-        "documentar forma parte del trabajo",
-        "hacer más con menos"
-      ]
+        "empiezo con un modelo sencillo. ¿cuánta precisión ganamos a cambio del tiempo y el coste adicionales?",
+        "le pido a un segundo agente que encuentre un caso en el que falle el código. yo mismo reviso los cambios y ejecuto la prueba.",
+        "cuando corrijo un fallo, procuro dejar una prueba que lo detecte si vuelve a aparecer."
+      ],
+      "link": "programar con agentes"
     },
     "contact": {
       "title": "contacto",
       "downloadCV": "descargar cv"
     },
-    "description": "soy vinícius torres, economista brasileño y estudiante del máster en economics with data science en la universidad de alicante."
+    "description": "soy vinícius torres, economista e ingeniero de ia brasileño. desarrollo modelos de aprendizaje automático y la infraestructura para que funcionen de forma eficiente a gran escala."
   },
   "common": {
     "readMore": "seguir leyendo",

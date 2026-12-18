@@ -1,6 +1,6 @@
 # v1torres.dev
 
-Site pessoal e blog de Vinicius Torres — Economista, Tech Lead em Dados, IA e Arquitetura de Software.
+Site pessoal e blog de Vinícius Torres, engenheiro de IA e economista. Projetos e textos sobre econometria, aprendizado de máquina e infraestrutura de produção.
 
 ## Stack
 
@@ -77,6 +77,7 @@ frontend/src/
 
 ### Posts publicados agora
 
+- [O que fica no repositório depois de uma sessão com IA](https://v1torres.dev/pt-BR/blog/agentes-e-testes) (PT + EN + ES)
 - `llms-nao-tornam-pipelines-obsoletos` (PT + EN + ES)
 
 ### Em draft (no repo, ocultos na UI)

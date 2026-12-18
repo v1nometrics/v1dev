@@ -55,12 +55,12 @@ Ajusté la versión V5 con 5.334 ejemplos. Entre ellos había 413 correcciones r
 El paso del 8,1 % en la V4 al 2,3 % redujo un 71 % las llamadas al LLM para el análisis del sentimiento.
 
 <Callout type="decision" title="Cómo comparar versiones">
-La media puede ocultar un retroceso en una clase minoritaria. Comparo la versión candidata con la que está en producción y reviso los resultados por clase antes de sustituirla.
+Comparamos cinco modelos nuevos con la V5. El mejor de los cinco mejoró la clasificación de los comentarios neutros, pero empeoró la de los positivos y negativos. Ninguno cumplió los criterios que habíamos fijado antes del entrenamiento, así que mantuvimos la V5.
 </Callout>
 
 ## El contexto político como dato
 
-El significado de una frase depende de quién publica, a quién se menciona y qué relación existe entre esas personas. Representar ese contexto como datos permite revisarlo, actualizarlo y saber qué versión intervino en una clasificación. Para textos largos se utiliza una representación más breve de la publicación.
+El significado de una frase depende de quién publica, a quién se menciona y qué relación existe entre esas personas. Representar ese contexto como datos permite revisarlo, actualizarlo y saber qué versión intervino en una clasificación. Para textos largos se utiliza una representación más breve de la publicación. El modelo debe citar el fragmento del comentario que respalda su decisión. Si la cita no aparece literalmente en el original, descartamos la respuesta.
 
 ## El enrutador
 
@@ -68,7 +68,7 @@ El sistema decide qué casos necesitan un modelo más costoso. Para comprobar qu
 
 ## Los procesos en segundo plano
 
-Los procesos de Python comparten recursos. Hay que limitar la concurrencia y controlar el volumen pendiente para que una ráfaga de comentarios no sature al proveedor.
+Cuando varios procesos de Python llamaban al proveedor a la vez, la mediana de la latencia por llamada pasó de unos 5 segundos a unos 64. Pasamos las solicitudes a una cola que un proceso independiente atiende cada 15 minutos. Al dejar de esperar la respuesta del LLM, la fase principal de clasificación pasó a ser entre 4 y 5 veces más rápida.
 
 Vigilamos los trabajos que no llegan a un estado final, la acumulación anómala de tareas y las ejecuciones simultáneas para una misma persona. También salta una alerta si los fallos superan el 2 % en una hora.
 

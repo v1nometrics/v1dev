@@ -1,0 +1,43 @@
+---
+title: "What I keep after an AI coding session"
+date: "2026-12-18"
+tags: ["ai agents", "testing", "T3 Code", "MCP"]
+summary: "A language switch on this site and a classifier in production taught me where a written instruction ends and a test earns its place."
+---
+
+If I have to explain the same bug to a second agent, I take a look at what I left in the repository after the first conversation.
+
+Sometimes a sentence in the project instructions is enough. Sometimes I can give the next agent a way to prove me wrong.
+
+## Two paths, one rule
+
+Take the language switch on this page. In `/es/lab`, the first three characters tell the site to use Spanish. In a path like `/espanol`, those same characters belong to the name.
+
+“Remove the language prefix” sounds precise until you see a perfectly reasonable implementation using `startsWith("/es")`. TypeScript accepts it. The home page works. You can switch languages all afternoon without noticing the problem.
+
+Here’s the distinction I want the next agent to see, reduced to two assertions.
+
+```ts
+assert.equal(plainPath("/es/lab"), "/lab")
+assert.equal(plainPath("/espanol"), "/espanol")
+```
+
+You can read the [tests for this site](https://github.com/v1nometrics/v1dev/blob/main/frontend/src/lib/search.test.ts) and the [function they exercise](https://github.com/v1nometrics/v1dev/blob/b826cec1207ae19f6f68b08e9ac942f416f7ff02/frontend/src/config/site.ts). The useful part is the second example. It tells a future contributor exactly what to leave alone.
+
+## How I split the work
+
+I use T3 Code to choose a model for each task. A fast model can apply a known change across files. I spend more time and compute on questions like “which existing links could this break?” I often give the diff to a different agent and ask it to find a counterexample.
+
+I use types to define what a function accepts and tests to pin down how it should behave. The repository instructions explain why the distinction matters. When a procedure comes up often enough, I turn it into a reusable skill so I can switch models without having to teach it all over again.
+
+For a production issue, an agent can use MCP or a CLI to inspect a query plan or a log. I want to see the query, the relevant lines and the command I can run to check the diagnosis myself.
+
+## Where the test stops
+
+In the [comment classifier I built at SIP](/lab/sip-stance), the model has to quote the words behind its decision. We reject a quote if it doesn’t appear verbatim in the comment.
+
+Consider a made-up example. **“I trust her”** appears word for word in **“I never said I trust her.”** The quote passes the check. The conclusion that the author supports her is still a stretch.
+
+That’s where I go back to labelled examples. We compared five new models with the one in production. The best challenger did better on neutral comments and worse on positive and negative ones. We kept the existing model.
+
+The test tells us whether the words are there. How much ground are we willing to give up on one class to gain on another? I want us to agree on that before we see the scores.

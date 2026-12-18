@@ -35,7 +35,10 @@ export function ReadmeContent({ github }: { github: GithubYear }) {
                 <T k="readme.bio.engineering" />
               </p>
               <p>
-                <T k="readme.bio.method" />
+                <T k="readme.bio.method" />{" "}
+                <Link href={localPath(locale, "/lab/sip-stance")}>
+                  <T k="readme.bio.case" /> <span aria-hidden="true">→</span>
+                </Link>
               </p>
             </div>
           </Section>
@@ -159,7 +162,7 @@ export function ReadmeContent({ github }: { github: GithubYear }) {
               </span>
             </a>
           </Section>
-          <Section title={<T k="readme.principles.title" />}>
+          <Section id="workflow" title={<T k="readme.principles.title" />}>
             <ul className="now-list">
               {principles.items.map((item, index) => (
                 <li key={index}>
@@ -167,6 +170,9 @@ export function ReadmeContent({ github }: { github: GithubYear }) {
                 </li>
               ))}
             </ul>
+            <Link className="more-link workflow-link" href={localPath(locale, "/blog/agentes-e-testes")}>
+              <T k="readme.principles.link" /> <span aria-hidden="true">→</span>
+            </Link>
           </Section>
         </aside>
       </div>

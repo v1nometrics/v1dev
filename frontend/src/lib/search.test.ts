@@ -38,6 +38,7 @@ test("language switches round-trip the full site without consuming similar prefi
     assert.equal(plainPath(localPath("pt-BR", location)), location);
   }
   assert.equal(plainPath("/pt-BR/refs"), "/refs");
+  assert.equal(plainPath("/es/lab"), "/lab");
   assert.equal(plainPath("/espanol"), "/espanol");
   assert.equal(plainPath("/en"), "/");
 });

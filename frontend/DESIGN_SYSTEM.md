@@ -8,14 +8,14 @@
 
 A assinatura `›v1_`, a tipografia de terminal e as linhas pontilhadas vêm da primeira versão. A edição de 2027 acrescenta uma imagem que só faz sentido aqui. Um arco sobre o Atlântico liga João Pessoa, de onde Vinícius veio, a Alicante, para onde se mudou pelo mestrado. As horas locais explicam como as duas cidades continuam presentes na rotina de quem estuda na Espanha e lidera o time da SIP no Brasil.
 
-O nome abre a leitura, no peso 300, para não competir com o globo. A biografia cabe em poucas linhas e dá acesso direto à trajetória e ao trabalho na SIP. O fato central da SIP é sustentar 9 grandes campanhas políticas no Brasil. Os relatórios e as rondas chegam a 9 equipes de candidatos. No Readme, o gráfico “no github” repete o ano público de contribuições de `v1nometrics`. O arquivo [github-2026.json](src/data/github-2026.json) entra se o GitHub não responder na geração da página. Cada projeto selecionado traz um pequeno desenho próprio e uma informação concreta. A pessoa que chega pelo currículo deve poder ir direto ao Readme. Quem deseja entender uma decisão técnica deve encontrá-la no Lab ou no Blog.
+O nome abre a leitura, no peso 300, para não competir com o globo. Apresentar Vinícius como engenheiro de IA e economista. A liderança aparece no contexto da equipe e dos projetos. A biografia cabe em poucas linhas e dá acesso direto à trajetória e ao trabalho na SIP. O fato central da SIP é sustentar 9 grandes campanhas políticas no Brasil. Os relatórios e as rondas chegam a 9 equipes de candidatos. No Readme, o gráfico “no github” repete o ano público de contribuições de `v1nometrics`. O arquivo [github-2026.json](src/data/github-2026.json) entra se o GitHub não responder na geração da página. Cada projeto selecionado traz um pequeno desenho próprio e uma informação concreta. A pessoa que chega pelo currículo deve poder ir direto ao Readme. Quem deseja entender uma decisão técnica deve encontrá-la no Lab ou no Blog.
 
 ### Voz
 
 - Escrever na primeira pessoa, em minúsculas na interface e na apresentação. Preservar a grafia de títulos publicados, nomes próprios, referências, siglas, tecnologias, unidades e código.
 - Apresentar um trabalho pelo problema, pelas decisões e pelo resultado. Manter datas, fontes, denominadores e recortes junto dos números que os exigem.
 - A seção `agora` admite um tom mais pessoal. Atualizar seu mês quando o conteúdo mudar.
-- Escrever em português brasileiro e em inglês natural. Conservar os mesmos fatos e a ordem das seções nas duas versões.
+- Escrever em português brasileiro, inglês e espanhol da Espanha. Conservar os mesmos fatos e a ordem das seções nas três versões.
 
 ## Assinatura
 
@@ -85,7 +85,7 @@ A largura útil máxima é **1120 px**. A margem lateral varia entre 20 e 72 px,
 - **Lab.** Filtros por grupo e contagem, na mesma ordem narrativa da trajetória (`sip`, `innovatis`, `pesquisa`, `independente` e `colaborações`). Na coluna esquerda de cada etapa, a marca institucional de 22 px alinha-se à primeira linha do título, seguida de função, período e um briefing editorial que apresenta a instituição, o contexto de negócio e a atuação de Vinícius para quem chega sem contexto prévio. A página de um projeto oferece resumo, atribuições, tecnologia, links e métricas antes da leitura aprofundada.
 - **Blog.** Artigos e notas têm entradas distintas e datas localizadas. Textos com dois ou mais títulos de segundo nível ganham sumário. A coluna de leitura chega a 755 px. Até 940 px, o sumário fica recolhido acima do texto.
 - **Refs.** Busca por título, autor ou assunto, filtro, ordenação e exportação XML do conjunto visível. O link direto para uma referência revela e realça o item.
-- **Readme.** Biografia à esquerda. À direita, de cima para baixo: retrato, agora, contato, idiomas e princípios. A trajetória lista cada instituição com a marca alinhada ao nome. Abaixo da trajetória ficam a stack e o ano público do GitHub. Em idiomas, o inglês é B2 e o certificado Cambridge fica no cartão logo abaixo da lista. Manter a lista completa das tecnologias em [profile.ts](src/lib/profile.ts).
+- **Readme.** Biografia à esquerda. À direita, de cima para baixo: retrato, agora, contato, idiomas e como trabalho (`#workflow`). Mostrar critérios de decisão com exemplos verificáveis. A biografia leva ao classificador no Lab e a seção de trabalho aponta para o artigo sobre agentes e testes. A trajetória lista cada instituição com a marca alinhada ao nome. Abaixo da trajetória ficam a stack e o ano público do GitHub. Em idiomas, o inglês é B2 e o certificado Cambridge fica no cartão logo abaixo da lista. Manter a lista completa das tecnologias em [profile.ts](src/lib/profile.ts).
 
 Os pontos de quebra seguem a largura do conteúdo. Conferir os três idiomas e ambos os temas, especialmente nas transições de 740, 780, 850 e 940 px. Os estilos ficam separados em [identidade e home](src/app/identity.css), [índices](src/app/indexes.css) e [leitura](src/app/reader.css).
 
