@@ -12,7 +12,7 @@ const en: Copy = {
     "tcc-pim": {
       word: "manaus",
       ask: "which subsectors turn incentives and investment into revenue and jobs most efficiently?",
-      rule: "the comparison is between the subsectors themselves. it does not prove cause, and the study says so.",
+      rule: "five methods in sequence: dea frontiers, k-means groups, a metafrontier, a global malmquist index and its decomposition. each step answers what the previous one could not.",
       then: "on my mac, i wanted to turn down a call without touching the music. that’s how timbr started.",
       near: ["the note on writing the equation before the code"],
       caption: "the blue line tracks tax incentives as a share of revenue in toy manufacturing. in 2021 and 2022, icms refunds exceeded reported revenue. the grey lines show the other 22 subsectors. leather first appears in 2019.",

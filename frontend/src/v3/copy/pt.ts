@@ -11,7 +11,7 @@ const pt = {
     "tcc-pim": {
       word: "manaus",
       ask: "quais subsetores convertem incentivo e investimento em faturamento e emprego com mais eficiência?",
-      rule: "a comparação é entre os próprios subsetores. ela não prova causa, e o trabalho diz isso.",
+      rule: "cinco métodos em sequência: fronteiras dea, grupos por k-médias, uma metafronteira, o índice de malmquist global e sua decomposição. cada etapa responde o que a anterior não conseguia.",
       then: "no mac, eu queria baixar o volume de uma chamada sem mexer na música. foi assim que comecei o timbr.",
       near: ["a nota sobre escrever a equação antes do código"],
       caption: "a linha azul acompanha o incentivo fiscal como proporção do faturamento em brinquedos. em 2021 e 2022, o icms restituído superou o faturamento declarado. as linhas cinza mostram os outros 22 subsetores. couros só aparece a partir de 2019.",
