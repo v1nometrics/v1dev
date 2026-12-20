@@ -10,7 +10,7 @@ const pt = {
   works: {
     "tcc-pim": {
       word: "manaus",
-      ask: "quais subsetores convertem melhor incentivo e investimento em faturamento e emprego?",
+      ask: "quais subsetores convertem incentivo e investimento em faturamento e emprego com mais eficiência?",
       rule: "a comparação é entre os próprios subsetores. ela não prova causa, e o trabalho diz isso.",
       then: "no mac, eu queria baixar o volume de uma chamada sem mexer na música. foi assim que comecei o timbr.",
       near: ["a nota sobre escrever a equação antes do código"],
