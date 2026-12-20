@@ -1,0 +1,35 @@
+"""Monta o index.html offline a partir das fontes desta pasta. Uso: python3 gerar.py"""
+from pathlib import Path
+import base64, json, re
+
+root = Path(__file__).resolve().parent
+front = root.parent / 'frontend'
+b64 = lambda path: base64.b64encode(path.read_bytes()).decode()
+raw = lambda name: (root / name).read_text()
+script = lambda text: re.sub(r'</(script)', r'<\\/\1', text, flags=re.I)
+js = lambda value: json.dumps(value, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+
+site = json.loads(raw('dados.json'))
+marks = {re.search('data-mark="([^"]+)"', svg)[1]: svg for svg in raw('marcas.svg').splitlines()[1:-1]}
+order = list(marks)
+site['projects'].sort(key=lambda p: order.index(p['slug']))
+site['marks'] = marks
+site['texts'] = json.loads(raw('leituras.json'))
+site['orgs'] = {p.stem: 'data:image/png;base64,' + b64(p) for p in sorted((front / 'public/marks').glob('*.png'))}
+year = json.loads((front / 'src/data/github-2026.json').read_text())
+site['github'] = {'total': year['total'], 'year': year['year'], 'first': year['days'][0]['date'],
+                  'levels': ''.join(str(d['level']) for d in year['days'])}
+missing = [p['slug'] for p in site['projects'] + site['posts'] + site['notes'] if p['slug'] not in site['texts']]
+assert not missing, f'sem leitura: {missing}'
+
+parts = {
+    'sans': b64(root / 'geist-latin.woff2'), 'mono': b64(root / 'geist-mono-latin.woff2'),
+    'photo': b64(front / 'public/portrait.webp'), 'land': b64(front / 'public/atlantic-land.bin'),
+    'site': js(site), 'obs': (front / 'src/data/pim-obs.json').read_text().strip(),
+    'studycss': js(raw('estudos.css')), 'studies': script(raw('estudos.js')),
+    'markcss': (front / 'src/app/marks.css').read_text(), 'css': raw('v3.css'),
+    'art': raw('artes.js'), 'app': raw('v3.js'),
+}
+page = re.sub(r'@@(\w+)@@', lambda m: parts[m[1]], raw('modelo.html'))
+(root / 'index.html').write_text(page)
+print(f'index.html · {len(page.encode()) / 1024:.0f} KB · {len(order)} projetos')
