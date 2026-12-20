@@ -276,9 +276,9 @@ function measure(){
  }
  if(cover&&route.kind==='inicio'&&!reduced.matches&&y<vh*1.1){const turn=Math.round(-.34*y/vh*110)/110;if(turn!==cover.s.turn){cover.s.turn=turn;cover.touch()}}
  if(route.kind==='readme'){
-   const events=$$('.path li'),bars=$$('.years button')
+   const events=$$('.path li')
    const current=events.findLast(li=>li.getBoundingClientRect().top<=vh*.42)||events[0]
-   events.forEach((li,i)=>{li.toggleAttribute('data-current',li===current);bars[i].toggleAttribute('data-current',li===current)})
+   events.forEach(li=>li.toggleAttribute('data-current',li===current))
  }
  const read=$('.reading')
  if(read){
@@ -435,11 +435,11 @@ function flip(print){
  $('#say').textContent=print.id==='atlas'?(turned?'retrato':'globo'):(turned?'miniatura do projeto':'imagem do projeto')
 }
 view.addEventListener('input',e=>{if(e.target.id==='refq'){ref.q=e.target.value;shelve()}if(e.target.id==='refsort'){ref.sort=e.target.value;shelve()}})
-// The path and its parallel years point at each other.
+// Pointing at a period in the list marks its row in the chart.
 view.addEventListener('pointerover',e=>{
  if(route.kind!=='readme')return
  const li=e.target.closest('.path li'),i=li?$$('.path li').indexOf(li):-1
- $$('.years button').forEach((b,n)=>b.toggleAttribute('data-near',n===i))
+ $$('.gantt .lane').forEach(b=>b.toggleAttribute('data-near',+b.dataset.event===i))
 })
 // The Manaus print answers with the name of the trajectory under the pointer.
 view.addEventListener('pointermove',e=>{

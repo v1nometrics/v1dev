@@ -26,7 +26,7 @@ O roteiro inteiro mora em `roteiro.js`: ordem, perguntas, critérios, o motivo d
 
 ## o que veio da v2
 
-- **readme**: a linha do tempo completa, com logo, papel e descrição de cada lugar; agora ao lado dela há um gráfico dos anos em que as coisas aconteceram juntas. Também estão aqui os quatro parágrafos de apresentação, contato com whatsapp, stack, github, idiomas e certificado.
+- **readme**: a linha do tempo completa, com logo, papel e descrição de cada lugar; no alto dela há um quadro horizontal, um lugar por linha, que mostra o que aconteceu ao mesmo tempo. Também estão aqui os quatro parágrafos de apresentação, contato com whatsapp, stack, github, idiomas e certificado.
 - **lab**: resumo, número principal, situação, período e stack de cada trabalho; logo e história de cada lugar.
 - **home**: projetos selecionados com número, situação e origem. **blog**: mesmo tempo de leitura do site. **refs**: exportar xml. **rodapé**: código-fonte e rss.
 
