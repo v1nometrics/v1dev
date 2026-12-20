@@ -176,7 +176,7 @@ function Notch() {
     { x: 65.94, y: 20.58, h: 14.85, p: "3.1" },
   ];
   return (
-    <>
+    <Layer depth={1.4}>
       <rect className="island" fill="currentColor" stroke="none" x="8" y="12.85" width="80" height="30.3" rx="15.15" />
       <path className="eye" fill={hole} stroke="none" d={roundRect(24.96, 19.76, 16.48, 16.48, 4.45)} />
       <g className="levels">
@@ -203,7 +203,7 @@ function Notch() {
           </g>
         ))}
       </g>
-    </>
+    </Layer>
   );
 }
 
