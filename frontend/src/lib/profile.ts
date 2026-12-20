@@ -10,19 +10,19 @@ export const nowItems: Record<Locale, string[]> = {
   es: [
     "estudiando el máster en economics with data science en la universidad de alicante",
     "dirigiendo el equipo de sip en los proyectos de 2027",
-    "construyendo un captador de leads con ia que encuentra propietarios de casas en ee. uu.",
+    "construyendo, para una gestora de inmuebles en ee. uu., un captador de leads con ia que encuentra propietarios",
     "divirtiéndome con timbr, mi notch para audiófilos en macos, en beta abierta",
   ],
   "pt-BR": [
     "mestrando em economics with data science na universidad de alicante",
     "liderando o time da sip em novos projetos para 2027",
-    "construindo um coletor de leads com ia que encontra proprietários de imóveis nos eua",
+    "construindo, para uma gestora de imóveis nos eua, um coletor de leads com ia que encontra proprietários",
     "me divertindo com o timbr, meu notch audiófilo para macos, no beta aberto",
   ],
   en: [
     "master’s student in economics with data science at the university of alicante",
     "leading the sip team on new projects for 2027",
-    "building an ai lead engine that finds property owners in the united states",
+    "building, for a us property manager, an ai lead engine that finds property owners",
     "having fun with timbr, my audiophile notch for macos, in open beta",
   ],
 };
