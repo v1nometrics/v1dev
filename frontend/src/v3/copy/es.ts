@@ -130,7 +130,7 @@ const es: Copy = {
       word: "rasc",
       ask: "¿qué hace que alguien pase del primer minuto?",
       rule: "quien la abre por primera vez necesita saber qué va a pedir la app. la app es de rafael torres; esa parte es mía.",
-      then: "trece trabajos después, aquí estoy.",
+      then: "catorce trabajos después, aquí estoy.",
       near: ["la app que hago yo"],
       caption: "la onda de voz se vuelve texto en pantalla. el dibujo representa el dictado local de rasc, creado por rafael torres. mi aportación fue la guía de primer uso.",
       alt: "el habla se convierte en líneas escritas en una hoja",
@@ -145,7 +145,7 @@ const es: Copy = {
   },
   story: {
     thesis: "la economía me enseñó\na preguntarme cómo funcionan las cosas.\nla curiosidad hizo el resto.",
-    promise: "son trece trabajos, de joão pessoa a alicante. cada uno empieza con una pregunta y muestra con qué criterio respondí.",
+    promise: "son catorce trabajos, de joão pessoa a alicante. cada uno empieza con una pregunta y muestra con qué criterio respondí.",
     mine: "mi historia",
   },
   onward: {
@@ -155,7 +155,7 @@ const es: Copy = {
     refs: "y dónde está todo esto hoy.",
   },
   about: {
-    lab: "trece trabajos en cinco áreas",
+    lab: "catorce trabajos en cinco áreas",
     blog: "artículos y notas",
     refs: "libros y artículos científicos",
     agora: "alicante, españa",

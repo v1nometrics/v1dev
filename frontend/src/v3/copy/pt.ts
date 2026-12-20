@@ -129,7 +129,7 @@ const pt = {
       word: "rasc",
       ask: "o que faz alguém passar do primeiro minuto?",
       rule: "quem abre pela primeira vez precisa saber o que o app vai pedir. o app é do rafael torres; essa parte é minha.",
-      then: "treze trabalhos depois, é aqui que estou.",
+      then: "catorze trabalhos depois, é aqui que estou.",
       near: ["o app que eu faço"],
       caption: "a onda de voz vira texto na tela. a ilustração representa o ditado local do rasc, criado por rafael torres. minha contribuição foi o guia de primeiro uso.",
       alt: "a fala vira linhas escritas numa folha",
@@ -145,7 +145,7 @@ const pt = {
   } as Record<string, string>,
   story: {
     thesis: "a economia me ensinou\na perguntar como as coisas funcionam.\na curiosidade fez o resto.",
-    promise: "são treze trabalhos, de joão pessoa a alicante. cada um começa com uma pergunta e mostra com que critério respondi.",
+    promise: "são catorze trabalhos, de joão pessoa a alicante. cada um começa com uma pergunta e mostra com que critério respondi.",
     mine: "minha história",
   },
   onward: {
@@ -155,7 +155,7 @@ const pt = {
     refs: "e onde isso tudo está hoje.",
   },
   about: {
-    lab: "treze trabalhos em cinco áreas",
+    lab: "catorze trabalhos em cinco áreas",
     blog: "artigos e notas",
     refs: "livros e artigos científicos",
     agora: "alicante, espanha",

@@ -766,7 +766,7 @@ body:has(dialog[open]){overflow:hidden}
 .project-mark[data-on]{color:var(--fg-primary)}
 .project-mark .layer,.project-mark .edges path{transition:none}
 .project-mark[data-on] :is(.node,.band,.dot,.bar,.swarm,.comet){animation-play-state:running,running}
-.project-mark:not([data-mark=timbr]) .mark-body{scale:calc(1 + var(--h) * .07);transition:none}
+.project-mark .mark-body{scale:calc(1 + var(--h) * .07);transition:none}
 .project-mark .draw{stroke-width:calc(1.35px + var(--h) * .6px)}
 
 .project-mark[data-mark=sip-stance] .node{scale:calc(1 + var(--h) * .5)}

@@ -130,7 +130,7 @@ const en: Copy = {
       word: "rasc",
       ask: "what gets someone past the first minute?",
       rule: "a first-time user needs to know what the app will ask for. the app is rafael torres’s; that part is mine.",
-      then: "thirteen works later, this is where i am.",
+      then: "fourteen works later, this is where i am.",
       near: ["the app i make"],
       caption: "the voice wave turns into text on screen. the drawing stands for rasc’s local dictation, made by rafael torres. my part was the first-use guide.",
       alt: "speech turning into written lines on a sheet",
@@ -145,7 +145,7 @@ const en: Copy = {
   },
   story: {
     thesis: "economics taught me\nto ask how things work.\ncuriosity did the rest.",
-    promise: "thirteen works, from joão pessoa to alicante. each starts with a question and shows the criterion i used to answer it.",
+    promise: "fourteen works, from joão pessoa to alicante. each starts with a question and shows the criterion i used to answer it.",
     mine: "my story",
   },
   onward: {
@@ -155,7 +155,7 @@ const en: Copy = {
     refs: "and where all of it stands today.",
   },
   about: {
-    lab: "thirteen works in five areas",
+    lab: "fourteen works in five areas",
     blog: "articles and notes",
     refs: "books and papers",
     agora: "alicante, spain",

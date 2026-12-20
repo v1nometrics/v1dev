@@ -86,7 +86,11 @@ export function initMarkPhysics(): () => void {
     if (m.hasAttribute("data-on") === on) return;
     m.toggleAttribute("data-on", on);
     if (m.dataset.mark === "timbr") m.toggleAttribute("data-hot", on);
-    if (calm.matches) return;
+    if (calm.matches) {
+      // Reduced motion: same end state for every mark, reached at once instead of sprung.
+      m.style.setProperty("--h", on ? "1" : "0");
+      return;
+    }
     m.setAttribute("data-settled", "");
     for (const a of m.getAnimations?.({ subtree: true }) || []) {
       const name = (a as CSSAnimation).animationName;
