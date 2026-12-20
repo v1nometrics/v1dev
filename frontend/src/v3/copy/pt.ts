@@ -19,7 +19,7 @@ const pt = {
     },
     saep: {
       word: "emendas",
-      ask: "quais emendas podem financiar cada programa, e por quê?",
+      ask: "com os dados mudando todos os dias, quais emendas parlamentares são compatíveis com o que a innovatis já entregou e representam uma oportunidade real de captação?",
       rule: "cada resultado mostra de onde vem. foi aí que a equipe passou a confiar nele.",
       then: "achada a oportunidade, alguém precisa ir a campo.",
       near: ["quando o postgres basta para busca vetorial", "a rede em que ele passou a rodar"],

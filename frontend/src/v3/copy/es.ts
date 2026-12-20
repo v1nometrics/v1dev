@@ -20,7 +20,7 @@ const es: Copy = {
     },
     saep: {
       word: "enmiendas",
-      ask: "¿qué enmiendas pueden financiar cada programa, y por qué?",
+      ask: "con los datos cambiando cada día, ¿qué enmiendas parlamentarias encajan con lo que innovatis ya ha entregado y son una oportunidad real de captación?",
       rule: "cada resultado muestra de dónde sale. fue entonces cuando el equipo empezó a confiar en él.",
       then: "encontrada la oportunidad, alguien tiene que ir al terreno.",
       near: ["cuándo basta postgres para la búsqueda vectorial", "la red en la que pasó a funcionar"],

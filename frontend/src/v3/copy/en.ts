@@ -20,7 +20,7 @@ const en: Copy = {
     },
     saep: {
       word: "amendments",
-      ask: "which budget amendments could fund each programme, and why?",
+      ask: "as the data changes every day, which parliamentary amendments fit what innovatis has already delivered and are a real opportunity to win funding?",
       rule: "every result shows where it comes from. that is when the team began to trust it.",
       then: "once the opportunity is found, someone has to go out into the field.",
       near: ["when postgres is enough for vector search", "the network it moved to"],
