@@ -64,7 +64,7 @@ const pt = {
     },
     "sip-stance": {
       word: "comentários",
-      ask: "quais comentários precisam de uma segunda leitura?",
+      ask: "como classificar mais de um milhão de comentários de redes sociais sem mandar todos para uma llm?",
       rule: "um modelo novo só entra se vencer o atual por um critério escrito antes do treino.",
       then: "comentário mostra reação, não voto. o voto se acompanha nas pesquisas.",
       near: ["o raciocínio por trás da cascata", "os critérios que um modelo novo precisa passar"],

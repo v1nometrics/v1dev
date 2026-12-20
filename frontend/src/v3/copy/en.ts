@@ -65,7 +65,7 @@ const en: Copy = {
     },
     "sip-stance": {
       word: "comments",
-      ask: "which comments need a second reading?",
+      ask: "how do you classify over a million social media comments without sending every one to a language model?",
       rule: "a new model only ships if it beats the current one on a criterion written before training.",
       then: "a comment shows a reaction, not a vote. votes are followed in the polls.",
       near: ["the reasoning behind the cascade", "the bar a new model has to clear"],

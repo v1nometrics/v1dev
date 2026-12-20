@@ -65,7 +65,7 @@ const es: Copy = {
     },
     "sip-stance": {
       word: "comentarios",
-      ask: "¿qué comentarios necesitan una segunda lectura?",
+      ask: "¿cómo clasificar más de un millón de comentarios de redes sociales sin enviarlos todos a un llm?",
       rule: "un modelo nuevo solo entra si gana al actual según un criterio escrito antes del entrenamiento.",
       then: "un comentario muestra reacción, no voto. el voto se sigue en las encuestas.",
       near: ["el razonamiento detrás de la cascada", "lo que un modelo nuevo tiene que superar"],
