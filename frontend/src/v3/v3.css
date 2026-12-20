@@ -101,7 +101,7 @@ kbd{font:inherit;color:var(--mute);margin-left:6px}
 .lead a:hover{text-decoration-color:currentColor}
 /* apresentação: cada frase começa na própria linha, sem espaço de parágrafo */
 .line{display:block;text-wrap:pretty}
-@media(min-width:421px){.line a{white-space:nowrap}}
+@media(min-width:361px){.line a{white-space:nowrap}}
 /* no desktop da home a apresentação usa o vão até o globo, para cada frase caber em uma linha */
 @media(min-width:1101px){.hero .lead{max-width:none;width:clamp(100%,calc(100vw - 2 * clamp(20px,4vw,72px) - min(51svh,560px) - 40px),44em)}}
 .hero .print{grid-column:8/13;justify-self:end;width:min(100%,51svh,560px)}
