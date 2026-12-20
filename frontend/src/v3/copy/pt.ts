@@ -14,8 +14,8 @@ const pt = {
       rule: "cinco métodos em sequência: fronteiras dea, grupos por k-médias, uma metafronteira, o índice de malmquist global e sua decomposição. cada etapa responde o que a anterior não conseguia.",
       then: "no mac, eu queria baixar o volume de uma chamada sem mexer na música. foi assim que comecei o timbr.",
       near: ["a nota sobre escrever a equação antes do código"],
-      caption: "a linha azul acompanha o incentivo fiscal como proporção do faturamento em brinquedos. em 2021 e 2022, o icms restituído superou o faturamento declarado. as linhas cinza mostram os outros 22 subsetores. couros só aparece a partir de 2019.",
-      alt: "brinquedos em manaus · incentivo fiscal sobre faturamento de 2018 a 2023, em ordem anual: 24,3%, 41,3%, 61,1%, 123,3%, 109,5% e 19,1%.",
+      caption: "cada linha é um dos 23 subsetores. o ponto mostra o quanto ele chegou perto da melhor prática, na média de 2018 a 2023. seis estão na fronteira e a média é 81,8%. passe o ponteiro para ler um deles.",
+      alt: "23 subsetores ordenados por eficiência técnica, média de 2018 a 2023. seis estão na fronteira, em 100%; a média é 81,8%.",
     },
     saep: {
       word: "emendas",

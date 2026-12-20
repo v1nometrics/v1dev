@@ -15,8 +15,8 @@ const en: Copy = {
       rule: "five methods in sequence: dea frontiers, k-means groups, a metafrontier, a global malmquist index and its decomposition. each step answers what the previous one could not.",
       then: "on my mac, i wanted to turn down a call without touching the music. that’s how timbr started.",
       near: ["the note on writing the equation before the code"],
-      caption: "the blue line tracks tax incentives as a share of revenue in toy manufacturing. in 2021 and 2022, icms refunds exceeded reported revenue. the grey lines show the other 22 subsectors. leather first appears in 2019.",
-      alt: "toys in manaus · tax incentives as a share of revenue, annually from 2018 to 2023: 24.3%, 41.3%, 61.1%, 123.3%, 109.5% and 19.1%.",
+      caption: "each line is one of the 23 subsectors. the dot shows how close it came to the best practice, 2018 to 2023 on average. six sit on the frontier and the mean is 81.8%. move the pointer to read one.",
+      alt: "23 subsectors ranked by technical efficiency, 2018–2023 mean. six are on the frontier at 100%; the mean is 81.8%.",
     },
     saep: {
       word: "amendments",

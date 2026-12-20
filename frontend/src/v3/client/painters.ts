@@ -1,6 +1,6 @@
 "use client";
 
-import rawObs from "@/data/pim-obs.json";
+import dea from "@/data/pim-dea.json";
 
 export type ArtKind =
   | "atlantic"
@@ -49,8 +49,6 @@ export type MountedPrint = {
   play: (ms?: number) => void;
 };
 
-type ObsRow = [string, number, number, number, number, number, number];
-const obs = rawObs as unknown as ObsRow[];
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t: number) => t * t * (3 - 2 * t);
@@ -339,101 +337,94 @@ function atlantic(c: CanvasRenderingContext2D, s: PrintState) {
 }
 
 // ——— Manaus ———
-const toys = "Brinquedos";
-const series = [...new Set(obs.map(([name]) => name))]
-  .sort((a, b) => Number(a === toys) - Number(b === toys))
-  .map(name => obs.filter(row => row[0] === name).sort((a,b) => a[1] - b[1]));
-const toyRows = series.find(rows => rows[0][0] === toys)!;
-const xYear = (year: number) => 105 + (year - 2018) * 150;
-const yRatio = (ratio: number) => 1040 - ratio * 515;
+// Technical efficiency (VRS, 2018–2023 mean) of the 23 subsectors against the frontier at 100%.
+type Subsector = { name: string; nameEs: string; nameEn: string; vrs: number; group: number };
+const subsectors = [...(dea.subsectors as Subsector[])].sort((a, b) => b.vrs - a.vrs || a.nameEn.localeCompare(b.nameEn));
+const meanVrs = subsectors.reduce((sum, r) => sum + r.vrs, 0) / subsectors.length;
+const onFrontier = subsectors.filter(r => r.vrs >= 0.999).length;
+const ROW0 = 372, PITCH = 33, BAR0 = 452, BARW = 446;
 
 function manaus(c: CanvasRenderingContext2D, s: PrintState) {
   const lang = document.documentElement.lang;
-  const [label, metric] = lang === "es" ? ["juguetes", "incentivo fiscal / facturación"]
-    : lang.startsWith("pt") ? ["brinquedos", "incentivo fiscal / faturamento"]
-    : ["toys", "tax incentive / revenue"];
+  const es = lang === "es", pt = lang.startsWith("pt");
+  const [metric, frontier, meanLabel, onLabel] = es ? ["eficiencia técnica · 23 subsectores", "frontera", "media", "en la frontera"]
+    : pt ? ["eficiência técnica · 23 subsetores", "fronteira", "média", "na fronteira"]
+    : ["technical efficiency · 23 subsectors", "frontier", "mean", "on the frontier"];
+  const nameOf = (r: Subsector) => es ? r.nameEs : pt ? r.name : r.nameEn;
   const { sans, mono } = fontFamilies();
   const ink = "#fbfaf2", blue = "#96d3ff";
-  // Hold on each recorded year. Interpolate geometry only, never the printed ratio.
-  const phase = clamp(s.p * 6 - 0.5, 0, 5);
-  const step = Math.floor(phase);
-  const progress = step + ease(clamp((phase - step - 0.45) / 0.55));
-  const inspecting = s.p === 1 && s.px >= 0 && s.py > 300 && s.py < 1170;
-  const index = inspecting ? Math.round(clamp((s.px - 105) / 150, 0, 5)) : Math.floor(progress);
-  const [,year,,,,,ratio] = toyRows[index];
-  s.near = inspecting ? {name:String(year)} : null;
+  const tones = ["#96d3ff", "#96d3ff", "#e9e4cf", "#9aa9b6"];
+  const inspecting = s.p === 1 && s.px >= 0 && s.py > ROW0 - PITCH / 2 && s.py < ROW0 + PITCH * subsectors.length;
+  const hit = inspecting ? Math.round(clamp((s.py - ROW0) / PITCH, 0, subsectors.length - 1)) : -1;
+  s.near = hit >= 0 ? { name: nameOf(subsectors[hit]) } : null;
   c.fillStyle = "#101820";
-  c.fillRect(0,0,960,1200);
+  c.fillRect(0, 0, 960, 1200);
   c.textBaseline = "alphabetic";
   c.textAlign = "left";
   c.fillStyle = blue;
   c.font = `40px ${mono}`;
-  c.fillText(label, 62, 90);
+  c.fillText(hit >= 0 ? nameOf(subsectors[hit]) : meanLabel, 62, 90);
   c.font = `500 126px ${sans}`;
-  const value = (ratio * 100).toFixed(1);
+  const shown = hit >= 0 ? subsectors[hit].vrs : meanVrs;
+  const value = (shown * 100).toFixed(1);
   c.fillText((lang === "en" ? value : value.replace(".", ",")) + "%", 55, 225);
   c.textAlign = "right";
   c.fillStyle = ink;
-  c.fillText(String(year), 904, 225);
+  if (hit < 0) {
+    c.fillText(`${onFrontier}/${subsectors.length}`, 904, 225);
+    c.font = `36px ${mono}`;
+    c.fillStyle = blue;
+    c.fillText(onLabel, 904, 90);
+  }
   c.textAlign = "left";
   c.font = `36px ${mono}`;
+  c.fillStyle = blue;
   c.fillText(metric, 62, 302);
-  for (const tick of [0, 0.5, 1]) {
-    const y = yRatio(tick);
-    c.fillStyle = tick === 1 ? "#b7c8d6" : "#647988";
-    c.fillRect(62, y, 836, 2);
-    if (tick) {
-      c.font = `31px ${mono}`;
-      c.fillStyle = "#b7c8d6";
-      c.fillText(tick * 100 + "%", tick === 1 ? 198 : 62, y - 16);
-    }
-  }
-  c.textAlign = "center";
-  c.font = `34px ${mono}`;
-  for (const [,n] of toyRows) {
-    c.fillStyle = n === year ? blue : "#b7c8d6";
-    c.fillText(String(n), xYear(n), 1128);
-  }
-  c.lineJoin = "round";
+  // frontier at 100%
+  c.fillStyle = "#b7c8d6";
+  c.fillRect(BAR0 + BARW, ROW0 - 22, 2, PITCH * subsectors.length);
+  c.font = `28px ${mono}`;
+  c.textAlign = "right";
+  c.fillText(frontier, BAR0 + BARW + 2, ROW0 - 34);
+  c.textAlign = "left";
   c.lineCap = "round";
-  for (const rows of series) {
-    const main = rows[0][0] === toys;
-    c.strokeStyle = main ? blue : "#829bae";
-    c.lineWidth = main ? 8 : 2.5;
+  subsectors.forEach((r, i) => {
+    const y = ROW0 + i * PITCH;
+    const t = ease(clamp(s.p * 1.55 - i * 0.025));
+    const on = i === hit;
+    const dim = hit >= 0 && !on;
+    c.globalAlpha = dim ? 0.38 : 1;
+    c.fillStyle = on ? ink : "#9fb3c3";
+    c.font = `${on ? 500 : 400} 26px ${mono}`;
+    const name = nameOf(r);
+    c.fillText(name.length > 24 ? name.slice(0, 23) + "…" : name, 62, y + 9);
+    c.fillStyle = "#2b3d4b";
+    c.fillRect(BAR0, y - 1, BARW, 2);
+    const x = BAR0 + BARW * r.vrs * t;
+    c.strokeStyle = on ? ink : tones[r.group] ?? blue;
+    c.lineWidth = on ? 6 : 4;
     c.beginPath();
-    for (const [,n,,,,,v] of rows) c.lineTo(xYear(n), yRatio(v));
-    c.globalAlpha = main ? 0.2 : 0.12;
+    c.moveTo(BAR0, y);
+    c.lineTo(x, y);
     c.stroke();
-    c.save();
-    const clip = new Path2D();
-    clip.rect(0, 0, xYear(2018 + progress), 1200);
-    c.clip(clip);
-    c.globalAlpha = main ? 1 : 0.58;
-    c.stroke();
-    c.restore();
-    c.globalAlpha = 1;
-    const pos = inspecting ? index : progress;
-    const a = rows.find(row => row[1] === 2018 + Math.floor(pos));
-    if (!a) continue;
-    const b = rows.find(row => row[1] === a[1] + 1) ?? a;
-    const x = xYear(2018 + pos), y = yRatio(mix(a[6], b[6], pos % 1));
-    if (main) {
-      for (const [,n,,,,,v] of rows) {
-        c.fillStyle = n <= 2018 + progress ? blue : "#496173";
-        c.beginPath();
-        c.arc(xYear(n),yRatio(v),9,0,7);
-        c.fill();
-      }
-      c.beginPath();
-      c.arc(x,y,28,0,7);
-      c.lineWidth = 3;
-      c.stroke();
-    }
-    c.fillStyle = main ? ink : "#aac0d2";
+    c.fillStyle = on ? ink : tones[r.group] ?? blue;
     c.beginPath();
-    c.arc(x,y,main ? 16 : 6,0,7);
+    c.arc(x, y, on ? 12 : 9, 0, 7);
     c.fill();
-  }
+    c.globalAlpha = 1;
+  });
+  // mean marker
+  c.strokeStyle = ink;
+  c.lineWidth = 2;
+  c.setLineDash([6, 8]);
+  const mx = BAR0 + BARW * meanVrs * ease(clamp(s.p * 3 - 1.6));
+  c.globalAlpha = clamp(s.p * 3 - 1.6);
+  c.beginPath();
+  c.moveTo(mx, ROW0 - 22);
+  c.lineTo(mx, ROW0 + PITCH * subsectors.length - 12);
+  c.stroke();
+  c.setLineDash([]);
+  c.globalAlpha = 1;
   return false;
 }
 

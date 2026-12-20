@@ -15,8 +15,8 @@ const es: Copy = {
       rule: "cinco métodos en secuencia: fronteras dea, grupos por k-medias, una metafrontera, el índice de malmquist global y su descomposición. cada etapa responde lo que la anterior no podía.",
       then: "en mi mac quería bajar el volumen de una llamada sin tocar la música. así nació timbr.",
       near: ["la nota sobre escribir la ecuación antes del código"],
-      caption: "la línea azul muestra el incentivo fiscal como porcentaje de la facturación de juguetes. en 2021 y 2022, el icms devuelto superó la facturación declarada. las líneas grises representan los otros 22 subsectores. el cuero aparece a partir de 2019.",
-      alt: "juguetes en manaus · incentivo fiscal sobre facturación, año a año de 2018 a 2023: 24,3%, 41,3%, 61,1%, 123,3%, 109,5% y 19,1%.",
+      caption: "cada línea es uno de los 23 subsectores. el punto muestra cuánto se acercó a la mejor práctica, en promedio de 2018 a 2023. seis están en la frontera y la media es 81,8%. pasa el puntero para leer uno.",
+      alt: "23 subsectores ordenados por eficiencia técnica, promedio 2018–2023. seis están en la frontera, al 100%; la media es 81,8%.",
     },
     saep: {
       word: "enmiendas",
