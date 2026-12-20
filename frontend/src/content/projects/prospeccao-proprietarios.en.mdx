@@ -1,0 +1,49 @@
+---
+title: "AI lead engine for vacation-rental owners"
+group: "independente"
+org: "client · US vacation-rental manager"
+role: "ai and data engineering, end to end"
+status: "development"
+period: "2026"
+order: 2
+stack: ["Python", "Vision LLMs", "OpenRouter", "Cloud Run Jobs", "Firestore", "Google Sheets", "Slack", "Playwright"]
+summary: "Every day it reads the new vacation-rental listings on the market, works out which house each one is and who owns it, and only then pays for a contact. When the evidence is not enough, it abstains."
+metrics:
+  - value: "4"
+    label: "county registries connected"
+  - value: "≥ 95%"
+    label: "lower bound of accuracy required to scale"
+  - value: "540+"
+    label: "backend tests"
+---
+
+## The problem
+
+The client grows by signing owners who already rent out their homes on the platforms. A listing does not say whose house it is: the address is hidden and the pin on the map can be tens of metres off. Writing to the wrong person costs money and reputation.
+
+## How it works
+
+1. **Collection.** A scheduled job collects the new high-revenue listings in each market.
+2. **Candidates.** Around the approximate pin, the system searches a ring of 30 to 165 metres for parcels in the county registry. Four markets are connected: Arizona, Colorado, North Carolina and all 67 counties in Florida.
+3. **Confirmation.** A vision model compares the listing photos with imagery of each candidate address. A cheaper model does the triage and a stronger one does the comparison. If no candidate clearly wins, the listing is left out and the reason is recorded.
+4. **Owner.** With the parcel and the unit confirmed, the owner's name comes from the county record. Current clients are excluded before anything is paid for.
+5. **Contact.** Only then is the contact lookup paid for, within a monthly budget and through a cache, so the same owner is never paid for twice.
+6. **Delivery.** The team receives a spreadsheet with three tabs: qualified leads, the whole run and the channels. Email and SMS campaigns, with consent, stop when someone replies and hand the conversation over to Slack.
+
+## Where statistics and economics come in
+
+<Callout type="decision" title="Precision before volume">
+Before scaling, each identification method has to show, on a fresh sample, a Wilson 95% lower bound of at least 95%. In practice that means 73 right out of 73, without a single error.
+</Callout>
+
+- **Cost against accuracy**: in a comparison of models for the visual check, one cost 2.7 times more and got the same 7 of 9 right. The cheaper one stayed.
+- **The funnel in numbers**: in the first collections, 82 of 350 listings reached a confirmed parcel with an owner. At that rate, and if half the owners turn into a contact, 3,000 contacts a month would take about 25,600 new listings. That is a scenario to be measured, not a promise.
+- **An owner counts once**: the same email or phone on another day, or on another property, is marked as a repeat. A matching name alone does not merge two owners.
+- **Blind review**: to measure the method without bias, the review screen can hide the system's pre-selection and its reasoning.
+- **Pay only at the end**: a contact lookup is never started while identification is still running, and resuming after a failure never charges twice.
+
+## Where it stands
+
+December 2026. The outreach panel is in production and the automatic daily delivery has passed its local tests. Acceptance stays open until a pilot with real contacts, capped at 15 listings, reconciles end to end.
+
+It sits next to the [listing onboarding automation](/lab/operacao-anuncios) I built for the same client.

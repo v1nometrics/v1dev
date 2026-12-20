@@ -42,7 +42,7 @@ export function V3HomePage({
   const bulletinLinks = [
     pageHref(locale, "readme"),
     areaHref(locale, "sip"),
-    workHref(locale, "operacao-anuncios"),
+    workHref(locale, "prospeccao-proprietarios"),
     workHref(locale, "timbr"),
   ];
 
@@ -258,7 +258,7 @@ export function V3HomePage({
                   ) : i === 1 ? (
                     <ProjectMark slug="sip-stance" />
                   ) : i === 2 ? (
-                    <ProjectMark slug="operacao-anuncios" />
+                    <ProjectMark slug="prospeccao-proprietarios" />
                   ) : (
                     <ProjectMark slug="timbr" />
                   )}

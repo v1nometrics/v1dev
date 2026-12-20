@@ -15,6 +15,7 @@ export type ArtKind =
   | "relatorios"
   | "timbr"
   | "anuncios"
+  | "leads"
   | "trecho"
   | "rasc";
 
@@ -1197,6 +1198,105 @@ function anuncios(c: CanvasRenderingContext2D, s: PrintState) {
   return s.p >= 1;
 }
 
+// ——— leads ———
+// Each dot is a new listing. Rings search the parcels around a few pins:
+// where one parcel matches it lights up and becomes a row on the sheet; where none does, the ring fades.
+const market = (() => {
+  const r = seeded(31);
+  const dots: { x: number; y: number; at: number }[] = [];
+  for (let i = 0; i < 150; i++) dots.push({ x: 60 + r() * 840, y: 70 + r() * 660, at: r() });
+  const spots: [number, number, boolean][] = [
+    [190, 170, true], [520, 120, false], [780, 230, true], [330, 360, true], [640, 420, false],
+    [150, 560, true], [470, 610, true], [800, 600, false], [330, 690, true],
+  ];
+  let row = 0;
+  const targets = spots.map(([x, y, ok], i) => {
+    const parcels = Array.from({ length: 5 }, (_, j) => {
+      const a = (j / 5) * Math.PI * 2 + r() * 0.8;
+      return { a, d: 34 + r() * 26 };
+    });
+    return { x, y, ok, parcels, hit: Math.floor(r() * 5), start: 0.2 + i * 0.05, row: ok ? row++ : -1, w: 280 + r() * 420 };
+  });
+  return { dots, targets, rows: row };
+})();
+
+function leads(c: CanvasRenderingContext2D, s: PrintState) {
+  ground(c, "#0c0c0d");
+  const reduced = isReduced();
+  c.lineJoin = "round";
+  c.fillStyle = bone;
+  for (const d of market.dots) {
+    const born = ease(clamp((s.p * 1.6 - d.at * 0.6) / 0.25));
+    if (!born) continue;
+    c.globalAlpha = 0.34 * born;
+    dot(c, d.x, d.y, 2.6);
+  }
+  const sheetTop = 830;
+  c.strokeStyle = bone;
+  c.globalAlpha = 0.3;
+  c.lineWidth = 1.4;
+  c.beginPath();
+  c.moveTo(60, sheetTop);
+  c.lineTo(900, sheetTop);
+  c.stroke();
+  for (let i = 0; i < market.rows; i++) {
+    const y = sheetTop + 52 + i * 52;
+    c.globalAlpha = 0.16;
+    c.beginPath();
+    c.moveTo(60, y + 18);
+    c.lineTo(900, y + 18);
+    c.stroke();
+  }
+  for (const q of market.targets) {
+    const grow = ease(clamp((s.p - q.start) / 0.12));
+    if (!grow) continue;
+    const decide = ease(clamp((s.p - q.start - 0.12) / 0.08));
+    const hot = s.px >= 0 && Math.hypot(s.px - q.x, s.py - q.y) < 80;
+    const spin = reduced ? 0 : s.t * 0.12 * (q.ok ? 1 : -1);
+    const fade = q.ok ? 1 : 1 - decide * 0.65;
+    c.strokeStyle = bone;
+    c.lineWidth = hot ? 2.6 : 1.6;
+    c.globalAlpha = (hot ? 1 : 0.7) * fade;
+    c.setLineDash(q.ok ? [] : [4, 7]);
+    ring(c, q.x, q.y, 70 * grow);
+    c.setLineDash([]);
+    c.globalAlpha = 0.9 * fade;
+    c.fillStyle = bone;
+    dot(c, q.x, q.y, 4);
+    q.parcels.forEach((pc, j) => {
+      const a = pc.a + spin;
+      const px = q.x + Math.cos(a) * pc.d * grow;
+      const py = q.y + Math.sin(a) * pc.d * grow;
+      const match = q.ok && j === q.hit;
+      c.globalAlpha = (match ? 0.55 + 0.45 * decide : 0.55 * (1 - decide * 0.6)) * fade;
+      c.lineWidth = 1.4;
+      c.strokeRect(px - 7, py - 7, 14, 14);
+      if (match && decide) {
+        c.globalAlpha = decide;
+        c.fillStyle = "#fbf6df";
+        c.fillRect(px - 7, py - 7, 14, 14);
+        const y = sheetTop + 52 + q.row * 52;
+        const fill = ease(clamp((s.p - q.start - 0.2) / 0.14));
+        if (fill) {
+          c.globalAlpha = (hot ? 0.7 : 0.22) * fill;
+          c.setLineDash([2, 6]);
+          c.beginPath();
+          c.moveTo(px, py + 7);
+          c.lineTo(px, mix(py + 7, y, fill));
+          c.stroke();
+          c.setLineDash([]);
+          c.globalAlpha = (hot ? 1 : 0.85) * fill;
+          c.fillRect(60, y - 4, 16, 16);
+          c.globalAlpha = (hot ? 0.9 : 0.5) * fill;
+          c.fillRect(96, y + 2, q.w * fill, 5);
+        }
+      }
+    });
+  }
+  c.globalAlpha = 1;
+  return s.p >= 1;
+}
+
 // ——— trecho ———
 const posts5 = (() => {
   const r = seeded(61);
@@ -1367,6 +1467,7 @@ const painters: Record<ArtKind, (c: CanvasRenderingContext2D, s: PrintState) => 
   relatorios,
   timbr,
   anuncios,
+  leads,
   trecho,
   rasc,
 };

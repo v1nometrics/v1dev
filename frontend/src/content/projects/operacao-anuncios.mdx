@@ -1,43 +1,41 @@
 ---
-title: "Operação de anúncios e prospecção de proprietários para aluguel por temporada"
+title: "Automação do onboarding de anúncios para aluguel por temporada"
 group: "independente"
 org: "cliente · gestora de aluguel por temporada nos EUA"
 role: "engenharia ponta a ponta"
-status: "development"
+status: "production"
 period: "2026"
-order: 2
-stack: ["Python", "Firestore", "Cloud Run", "IAP", "Google Sheets", "Playwright", "Guesty", "Breezeway", "PriceLabs"]
-summary: "Do formulário assinado do proprietário ao anúncio publicado, e de cada anúncio novo de aluguel por temporada no mercado a um proprietário que a equipe pode abordar, sem chutes no caminho."
+order: 3
+stack: ["Python", "React", "Cloud Run", "Firestore", "IAP", "OpenRouter", "Guesty", "Breezeway", "PriceLabs"]
+summary: "Do formulário assinado pelo proprietário ao anúncio no ar: dez etapas encadeadas, texto do anúncio escrito com IA e aprovado por uma pessoa, e um lançamento que só conta depois que os canais devolvem o que receberam."
 metrics:
-  - value: "4"
-    label: "cadastros de condado conectados"
-  - value: "1.400+"
+  - value: "10"
+    label: "etapas, cada uma liberada pela anterior"
+  - value: "3"
+    label: "marcas no mesmo fluxo"
+  - value: "900+"
     label: "testes de backend"
-  - value: "100+"
-    label: "testes de navegador"
 ---
 
-## Duas frentes
+## O fluxo
 
-**Operação de anúncios.** Um proprietário novo entra por um formulário assinado. A partir daí o sistema monta o rascunho do anúncio na plataforma de gestão, agenda a operação de campo, conecta a precificação dinâmica e organiza a revisão de fotos e textos antes de publicar.
+Um proprietário novo entra por um formulário assinado. O sistema transforma as respostas nos dados que a plataforma de gestão exige e, a partir daí, seguem dez etapas de coordenação, cada uma liberada pela anterior: vistoria da unidade, manutenção, limpeza de preparação, fotos, texto, precificação dinâmica e aprovação final, entre outras. A equipe trabalha num painel só, e o que o sistema ainda não faz fica visível como pendência com responsável.
 
-**Prospecção de proprietários.** Todo dia o sistema coleta os anúncios novos de aluguel por temporada no mercado e descobre qual imóvel é cada um: o lote e a unidade, conferidos no cadastro do condado e na comparação das fotos do anúncio com imagens do endereço. Só depois disso procura o contato do proprietário, e só de quem ainda não é cliente. O resultado chega numa planilha que a equipe lê de manhã. As campanhas por e-mail e SMS, com consentimento, param assim que alguém responde e passam a conversa para o Slack.
+## Onde entra a IA
 
-Os cadastros de quatro mercados estão conectados: Arizona, Colorado, Carolina do Norte e os 67 condados da Flórida.
+O nome e a descrição do anúncio são escritos por um modelo de linguagem a partir dos dados confirmados do imóvel, e depois revisados e aprovados por uma pessoa. Credenciais e campos sensíveis nunca vêm do formulário nem do modelo: são digitados à mão.
 
 ## Decisões
 
-<Callout type="decision" title="Na dúvida, se abstém">
-Endereço e número de lote só avançam quando a correspondência é inequívoca. Quando a evidência não basta, o sistema registra o motivo e deixa o anúncio de fora, em vez de transformar um chute numa mensagem para a pessoa errada.
+<Callout type="decision" title="Nada está no ar sem conferência">
+O lançamento faz uma leitura prévia, publica nos canais conectados, abre o calendário e depois lê de volta o que cada canal recebeu. Só uma leitura de volta conferida conta como publicado.
 </Callout>
 
-- **Pagar só no fim**: a consulta de contato custa dinheiro, então só começa depois que a identificação termina, dentro de um orçamento mensal. No piloto, o teto é de 15 consultas por lote.
-- **Precisão antes de volume**: antes de escalar, cada método de identificação precisa mostrar, numa amostra nova, pelo menos 95% de acerto no limite inferior do intervalo de confiança.
-- **Um proprietário conta uma vez**: o mesmo e-mail ou telefone em outro dia, ou em outro imóvel, é marcado como repetido. Nome igual sozinho não junta dois proprietários.
-- **Destinos separados para produção e treino**: a equipe aprende no mesmo fluxo sem risco de publicar um anúncio de teste.
+- **Controle de revisão**: duas pessoas editando o mesmo imóvel não sobrescrevem uma à outra. Um salvamento feito sobre uma revisão antiga é recusado.
+- **Sincronização que para e retoma**: o envio do anúncio para a plataforma pode ser cancelado e retomado sem repetir trabalho.
+- **Anúncios de produção e de treino separados**: a equipe aprende no mesmo fluxo sem risco de publicar um anúncio de teste.
+- **Um fluxo, três marcas**: a marca é a da empresa que assinou o contrato com o proprietário. Ela define logo e texto e trava depois da primeira automação.
 - **Acesso por identidade (IAP)**: as ferramentas internas não ficam expostas na internet.
-- **Testes como contrato**: mais de 1.400 testes de backend e 100 de navegador protegem as integrações, que são justamente onde o fluxo quebra.
+- **Testes como contrato**: mais de 900 testes de backend protegem as integrações, que são justamente onde o fluxo quebra.
 
-## Onde está
-
-Dezembro de 2026. A operação de anúncios roda em produção. O painel de prospecção também está em produção, e a entrega diária automática passou nos testes locais. O aceite fica aberto até um piloto com contatos reais, de até 15 anúncios, fechar de ponta a ponta.
+O mesmo cliente usa também um [coletor de leads com IA](/pt-BR/lab/prospeccao-proprietarios) que construí para achar os próximos proprietários.

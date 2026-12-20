@@ -24,7 +24,8 @@ export const trail = [
   { slug: "infra-aws", art: "nuvem", near: ["saep"] },
   { slug: "tcc-pim", art: "manaus", near: ["econometria-modelo"] },
   { slug: "timbr", art: "timbr", near: ["rasc", "ia-como-pipeline"] },
-  { slug: "operacao-anuncios", art: "anuncios", near: ["ia-como-pipeline"] },
+  { slug: "prospeccao-proprietarios", art: "leads", near: ["operacao-anuncios", "econometria-modelo"] },
+  { slug: "operacao-anuncios", art: "anuncios", near: ["prospeccao-proprietarios", "ia-como-pipeline"] },
   { slug: "trecho-coletor", art: "trecho", near: ["sip-coleta"] },
   { slug: "rasc", art: "rasc", near: ["timbr"] },
 ] as const;

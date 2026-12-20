@@ -50,6 +50,7 @@ test("all 3 locales define complete v3 copy, works, areas, and Infocus/Nacional 
       }
     }
     assert.equal(nowItems[locale].length, c.now.actions.length, `${locale} now items and actions differ`);
+    assert.ok(c.ui.strip.includes(String(trail.length)), `${locale} strip count is not ${trail.length}`);
     assert.ok(c.now.client && c.now.clientNote && c.now.clientLink, `${locale} missing client project copy`);
     const entries = pathItems[locale];
     const infocus = entries.find((e) => e.mark === "infocus");
@@ -80,6 +81,6 @@ test("SIP opens the portfolio and the project sequence follows the chapters", ()
   assert.deepEqual(trail.map(t => t.slug), [
     "sip-coleta", "sip-stance", "sip-central-pesquisas", "sip-relatorios",
     "saep", "geo-estrategia", "rbac-console", "infra-aws", "tcc-pim",
-    "timbr", "operacao-anuncios", "trecho-coletor", "rasc",
+    "timbr", "prospeccao-proprietarios", "operacao-anuncios", "trecho-coletor", "rasc",
   ]);
 });

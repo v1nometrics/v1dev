@@ -1,0 +1,49 @@
+---
+title: "Coletor de leads com IA para proprietários de aluguel por temporada"
+group: "independente"
+org: "cliente · gestora de aluguel por temporada nos EUA"
+role: "engenharia de ia e dados, ponta a ponta"
+status: "development"
+period: "2026"
+order: 2
+stack: ["Python", "LLMs de visão", "OpenRouter", "Cloud Run Jobs", "Firestore", "Google Sheets", "Slack", "Playwright"]
+summary: "Todo dia lê os anúncios novos de aluguel por temporada no mercado, descobre qual casa é cada um e de quem é, e só então paga por um contato. Quando a evidência não basta, se abstém."
+metrics:
+  - value: "4"
+    label: "cadastros de condado conectados"
+  - value: "≥ 95%"
+    label: "limite inferior de acerto exigido para escalar"
+  - value: "540+"
+    label: "testes de backend"
+---
+
+## O problema
+
+O cliente cresce assinando com proprietários que já alugam a casa nas plataformas. O anúncio não diz de quem é a casa: o endereço fica escondido e o pino no mapa pode errar por dezenas de metros. Escrever para a pessoa errada custa dinheiro e reputação.
+
+## Como funciona
+
+1. **Coleta.** Uma rotina agendada coleta os anúncios novos de alta receita em cada mercado.
+2. **Candidatos.** Em volta do pino aproximado, o sistema procura lotes do cadastro do condado num anel de 30 a 165 metros. Quatro mercados estão conectados: Arizona, Colorado, Carolina do Norte e os 67 condados da Flórida.
+3. **Confirmação.** Um modelo de visão compara as fotos do anúncio com imagens de cada endereço candidato. Um modelo mais barato faz a triagem e um mais forte faz a comparação. Se nenhum candidato vence com clareza, o anúncio fica de fora e o motivo é registrado.
+4. **Proprietário.** Com o lote e a unidade confirmados, o nome do proprietário vem do registro do condado. Quem já é cliente sai da lista antes de qualquer gasto.
+5. **Contato.** Só então a consulta de contato é paga, dentro de um orçamento mensal e com cache, para nunca pagar duas vezes pelo mesmo proprietário.
+6. **Entrega.** A equipe recebe uma planilha com três abas: leads qualificados, a corrida inteira e os canais. As campanhas por e-mail e SMS, com consentimento, param quando alguém responde e passam a conversa para o Slack.
+
+## Onde entram estatística e economia
+
+<Callout type="decision" title="Precisão antes de volume">
+Antes de escalar, cada método de identificação precisa mostrar, numa amostra nova, limite inferior de Wilson a 95% de pelo menos 95%. Na prática, isso quer dizer 73 acertos em 73, sem um erro.
+</Callout>
+
+- **Custo contra acerto**: numa comparação de modelos para a conferência visual, um custava 2,7 vezes mais e acertou os mesmos 7 de 9. Ficou o mais barato.
+- **O funil em números**: nas primeiras coletas, 82 de 350 anúncios chegaram a lote confirmado com proprietário. Nesse ritmo, e se metade dos proprietários virar contato, 3.000 contatos por mês exigiriam cerca de 25.600 anúncios novos. É um cenário a medir, não uma promessa.
+- **Um proprietário conta uma vez**: o mesmo e-mail ou telefone em outro dia, ou em outro imóvel, é marcado como repetido. Nome igual sozinho não junta dois proprietários.
+- **Revisão às cegas**: para medir o método sem viés, a tela de revisão pode esconder a pré-seleção do sistema e o raciocínio dele.
+- **Pagar só no fim**: nenhuma consulta de contato começa enquanto a identificação ainda roda, e a retomada depois de uma falha nunca cobra duas vezes.
+
+## Onde está
+
+Dezembro de 2026. O painel de prospecção está em produção e a entrega diária automática passou nos testes locais. O aceite fica aberto até um piloto com contatos reais, limitado a 15 anúncios, fechar de ponta a ponta.
+
+Fica ao lado da [automação do onboarding de anúncios](/pt-BR/lab/operacao-anuncios) que construí para o mesmo cliente.

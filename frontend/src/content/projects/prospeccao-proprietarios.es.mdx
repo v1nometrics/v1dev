@@ -1,0 +1,49 @@
+---
+title: "Captador de leads con IA para propietarios de alquiler vacacional"
+group: "independente"
+org: "cliente · gestor de alquileres vacacionales en EE. UU."
+role: "ingeniería de ia y datos, de principio a fin"
+status: "development"
+period: "2026"
+order: 2
+stack: ["Python", "LLMs de visión", "OpenRouter", "Cloud Run Jobs", "Firestore", "Google Sheets", "Slack", "Playwright"]
+summary: "Cada día lee los anuncios nuevos de alquiler vacacional del mercado, averigua qué casa es cada uno y de quién es, y solo entonces paga por un contacto. Cuando la evidencia no basta, se abstiene."
+metrics:
+  - value: "4"
+    label: "registros de condado conectados"
+  - value: "≥ 95%"
+    label: "límite inferior de acierto exigido para escalar"
+  - value: "540+"
+    label: "pruebas de backend"
+---
+
+## El problema
+
+El cliente crece firmando con propietarios que ya alquilan su casa en las plataformas. El anuncio no dice de quién es la casa: la dirección está oculta y el pin del mapa puede desviarse decenas de metros. Escribir a la persona equivocada cuesta dinero y reputación.
+
+## Cómo funciona
+
+1. **Recogida.** Una tarea programada recoge los anuncios nuevos de altos ingresos en cada mercado.
+2. **Candidatos.** Alrededor del pin aproximado, el sistema busca parcelas del registro del condado en un anillo de 30 a 165 metros. Hay cuatro mercados conectados: Arizona, Colorado, Carolina del Norte y los 67 condados de Florida.
+3. **Confirmación.** Un modelo de visión compara las fotos del anuncio con imágenes de cada dirección candidata. Un modelo más barato hace el cribado y uno más potente hace la comparación. Si ningún candidato gana con claridad, el anuncio queda fuera y se registra el motivo.
+4. **Propietario.** Con la parcela y la unidad confirmadas, el nombre del propietario sale del registro del condado. Quien ya es cliente sale de la lista antes de cualquier gasto.
+5. **Contacto.** Solo entonces se paga la consulta de contacto, dentro de un presupuesto mensual y con caché, para no pagar nunca dos veces por el mismo propietario.
+6. **Entrega.** El equipo recibe una hoja de cálculo con tres pestañas: leads cualificados, la ejecución completa y los canales. Las campañas por correo y SMS, con consentimiento, se detienen cuando alguien responde y pasan la conversación a Slack.
+
+## Dónde entran la estadística y la economía
+
+<Callout type="decision" title="Precisión antes que volumen">
+Antes de escalar, cada método de identificación tiene que demostrar, en una muestra nueva, un límite inferior de Wilson al 95% de al menos el 95%. En la práctica, eso significa 73 aciertos de 73, sin un solo error.
+</Callout>
+
+- **Coste frente a acierto**: en una comparación de modelos para la comprobación visual, uno costaba 2,7 veces más y acertó los mismos 7 de 9. Se quedó el más barato.
+- **El embudo en números**: en las primeras recogidas, 82 de 350 anuncios llegaron a una parcela confirmada con propietario. A ese ritmo, y si la mitad de los propietarios se convierte en contacto, 3.000 contactos al mes exigirían unos 25.600 anuncios nuevos. Es un escenario por medir, no una promesa.
+- **Un propietario cuenta una vez**: el mismo correo o teléfono otro día, o en otra vivienda, se marca como repetido. Un nombre igual por sí solo no une a dos propietarios.
+- **Revisión a ciegas**: para medir el método sin sesgo, la pantalla de revisión puede ocultar la preselección del sistema y su razonamiento.
+- **Pagar solo al final**: ninguna consulta de contacto empieza mientras la identificación sigue en marcha, y reanudar tras un fallo nunca cobra dos veces.
+
+## Dónde está
+
+Diciembre de 2026. El panel de captación está en producción y la entrega diaria automática ha pasado las pruebas locales. La aceptación sigue abierta hasta que un piloto con contactos reales, limitado a 15 anuncios, cuadre de principio a fin.
+
+Está junto a la [automatización del alta de anuncios](/es/lab/operacao-anuncios) que construí para el mismo cliente.

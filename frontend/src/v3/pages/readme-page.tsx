@@ -31,7 +31,7 @@ const periodLinks: Partial<Record<PathMark, string[]>> = {
   sip: ["sip-coleta", "sip-stance", "sip-central-pesquisas", "sip-relatorios"],
   innovatis: ["saep", "geo-estrategia", "rbac-console", "infra-aws"],
   ufpb: ["tcc-pim"],
-  v1: ["timbr", "operacao-anuncios"],
+  v1: ["timbr", "prospeccao-proprietarios", "operacao-anuncios"],
 };
 
 function parseDatePoint(s: string, end = false): number {

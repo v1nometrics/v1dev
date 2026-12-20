@@ -166,7 +166,7 @@ export function V3NowPage({
       >
         <div className="doing">
           <div className="thumb">
-            <ProjectMark slug="operacao-anuncios" />
+            <ProjectMark slug="prospeccao-proprietarios" />
           </div>
           <div className="what">
             <p className="big">{nowList[2]}</p>
@@ -174,7 +174,7 @@ export function V3NowPage({
           </div>
         </div>
         <div className="links">
-          <Link className="link" href={workHref(locale, "operacao-anuncios")}>
+          <Link className="link" href={workHref(locale, "prospeccao-proprietarios")}>
             {c.now.clientLink} →
           </Link>
         </div>

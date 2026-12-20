@@ -1,43 +1,41 @@
 ---
-title: "Listing operations and owner outreach for vacation rentals"
+title: "Listing onboarding automation for vacation rentals"
 group: "independente"
 org: "client · US vacation-rental manager"
 role: "end-to-end engineering"
-status: "development"
+status: "production"
 period: "2026"
-order: 2
-stack: ["Python", "Firestore", "Cloud Run", "IAP", "Google Sheets", "Playwright", "Guesty", "Breezeway", "PriceLabs"]
-summary: "From the owner's signed intake form to a published listing, and from each new vacation-rental listing on the market to an owner the team can approach, without guessing on the way."
+order: 3
+stack: ["Python", "React", "Cloud Run", "Firestore", "IAP", "OpenRouter", "Guesty", "Breezeway", "PriceLabs"]
+summary: "From the owner's signed form to a live listing: ten gated steps, listing copy written with AI and approved by a person, and a launch that only counts once the channels read back what was sent."
 metrics:
-  - value: "4"
-    label: "county registries connected"
-  - value: "1,400+"
+  - value: "10"
+    label: "steps, each unlocked by the one before"
+  - value: "3"
+    label: "brands in the same flow"
+  - value: "900+"
     label: "backend tests"
-  - value: "100+"
-    label: "browser tests"
 ---
 
-## Two fronts
+## The flow
 
-**Listing operations.** A new owner comes in through a signed form. From there the system drafts the listing in the property-management platform, schedules field operations, connects dynamic pricing and organises photo and copy review before publishing.
+A new owner comes in through a signed form. The system turns the answers into the data the property-management platform needs, and from there ten coordinator steps follow, each unlocked by the one before: the unit check, maintenance, the staging clean, photography, copy, dynamic pricing and the final approval, among others. The team works in one panel, and anything the system cannot do yet stays visible as a gap with an owner.
 
-**Owner outreach.** Every day the system collects new vacation-rental listings on the market and works out which property each one is: the parcel and the unit, checked against the county registry and by comparing the listing photos with imagery of the address. Only then does it look for the owner's contact, and only for owners who are not already clients. The result lands in a spreadsheet the team reads in the morning. Email and SMS campaigns, with consent, stop as soon as someone replies and hand the conversation over to Slack.
+## Where AI comes in
 
-The registries of four markets are connected: Arizona, Colorado, North Carolina and all 67 counties in Florida.
+The listing's name and description are written by a language model from the confirmed property facts, then reviewed and approved by a person. Credentials and sensitive fields never come from the form or the model: they are typed in by hand.
 
 ## Decisions
 
-<Callout type="decision" title="When in doubt, abstain">
-Addresses and parcel numbers only move forward when the match is unambiguous. When the evidence is not enough, the system records why and leaves the listing out, instead of turning a guess into a message to the wrong person.
+<Callout type="decision" title="Nothing is live without a read-back">
+Launch runs a pre-flight read, publishes to the connected channels, opens the calendar and then reads back what each channel received. Only a verified read-back counts as published.
 </Callout>
 
-- **Pay only at the end**: contact lookups cost money, so they only start once identification has closed, within a monthly budget. The pilot is capped at 15 lookups per batch.
-- **Precision before volume**: before scaling, each identification method has to show, on a fresh sample, at least 95% accuracy at the lower bound of the confidence interval.
-- **An owner counts once**: the same email or phone on another day, or on another property, is marked as a repeat. A matching name alone does not merge two owners.
-- **Separate production and training destinations**: the team learns in the same flow without risking a test listing going live.
+- **Revision fencing**: two people editing the same property cannot overwrite each other. A save made against an old revision is refused.
+- **Sync that can stop and resume**: sending the listing to the platform can be cancelled and resumed without repeating work.
+- **Separate production and training listings**: the team learns in the same flow without risking a test listing going live.
+- **One flow, three brands**: the brand is the company that signed the owner's contract. It sets the logo and the copy, and locks after the first automation.
 - **Identity-aware access (IAP)**: internal tools are not exposed to the internet.
-- **Tests as a contract**: more than 1,400 backend tests and 100 browser tests guard the integrations, which is exactly where the flow breaks.
+- **Tests as a contract**: more than 900 backend tests guard the integrations, which is exactly where the flow breaks.
 
-## Where it stands
-
-December 2026. Listing operations run in production. The outreach panel is in production too, and the automatic daily delivery has passed its local tests. Acceptance stays open until a pilot with real contacts, of up to 15 listings, reconciles end to end.
+The same client also uses an [AI lead engine](/lab/prospeccao-proprietarios) I built to find the next owners.
