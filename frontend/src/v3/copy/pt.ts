@@ -181,7 +181,7 @@ const pt = {
     menu: "menu",
     indexLabel: "índice do portfólio",
     language: "idioma",
-    atlas: "globo pontilhado com a rota de joão pessoa a alicante",
+    atlas: "globo pontilhado com a rota de joão pessoa (brasil) a alicante (espanha)",
     portrait: "retrato de vinícius torres",
     globeWord: "globo",
     portraitWord: "retrato",

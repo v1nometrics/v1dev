@@ -299,6 +299,8 @@ function atlantic(c: CanvasRenderingContext2D, s: PrintState) {
   c.font = `27px ${mono}`;
   c.textBaseline = "middle";
   c.lineJoin = "round";
+  const lang = document.documentElement.lang;
+  const countries = lang === "es" ? ["brasil", "españa"] : lang.startsWith("pt") ? ["brasil", "espanha"] : ["brazil", "spain"];
   cities.forEach((k, i) => {
     const [x, y] = i ? [bx, by] : [ax, ay];
     const show = i ? clamp((drawn - 0.9) * 10) : 1;
@@ -319,12 +321,14 @@ function atlantic(c: CanvasRenderingContext2D, s: PrintState) {
     c.arc(x, y, 9, 0, 7);
     c.fill();
     c.textAlign = i ? "right" : "left";
-    const lx = i ? x - 34 : x + 42;
+    const label = `${k.name}, ${countries[i]}`;
+    const edge = c.measureText(label).width + 20;
+    const lx = i ? Math.max(edge, x - 34) : Math.min(960 - edge, x + 42);
     const ly = i ? y - 46 : y + 40;
     c.strokeStyle = "#132f5b";
     c.lineWidth = 13;
-    c.strokeText(k.name, lx, ly);
-    c.fillText(k.name, lx, ly);
+    c.strokeText(label, lx, ly);
+    c.fillText(label, lx, ly);
   });
   c.globalAlpha = 1;
   return true;

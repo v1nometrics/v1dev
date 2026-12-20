@@ -180,7 +180,7 @@ const en: Copy = {
     menu: "menu",
     indexLabel: "portfolio index",
     language: "language",
-    atlas: "dotted globe with the route from joão pessoa to alicante",
+    atlas: "dotted globe with the route from joão pessoa (brazil) to alicante (spain)",
     portrait: "portrait of vinícius torres",
     globeWord: "globe",
     portraitWord: "portrait",
