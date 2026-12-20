@@ -1,0 +1,75 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { locales } from "@/i18n";
+import { pathDates, period } from "@/lib/dates";
+import { pathItems } from "@/lib/profile";
+import { copyFor } from "./copy";
+import { areas, order, trail } from "./story";
+import { pageHref, routeMeta, workHref } from "./helpers";
+
+test("confirmed career dates and transitions align without unemployment gaps", () => {
+  assert.deepEqual(pathDates.ufpb, ["2021-03", "2026-03"]);
+  assert.deepEqual(pathDates.infocus, ["2021", "2021-10"]);
+  assert.deepEqual(pathDates.nacional, ["2021-10", "2023-02"]);
+  assert.deepEqual(pathDates.v1, ["2023-02", null]);
+  assert.deepEqual(pathDates.cinep, ["2024-02", "2025-02"]);
+  assert.deepEqual(pathDates.innovatis, ["2025-02", "2026-01"]);
+  assert.deepEqual(pathDates.sip, ["2026-01", null]);
+  assert.deepEqual(pathDates.ua, ["2026-09", "2027-09"]);
+
+  // Transitions coincide directly
+  assert.equal(pathDates.infocus[1], pathDates.nacional[0]);
+  assert.equal(pathDates.nacional[1], pathDates.v1[0]);
+  assert.equal(pathDates.cinep[1], pathDates.innovatis[0]);
+  assert.equal(pathDates.innovatis[1], pathDates.sip[0]);
+
+  // Master's ends in Sep 2027, never Oct 2027
+  for (const locale of locales) {
+    assert.ok(!period("ua", locale).toLowerCase().includes("out"));
+    assert.ok(!period("ua", locale).toLowerCase().includes("oct"));
+  }
+});
+
+test("all 3 locales define complete v3 copy, works, areas, and Infocus/Nacional Media notes", () => {
+  for (const locale of locales) {
+    const c = copyFor(locale);
+    for (const item of trail) {
+      assert.ok(c.works[item.slug]?.word, `${locale} missing work word: ${item.slug}`);
+      assert.ok(c.works[item.slug]?.ask, `${locale} missing work ask: ${item.slug}`);
+      assert.ok(c.works[item.slug]?.rule, `${locale} missing work rule: ${item.slug}`);
+    }
+    for (const area of areas) {
+      assert.ok(c.areas[area.key]?.name, `${locale} missing area name: ${area.key}`);
+      assert.ok(c.areas[area.key]?.intro, `${locale} missing area intro: ${area.key}`);
+    }
+    for (const page of order) {
+      if (page === "inicio") continue;
+      assert.ok(c.about[page], `${locale} missing about label for: ${page}`);
+      if (page !== "agora") {
+        assert.ok(c.onward[page], `${locale} missing onward bridge for: ${page}`);
+      }
+    }
+    assert.ok(!/dark band|franja oscura/i.test(c.now.hereRail), `${locale} hereRail mentions dark band`);
+    const entries = pathItems[locale];
+    const infocus = entries.find((e) => e.mark === "infocus");
+    const nacional = entries.find((e) => e.mark === "nacional");
+    assert.ok(infocus?.note && infocus.note.length > 30, `${locale} missing Infocus note`);
+    assert.equal(infocus?.link?.url, "https://www.instagram.com/anajords/");
+    assert.ok(nacional?.note && nacional.note.length > 30, `${locale} missing Nacional Media note`);
+  }
+});
+
+test("v3 routes map to art-directed fixed tones across all locales", () => {
+  assert.equal(routeMeta("/").tone, "papel");
+  assert.equal(routeMeta("/pt-BR/now").tone, "atlantico");
+  assert.equal(routeMeta("/es/lab/timbr").tone, "papel");
+  assert.equal(routeMeta("/es/lab/timbr").topTone, "grafite");
+  assert.equal(routeMeta("/lab/tcc-pim").topTone, "nevoa");
+  assert.equal(routeMeta("/lab/saep").topTone, "salvia");
+  assert.equal(routeMeta("/lab/sip-stance").topTone, "titanio");
+  assert.equal(routeMeta("/blog/ia-como-pipeline").topTone, "nevoa");
+  assert.equal(routeMeta("/refs").tone, "areia");
+  assert.equal(pageHref("en", "agora"), "/now");
+  assert.equal(pageHref("pt-BR", "agora"), "/pt-BR/now");
+  assert.equal(workHref("es", "timbr"), "/es/lab/timbr");
+});

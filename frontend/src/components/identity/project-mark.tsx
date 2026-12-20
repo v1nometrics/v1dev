@@ -298,106 +298,45 @@ function Drawing({ slug }: { slug: string }) {
   }
 }
 
-export function ProjectMark({ slug }: { slug: string }) {
+export function ProjectMark({ slug, settled = false }: { slug: string; settled?: boolean }) {
   const ref = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (settled) {
+      el.setAttribute("data-seen", "");
+      el.setAttribute("data-settled", "");
+      return;
+    }
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const host: HTMLElement = el.closest<HTMLElement>("a, .case-head") ?? (el as unknown as HTMLElement);
     let inView = false;
-    let frame = 0;
-    let tap = 0;
+    let settle = 0;
 
     const sync = () => el.toggleAttribute("data-live", inView && !document.hidden && !calm.matches);
-    // One scene lasts 2.4 s. Leaving lets the current one finish, so nothing snaps back.
-    const scene = slug === "timbr" ? 0 : 2400;
-    let began = 0;
-    let ending = 0;
-    let settle = 0;
-    const rest = () => {
-      cancelAnimationFrame(frame);
-      el.style.setProperty("--mx", "0");
-      el.style.setProperty("--my", "0");
-    };
-    const cool = () => el.removeAttribute("data-hot");
-    const heat = (on: boolean) => {
-      window.clearTimeout(ending);
-      if (on) {
-        if (calm.matches) return;
-        if (!el.hasAttribute("data-hot")) began = performance.now();
-        el.setAttribute("data-settled", "");
-        el.setAttribute("data-hot", "");
-        return;
-      }
-      rest();
-      if (!el.hasAttribute("data-hot")) return;
-      if (scene) ending = window.setTimeout(cool, scene - ((performance.now() - began) % scene));
-      else cool();
-    };
 
     const seen = new IntersectionObserver(
       ([entry]) => {
         inView = entry.isIntersecting;
         if (inView && !el.hasAttribute("data-seen")) {
           el.setAttribute("data-seen", "");
-          // Entrance animations run once; afterwards they must not replay when a scene ends.
-          settle = window.setTimeout(() => el.setAttribute("data-settled", ""), 3000);
+          settle = window.setTimeout(() => el.setAttribute("data-settled", ""), 1300);
         }
         sync();
       },
-      { rootMargin: "0px 0px -6% 0px" },
+      { rootMargin: "0px 0px -4% 0px" },
     );
     seen.observe(el);
 
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse" || calm.matches) return;
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const r = el.getBoundingClientRect();
-        const unit = (v: number, c: number) => Math.max(-1, Math.min(1, (v - c) / 170));
-        el.style.setProperty("--mx", unit(e.clientX, r.left + r.width / 2).toFixed(3));
-        el.style.setProperty("--my", unit(e.clientY, r.top + r.height / 2).toFixed(3));
-      });
-    };
-    const enter = (e: PointerEvent) => {
-      if (e.pointerType === "mouse") heat(true);
-    };
-    const leave = () => heat(false);
-    const touch = (e: PointerEvent) => {
-      if (e.pointerType === "mouse") return;
-      heat(true);
-      window.clearTimeout(tap);
-      tap = window.setTimeout(() => heat(false), 200);
-    };
-    const focus = () => heat(true);
-    const blur = () => heat(false);
-
-    host.addEventListener("pointerenter", enter);
-    host.addEventListener("pointermove", move);
-    host.addEventListener("pointerleave", leave);
-    host.addEventListener("pointerdown", touch);
-    host.addEventListener("focusin", focus);
-    host.addEventListener("focusout", blur);
     document.addEventListener("visibilitychange", sync);
     calm.addEventListener("change", sync);
     return () => {
       seen.disconnect();
-      cancelAnimationFrame(frame);
-      window.clearTimeout(tap);
-      window.clearTimeout(ending);
       window.clearTimeout(settle);
-      host.removeEventListener("pointerenter", enter);
-      host.removeEventListener("pointermove", move);
-      host.removeEventListener("pointerleave", leave);
-      host.removeEventListener("pointerdown", touch);
-      host.removeEventListener("focusin", focus);
-      host.removeEventListener("focusout", blur);
       document.removeEventListener("visibilitychange", sync);
       calm.removeEventListener("change", sync);
     };
-  }, [slug]);
+  }, [slug, settled]);
 
   return (
     <svg

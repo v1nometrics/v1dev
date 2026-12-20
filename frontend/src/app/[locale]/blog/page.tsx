@@ -1,20 +1,15 @@
-import { BlogContent } from "@/components/blog/blog-content";
+import { setRequestLocale } from "next-intl/server";
+import type { Locale } from "@/i18n";
 import { getAllNotes, getAllPosts } from "@/lib/content";
 import { indexMetadata } from "@/lib/metadata";
+import { V3BlogPage } from "@/v3/pages/blog-page";
 
 export const generateMetadata = indexMetadata("blog");
 
-export default async function WritingPage() {
-  // All locales so LanguageToggle can swap client-side without refresh
-  // (same pattern as lab/refs — LocaleProvider does not navigate).
-  const articlesByLocale = {
-    "pt-BR": getAllPosts("pt-BR"),
-    en: getAllPosts("en"), es: getAllPosts("es"),
-  };
-  const notesByLocale = {
-    "pt-BR": getAllNotes("pt-BR"),
-    en: getAllNotes("en"), es: getAllNotes("es"),
-  };
+export default async function WritingPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const loc = locale as Locale;
+  setRequestLocale(loc);
 
-  return <BlogContent articlesByLocale={articlesByLocale} notesByLocale={notesByLocale} />;
+  return <V3BlogPage locale={loc} posts={getAllPosts(loc)} notes={getAllNotes(loc)} />;
 }

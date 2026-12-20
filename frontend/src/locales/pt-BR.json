@@ -9,6 +9,7 @@
     "lab": "lab",
     "refs": "refs",
     "readme": "readme",
+    "now": "agora",
     "skip": "ir para o conteúdo",
     "label": "navegação principal"
   },
@@ -149,6 +150,10 @@
       "downloadCV": "baixar cv"
     },
     "description": "sou vinícius torres, economista e engenheiro de ia brasileiro. desenvolvo modelos de machine learning e a infraestrutura para operá-los com eficiência em escala."
+  },
+  "now": {
+    "title": "agora",
+    "description": "três coisas ocupam este mês em alicante: o mestrado, o time da sip e o timbr."
   },
   "common": {
     "readMore": "ler mais",

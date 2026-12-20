@@ -1,6 +1,6 @@
 import { defaultLocale, type Locale } from "@/i18n";
 
-export const sections = ["blog", "lab", "refs", "readme"] as const;
+export const sections = ["readme", "lab", "blog", "refs", "now"] as const;
 
 export const profiles = [
   { label: "github", url: "https://github.com/v1nometrics" },

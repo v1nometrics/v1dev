@@ -9,6 +9,7 @@
     "lab": "lab",
     "refs": "refs",
     "readme": "readme",
+    "now": "ahora",
     "skip": "saltar al contenido",
     "label": "navegación principal"
   },
@@ -149,6 +150,10 @@
       "downloadCV": "descargar cv"
     },
     "description": "soy vinícius torres, economista e ingeniero de ia brasileño. desarrollo modelos de aprendizaje automático y la infraestructura para que funcionen de forma eficiente a gran escala."
+  },
+  "now": {
+    "title": "ahora",
+    "description": "tres cosas ocupan este mes en alicante: el máster, el equipo de sip y timbr."
   },
   "common": {
     "readMore": "seguir leyendo",

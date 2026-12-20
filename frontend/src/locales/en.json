@@ -9,6 +9,7 @@
     "lab": "lab",
     "refs": "refs",
     "readme": "readme",
+    "now": "now",
     "skip": "skip to content",
     "label": "main navigation"
   },
@@ -149,6 +150,10 @@
       "downloadCV": "download cv"
     },
     "description": "i’m vinícius torres, a brazilian ai engineer and economist. i build machine learning models and the infrastructure to run them efficiently at scale."
+  },
+  "now": {
+    "title": "now",
+    "description": "three things fill this month in alicante: the master’s, the sip team and timbr."
   },
   "common": {
     "readMore": "read more",

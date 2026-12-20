@@ -1,7 +1,7 @@
 "use client";
 
-import { createContext, useContext, useRef, useCallback, useEffect, type ReactNode } from "react";
-import { usePathname } from "next/navigation";
+import { createContext, useContext, useCallback, useEffect, type ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { localPath, plainPath } from "@/config/site";
 import type { Locale } from "@/i18n";
 
@@ -31,26 +31,13 @@ interface LocaleProviderProps {
   initialLocale: Locale;
 }
 
-const chapterLinks = ".mdx-content :is(h2,h3,h4)[id] > a[href^='#']";
-
-/** URL-backed, including browser history. All translations are already on the page. */
 export function LocaleProvider({ children, initialLocale }: LocaleProviderProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const locale: Locale = !pathname ? initialLocale : /^\/es(?:\/|$)/.test(pathname) ? "es" : /^\/pt-BR(?:\/|$)/.test(pathname) ? "pt-BR" : "en";
   const messages = MESSAGES[locale];
-  const chapter = useRef(-1);
 
   useEffect(() => {
-    // Translation changes the heading ids. Unlike :target, a.hash works after replaceState.
-    if (chapter.current >= 0) {
-      const links = document.querySelectorAll<HTMLAnchorElement>(chapterLinks);
-      const url = new URL(window.location.href);
-      url.hash = links[chapter.current]?.hash ?? "";
-      chapter.current = -1;
-      window.history.replaceState(null, "", url);
-    }
-    const title = document.querySelector(".reader h1")?.textContent;
-    if (title) document.title = title + " — v1 torres";
     document.documentElement.lang = locale;
     try {
       localStorage.setItem("v1-locale", locale);
@@ -59,14 +46,14 @@ export function LocaleProvider({ children, initialLocale }: LocaleProviderProps)
     }
   }, [locale]);
 
-  const setLocale = useCallback((target: Locale) => {
-    if (target === locale) return;
-    const url = new URL(window.location.href);
-    const links = document.querySelectorAll<HTMLAnchorElement>(chapterLinks);
-    chapter.current = Array.from(links).findIndex((link) => link.hash === url.hash);
-    url.pathname = localPath(target, plainPath(url.pathname));
-    window.history.replaceState(null, "", url);
-  }, [locale]);
+  const setLocale = useCallback(
+    (target: Locale) => {
+      if (target === locale) return;
+      const hash = typeof window !== "undefined" ? window.location.hash : "";
+      router.push(localPath(target, plainPath(pathname || "/")) + hash);
+    },
+    [locale, pathname, router],
+  );
 
   // Helper to get nested translation by dot notation
   const t = useCallback(

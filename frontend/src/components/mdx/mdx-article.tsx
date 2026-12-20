@@ -1,7 +1,8 @@
 import type { ComponentProps } from "react";
 import { compileMDX, type MDXRemoteProps } from "next-mdx-remote/rsc";
 import type { Root, RootContent } from "hast";
-import { Contents, type Heading } from "./contents";
+import { type Heading } from "./contents";
+import { ReadingSection } from "@/v3/components/reading-section";
 import { ScrollArea } from "./scroll-area";
 import { CodeSample } from "./code-sample";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
@@ -59,7 +60,15 @@ function optionsFor(headings: Heading[]): MDXRemoteProps["options"] {
   };
 }
 
-export async function MdxArticle({ source, locale = "pt-BR" }: { source: string; locale?: Locale }) {
+export async function MdxArticle({
+  source,
+  locale = "pt-BR",
+  kind = "post",
+}: {
+  source: string;
+  locale?: Locale;
+  kind?: "work" | "post";
+}) {
   const mdxComponents = {
     Callout: (props: ComponentProps<typeof Callout>) => <Callout {...props} locale={locale} />,
     Diagram,
@@ -89,9 +98,8 @@ export async function MdxArticle({ source, locale = "pt-BR" }: { source: string;
   });
 
   return (
-    <div className="reading-grid">
-      {headings.length > 1 && <Contents headings={headings} />}
-      <div className="mdx-content">{content}</div>
-    </div>
+    <ReadingSection locale={locale} kind={kind} headings={headings}>
+      {content}
+    </ReadingSection>
   );
 }

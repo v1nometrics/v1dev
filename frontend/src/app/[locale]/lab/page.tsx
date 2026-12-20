@@ -1,21 +1,15 @@
 import { setRequestLocale } from "next-intl/server";
-import { LabContent } from "@/components/lab/lab-content";
+import type { Locale } from "@/i18n";
 import { getAllProjects } from "@/lib/content";
 import { indexMetadata } from "@/lib/metadata";
+import { V3LabPage } from "@/v3/pages/lab-page";
 
 export const generateMetadata = indexMetadata("lab");
 
 export default async function LabPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  setRequestLocale(locale);
+  const loc = locale as Locale;
+  setRequestLocale(loc);
 
-  // All locales so the language toggle swaps without navigation.
-  return (
-    <LabContent
-      projectsByLocale={{
-        "pt-BR": getAllProjects("pt-BR"),
-        en: getAllProjects("en"), es: getAllProjects("es"),
-      }}
-    />
-  );
+  return <V3LabPage locale={loc} projects={getAllProjects(loc)} />;
 }
