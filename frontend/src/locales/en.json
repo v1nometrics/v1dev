@@ -35,11 +35,11 @@
     "team": "our systems support 9 major political campaigns in brazil.",
     "projects": {
       "sip-stance": {
-        "title": "comment classification pipeline",
+        "title": "cascading comment classifier",
         "caption": "{value} comments classified · jan–oct 2026"
       },
       "sip-central-pesquisas": {
-        "title": "election polling hub",
+        "title": "election estimator · monte carlo polling hub",
         "caption": "{value} draws per monte carlo simulation"
       },
       "tcc-pim": {

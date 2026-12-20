@@ -35,11 +35,11 @@
     "team": "nuestros sistemas dan soporte a 9 grandes campañas electorales en brasil.",
     "projects": {
       "sip-stance": {
-        "title": "clasificación de comentarios",
+        "title": "clasificador de comentarios en cascada",
         "caption": "{value} comentarios clasificados · ene–oct 2026"
       },
       "sip-central-pesquisas": {
-        "title": "panel de encuestas electorales",
+        "title": "estimador electoral · panel de encuestas",
         "caption": "{value} iteraciones por simulación de montecarlo"
       },
       "tcc-pim": {

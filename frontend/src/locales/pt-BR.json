@@ -35,11 +35,11 @@
     "team": "nossos sistemas apoiam 9 grandes campanhas políticas no brasil.",
     "projects": {
       "sip-stance": {
-        "title": "pipeline de comentários",
+        "title": "classificador de comentários em cascata",
         "caption": "{value} comentários classificados · jan–out 2026"
       },
       "sip-central-pesquisas": {
-        "title": "central de pesquisas eleitorais",
+        "title": "estimador eleitoral · central de pesquisas",
         "caption": "{value} sorteios por simulação de monte carlo"
       },
       "tcc-pim": {
