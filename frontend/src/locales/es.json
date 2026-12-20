@@ -142,7 +142,7 @@
         "le pido a un segundo agente que encuentre un caso en el que falle el código. yo mismo reviso los cambios y ejecuto la prueba.",
         "cuando corrijo un fallo, procuro dejar una prueba que lo detecte si vuelve a aparecer."
       ],
-      "link": "programar con agentes"
+      "link": "mi pipeline de ia"
     },
     "contact": {
       "title": "contacto",

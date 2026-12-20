@@ -1,0 +1,80 @@
+---
+title: "Meu uso de IA é um pipeline"
+date: "2026-12-20"
+tags: ["agentes de IA", "T3 Code", "MCP", "tipagem", "CI"]
+summary: "Um harness com todos os modelos, roteamento por tarefa, a infraestrutura inteira ao alcance do agente e gates que ficam mais exigentes a cada erro."
+---
+
+Quando me perguntam como uso IA no trabalho, a expectativa costuma ser o nome de um modelo. O modelo é a peça que mais troco. O que fica é o caminho que uma tarefa percorre até virar código em produção, e é nele que invisto meu tempo.
+
+<Flow
+  caption="o caminho de uma tarefa; a última etapa alimenta a segunda"
+  steps={[
+    { label: "tarefa", note: "o que precisa mudar e como vou saber que deu certo" },
+    { label: "contexto", note: "regras do repositório, skills e decisões anteriores" },
+    { label: "roteamento", note: "qual modelo, com quanto raciocínio" },
+    { label: "execução", note: "código, banco, logs e nuvem, via MCP ou terminal" },
+    { label: "gates", note: "tipos, testes, build e revisão por outro modelo" },
+    { label: "erro vira regra", note: "o que escapou entra nas instruções ou no CI" },
+  ]}
+/>
+
+## Todos os modelos no mesmo lugar
+
+Trabalho no T3 Code com GPT, Claude, Antigravity, Grok, Muse e OpenCode conectados. Todos enxergam o mesmo repositório, e posso começar uma tarefa com um modelo e terminar com outro.
+
+Isso muda a pergunta. Em vez de procurar o melhor modelo, decido quanto raciocínio cada tarefa merece. Renomear um campo em trinta arquivos pede um modelo rápido e barato. Descobrir por que uma fila trava sob concorrência pede o mais capaz que eu tiver, com tempo para pensar.
+
+Sou economista, e para mim isso é alocação de recursos. Mais raciocínio custa dinheiro e espera. Vale pagar enquanto o ganho na resposta compensa, e em boa parte das tarefas ele para de compensar cedo.
+
+A revisão segue a mesma lógica. Quem escreveu o código tende a repetir na revisão as suposições que fez ao escrever. Por isso passo a mudança para outro modelo.
+
+## O agente precisa enxergar o sistema
+
+Um agente que só lê código dá palpite sobre produção. Por isso conectei praticamente toda a infraestrutura dos projetos via MCP: banco de dados, nuvem, observabilidade, GitHub e deploy.
+
+O que não tem MCP, ele usa pelo terminal. Os modelos atuais são muito bons nisso: leem o `--help`, encadeiam comandos e corrigem a rota quando algo falha. Uma boa CLI já é uma integração pronta.
+
+Na prática, se uma consulta está lenta, o agente abre o plano de execução, confere os índices, lê os logs do horário e só então propõe a mudança. A conversa começa com evidência.
+
+## Projetos que a IA tem dificuldade de quebrar
+
+A decisão que mais melhora o código gerado acontece antes do primeiro prompt: a escolha da stack.
+
+Adoro projetos tipados, e com agentes passei a gostar ainda mais. Na plataforma da SIP, o contrato da API é um pacote compartilhado entre frontend e backend. Se o agente muda um campo de um lado e esquece do outro, o compilador aponta o arquivo e a linha. Ele lê o erro e corrige antes de eu abrir o diff.
+
+As regras do repositório completam o trabalho. Cada área tem as suas, e uma delas vale para todas: o contrato é a fonte da verdade, e ninguém afrouxa a tipagem para fazer um check passar. Sem essa regra, um `any` resolve o erro e esconde o problema.
+
+Com tipos estritos e a regra escrita, erro de tipagem quase não chega até mim. Sobra atenção para o que o compilador não vê, como uma regra de negócio mal entendida.
+
+## Os gates vão sendo lapidados
+
+Nenhum projeto começa com os gates certos. Eles aparecem conforme as coisas quebram.
+
+O [timbr](/pt-BR/lab/timbr), meu app de áudio para macOS, tem o código aberto e dá para ver isso acontecendo. Em novembro, refiz a interface com agentes. O build passava na minha máquina e falhava no GitHub, porque o CI usava uma versão anterior do Swift, mais rígida com concorrência. Corrigi o código e escrevi a diferença nas [instruções dos agentes](https://github.com/v1nometrics/timbr/blob/main/AGENTS.md). Hoje qualquer modelo que abre o projeto já começa sabendo.
+
+Algumas regras deixaram de ser texto e viraram código no [script de verificação](https://github.com/v1nometrics/timbr/blob/main/scripts/ci_check.sh):
+
+| O que eu não queria de novo | O que barra hoje |
+|---|---|
+| botão padrão do sistema no meio da interface | o CI procura e reprova |
+| cor fora da identidade, que é só preto, branco e cinza | o CI lê a paleta e reprova |
+| animação que começa devagar e parece travada | o gerador recusa a curva |
+
+A branch principal só aceita a mudança com esse check verde, inclusive quando a mudança é minha.
+
+Uma instrução depende de o modelo lembrar dela. Um gate funciona com qualquer modelo, em qualquer sessão. Quando escrever a regra não basta, ela vira gate.
+
+É a parte que rende com o tempo. Cada erro deixa o projeto um pouco mais difícil de quebrar, e o próximo modelo, o próximo projeto e quem mais entrar no time já partem daí.
+
+## O mesmo desenho em machine learning
+
+O [classificador de comentários da SIP](/pt-BR/lab/sip-stance) roda todos os dias e já processou mais de 1,2 milhão de comentários. Ele funciona com o mesmo princípio. Um modelo pequeno e especializado resolve quase tudo, e só os casos difíceis sobem para uma LLM. A versão atual faz 71% menos chamadas de LLM que a anterior, com 89,7% de acurácia.
+
+O gate também existe ali. Treinamos cinco candidatos para substituir o modelo em produção. O melhor ganhou nos comentários neutros e perdeu nos positivos e nos negativos. O critério estava escrito antes do treino, e nenhum passou.
+
+## O que continua comigo
+
+Defino o problema, o critério de aceite e o que não pode quebrar. Leio o resultado e respondo por ele. Com agentes escrevendo código, sobra mais tempo para melhorar as condições em que ele é escrito.
+
+Os modelos vão mudar de novo no mês que vem. As regras, os tipos e os gates continuam no repositório.

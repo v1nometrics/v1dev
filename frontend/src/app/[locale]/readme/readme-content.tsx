@@ -170,7 +170,7 @@ export function ReadmeContent({ github }: { github: GithubYear }) {
                 </li>
               ))}
             </ul>
-            <Link className="more-link workflow-link" href={localPath(locale, "/blog/agentes-e-testes")}>
+            <Link className="more-link workflow-link" href={localPath(locale, "/blog/ia-como-pipeline")}>
               <T k="readme.principles.link" /> <span aria-hidden="true">→</span>
             </Link>
           </Section>
