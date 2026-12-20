@@ -224,6 +224,15 @@ export function V3Shell({
         const hold = said.closest<HTMLElement>(".thesis .hold");
         if (hold && pinned.matches) {
           // Pinned: the whole stretch of the section is the reading, words first, the promise after.
+          // The pinned frame is a full screen; pull what follows up so only a calm 90px remains under the sentence.
+          const lead = hold.querySelector<HTMLElement>(".lead");
+          if (lead) {
+            const body = lead.offsetTop + lead.offsetHeight - said.offsetTop;
+            const pull = -Math.max(0, (vh - body) / 2 - 90);
+            if (Math.abs(pull - (parseFloat(hold.style.getPropertyValue("--pull")) || 0)) > 1) {
+              hold.style.setProperty("--pull", pull.toFixed(0) + "px");
+            }
+          }
           const r = hold.getBoundingClientRect();
           const t = clamp(-r.top / Math.max(1, r.height - vh));
           said.style.setProperty("--p", clamp(t / 0.7).toFixed(3));

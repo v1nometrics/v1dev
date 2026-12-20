@@ -131,7 +131,7 @@ kbd{font:inherit;color:var(--mute);margin-left:6px}
 /* a frase da tese fica presa na tela enquanto as palavras acendem, uma a uma */
 @media(min-height:580px) and (prefers-reduced-motion:no-preference){
   .thesis{padding-top:0}
-  .thesis .hold{height:230svh}
+  .thesis .hold{height:230svh;margin-bottom:var(--pull,0px)}
   .thesis .hold>.g{position:sticky;top:0;min-height:100svh;align-content:center;align-items:center}
   .thesis .lead{opacity:clamp(0,calc(var(--end,0) * 2 - .4),1);translate:0 calc((1 - clamp(0,calc(var(--end,0) * 2 - .4),1)) * 18px)}
 }
