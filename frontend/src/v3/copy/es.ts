@@ -2,9 +2,9 @@ import type { Copy } from "./pt";
 
 const es: Copy = {
   areas: {
-    academico: { name: "investigación", at: "en la investigación", intro: "al final del grado en la ufpb, estudié el polo industrial de manaus." },
+    academico: { name: "investigación", at: "en la investigación", intro: "al final del grado en la universidad federal de paraíba (ufpb), estudié el polo industrial de manaus." },
     innovatis: { name: "innovatis", at: "en innovatis", intro: "en innovatis, empecé como primer científico de datos y formé el equipo." },
-    sip: { name: "sip", at: "en sip", intro: "en sip, dirijo el equipo que sigue las encuestas y la reacción del público en redes." },
+    sip: { name: "sip", at: "en sip", intro: "en sip (santana inteligência política), dirijo el equipo que sigue las encuestas y la reacción del público en redes." },
     independente: { name: "independiente", at: "por mi cuenta", intro: "entre un proyecto y otro, escribo software para el mac que uso a diario." },
     colaboracao: { name: "colaboraciones", at: "con colegas", intro: "trecho y rasc son de rafael torres. aquí cuento lo que hice en cada uno." },
   },
@@ -19,7 +19,7 @@ const es: Copy = {
       alt: "juguetes en manaus · incentivo fiscal sobre facturación, año a año de 2018 a 2023: 24,3%, 41,3%, 61,1%, 123,3%, 109,5% y 19,1%.",
     },
     saep: {
-      word: "saep",
+      word: "enmiendas",
       ask: "¿qué enmiendas pueden financiar cada programa, y por qué?",
       rule: "cada resultado muestra de dónde sale. fue entonces cuando el equipo empezó a confiar en él.",
       then: "encontrada la oportunidad, alguien tiene que ir al terreno.",

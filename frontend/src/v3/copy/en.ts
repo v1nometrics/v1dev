@@ -2,9 +2,9 @@ import type { Copy } from "./pt";
 
 const en: Copy = {
   areas: {
-    academico: { name: "research", at: "in research", intro: "at the end of my degree at ufpb, i studied the manaus industrial pole." },
+    academico: { name: "research", at: "in research", intro: "at the end of my degree at the federal university of paraíba (ufpb), i studied the manaus industrial pole." },
     innovatis: { name: "innovatis", at: "at innovatis", intro: "at innovatis, i started as the first data scientist and built the team." },
-    sip: { name: "sip", at: "at sip", intro: "at sip, i lead the team that follows the polls and how people react on social media." },
+    sip: { name: "sip", at: "at sip", intro: "at sip (santana inteligência política), i lead the team that follows the polls and how people react on social media." },
     independente: { name: "independent", at: "on my own", intro: "between projects, i write software for the mac i use every day." },
     colaboracao: { name: "collaborations", at: "with peers", intro: "trecho and rasc are rafael torres’s. here i tell what i did in each." },
   },
@@ -19,7 +19,7 @@ const en: Copy = {
       alt: "toys in manaus · tax incentives as a share of revenue, annually from 2018 to 2023: 24.3%, 41.3%, 61.1%, 123.3%, 109.5% and 19.1%.",
     },
     saep: {
-      word: "saep",
+      word: "amendments",
       ask: "which budget amendments could fund each programme, and why?",
       rule: "every result shows where it comes from. that is when the team began to trust it.",
       then: "once the opportunity is found, someone has to go out into the field.",

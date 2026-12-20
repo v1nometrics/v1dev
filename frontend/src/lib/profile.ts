@@ -111,7 +111,7 @@ const places: Record<Locale, PathItem[]> = {
       org: "innovatis",
       role: "responsable técnico · ago 2025 — ene 2026 · científico de datos · feb — ago 2025",
       mark: "innovatis",
-      note: "innovatis capta fondos públicos y ejecuta proyectos gubernamentales. las enmiendas presupuestarias son una de sus principales fuentes de financiación. diseñé y desarrollé el saep de principio a fin. su sistema de extracción tolera fallos y compara más de 35.000 registros públicos al día para detectar cambios en cualquier campo. combiné la búsqueda vectorial con un modelo de lenguaje pequeño y propio, ajustado para asociar enmiendas a programas públicos",
+      note: "innovatis capta fondos públicos y ejecuta proyectos gubernamentales. las enmiendas presupuestarias son una de sus principales fuentes de financiación. diseñé y desarrollé el saep (sistema de análisis de enmiendas parlamentarias) de principio a fin. su sistema de extracción tolera fallos y compara más de 35.000 registros públicos al día para detectar cambios en cualquier campo. combiné la búsqueda vectorial con un modelo de lenguaje pequeño y propio, ajustado para asociar enmiendas a programas públicos",
       href: "/lab#lab-innovatis",
     },
     {
@@ -167,7 +167,7 @@ const places: Record<Locale, PathItem[]> = {
       org: "innovatis",
       role: "tech lead · aug 2025 — jan 2026 · data scientist · feb — aug 2025",
       mark: "innovatis",
-      note: "innovatis helps clients secure public funding and carry out government projects. parliamentary budget amendments are a major source of funding for these projects. i designed and built saep end to end. its fault-tolerant web scraper compares over 35,000 public records daily and flags even minor changes to any field in an amendment. i combined vector search with a fine-tuned proprietary small language model to match amendments to public programs",
+      note: "innovatis helps clients secure public funding and carry out government projects. parliamentary budget amendments are a major source of funding for these projects. i designed and built saep (the parliamentary amendment analysis system) end to end. its fault-tolerant web scraper compares over 35,000 public records daily and flags even minor changes to any field in an amendment. i combined vector search with a fine-tuned proprietary small language model to match amendments to public programs",
       href: "/lab#lab-innovatis",
     },
     {

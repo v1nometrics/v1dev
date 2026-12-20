@@ -2,7 +2,7 @@ const pt = {
   areas: {
     academico: { name: "pesquisa", at: "na pesquisa", intro: "no fim da graduação na ufpb, estudei o polo industrial de manaus." },
     innovatis: { name: "innovatis", at: "na innovatis", intro: "na innovatis, comecei como primeiro cientista de dados e formei a equipe." },
-    sip: { name: "sip", at: "na sip", intro: "na sip, lidero a equipe que acompanha pesquisas e a reação do público nas redes." },
+    sip: { name: "sip", at: "na sip", intro: "na sip (santana inteligência política), lidero a equipe que acompanha pesquisas e a reação do público nas redes." },
     independente: { name: "independente", at: "por conta própria", intro: "entre um projeto e outro, escrevo software para o mac que uso todo dia." },
     colaboracao: { name: "colaborações", at: "com colegas", intro: "o trecho e o rasc são do rafael torres. aqui conto o que fiz em cada um." },
   },
@@ -18,7 +18,7 @@ const pt = {
       alt: "brinquedos em manaus · incentivo fiscal sobre faturamento de 2018 a 2023, em ordem anual: 24,3%, 41,3%, 61,1%, 123,3%, 109,5% e 19,1%.",
     },
     saep: {
-      word: "saep",
+      word: "emendas",
       ask: "quais emendas podem financiar cada programa, e por quê?",
       rule: "cada resultado mostra de onde vem. foi aí que a equipe passou a confiar nele.",
       then: "achada a oportunidade, alguém precisa ir a campo.",
