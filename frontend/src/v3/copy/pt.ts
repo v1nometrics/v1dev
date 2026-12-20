@@ -11,7 +11,7 @@ const pt = {
     "tcc-pim": {
       word: "manaus",
       ask: "quais subsetores convertem incentivo e investimento em faturamento e emprego com mais eficiência?",
-      rule: "cinco métodos em sequência: fronteiras dea, grupos por k-médias, uma metafronteira, o índice de malmquist global e sua decomposição. cada etapa responde o que a anterior não conseguia.",
+      rule: "cinco métodos em sequência: fronteiras dea, grupos tecnológicos, uma metafronteira, o índice de malmquist global e sua decomposição. cada etapa responde o que a anterior não conseguia.",
       then: "no mac, eu queria baixar o volume de uma chamada sem mexer na música. foi assim que comecei o timbr.",
       near: ["a nota sobre escrever a equação antes do código"],
       caption: "cada linha é um dos 23 subsetores. o ponto mostra o quanto ele chegou perto da melhor prática, na média de 2018 a 2023. seis estão na fronteira e a média é 81,8%. passe o ponteiro para ler um deles.",

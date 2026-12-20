@@ -40,7 +40,7 @@ It is an **ex post** evaluation combining efficiency analysis, outcome evaluatio
 | Fixed-capital investment | input | Suframa (US$ → R$) |
 | Revenue | output | Suframa |
 | Average monthly employment | output | Suframa |
-| Investment/worker, average wage, incentive/revenue | structural ratios (clustering) | derived |
+| Investment/worker, average wage, incentive/revenue | structural ratios (grouping) | derived |
 
 - **Exchange rate:** investment is published in dollars and was converted at the annual mean of the central bank's daily buy and sell rates.
 - **Deflation:** all monetary variables are at December 2023 prices, using the IPCA (SIDRA/IBGE).
@@ -77,13 +77,13 @@ Each choice in the specification has a reason:
 - **Sizing rule.** With 2 inputs and 2 outputs, the usual minimum is `max(m·s, 3(m+s)) = 12` DMUs per cross-section (Cooper, Seiford and Tone, 2007). Every year has 22 or 23.
 - **Non-parametric instead of a stochastic frontier.** The technological heterogeneity of 23 subsectors makes a common functional form risky, and a stochastic specification with two outputs would need a larger sample. The cost is known: DEA attributes every deviation from the frontier to inefficiency, without separating random error.
 
-## Clustering production profiles
+## Grouping production profiles
 
 Before the metafrontier, I needed to know which subsectors share a technology. Each subsector's 2018–2023 means of the three structural ratios were standardised (z-scores) and grouped with **k-means with k-means++ initialisation** (Arthur and Vassilvitskii, 2007).
 
 - **Choosing k.** Five internal validation criteria did not agree on a number of groups. The tie-break was the highest mean **silhouette coefficient** (Milligan and Cooper, 1985): k = 3, at 0.5012, above the 0.50 threshold associated with a reasonable structure (Kaufman and Rousseeuw, 1990).
 - **Stability.** Under resampling, the mean **adjusted Rand index (ARI)** was 0.621.
-- **Corroboration.** A hierarchical clustering with **Ward linkage** reached the same solution.
+- **Corroboration.** A hierarchical grouping with **Ward linkage** reached the same solution.
 - **Visualisation.** The PCA projection explains 91.5% of the variance, but the groups were defined in the original three-dimensional space, not in the projection.
 
 <PimClusters />
@@ -96,8 +96,8 @@ Before the metafrontier, I needed to know which subsectors share a technology. E
 
 The most counterintuitive result: **Electronics lands in the diversified group**, not the capital-intensive one. It is the largest subsector by revenue, but invests R$ 363k per worker against R$ 867k for the group 3 average. That fits a predominantly assembly activity: big in volume, but not the most capital-intensive per job. It is exactly the kind of distinction aggregate analysis dissolves.
 
-<Callout type="warning" title="A caveat from the clustering itself">
-The ratios used for clustering share components with the frontier variables. Part of the separation between groups therefore embeds, by construction, differences in partial productivity. Removing fiscal dependence from the set yields a partition that only moderately agrees.
+<Callout type="warning" title="A caveat from the grouping itself">
+The ratios used for grouping share components with the frontier variables. Part of the separation between groups therefore embeds, by construction, differences in partial productivity. Removing fiscal dependence from the set yields a partition that only moderately agrees.
 </Callout>
 
 ## Metafrontier and technology gap
