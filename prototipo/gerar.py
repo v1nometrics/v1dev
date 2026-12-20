@@ -11,8 +11,9 @@ js = lambda value: json.dumps(value, ensure_ascii=False, separators=(',', ':')).
 
 site = json.loads(raw('dados.json'))
 marks = {re.search('data-mark="([^"]+)"', svg)[1]: svg for svg in raw('marcas.svg').splitlines()[1:-1]}
-order = list(marks)
-site['projects'].sort(key=lambda p: order.index(p['slug']))
+trail = re.findall(r"\{slug:'([^']+)'", raw('roteiro.js'))
+slugs = [p['slug'] for p in site['projects']]
+assert sorted(trail) == sorted(slugs) == sorted(marks), 'roteiro.js, dados.json e marcas.svg precisam ter os mesmos trabalhos'
 site['marks'] = marks
 site['texts'] = json.loads(raw('leituras.json'))
 site['orgs'] = {p.stem: 'data:image/png;base64,' + b64(p) for p in sorted((front / 'public/marks').glob('*.png'))}
@@ -28,8 +29,8 @@ parts = {
     'site': js(site), 'obs': (front / 'src/data/pim-obs.json').read_text().strip(),
     'studycss': js(raw('estudos.css')), 'studies': script(raw('estudos.js')),
     'markcss': (front / 'src/app/marks.css').read_text(), 'css': raw('v3.css'),
-    'art': raw('artes.js'), 'app': raw('v3.js'),
+    'script': raw('roteiro.js'), 'art': raw('artes.js'), 'app': raw('v3.js'),
 }
 page = re.sub(r'@@(\w+)@@', lambda m: parts[m[1]], raw('modelo.html'))
 (root / 'index.html').write_text(page)
-print(f'index.html · {len(page.encode()) / 1024:.0f} KB · {len(order)} projetos')
+print(f'index.html · {len(page.encode()) / 1024:.0f} KB · {len(trail)} projetos')

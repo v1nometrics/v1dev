@@ -1,37 +1,23 @@
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)]
-const {projects,posts,notes,texts,copy}=site
+const {posts,notes,texts,copy}=site
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])
 const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 const view=$('#view'),top_=$('#top'),colophon=$('#colophon'),finder=$('#finder')
 const home='https://v1torres.dev'
 
 // ——— conteúdo ———
-// One spoken word per project, used wherever the full title would be too long.
-const words={'sip-stance':'comentários','sip-central-pesquisas':'pesquisas','sip-coleta':'coleta','sip-relatorios':'relatórios',saep:'saep','geo-estrategia':'rotas','rbac-console':'acesso','infra-aws':'nuvem','tcc-pim':'manaus',timbr:'timbr','operacao-anuncios':'anúncios','trecho-coletor':'trecho',rasc:'rasc'}
-// Roteiro de cor: os significados estão em v3.css. Toda tela passa por aqui; nenhuma fica sem cor própria.
-const screens={inicio:'papel',readme:'papel',lab:'papel',blog:'nevoa',refs:'areia',agora:'atlantico'}
-const tones={sip:'titanio',innovatis:'salvia',academico:'nevoa',independente:'grafite',colaboracao:'areia'}
-const groupNames={sip:'sip',innovatis:'innovatis',academico:'pesquisa',independente:'independente',colaboracao:'colaborações'}
-const states=copy.lab.status
-// Which reading completes which.
-const follows={'sip-stance':'llms-nao-tornam-pipelines-obsoletos','sip-central-pesquisas':'tcc-pim','sip-coleta':'trecho-coletor','sip-relatorios':'sip-stance',saep:'pgvector-default','geo-estrategia':'saep','rbac-console':'infra-aws','infra-aws':'rbac-console','tcc-pim':'sip-central-pesquisas',timbr:'rasc','operacao-anuncios':'agentes-e-testes','trecho-coletor':'sip-coleta',rasc:'timbr','agentes-e-testes':'operacao-anuncios','llms-nao-tornam-pipelines-obsoletos':'sip-stance','econometria-modelo':'tcc-pim','pgvector-default':'saep','slo-busca':'llms-nao-tornam-pipelines-obsoletos'}
-const art={'sip-stance':'comments',timbr:'timbr','tcc-pim':'manaus'}
-const alt={
- atlantic:'globo pontilhado com a rota de joão pessoa a alicante',
- comments:'mil pontos; 23 deles em destaque, os 2,3% de comentários que passam pelo modelo de linguagem',
- timbr:'três feixes de ondas; só o do meio aumenta de volume',
- manaus:'trajetória de 23 subsetores do polo industrial de manaus entre 2018 e 2023'
-}
-const chapters=[
- {slug:'sip-stance',lines:['1.210.360 comentários de redes sociais, de janeiro a outubro de 2026.','um modelo especializado lê todos, em 35 ms cada.','só 2,3% sobem para o modelo de linguagem na análise de sentimento.']},
- {slug:'timbr',lines:['um mixer e um equalizador no notch do mac.','cada aplicativo ganha o seu próprio volume.','dá para aumentar um sem mexer nos outros.']},
- {slug:'tcc-pim',lines:['o que os incentivos fiscais devolvem em faturamento e emprego?','cada linha é um dos 23 subsetores do polo industrial de manaus.','cada ponto é um ano, de 2018 a 2023.']}
-]
-const all=[...projects,...posts,...notes]
+// The order, the questions and the reasons live in roteiro.js; everything below only follows them.
+const cue=Object.fromEntries(trail.map(t=>[t.slug,t]))
+const projects=trail.map(t=>site.projects.find(p=>p.slug===t.slug))
+const writing=[...posts,...notes]
+const all=[...projects,...writing]
 const find=slug=>all.find(p=>p.slug===slug)
+const word=p=>cue[p.slug].word
+const areaOf=p=>areas.find(a=>a.key===p.group)
+const states=copy.lab.status
 const isWork=p=>!!p.group
 const path=p=>(isWork(p)?'#lab/':'#blog/')+p.slug
-const tone=p=>isWork(p)?tones[p.group]:'nevoa'
+const tone=p=>isWork(p)?areaOf(p).tone:screens.blog
 const mark=p=>site.marks[p.slug]
 const day=s=>new Date(s+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric'}).replaceAll('.','')
 const minutes=p=>Math.max(1,Math.ceil(texts[p.slug].replace(/<[^>]+>/g,' ').trim().split(/\s+/).length/220))
@@ -42,7 +28,7 @@ const local=href=>{
  const [,kind,slug]=u.pathname.replace(/^\/(pt-BR|es|en)(?=\/|$)/,'').split('/')
  const p=slug&&find(slug)
  if(p)return path(p)
- if(kind==='lab'&&u.hash)return '#lab'
+ if(kind==='lab'&&u.hash)return '#lab/'+u.hash.replace('#lab-','')
  if(['lab','blog','refs','readme'].includes(kind)&&!slug)return '#'+kind
  return u.href
 }
@@ -52,75 +38,78 @@ const [github,linkedin,email]=['github','linkedin','email'].map(k=>site.profiles
 const address=email.replace('mailto:','')
 
 // ——— peças ———
-function card(p){
- const plate=`<div class="plate">${mark(p)}</div>`
- const kind=art[p.slug]
- return kind
-  ?`<div class="card" data-morph><div class="face"><canvas width="960" height="1200" data-art="${kind}" role="img" aria-label="${alt[kind]}"></canvas></div><div class="face back">${plate}</div></div>`
-  :`<div class="card" data-morph><div class="face">${plate}</div></div>`
-}
-const strip=current=>`<nav class="strip" aria-label="os 13 projetos">${projects.map(p=>`<a href="${path(p)}" aria-label="${words[p.slug]}" ${p===current?'aria-current="page"':''}>${mark(p)}<span aria-hidden="true">${words[p.slug]}</span></a>`).join('')}</nav>`
-const entry=p=>`<a class="entry rise" href="${path(p)}"><time datetime="${p.date}">${day(p.date)}</time><div class="what"><h3>${p.title}</h3><p>${p.summary}</p></div><span class="arrow" aria-hidden="true">→</span></a>`
+// Every work has the same two sides: its picture and its miniature.
+const card=p=>`<div class="card" data-morph><div class="face"><canvas width="960" height="1200" data-art="${art[p.slug]}" role="img" aria-label="${alt[art[p.slug]]}"></canvas></div><div class="face back"><div class="plate">${mark(p)}</div></div></div>`
+const strip=current=>`<nav class="strip" aria-label="os ${projects.length} trabalhos, na ordem"><div class="track">${areas.map(a=>{const own=projects.filter(p=>p.group===a.key)
+ return `<div class="group" style="--c:${own.length}" data-hue="${a.tone}" ${current?.group===a.key?'data-here':''}><a class="area" href="#lab/${a.key}">${a.name}</a>${own.map(p=>`<a class="stamp" href="${path(p)}" aria-label="${word(p)}" ${p===current?'aria-current="page"':''}>${mark(p)}<span aria-hidden="true">${word(p)}</span></a>`).join('')}</div>`}).join('')}</div></nav>`
+const entry=p=>`<a class="entry rise" href="${path(p)}"><span class="when"><time datetime="${p.date}">${day(p.date)}</time><br>ligado a ${word(find(reads[p.slug][0]))}</span><div class="what"><h3>${p.title}</h3><p>${p.summary}</p></div><span class="arrow" aria-hidden="true">→</span></a>`
 const sec=(label,body,{id='',cls='',rail='',hue=''}={})=>`<section class="sec g ${cls}" ${id?`id="${id}"`:''} ${hue?`data-tone="${hue}"`:''}><div class="rail"><h2>${label}</h2>${rail}</div><div class="body">${body}</div></section>`
 const head=(title,lead,rail='')=>`<header class="head band g"><h1>${title}</h1><div class="rail">${rail}</div><p class="lead">${lead}</p></header>`
+// A lateral link always says why it is there.
+const link=(slug,why)=>{const q=find(slug);return `<a class="near rise" ${isWork(q)?`data-work="${slug}"`:''} href="${path(q)}"><span class="thumb" ${isWork(q)?'data-morph':''}>${isWork(q)?mark(q):'texto'}</span><span class="what"><b>${isWork(q)?word(q):q.title}</b><small>${why}</small></span><span class="arrow" aria-hidden="true">→</span></a>`}
+// The end of every page: one sentence on why the next one comes now, and the next one.
+const band=({href,why,hue,title,sub,work,many,spoken=true})=>`<a class="next" data-way="next" data-tone="${hue}" ${work?`data-work="${work.slug}"`:''} href="${href}"><div class="g band"><p class="why">${why}</p><h2 class="${spoken?'word':'title'}" ${spoken?`style="--n:${title.length}"`:''}>${title}</h2>${work?`<div class="thumb" data-morph>${mark(work)}</div>`:many?`<div class="thumb many" aria-hidden="true">${projects.map(mark).join('')}</div>`:''}<p class="sub"><span>${sub}</span><span class="arrow" aria-hidden="true">→</span></p></div></a>`
+const toWork=(p,why)=>band({href:path(p),why,hue:tone(p),title:word(p),sub:cue[p.slug].ask,work:p})
+const about={lab:'treze trabalhos em cinco áreas',blog:'artigos e notas',refs:'livros, papers e artigos',agora:'alicante, espanha'}
+const toPage=(k,why)=>band({href:'#'+k,why,hue:screens[k],title:k,sub:about[k],many:k==='lab'})
 
 function homePage(){
  const c=copy.home
- const rest=projects.filter(p=>!art[p.slug])
- return `<section class="hero" data-tone="papel">
+ return `<section class="hero" data-tone="papel" data-stop="início">
  <div class="g band"><div class="hero-text"><p>${c.greeting}</p><h1 aria-label="${c.name}">${c.name.split(' ').map(w=>`<span aria-hidden="true">${w}</span>`).join('')}</h1>
- <p class="lead">${c.bio}<a href="#readme">${c.degree}</a>${c.abroad}<a href="#lab">santana inteligência política</a>${c.team}</p>
+ <p class="lead">${c.bio}<a href="#readme">${c.degree}</a>${c.abroad}<a href="#lab/sip">santana inteligência política</a>${c.team}</p>
  <div class="links"><a class="link" href="#lab">projetos</a><a class="link" href="#readme">trajetória</a><a class="link" href="${email}">email</a><a class="link" ${out(linkedin)}>linkedin</a><a class="link" ${out(github)}>github</a></div></div>
  <figure class="print" id="atlas"><div class="card"><div class="face"><canvas width="960" height="1200" data-art="atlantic" role="img" aria-label="${alt.atlantic}"></canvas></div><div class="face back"><img src="${photo}" alt="retrato de vinícius torres"></div></div>
  <figcaption><span data-clocks></span><button class="turn">virar ↻</button></figcaption></figure></div>
  ${strip()}</section>
- ${chapters.map((ch,i)=>{const p=find(ch.slug);return `<section class="chapter" data-tone="${tone(p)}" data-work="${p.slug}"><div class="pin g band">
- <div class="chapter-text"><p class="kicker"><span>${i+1} de ${chapters.length}</span><span>${p.org}</span></p>
- <div class="word-wrap"><h2 class="word" style="--n:${words[p.slug].length}">${words[p.slug]}</h2></div>
- <ol class="beats">${ch.lines.map(l=>`<li>${l}</li>`).join('')}</ol><a class="link" href="${path(p)}">${p.group==='academico'?'ler a pesquisa':'abrir o projeto'} →</a></div>
- <figure class="print"><a href="${path(p)}" tabindex="-1" aria-hidden="true">${card(p)}</a><figcaption aria-hidden="true"><span data-note></span></figcaption></figure></div></section>`}).join('')}
- <div class="after" data-tone="papel"><section class="open band"><h2 class="big">outros trabalhos</h2><div class="wall">${rest.map(p=>`<a class="tile rise" data-tone="${tone(p)}" data-work="${p.slug}" href="${path(p)}"><div class="thumb" data-morph>${mark(p)}</div><div><h3>${words[p.slug]}</h3><small>${short[p.slug]}</small></div></a>`).join('')}</div></section>
- <section class="open band" data-tone="${tone(posts[0])}"><h2 class="big">últimos textos</h2>${[...posts,...notes].slice(0,3).map(entry).join('')}<div class="links"><a class="link" href="#blog">todos os textos</a></div></section></div>`
+ <section class="thesis" data-tone="papel" data-stop="a pergunta"><div class="g band"><h2 class="spoken" aria-label="${story.thesis}">${story.thesis.split(' ').map((w,i)=>`<span aria-hidden="true" style="--i:${i}">${w}</span>`).join(' ')}</h2><p class="lead">${story.promise}</p></div></section>
+ ${areas.map(chapter).join('')}
+ <div class="after"><section class="open band" data-tone="${screens.blog}" data-stop="textos"><h2 class="big">o que aprendi fazendo</h2>${writing.slice(0,3).map(entry).join('')}<div class="links"><a class="link" href="#blog">todos os textos</a></div></section>
+ <section class="open band" data-tone="${screens.agora}" data-stop="agora"><h2 class="big">agora, em alicante</h2>${bulletin()}<div class="links"><a class="link" href="#agora">o que mais está acontecendo</a></div></section></div>`
 }
-const short={'sip-central-pesquisas':'agregação e projeção eleitoral','sip-coleta':'instagram, facebook e mídia paga','sip-relatorios':'ronda diária, semanal e tracking',saep:'busca em emendas parlamentares','geo-estrategia':'rotas e cobertura territorial','rbac-console':'quem acessa o quê, com auditoria','infra-aws':'rede isolada e deploy automático','operacao-anuncios':'aluguel por temporada, ponta a ponta','trecho-coletor':'um coletor no navegador',rasc:'primeiro uso de um app para mac'}
+// One chapter per area, always in the same shape: how I got there, the question, the work, the limit.
+function chapter(a){
+ const p=find(a.lead),t=cue[p.slug],kin=projects.filter(q=>q.group===a.key&&q!==p)
+ return `<section class="chapter" data-tone="${a.tone}" data-work="${p.slug}" data-stop="${a.name}"><div class="pin g band">
+ <div class="chapter-text"><p class="kicker"><span>${a.name}</span><span>${site.groups[a.key].period}</span></p><p class="intro">${a.intro}</p>
+ <div class="word-wrap"><h2 class="word" style="--n:${t.word.length}">${t.word}</h2></div>
+ <ol class="beats">${[['pergunta',t.ask],['trabalho',chapters[p.slug]],['critério',t.rule]].map(([k,v])=>`<li><span>${k}</span><p>${v}</p></li>`).join('')}</ol>
+ <div class="doors"><a class="link" href="${path(p)}" aria-label="abrir ${t.word}">abrir&nbsp;<span class="wide">${t.word}&nbsp;</span>→</a>${kin.length?`<nav class="kin" aria-label="também ${a.at}"><span class="also">também ${a.at}</span>${kin.map(q=>`<a data-work="${q.slug}" href="${path(q)}"><span class="thumb" data-morph>${mark(q)}</span><span>${word(q)}</span></a>`).join('')}</nav>`:''}</div></div>
+ <figure class="print"><a href="${path(p)}" tabindex="-1" aria-hidden="true">${card(p)}</a></figure></div></section>`
+}
 
 function workPage(p){
- const i=projects.indexOf(p),n=projects.length,word=words[p.slug]
- const before=projects[(i+n-1)%n],next=projects[(i+1)%n]
- const note=isWork(p)&&art[p.slug]
+ const i=projects.indexOf(p),t=cue[p.slug],after=projects[i+1]
  return `<article><section class="cover" data-tone="${tone(p)}" data-work="${p.slug}"><div class="g band"><div class="cover-text">
- <p class="kicker"><span>${two(i+1)} / ${n}</span><span>${p.org}</span></p>
- <h1><span class="word" style="--n:${word.length}">${word}</span> <span class="full">${p.title}</span></h1><p class="lead">${p.summary}</p>
- <nav class="pager" aria-label="projeto anterior e próximo"><a href="${path(before)}" aria-label="anterior: ${words[before.slug]}" data-step="-1">←</a><a href="${path(next)}" aria-label="próximo: ${words[next.slug]}" data-step="1">→</a></nav></div>
- <figure class="print">${card(p)}<figcaption><span data-note>${note?'':p.period}</span>${note?'<button class="turn">virar ↻</button>':`<span>${states[p.status]}</span>`}</figcaption></figure></div>${strip(p)}</section>
- ${sec('ficha',`${p.metrics?`<dl class="metrics">${p.metrics.map(m=>`<div class="rise"><dt>${m.label}</dt><dd>${m.value}</dd></div>`).join('')}</dl>`:''}<dl class="sheet">
+ <p class="kicker"><a href="#lab/${p.group}">${areaOf(p).name}</a><span>${plain(p.org)===areaOf(p).name?p.role:p.org}</span></p>
+ <h1><span class="word" style="--n:${t.word.length}">${t.word}</span> <span class="full">${t.ask}</span></h1><p class="lead">${p.summary}</p></div>
+ <figure class="print">${card(p)}<figcaption><span data-note data-rest="${p.period}">${p.period}</span><button class="turn">virar ↻</button></figcaption></figure></div>${strip(p)}</section>
+ ${sec('ficha',`<p class="big name">${p.title}</p>${p.metrics?`<dl class="metrics">${p.metrics.map(m=>`<div class="rise"><dt>${m.label}</dt><dd>${m.value}</dd></div>`).join('')}</dl>`:''}<dl class="sheet">
  <div><dt>papel</dt><dd>${p.role}</dd></div><div><dt>período</dt><dd>${p.period}</dd></div><div><dt>situação</dt><dd>${states[p.status]}</dd></div><div><dt>stack</dt><dd>${p.stack.join(', ')}</dd></div>
  ${p.links?`<div><dt>links</dt><dd class="links">${p.links.map(l=>{const h=local(l.href);return `<a class="link" ${out(h)}>${l.label} ${h[0]==='#'?'→':'↗'}</a>`}).join('')}</dd></div>`:''}</dl>`,{hue:tone(p)})}
- ${reading(p)}</article>${nextUp(p)}`
+ ${reading(p)}${sec('o critério',`<p class="big">${t.rule}</p><h3 class="tag">ligado a</h3>${t.near.map(n=>link(...n)).join('')}`,{cls:'close'})}</article>
+ ${after?toWork(after,t.then):toPage('agora',t.then)}`
 }
-const postPage=p=>`<article><header class="head band g" data-tone="${tone(p)}"><h1 class="long">${p.title}</h1><div class="rail"><p>${p.date<'2026-02'||notes.includes(p)?'nota':'artigo'} · ${day(p.date)}</p><p>${minutes(p)} min de leitura</p></div><p class="lead">${p.summary}</p></header>${reading(p)}</article>${nextUp(p)}`
+function postPage(p){
+ const after=writing[writing.indexOf(p)+1]
+ return `<article><header class="head band g" data-tone="${tone(p)}"><h1 class="long">${p.title}</h1><div class="rail"><p>${notes.includes(p)?'nota':'artigo'} · ${day(p.date)}</p><p>${minutes(p)} min de leitura</p></div><p class="lead">${p.summary}</p></header>${reading(p)}${sec('ligado a',link(...reads[p.slug]),{cls:'close'})}</article>
+ ${after?band({href:path(after),why:!notes.includes(after)?'o próximo texto.':notes.includes(p)?'a próxima nota.':'depois dos artigos, as notas.',hue:tone(after),title:after.title,sub:minutes(after)+' min de leitura',spoken:false}):toPage('refs',onward.blog[1])}`
+}
 function reading(p){
  const heads=(texts[p.slug].match(/<h2/g)||[]).length
  return `<section class="sec g reading"><div class="rail">${heads>2?`<nav id="toc" aria-label="capítulos"></nav><select id="chapters" aria-label="ir para o capítulo"></select>`:`<h2>${isWork(p)?'sobre o trabalho':'texto'}</h2>`}</div>
  <div class="story">${texts[p.slug]}<p class="after-read"><a class="link" ${out(`${home}/pt-BR/${isWork(p)?'lab':'blog'}/${p.slug}`)}>esta página no site publicado ↗</a><button class="link" data-up>voltar ao topo ↑</button></p></div></section>`
 }
-function nextUp(p){
- const q=find(follows[p.slug])
- return isWork(q)
-  ?`<a class="next" data-tone="${tone(q)}" data-work="${q.slug}" href="${path(q)}"><div class="g band"><p class="label">continue por aqui</p><h2 class="word" style="--n:${words[q.slug].length}">${words[q.slug]}</h2><div class="thumb" data-morph>${mark(q)}</div><p class="sub"><span>${q.title}</span><span class="arrow" aria-hidden="true">→</span></p></div></a>`
-  :`<a class="next" data-tone="${tone(q)}" href="${path(q)}"><div class="g band"><p class="label">continue por aqui</p><h2 class="title">${q.title}</h2><p class="sub"><span>${minutes(q)} min de leitura</span><span class="arrow" aria-hidden="true">→</span></p></div></a>`
-}
 
 const row=p=>{
- const m=p.metrics?.[p.slug==='sip-central-pesquisas'?1:0],own=!site.groups[p.group].name.includes('santana')&&p.group!=='innovatis'
- return `<a class="row rise" data-work="${p.slug}" href="${path(p)}"><div class="thumb" data-morph>${mark(p)}</div><div class="what"><h3>${p.title}</h3>${own?`<p>${p.org}</p>`:''}</div><div class="fact"><div>${m?`<b>${m.value}</b>${m.label}`:states[p.status]}</div><span class="arrow" aria-hidden="true">→</span></div></a>`
+ const m=p.metrics?.[p.slug==='sip-central-pesquisas'?1:0]
+ return `<a class="row rise" data-work="${p.slug}" href="${path(p)}"><div class="thumb" data-morph>${mark(p)}</div><div class="what"><h3>${word(p)}</h3><p class="formal">${p.title}</p><p>${cue[p.slug].ask}</p></div><div class="fact"><div>${m?`<b>${m.value}</b>${m.label}`:states[p.status]}</div><span class="arrow" aria-hidden="true">→</span></div></a>`
 }
 let labGroup=''
 function labPage(){
- const keys=Object.keys(site.groups)
  return `${head('lab',copy.lab.description,`<p>${projects.length} projetos</p>`)}
- <div class="band g"><div class="filters pick" role="group" aria-label="filtrar por área">${[['','todos',projects.length],...keys.map(k=>[k,groupNames[k],projects.filter(p=>p.group===k).length])].map(([k,l,n])=>`<button data-group="${k}" aria-pressed="${k===labGroup}">${l}<sup>${n}</sup></button>`).join('')}</div></div>
- ${keys.map(k=>{const g=site.groups[k];return sec(g.name,projects.filter(p=>p.group===k).map(row).join(''),{id:'g-'+k,cls:'brief',hue:tones[k],rail:`<p>${g.role}<br>${g.period}</p><p>${g.note}</p>`})}).join('')}`
+ <div class="band g"><div class="filters pick" role="group" aria-label="filtrar por área">${[['','todos',projects.length],...areas.map(a=>[a.key,a.name,projects.filter(p=>p.group===a.key).length])].map(([k,l,n])=>`<button data-group="${k}" aria-pressed="${k===labGroup}">${l}<sup>${n}</sup></button>`).join('')}</div></div>
+ ${areas.map(a=>{const g=site.groups[a.key];return sec(g.name,projects.filter(p=>p.group===a.key).map(row).join(''),{id:'g-'+a.key,cls:'brief',hue:a.tone,rail:`<p>${g.role}<br>${g.period}</p><p>${g.note}</p>`})}).join('')}${toPage(...onward.lab)}`
 }
 function filterLab(){
  for(const b of $$('[data-group]')){b.setAttribute('aria-pressed',b.dataset.group===labGroup)}
@@ -130,25 +119,27 @@ function filterLab(){
 function readmePage(){
  const c=copy.readme,b=c.bio
  const year=site.github,lead=new Date(year.first+'T12:00:00').getDay()
+ const made=p=>{const a=p.mark&&areas.find(a=>site.groups[a.key].mark===p.mark);return a?`<p class="made">${projects.filter(q=>q.group===a.key).map(q=>`<a class="link" href="${path(q)}">${word(q)}</a>`).join('')}</p>`:''}
  return `${head('readme',c.description,'<p>joão pessoa → alicante</p>')}
  <section class="sec g"><div class="rail"><figure class="portrait"><img src="${photo}" alt="retrato de vinícius torres" width="640" height="800"></figure></div><div class="body prose"><p>${b.content}</p><p>${b.contentMore}</p><p>${b.engineering}</p><p>${b.method} <a href="#lab/sip-stance">${b.case} →</a></p></div></section>
- ${sec(c.path.title,`<ol class="path">${site.path.map(p=>{const h=p.href&&local(p.href);return `<li class="rise"><div class="when">${org(p.mark)}<span>${p.period}</span></div><div class="what"><h3>${h?`<a ${out(h)}>${p.org} ${h[0]==='#'?'→':'↗'}</a>`:p.org}</h3><p>${p.role}</p>${p.note?`<p class="note">${p.note}</p>`:''}</div></li>`}).join('')}</ol>`,{id:'trajetoria'})}
+ ${sec(c.path.title,`<ol class="path">${site.path.map(p=>{const h=p.href&&local(p.href);return `<li class="rise"><div class="when">${org(p.mark)}<span>${p.period}</span></div><div class="what"><h3>${h?`<a ${out(h)}>${p.org} ${h[0]==='#'?'→':'↗'}</a>`:p.org}</h3><p>${p.role}</p>${p.note?`<p class="note">${p.note}</p>`:''}${made(p)}</div></li>`}).join('')}</ol>`,{id:'trajetoria'})}
  ${sec(c.stack.title,`<dl class="sheet">${site.stack.map(s=>`<div><dt>${s.label}</dt><dd>${s.items.join(', ')}</dd></div>`).join('')}</dl>`,{rail:`<p>${c.stack.description}</p>`})}
  ${sec(c.github.title,`<a class="link" ${out(github)}>${year.total.toLocaleString('pt-BR')} contribuições em ${year.year} ↗</a><div class="year-scroll" tabindex="0" role="img" aria-label="contribuições por dia em ${year.year}"><div class="year">${'<i data-l="x"></i>'.repeat(lead)}${[...year.levels].map(l=>`<i data-l="${l}"></i>`).join('')}</div></div>`)}
  ${sec(c.principles.title,`<ol class="principles">${c.principles.items.map(t=>`<li class="rise">${t}</li>`).join('')}</ol><a class="link" href="#blog/agentes-e-testes">${c.principles.link} →</a>`)}
- ${sec(c.languages.title,`<ul>${c.languages.items.map(t=>`<li>${t}</li>`).join('')}</ul><p class="cert">${c.languages.certificate.title}<br><span class="mute">${c.languages.certificate.issued} · ${c.languages.certificate.code}</span></p><a class="link" ${out(home+'/cambridge-fce-b2.webp')}>${c.languages.certificate.open} ↗</a>`)}`
+ ${sec(c.languages.title,`<ul>${c.languages.items.map(t=>`<li>${t}</li>`).join('')}</ul><p class="cert">${c.languages.certificate.title}<br><span class="mute">${c.languages.certificate.issued} · ${c.languages.certificate.code}</span></p><a class="link" ${out(home+'/cambridge-fce-b2.webp')}>${c.languages.certificate.open} ↗</a>`)}
+ ${toPage(...onward.readme)}`
 }
 
 function blogPage(){
  const c=copy.blog
- return `${head('blog',c.description)}${sec(c.articles.title,posts.map(entry).join(''),{rail:`<p>${c.articles.description}</p>`})}${sec(c.notes.title,notes.map(entry).join(''),{rail:`<p>${c.notes.description}</p>`})}`
+ return `${head('blog',c.description)}${sec(c.articles.title,posts.map(entry).join(''),{rail:`<p>${c.articles.description}</p>`})}${sec(c.notes.title,notes.map(entry).join(''),{rail:`<p>${c.notes.description}</p>`})}${toPage(...onward.blog)}`
 }
 
 const ref={q:'',cat:'',sort:'year'}
 function refsPage(){
  const c=copy.refs,cats=[...new Set(site.refs.map(r=>r.category))]
  return `${head('refs',c.description,`<p>${site.refs.length} referências</p>`)}<section class="sec g"><div class="rail"><h2>biblioteca</h2><p id="found" role="status"></p></div><div class="body"><div class="controls"><label><span class="sr">buscar nas referências</span><input type="search" id="refq" autocomplete="off" placeholder="${c.search}" value="${esc(ref.q)}"></label><label class="sort"><span class="sr">${c.sort}</span><select id="refsort">${[['year','mais recentes'],['title','título'],['author','autor']].map(([v,l])=>`<option value="${v}" ${v===ref.sort?'selected':''}>${l}</option>`).join('')}</select></label>
- <div class="filters" role="group" aria-label="filtrar por tipo">${[['','tudo'],...cats.map(k=>[k,c.categories[k]])].map(([k,l])=>`<button data-cat="${k}">${l}<sup>${k?site.refs.filter(r=>r.category===k).length:site.refs.length}</sup></button>`).join('')}</div></div><div id="shelf"></div></div></section>`
+ <div class="filters" role="group" aria-label="filtrar por tipo">${[['','tudo'],...cats.map(k=>[k,c.categories[k]])].map(([k,l])=>`<button data-cat="${k}">${l}<sup>${k?site.refs.filter(r=>r.category===k).length:site.refs.length}</sup></button>`).join('')}</div></div><div id="shelf"></div></div></section>${toPage(...onward.refs)}`
 }
 function shelve(){
  const q=plain(ref.q.trim())
@@ -159,11 +150,12 @@ function shelve(){
  $('#shelf').innerHTML=hits.map(r=>`<a class="entry" ${out(r.url)}><span class="when">${r.year}<br>${esc(r.author)}</span><div class="what"><h3>${r.title}</h3><p>${r.description}</p></div><span class="arrow" aria-hidden="true">↗</span></a>`).join('')||`<p class="empty">${copy.refs.empty} <button class="link" data-clear>${copy.refs.clear}</button></p>`
 }
 
-function nowPage(){
+function bulletin(){
  const marks=[`<img class="org" src="${site.orgs.ua}" alt="">`,mark(find('sip-stance')),mark(find('timbr'))]
- const links=[['#readme','ver a trajetória'],['#lab','ver os projetos'],['#lab/timbr','abrir o timbr']]
- return `${head('agora',copy.home.now.description+'.',`<p>${copy.readme.now.edition}</p><p>alicante, espanha</p>`)}${sec('neste mês',`<ol class="bulletin">${site.now.map((t,i)=>`<li class="rise"><div class="thumb">${marks[i]}</div><div class="what"><p class="big">${t}</p><a class="link" href="${links[i][0]}">${links[i][1]} →</a></div></li>`).join('')}</ol>`)}${sec('último texto',entry(posts[0]))}`
+ const links=[['#readme','ver a trajetória'],['#lab/sip','ver o trabalho na sip'],['#lab/timbr','abrir o timbr']]
+ return `<ol class="bulletin">${site.now.map((t,i)=>`<li class="rise"><div class="thumb">${marks[i]}</div><div class="what"><p class="big">${t}</p><a class="link" href="${links[i][0]}">${links[i][1]} →</a></div></li>`).join('')}</ol>`
 }
+const nowPage=()=>`${head('agora',copy.home.now.description+'.',`<p>${copy.readme.now.edition}</p><p>alicante, espanha</p>`)}${sec('neste mês',bulletin())}${sec('último texto',entry(posts[0]))}`
 
 colophon.innerHTML=`<div class="g band"><h2 class="sr">contato</h2><div class="mail"><a href="${email}">${address}</a><button class="link" id="copymail">copiar endereço</button></div>
 <div class="links"><a class="link" ${out(linkedin)}>linkedin ↗</a><a class="link" ${out(github)}>github ↗</a><a class="link" ${out(home+'/cv.pdf')}>currículo em pdf ↗</a></div>
@@ -172,17 +164,41 @@ colophon.innerHTML=`<div class="g band"><h2 class="sr">contato</h2><div class="m
 // ——— rotas ———
 const pages={inicio:homePage,readme:readmePage,lab:labPage,blog:blogPage,refs:refsPage,agora:nowPage}
 const alias={sip:'lab/sip-stance',manaus:'lab/tcc-pim',arquivo:'lab'}
+// One itinerary, one pair of arrows. Works follow the story, pages follow the menu, texts follow the blog;
+// on the first page the arrows walk through its own stops.
+const toward=p=>({href:path(p),name:isWork(p)?word(p):p.title})
+const toPart=k=>({href:'#'+k,name:k==='inicio'?'início':k})
+function itinerary({kind,p}){
+ if(kind==='inicio')return null
+ const list=p?(isWork(p)?projects:writing):order.slice(1),i=list.indexOf(p||kind)
+ const [first,last]=p?(isWork(p)?['inicio','agora']:['blog','refs']):['inicio','']
+ const at=j=>p?toward(list[j]):toPart(list[j])
+ return {i,n:list.length,prev:i?at(i-1):toPart(first),next:i<list.length-1?at(i+1):last?toPart(last):null}
+}
+function sign({i,n,prev,next}){
+ $('#where').textContent=two(i+1)+'/'+two(n)
+ for(const [el,to,says] of [[$('#prev'),prev,'anterior'],[$('#next'),next,'próximo']]){
+   if(to){el.href=to.href;el.dataset.name=to.name;el.setAttribute('aria-label',says+': '+to.name);el.removeAttribute('aria-disabled')}
+   else{el.removeAttribute('href');delete el.dataset.name;el.setAttribute('aria-label','não há '+says);el.setAttribute('aria-disabled','true')}
+ }
+}
+// Where each stop rests: a chapter rests when its three lines are lit and its picture is complete.
+const stops=()=>$$('[data-stop]',view).map(el=>{const y=el.getBoundingClientRect().top+scrollY;return {el,name:el.dataset.stop,y:Math.min(el.matches('.chapter')&&pinned.matches?y+el.offsetHeight-2*innerHeight:y,document.documentElement.scrollHeight-innerHeight)}})
+function walk(d){
+ const s=stops(),to=d>0?s.find(k=>k.y>scrollY+8):s.findLast(k=>k.y<scrollY-8)
+ if(to){scrollTo({top:to.y,behavior:reduced.matches?'instant':'smooth'});$('#say').textContent=to.name}
+}
 function resolve(hash){
  let key=decodeURIComponent(hash.replace(/^#/,''))||'inicio'
  key=alias[key]||key
  if(key==='timbr')key='lab/timbr'
  const [kind,slug]=key.split('/')
- if(slug){const p=find(slug);if(p&&path(p)==='#'+key)return {kind,p}}
+ if(slug){const p=find(slug);if(p&&path(p)==='#'+key)return {kind,p};if(kind==='lab'&&areas.some(a=>a.key===slug))return {kind,area:slug}}
  return pages[kind]&&!slug?{kind}:{kind:'inicio',lost:key!=='inicio'}
 }
 $('#nav').innerHTML=['readme','lab','blog','refs','agora'].map(k=>`<a href="#${k}">${k}</a>`).join('')
 
-let route,chapterPrints=[],cover
+let route,chapterPrints=[],cover,halt=-1
 function render(played){
  if(finder.open)finder.close()
  estudos.clear()
@@ -191,18 +207,24 @@ function render(played){
  const {kind,p}=route
  view.innerHTML=p?(isWork(p)?workPage(p):postPage(p)):pages[kind]()
  view.dataset.tone=p?'papel':screens[kind]
- document.title=(p?(isWork(p)?words[p.slug]:p.title)+' · ':kind==='inicio'?'':kind+' · ')+'vinícius torres'
+ view.toggleAttribute('data-flow',kind==='inicio'||kind==='agora'||view.lastElementChild.dataset.tone===screens.agora)
+ if(route.area)labGroup=''
+ const trip=itinerary(route);halt=-1
+ if(trip)sign(trip)
+ document.title=(p?(isWork(p)?word(p):p.title)+' · ':kind==='inicio'?'':kind+' · ')+'vinícius torres'
  for(const a of $$('#nav a')){if(a.hash==='#'+kind)a.setAttribute('aria-current',p?'true':'page');else a.removeAttribute('aria-current')}
  chapterPrints=[];cover=null
  for(const c of $$('canvas[data-art]',view)){
    const a=mountPrint(c,c.dataset.art),ch=c.closest('.chapter')
-   if(ch)chapterPrints.push({a,ch,beats:$$('.beats li',ch),note:$('[data-note]',ch)})
+   if(ch)chapterPrints.push({a,ch,beats:$$('.beats li',ch)})
    else{cover=a;if(p){if(played)a.set(1);else a.play()}}
  }
  if(kind==='lab'&&!p)filterLab()
  if(kind==='refs')shelve()
  if($('.story'))furnish(p)
  watch();clock();measure()
+ const mine=$('.stamp[aria-current]'),rail=$('.strip')
+ if(mine&&rail.scrollWidth>rail.clientWidth)rail.scrollLeft=mine.offsetLeft+mine.offsetParent.offsetLeft-(rail.clientWidth-mine.offsetWidth)/2
  if(route.lost)$('#say').textContent='essa página não existe. você está no início.'
 }
 
@@ -239,7 +261,7 @@ function measure(){
  if(Math.abs(delta)>6||y<80)lastY=y
  // The header borrows the colour of whatever is under it.
  let under='papel'
- for(const el of [view,...$$('[data-tone]',view),colophon]){if(el.matches('.tile'))continue;const r=el.getBoundingClientRect();if(r.top<=30&&r.bottom>30)under=el.dataset.tone}
+ for(const el of [view,...$$('[data-tone]',view),colophon]){const r=el.getBoundingClientRect();if(r.top<=30&&r.bottom>30)under=el.dataset.tone}
  if(top_.dataset.tone!==under||!painted){
    painted=true;top_.dataset.tone=under
    // Browser bar and overscroll belong to the same screen.
@@ -252,7 +274,14 @@ function measure(){
    const travel=r.height-2*vh
    const p=pinned.matches?clamp((vh*.28-r.top)/(travel+vh*.28)):1
    a.set(p)
-   beats.forEach((b,i)=>b.toggleAttribute('data-on',p>=[.02,.36,.68][i]))
+   const lit=[.02,.36,.68].filter(k=>p>=k).length-1
+   beats.forEach((b,i)=>{b.toggleAttribute('data-on',i<=lit);b.toggleAttribute('data-now',i===Math.max(0,lit))})
+ }
+ const said=$('.spoken')
+ if(said){const r=said.getBoundingClientRect();if(r.top<vh&&r.bottom>0)said.style.setProperty('--p',pinned.matches?clamp((vh*.86-r.top)/(vh*.5)).toFixed(3):1)}
+ if(route.kind==='inicio'){
+   const s=$$('[data-stop]',view),i=Math.max(0,s.findLastIndex(el=>el.getBoundingClientRect().top<=vh*.5))
+   if(i!==halt){halt=i;const name=j=>s[j]&&{href:'#inicio',name:s[j].dataset.stop};sign({i,n:s.length,prev:name(i-1),next:name(i+1)})}
  }
  if(cover&&route.kind==='inicio'&&!reduced.matches&&y<vh*1.1){const turn=Math.round(-.34*y/vh*110)/110;if(turn!==cover.s.turn){cover.s.turn=turn;cover.touch()}}
  const read=$('.reading')
@@ -269,7 +298,7 @@ function measure(){
 const queue=()=>{if(!queued){queued=true;requestAnimationFrame(measure)}}
 // The thirteen drawings hold their breath while the page moves, so scrolling stays smooth on slow machines.
 let resting
-addEventListener('scroll',()=>{queue();const st=$('.strip');if(st)st.dataset.hold='';clearTimeout(resting);resting=setTimeout(()=>{for(const st of $$('[data-hold]'))st.removeAttribute('data-hold')},140)},{passive:true});addEventListener('resize',queue)
+addEventListener('scroll',()=>{queue();for(const st of $$('.strip,.kin'))st.dataset.hold='';clearTimeout(resting);resting=setTimeout(()=>{for(const st of $$('[data-hold]'))st.removeAttribute('data-hold')},140)},{passive:true});addEventListener('resize',queue)
 pinned.addEventListener('change',queue)
 function glide(el){
  el.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'})
@@ -316,7 +345,7 @@ async function copyText(text,button,node){
 // ——— índice ———
 const listing=()=>[
  ...[['inicio','início'],['readme','quem sou e trajetória'],['lab','projetos'],['blog','textos'],['refs','biblioteca'],['agora','o que estou fazendo']].map(([k,l])=>({group:'páginas',url:'#'+k,label:k==='inicio'?'início':k,kind:k==='inicio'?'':l,text:k+' '+l})),
- ...projects.map(p=>({group:'projetos',url:path(p),label:words[p.slug],kind:groupNames[p.group],svg:mark(p),text:[words[p.slug],p.title,p.org,p.summary,...p.stack].join(' ')})),
+ ...projects.map(p=>({group:'projetos',url:path(p),label:word(p),kind:areaOf(p).name,svg:mark(p),text:[word(p),cue[p.slug].ask,p.title,p.org,p.summary,...p.stack].join(' ')})),
  ...[...posts,...notes].map(p=>({group:'textos',url:path(p),label:p.title,kind:day(p.date),text:[p.title,p.summary,...p.tags].join(' ')})),
  ...[['linkedin',linkedin],['github',github],['currículo',home+'/cv.pdf'],['email',email]].map(([l,u])=>({group:'contato',url:u,label:l,kind:l==='email'?address:'↗',text:l+' contato cv'}))
 ]
@@ -352,31 +381,36 @@ finder.addEventListener('click',e=>{if(e.target===finder||e.target.closest('[dat
 // ——— navegação ———
 history.scrollRestoration='manual'
 const spots=new Map()
-let here=location.hash,followed=false
-function morphable(slug){return slug&&$$(`[data-work="${slug}"]`,view).map(w=>$('[data-morph]',w)).find(m=>{if(!m)return false;const r=m.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight-40})}
+let here=location.hash,followed=false,way=''
+const areaTop=()=>route.area?Math.max(0,$('#g-'+route.area).getBoundingClientRect().top+scrollY-60):0
+function morphable(slug){return slug&&$$('[data-morph]',view).find(m=>{if(m.closest('[data-work]').dataset.work!==slug)return false;const r=m.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight-40})}
 addEventListener('hashchange',()=>{
  if(location.hash===here)return
  spots.set(here,scrollY)
  const from=route.p&&isWork(route.p)?route.p.slug:null
- const target=resolve(location.hash).p
- const back=!followed
- followed=false;here=location.hash
+ const goal=resolve(location.hash),target=goal.p
+ const back=!followed,going=way
+ followed=false;way='';here=location.hash
+ // Same page, another area: move, do not reload.
+ if(goal.kind==='lab'&&!goal.p&&route.kind==='lab'&&!route.p){route=goal;labGroup='';filterLab();if(goal.area)glide($('#g-'+goal.area));else rise();return}
  const slug=target&&isWork(target)&&morphable(target.slug)?target.slug:from
  const source=morphable(slug)
  if(source)source.style.viewTransitionName='work'
  const change=()=>{
    if(source)source.style.viewTransitionName=''
    render(!!source&&slug===target?.slug)
-   scrollTo({top:back?spots.get(here)||0:0,behavior:'instant'});lastY=scrollY;top_.removeAttribute('data-away');measure();paintVisible()
-   const sink=source&&morphable(slug)
+   scrollTo({top:back?spots.get(here)??areaTop():areaTop(),behavior:'instant'});lastY=scrollY;top_.removeAttribute('data-away');measure();paintVisible()
+   // Stepping between neighbours keeps the frame in place and changes the picture inside it.
+   const sink=source&&(morphable(slug)||going&&morphable(target?.slug))
    if(sink)sink.style.viewTransitionName='work'
-   const h=$('h1',view);h.tabIndex=-1;h.focus({preventScroll:true})
+   const h=route.area?$('#g-'+route.area+' h2'):$('h1',view);h.tabIndex=-1;h.focus({preventScroll:true})
    return sink
  }
  if(!document.startViewTransition||reduced.matches){const s=change();if(s)s.style.viewTransitionName='';return}
  let sink
+ document.documentElement.dataset.way=going
  const t=document.startViewTransition(()=>{sink=change()})
- t.finished.finally(()=>{if(sink)sink.style.viewTransitionName=''})
+ t.finished.finally(()=>{if(sink)sink.style.viewTransitionName='';delete document.documentElement.dataset.way})
 })
 document.addEventListener('click',e=>{
  const el=e.target.closest('a,button');if(!el)return
@@ -387,8 +421,11 @@ document.addEventListener('click',e=>{
  if('cat' in el.dataset){ref.cat=el.dataset.cat;shelve();return}
  if('clear' in el.dataset){ref.q=ref.cat='';$('#refq').value='';shelve();$('#refq').focus();return}
  if(el.matches('.turn')){flip(el.closest('.print'));return}
+ if(el.id==='prev'||el.id==='next'){if(!el.hasAttribute('href'))return;if(route.kind==='inicio'){e.preventDefault();walk(el.id==='next'?1:-1);return}}
+ if(el.dataset.way)way=el.dataset.way
  if(el.matches('a')&&el.getAttribute('href')?.startsWith('#')&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){
-   if(resolve(el.hash).kind===route.kind&&resolve(el.hash).p===route.p){e.preventDefault();rise()}
+   const to=resolve(el.hash)
+   if(to.kind===route.kind&&to.p===route.p&&!to.area&&!route.area){e.preventDefault();rise()}
    else followed=true
  }
 })
@@ -402,14 +439,15 @@ view.addEventListener('input',e=>{if(e.target.id==='refq'){ref.q=e.target.value;
 // The Manaus print answers with the name of the trajectory under the pointer.
 view.addEventListener('pointermove',e=>{
  const box=e.target.closest('.print'),c=box&&$('canvas[data-art=manaus]',box);if(!c)return
- requestAnimationFrame(()=>{const a=[...prints].find(a=>a.canvas===c),n=$('[data-note]',box);if(n&&a)n.textContent=a.s.near?.name.toLowerCase()||''})
+ requestAnimationFrame(()=>{const a=[...prints].find(a=>a.canvas===c),n=$('[data-note]',box);if(n&&a)n.textContent=a.s.near?.name.toLowerCase()||n.dataset.rest})
 })
-view.addEventListener('pointerout',e=>{const box=e.target.closest?.('.print');if(box&&!box.contains(e.relatedTarget)&&$('canvas[data-art=manaus]',box))$('[data-note]',box).textContent=''})
+view.addEventListener('pointerout',e=>{const box=e.target.closest?.('.print');if(box&&!box.contains(e.relatedTarget)&&$('canvas[data-art=manaus]',box)){const n=$('[data-note]',box);if(n)n.textContent=n.dataset.rest}})
 addEventListener('keydown',e=>{
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();finder.open?finder.close():openFinder();return}
  if(finder.open||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
  const step={ArrowLeft:-1,ArrowRight:1}[e.key]
- if(step&&route.p&&isWork(route.p)&&scrollY<innerHeight*.6&&!e.target.closest('input,select,[role=tab],[tabindex="0"]'))$(`[data-step="${step}"]`).click()
+ if(!step||e.composedPath().some(n=>n.matches?.('input,select,textarea,[role=tab],[role=slider],[tabindex="0"]')))return
+ e.preventDefault();$(step>0?'#next':'#prev').click()
 })
 $('#index').onclick=openFinder
 $('#skip').onclick=()=>{view.tabIndex=-1;view.focus()}
@@ -425,5 +463,6 @@ setInterval(clock,5000)
 addEventListener('pagehide',()=>{try{sessionStorage.setItem('v3-lugar',JSON.stringify([location.hash,scrollY]))}catch{}})
 
 render()
+if(route.area)scrollTo({top:areaTop(),behavior:'instant'})
 if(performance.getEntriesByType('navigation')[0]?.type==='reload'){try{const [h,y]=JSON.parse(sessionStorage.getItem('v3-lugar'));if(h===location.hash){scrollTo({top:y,behavior:'instant'});lastY=y;measure()}}catch{}}
 document.fonts.load('27px M').then(()=>document.fonts.load('500 150px G')).then(()=>{for(const a of prints)a.touch()})

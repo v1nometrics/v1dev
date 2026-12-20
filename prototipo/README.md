@@ -2,13 +2,35 @@
 
 Protótipo completo do portfólio em um único arquivo: abra `index.html`, funciona sem internet. É em português e não altera o site publicado.
 
-## a ideia
+## a história
+
+"a economia me ensinou a perguntar o que uma comparação de fato mede." A frase já estava no readme do site e virou o fio de tudo. São treze trabalhos, de joão pessoa a alicante, sempre contados do mesmo jeito: **a pergunta, o trabalho e o critério**.
+
+O roteiro inteiro mora em `roteiro.js`: ordem, perguntas, critérios, o motivo de cada passagem e as ligações laterais. Para mudar a história, muda-se só esse arquivo.
+
+| área | trabalhos, na ordem | por que vem aqui |
+|---|---|---|
+| pesquisa | manaus | a primeira pergunta veio do curso de economia |
+| innovatis | saep, rotas, acesso, nuvem | a comparação passa a ser entre textos, todo dia |
+| sip | coleta, comentários, pesquisas, relatórios | o caminho do dado: coletar, entender, projetar, entregar |
+| independente | timbr, anúncios | a mesma regra, por conta própria |
+| colaborações | trecho, rasc | ferramentas criadas por outras pessoas |
+
+## os caminhos
+
+- **uma ordem só**: a fileira de miniaturas, os capítulos, o lab, o índice e as setas seguem o roteiro.
+- **treze trabalhos iguais**: todos têm imagem própria, miniatura no verso, pergunta na capa, critério e ligações no fim.
+- **um par de setas**, sempre no mesmo lugar do cabeçalho e também no teclado (← →). Na home, passa pelas nove paradas; num trabalho, segue os treze e termina em agora; num texto, segue os textos e termina em refs; nas páginas, segue o menu.
+- **nenhum fim de linha**: toda página termina com uma frase que explica por que a próxima vem agora. Esse convite e a seta → levam ao mesmo lugar.
+- **ligações com motivo**: cada trabalho aponta para textos e trabalhos relacionados e diz qual é a relação. A trajetória no readme leva aos trabalhos de cada lugar; cada texto leva ao trabalho de onde saiu. `#lab/innovatis`, `#lab/sip` etc. abrem o lab na área.
+
+## a forma
 
 Cada trabalho é uma edição, com uma palavra, uma cor e uma imagem. A influência é a edição independente: capas sem explicação, muito papel em branco e dados impressos como arte. Não há nomes, imagens ou códigos de outras obras.
 
 - **doze colunas** em todas as páginas: trilho nas três primeiras, conteúdo a partir da quarta.
 - **Geist** para ler, **Geist Mono** para informar.
-- **movimento** só quando explica: a imagem dos três capítulos conta o projeto conforme a rolagem; a miniatura vira a capa ao abrir; as treze miniaturas seguem vivas e respondem ao ponteiro. Com movimento reduzido, tudo aparece no estado final.
+- **movimento** só quando explica: a imagem do capítulo se forma com a rolagem; a miniatura vira a capa ao abrir; com as setas, a moldura fica parada e a imagem troca dentro dela. Com movimento reduzido, tudo aparece no estado final.
 
 ## roteiro de cor
 
@@ -24,17 +46,33 @@ Não existe tema claro ou escuro. A cor faz parte da leitura, é decidida pela d
 | areia `#d9d6ca` | o que é de outras pessoas | trecho, rasc, refs |
 | atlântico `#132c51` | onde estou | agora, contato |
 
-Em cada projeto, a capa e a ficha têm a cor do trabalho; o texto volta ao papel; a chamada final já traz a cor do próximo. Tela nova entra em `screens` ou `tones`, no começo de `v3.js`.
+Em cada projeto, a capa e a ficha têm a cor do trabalho; o texto volta ao papel; a chamada final já traz a cor do próximo. A cor de cada área e de cada página é definida em `roteiro.js`; os valores, em `v3.css`.
 
 ## o que cada imagem mostra
 
+Feitas com dados ou números reais:
+
 - **atlântico**: mesma projeção e mesmos pontos de terra do globo publicado; as duas cidades estão nas coordenadas reais.
-- **comentários**: 1.000 pontos, 23 em destaque (2,3%). A posição é decorativa.
 - **manaus**: as 137 observações do tcc no plano dos componentes principais. A escala vertical foi comprimida para separar as trajetórias; os gráficos exatos estão dentro da pesquisa.
-- **timbr**: desenho de ondas, sem áudio. Só o feixe do meio aumenta.
+- **comentários**: 1.000 pontos, 23 em destaque (2,3%). A posição é decorativa.
+- **relatórios**: 679 folhas, uma por relatório ou ronda entregue.
+
+Desenhos da ideia, com dados inventados:
+
+- **saep**: textos que se agrupam por sentido; a busca liga os mais próximos do ponteiro.
+- **rotas**: o território só acende onde alguém passou. O trajeto é calculado de verdade, sobre pontos fictícios.
+- **acesso**: pessoas por sistemas; o ponteiro responde "quem pode ver isso?".
+- **nuvem**: redes dentro de redes, com uma porta em cada camada.
+- **coleta**: os círculos vazios são o que existe na plataforma e não veio.
+- **pesquisas**: o passado em pontos, hoje em uma linha e o futuro em muitos caminhos. Não representa candidato nem pesquisa real.
+- **timbr**: três ondas; só a do meio aumenta.
+- **anúncios**: as janelas acendem quando a casa fica pronta; as casas pontilhadas esperam uma pessoa.
+- **trecho**: uma página lida linha a linha; cinco colunas, uma por rede.
+- **rasc**: a fala vira escrita.
 
 ## arquivos
 
+- `roteiro.js`: a história e os caminhos.
 - `modelo.html`, `v3.css`, `artes.js`, `v3.js`: estrutura, estilo, imagens e comportamento.
 - `dados.json`, `leituras.json`, `marcas.svg`, `estudos.*`: conteúdo extraído do site publicado.
 - `python3 gerar.py` monta o `index.html`.
