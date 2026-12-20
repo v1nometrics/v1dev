@@ -17,9 +17,9 @@ type MetricKey = "vrs" | "crs" | "se" | "tgr";
 const groupGlyph: Record<number, string> = { 1: "□", 2: "●", 3: "○" };
 
 const groupName: Record<Locale, Record<number, string>> = {
-  "pt-BR": { 1: "grupo 1 · dependência fiscal atípica", 2: "grupo 2 · diversificado", 3: "grupo 3 · capital-intensivo" },
-  es: { 1: "grupo 1 · dependencia fiscal atípica", 2: "grupo 2 · diversificado", 3: "grupo 3 · intensivo en capital" },
-  en: { 1: "group 1 · atypical fiscal dependence", 2: "group 2 · diversified", 3: "group 3 · capital-intensive" },
+  "pt-BR": { 1: "cluster 1 · dependência fiscal atípica", 2: "cluster 2 · diversificado", 3: "cluster 3 · capital-intensivo" },
+  es: { 1: "clúster 1 · dependencia fiscal atípica", 2: "clúster 2 · diversificado", 3: "clúster 3 · intensivo en capital" },
+  en: { 1: "cluster 1 · atypical fiscal dependence", 2: "cluster 2 · diversified", 3: "cluster 3 · capital-intensive" },
 };
 
 const envName: Record<Locale, Record<number, string>> = {
@@ -97,19 +97,19 @@ const metricCopy: Record<Locale, Record<MetricKey, { label: string; hint: string
     vrs: { label: "eficiência vrs", hint: "θ médio 2018–2023 com retornos variáveis; 1 = sobre a fronteira" },
     crs: { label: "eficiência crs", hint: "θ médio 2018–2023 com retornos constantes, mais restritivo" },
     se: { label: "escala", hint: "θ_crs ÷ θ_vrs: quão perto o subsetor opera do porte tecnicamente ótimo" },
-    tgr: { label: "hiato tecnológico", hint: "eficiência na metafronteira ÷ eficiência no próprio grupo; 1 = sem hiato" },
+    tgr: { label: "hiato tecnológico", hint: "eficiência na metafronteira ÷ eficiência no próprio cluster; 1 = sem hiato" },
   },
   es: {
     vrs: { label: "eficiencia vrs", hint: "θ media 2018–2023 con rendimientos variables. 1 indica la frontera" },
     crs: { label: "eficiencia crs", hint: "θ media 2018–2023 con rendimientos constantes, un criterio más estricto" },
     se: { label: "escala", hint: "θ_crs ÷ θ_vrs mide la proximidad del subsector a su escala óptima" },
-    tgr: { label: "brecha tecnológica", hint: "eficiencia en la metafrontera ÷ eficiencia en el grupo. 1 indica que no hay brecha" },
+    tgr: { label: "brecha tecnológica", hint: "eficiencia en la metafrontera ÷ eficiencia en el clúster. 1 indica que no hay brecha" },
   },
   en: {
     vrs: { label: "vrs efficiency", hint: "mean θ 2018–2023 under variable returns; 1 = on the frontier" },
     crs: { label: "crs efficiency", hint: "mean θ 2018–2023 under constant returns, stricter" },
     se: { label: "scale", hint: "θ_crs ÷ θ_vrs: how close the subsector runs to its technically optimal size" },
-    tgr: { label: "technology gap", hint: "metafrontier efficiency ÷ own-group efficiency; 1 = no gap" },
+    tgr: { label: "technology gap", hint: "metafrontier efficiency ÷ own-cluster efficiency; 1 = no gap" },
   },
 };
 
@@ -146,11 +146,11 @@ export function PimExplorer({ locale = "pt-BR" }: { locale?: Locale }) {
           }))}
         />
         <Segmented
-          label={en ? "Group" : "Grupo"}
+          label="Cluster"
           value={group}
           onChange={setGroup}
           options={[
-            { value: "all" as const, label: locale === "es" ? "todos los grupos" : en ? "all groups" : "todos os grupos" },
+            { value: "all" as const, label: locale === "es" ? "todos los clústeres" : en ? "all clusters" : "todos os clusters" },
             ...[2, 3, 1].map((g) => ({ value: g, label: `${groupGlyph[g]} ${groupName[locale][g]}` })),
           ]}
         />
@@ -551,9 +551,9 @@ const clusterCopy = {
     wlUnit: "R$",
     pc1: "PC1 · intensidade de capital e salário",
     pc2: "PC2 · dependência fiscal",
-    groupMean: "média do grupo",
+    groupMean: "média do cluster",
     caption:
-      "137 observações (subsetor × ano) e as médias 2018–2023 de 23 subsetores, nas três razões padronizadas. Os grupos foram definidos pelo k-médias no espaço tridimensional original; a projeção serve só para leitura.",
+      "137 observações (subsetor × ano) e as médias 2018–2023 de 23 subsetores, nas três razões padronizadas. Os clusters foram definidos pela clusterização por k-means (aprendizado de máquina não supervisionado) no espaço tridimensional original; a projeção serve só para leitura.",
     mapNote: (e1: string, e2: string) =>
       `PC1 (${e1}) carrega investimento por trabalhador (0,71) e salário médio (0,70); PC2 (${e2}) carrega quase só incentivo/faturamento (0,99). Juntos, explicam 91,5% da variância.`,
     criteria: "critério",
@@ -580,9 +580,9 @@ const clusterCopy = {
     wlUnit: "R$",
     pc1: "CP1 · intensidad de capital y salarios",
     pc2: "CP2 · dependencia fiscal",
-    groupMean: "media del grupo",
+    groupMean: "media del clúster",
     caption:
-      "137 observaciones (subsector × año) y medias de 23 subsectores entre 2018 y 2023 para los tres indicadores estandarizados. Los grupos se estimaron con k-means en el espacio tridimensional original. La proyección facilita la lectura.",
+      "137 observaciones (subsector × año) y medias de 23 subsectores entre 2018 y 2023 para los tres indicadores estandarizados. Los clústeres se estimaron con k-means (aprendizaje automático no supervisado) en el espacio tridimensional original. La proyección facilita la lectura.",
     mapNote: (e1: string, e2: string) =>
       `CP1 (${e1}) recoge la inversión por trabajador (0,71) y el salario medio (0,70). CP2 (${e2}) refleja sobre todo el cociente entre incentivos y facturación (0,99). Juntos explican el 91,5 % de la varianza.`,
     criteria: "criterio",
@@ -595,7 +595,7 @@ const clusterCopy = {
       gap: ["estadístico gap", "primer k con Gap(k) ≥ Gap(k+1) − s"],
     },
     verdict:
-      "Los cinco criterios discrepan. El codo y la silueta apuntan a 3 grupos, gap a 4, Davies-Bouldin a 7 y Calinski-Harabasz a 8. La mayor silueta media resolvió el empate a favor de k = 3.",
+      "Los cinco criterios discrepan. El codo y la silueta apuntan a 3 clústeres, gap a 4, Davies-Bouldin a 7 y Calinski-Harabasz a 8. La mayor silueta media resolvió el empate a favor de k = 3.",
     silhouetteRow: "silueta media",
     ariRow: "estabilidad (ARI medio, 100 remuestreos)",
   },
@@ -609,9 +609,9 @@ const clusterCopy = {
     wlUnit: "R$",
     pc1: "PC1 · capital intensity and wages",
     pc2: "PC2 · fiscal dependence",
-    groupMean: "group mean",
+    groupMean: "cluster mean",
     caption:
-      "137 observations (subsector × year) and the 2018–2023 means of 23 subsectors, on the three standardised ratios. Groups were defined by k-means in the original three-dimensional space; the projection is for reading only.",
+      "137 observations (subsector × year) and the 2018–2023 means of 23 subsectors, on the three standardised ratios. Clusters were defined by k-means (unsupervised machine learning) in the original three-dimensional space; the projection is for reading only.",
     mapNote: (e1: string, e2: string) =>
       `PC1 (${e1}) loads on investment per worker (0.71) and average wage (0.70); PC2 (${e2}) loads almost only on incentive/revenue (0.99). Together they explain 91.5% of the variance.`,
     criteria: "criterion",
@@ -868,7 +868,7 @@ function ClusterMap({
           onClick={() => setFormed((v) => !v)}
           className="cursor-pointer border border-dotted border-border-strong px-3 py-1 text-[11px] text-fg-primary hover:border-solid"
         >
-          {formed ? (locale === "es" ? "dispersar puntos" : en ? "scatter the points" : "desfazer os grupos") : locale === "es" ? "formar grupos" : en ? "form the groups" : "formar os grupos"}
+          {formed ? (locale === "es" ? "dispersar puntos" : en ? "scatter the points" : "desfazer os clusters") : locale === "es" ? "formar clústeres" : en ? "form the clusters" : "formar os clusters"}
         </button>
         <span className="text-[11px] text-fg-subtle">
           {locale === "es" ? "pequeño: un año · grande: media de seis años" : en ? "small: one year · large: six-year mean" : "pequeno: um ano · grande: média de seis anos"}
@@ -924,10 +924,10 @@ function ClusterMap({
         ))}
         <g style={{ opacity: formed ? 1 : 0, transition: `opacity .4s ${formed ? "1.1s" : "0s"}` }}>
         <text x={x(-1.75)} y={y(1.45)} className="fill-fg-muted text-[10px]">
-          ● {en ? "group 2" : "grupo 2"}
+          ● {en ? "cluster 2" : "cluster 2"}
         </text>
         <text x={x(2.4)} y={y(0.95)} textAnchor="middle" className="fill-fg-muted text-[10px]">
-          ○ {en ? "group 3" : "grupo 3"}
+          ○ {en ? "cluster 3" : "cluster 3"}
         </text>
 
         {pts.map(({ s, px, py }) =>
@@ -953,7 +953,7 @@ function ClusterMap({
               className="fill-fg-secondary text-[10px]"
             >
               {short(s)}
-              {s.group === 1 ? ` · ${en ? "group 1" : "grupo 1"}` : ""}
+              {s.group === 1 ? ` · ${en ? "cluster 1" : "cluster 1"}` : ""}
             </text>
           ) : null
         )}
@@ -1135,7 +1135,7 @@ function ClusterStrips({
         );
       })}
       <p className="text-[11px] text-fg-subtle">
-        {locale === "es" ? "Cada fila representa un grupo. Los puntos pequeños indican años, los grandes son medias por subsector y la barra vertical marca la media del grupo." : en ? "Each row is a group; small points are single years, large ones subsector means, and the vertical bar is the group mean." : "Cada linha é um grupo; pontos pequenos são anos, grandes são médias por subsetor, e a barra vertical é a média do grupo."}
+        {locale === "es" ? "Cada fila representa un clúster. Los puntos pequeños indican años, los grandes son medias por subsector y la barra vertical marca la media del clúster." : en ? "Each row is a cluster; small points are single years, large ones subsector means, and the vertical bar is the group mean." : "Cada linha é um cluster; pontos pequenos são anos, grandes são médias por subsetor, e a barra vertical é a média do cluster."}
       </p>
     </div>
   );

@@ -12,7 +12,7 @@ const en: Copy = {
     "tcc-pim": {
       word: "manaus",
       ask: "which subsectors turn incentives and investment into revenue and jobs most efficiently?",
-      rule: "five methods in sequence: dea frontiers, technology groups, a metafrontier, a global malmquist index and its decomposition. each step answers what the previous one could not.",
+      rule: "five methods in sequence: dea frontiers, k-means clustering, an unsupervised machine learning model,, a metafrontier, a global malmquist index and its decomposition. each step answers what the previous one could not.",
       then: "on my mac, i wanted to turn down a call without touching the music. that’s how timbr started.",
       near: ["the note on writing the equation before the code"],
       caption: "each line is one of the 23 subsectors. the dot shows how close it came to the best practice, 2018 to 2023 on average. six sit on the frontier and the mean is 81.8%. move the pointer to read one.",
@@ -279,7 +279,7 @@ const en: Copy = {
     onPage: "on this page",
     sections: { about: "about me", path: "career", method: "how i work", stack: "stack", activity: "github", languages: "languages" },
     story: [
-      ["i am from joão pessoa. while studying economics at the federal university of paraíba, ufpb, i spent a year as an economist intern at cinep, the state development company. in ", { to: "/lab/tcc-pim", text: "my undergraduate thesis" }, ", i tested a hypothesis. sectors with different technologies should not be measured against a single frontier, and part of what looks like inefficiency is really a technology gap between groups."],
+      ["i am from joão pessoa. while studying economics at the federal university of paraíba, ufpb, i spent a year as an economist intern at cinep, the state development company. in ", { to: "/lab/tcc-pim", text: "my undergraduate thesis" }, ", i tested a hypothesis. sectors with different technologies should not be measured against a single frontier, and part of what looks like inefficiency is really a technology gap between clusters."],
       ["before cinep, i worked at a digital product launch company in são paulo and co-founded nacional media in joão pessoa, a programmatic media agency for local businesses. running it meant other people's salaries depended on my decisions, and that taught me more about managing than any course. it happened as i was starting university, just before economics and data science took over."],
       ["then i joined innovatis, a consultancy that secures public funding and runs government projects. there, the question came from whoever needed to fund a project. an amendment and a programme could describe the same thing in different words. i built a ", { to: "/lab/saep", text: "search that brought the two texts together" }, " and showed the team where each result came from. that year i was named ", { to: "https://www.linkedin.com/posts/v1torres_fecho-2025-com-um-sentimento-forte-de-gratid%C3%A3o-share-7408542747587997697-ETth/", text: "employee of the year" }, ", by a vote of the whole company combined with performance criteria."],
       ["i was innovatis’s first data scientist. as demand for analysis grew, i built the data team and took on technical leadership. i also helped plan fieldwork, moved our services to a private aws network and automated deployments so we could ", { to: "/lab/infra-aws", text: "go back to a known version" }, "."],

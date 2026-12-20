@@ -29,7 +29,7 @@ The Manaus Free Trade Zone has a **floor of R$ 34.28 billion** in directly ident
 It is an **ex post** evaluation combining efficiency analysis, outcome evaluation and administrative data. **It is not an impact evaluation.** The design is observational and there is no exogenous variation in the incentives, so it estimates neither a counterfactual nor a causal effect. Three evaluation questions organise the work:
 
 1. How much do subsectors differ in relative conversion efficiency?
-2. Are the differences a distance to their own profile's best practice, a gap between group frontiers, or a scale mismatch?
+2. Are the differences a distance to their own profile's best practice, a gap between cluster frontiers, or a scale mismatch?
 3. How did productivity evolve between 2018 and 2023, and which component explains the change: pure efficiency, scale or the best practice shifting?
 
 ## Data and panel
@@ -40,7 +40,7 @@ It is an **ex post** evaluation combining efficiency analysis, outcome evaluatio
 | Fixed-capital investment | input | Suframa (US$ → R$) |
 | Revenue | output | Suframa |
 | Average monthly employment | output | Suframa |
-| Investment/worker, average wage, incentive/revenue | structural ratios (grouping) | derived |
+| Investment/worker, average wage, incentive/revenue | structural ratios (clustering) | derived |
 
 - **Exchange rate:** investment is published in dollars and was converted at the annual mean of the central bank's daily buy and sell rates.
 - **Deflation:** all monetary variables are at December 2023 prices, using the IPCA (SIDRA/IBGE).
@@ -77,38 +77,38 @@ Each choice in the specification has a reason:
 - **Sizing rule.** With 2 inputs and 2 outputs, the usual minimum is `max(m·s, 3(m+s)) = 12` DMUs per cross-section (Cooper, Seiford and Tone, 2007). Every year has 22 or 23.
 - **Non-parametric instead of a stochastic frontier.** The technological heterogeneity of 23 subsectors makes a common functional form risky, and a stochastic specification with two outputs would need a larger sample. The cost is known: DEA attributes every deviation from the frontier to inefficiency, without separating random error.
 
-## Grouping production profiles
+## Clustering production profiles with k-means
 
-Before the metafrontier, I needed to know which subsectors share a technology. Each subsector's 2018–2023 means of the three structural ratios were standardised (z-scores) and grouped with **k-means with k-means++ initialisation** (Arthur and Vassilvitskii, 2007).
+Before the metafrontier, I needed to know which subsectors share a technology. Each subsector's 2018–2023 means of the three structural ratios were standardised (z-scores) and clustered with **k-means with k-means++ initialisation** (Arthur and Vassilvitskii, 2007), an unsupervised machine learning model.
 
-- **Choosing k.** Five internal validation criteria did not agree on a number of groups. The tie-break was the highest mean **silhouette coefficient** (Milligan and Cooper, 1985): k = 3, at 0.5012, above the 0.50 threshold associated with a reasonable structure (Kaufman and Rousseeuw, 1990).
+- **Choosing k.** Five internal validation criteria did not agree on a number of clusters. The tie-break was the highest mean **silhouette coefficient** (Milligan and Cooper, 1985): k = 3, at 0.5012, above the 0.50 threshold associated with a reasonable structure (Kaufman and Rousseeuw, 1990).
 - **Stability.** Under resampling, the mean **adjusted Rand index (ARI)** was 0.621.
-- **Corroboration.** A hierarchical grouping with **Ward linkage** reached the same solution.
-- **Visualisation.** The PCA projection explains 91.5% of the variance, but the groups were defined in the original three-dimensional space, not in the projection.
+- **Corroboration.** A hierarchical clustering with **Ward linkage** reached the same solution.
+- **Visualisation.** The PCA projection explains 91.5% of the variance, but the clusters were defined in the original three-dimensional space, not in the projection.
 
 <PimClusters />
 
-| Group | Invest./worker (R$ k) | Avg wage (R$) | Incent./rev. | n |
+| Cluster | Invest./worker (R$ k) | Avg wage (R$) | Incent./rev. | n |
 |---|---|---|---|---|
 | 1 · atypical fiscal dependence | 49 | 5,112 | 0.631 | 1 |
 | 2 · diversified | 225 | 4,259 | 0.057 | 16 |
 | 3 · capital-intensive | 867 | 8,188 | 0.071 | 6 |
 
-The most counterintuitive result: **Electronics lands in the diversified group**, not the capital-intensive one. It is the largest subsector by revenue, but invests R$ 363k per worker against R$ 867k for the group 3 average. That fits a predominantly assembly activity: big in volume, but not the most capital-intensive per job. It is exactly the kind of distinction aggregate analysis dissolves.
+The most counterintuitive result: **Electronics lands in the diversified cluster**, not the capital-intensive one. It is the largest subsector by revenue, but invests R$ 363k per worker against R$ 867k for the cluster 3 average. That fits a predominantly assembly activity: big in volume, but not the most capital-intensive per job. It is exactly the kind of distinction aggregate analysis dissolves.
 
-<Callout type="warning" title="A caveat from the grouping itself">
-The ratios used for grouping share components with the frontier variables. Part of the separation between groups therefore embeds, by construction, differences in partial productivity. Removing fiscal dependence from the set yields a partition that only moderately agrees.
+<Callout type="warning" title="A caveat from the clustering itself">
+The ratios used for clustering share components with the frontier variables. Part of the separation between clusters therefore embeds, by construction, differences in partial productivity. Removing fiscal dependence from the set yields a partition that only moderately agrees.
 </Callout>
 
 ## Metafrontier and technology gap
 
-Each group has its own frontier, and the **metafrontier** envelops all groups' technologies (Battese, Rao and O'Donnell, 2004; O'Donnell, Rao and Battese, 2008). The **technology gap ratio** separates two distances that call for different remedies:
+Each cluster has its own frontier, and the **metafrontier** envelops all clusters' technologies (Battese, Rao and O'Donnell, 2004; O'Donnell, Rao and Battese, 2008). The **technology gap ratio** separates two distances that call for different remedies:
 
 ```text
 TGR = θ_meta / θ_group
 ```
 
-- **Within-group distance** (group θ below 1): a conversion shortfall relative to the best practice of the same profile. A management problem.
+- **Within-cluster distance** (cluster θ below 1): a conversion shortfall relative to the best practice of the same profile. A management problem.
 - **Gap between frontiers** (TGR below 1): a structural difference, consistent with technological limits of the profile. Better management is not enough.
 
 The reading is comparative, not ontological.
@@ -119,18 +119,18 @@ Mean technical efficiency is **0.818** as the mean of subsector means, and 0.821
 
 <PimExplorer />
 
-| Group / subsector | θ VRS | θ CRS | Scale | TGR |
+| Cluster / subsector | θ VRS | θ CRS | Scale | TGR |
 |---|---|---|---|---|
-| Group 1 (n = 1) | 1.000 | 0.348 | 0.348 | 1.000 |
-| Group 2 (n = 16) | 0.866 | 0.457 | 0.538 | 0.990 |
-| Group 3 (n = 6) | 0.660 | 0.112 | 0.199 | 0.720 |
+| Cluster 1 (n = 1) | 1.000 | 0.348 | 0.348 | 1.000 |
+| Cluster 2 (n = 16) | 0.866 | 0.457 | 0.538 | 0.990 |
+| Cluster 3 (n = 6) | 0.660 | 0.112 | 0.199 | 0.720 |
 | Chemicals | 0.547 | 0.078 | 0.141 | 0.664 |
 | Optical | 0.383 | 0.092 | 0.236 | 0.383 |
 | Non-metallic minerals | 0.341 | 0.125 | 0.399 | 0.341 |
 
 - **Six subsectors stay on the frontier every year:** Toys, Miscellaneous, Electronics, Timber, Textiles and Two-wheelers.
-- **Group 2 is practically aligned with the pole's best practice** (TGR 0.990).
-- **In group 3 the problem is the frontier.** Two-wheelers, Lighters and Thermoplastics sit close to the metafrontier, but Chemicals, Optical and Non-metallic minerals hold the largest gaps even when efficient within their group. For those three, management-only interventions may not be enough.
+- **Cluster 2 is practically aligned with the pole's best practice** (TGR 0.990).
+- **In cluster 3 the problem is the frontier.** Two-wheelers, Lighters and Thermoplastics sit close to the metafrontier, but Chemicals, Optical and Non-metallic minerals hold the largest gaps even when efficient within their cluster. For those three, management-only interventions may not be enough.
 
 <Callout type="note" title="Efficient and out of scale">
 Electronics is VRS-efficient every year and has a scale efficiency of 0.138. Two-wheelers repeats the pattern at 0.187. Both convert well at the size they operate; it is the size that is far from the most technically productive scale.
@@ -158,7 +158,7 @@ The global index and reference technology are estimated under constant returns. 
 
 <PimMalmquist />
 
-| Group | PEC | SC | EC | BPC | M_G |
+| Cluster | PEC | SC | EC | BPC | M_G |
 |---|---|---|---|---|---|
 | 1 · atypical fiscal dependence | 1.000 | 0.918 | 0.918 | 1.013 | 0.930 |
 | 2 · diversified | 0.994 | 0.919 | 0.913 | 1.134 | 1.035 |
@@ -198,7 +198,7 @@ The thesis had a Simar and Wilson (2007) regression explaining the scores with s
 - **Flow, not stock.** Annual investment is a poor proxy for the capital stock; "capital-intensive" should be read in that narrow sense.
 - **Partial fiscal input.** The frontier captures refunded ICMS, not every tax expenditure tied to the regime.
 - **Revenue, not value added.** Value added would be conceptually better, but it only covers 11 of the 23 subsectors.
-- **Few DMUs per group.** Group frontiers, estimated year by year, have few units.
+- **Few DMUs per cluster.** Cluster frontiers, estimated year by year, have few units.
 - **Deterministic.** DEA does not separate noise from inefficiency.
 
 ## Glossary
@@ -210,12 +210,12 @@ The thesis had a Simar and Wilson (2007) regression explaining the scores with s
 | CCR / CRS | DEA under constant returns to scale |
 | BCC / VRS | DEA under variable returns to scale (convexity constraint Σλ = 1) |
 | SE | scale efficiency, θ CRS ÷ θ VRS |
-| Metafrontier | frontier enveloping every group's technology |
-| TGR | technology gap ratio, θ meta ÷ θ group |
+| Metafrontier | frontier enveloping every cluster's technology |
+| TGR | technology gap ratio, θ meta ÷ θ cluster |
 | Global Malmquist | productivity index against a single technology built from the whole panel |
 | EC, PEC, SC | efficiency change, and its pure-efficiency and scale components |
 | BPC | best-practice gap change, contemporaneous vs global frontier |
-| Silhouette | within-group cohesion against between-group separation, from −1 to 1 |
+| Silhouette | within-cluster cohesion against between-cluster separation, from −1 to 1 |
 | ARI | agreement between partitions, corrected for chance |
 | Separability | assumption that environmental variables do not shift the frontier, only the distance to it |
 

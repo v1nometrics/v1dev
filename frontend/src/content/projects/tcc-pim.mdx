@@ -6,7 +6,7 @@ role: "autor · orientação Prof. Dr. Aléssio Tony Cavalcanti de Almeida"
 status: "completed"
 period: "2025 — 2026"
 order: 1
-stack: ["DEA (BCC/CCR)", "metafronteira", "Malmquist global", "k-médias", "Python", "HiGHS"]
+stack: ["DEA (BCC/CCR)", "metafronteira", "Malmquist global", "k-means", "Python", "HiGHS"]
 summary: "Avaliação ex post da eficiência com que o ICMS restituído e o investimento se convertem em faturamento e emprego nos 23 subsetores do PIM, 2018–2023: DEA orientada a resultados, metafronteira e Malmquist global."
 metrics:
   - value: "23"
@@ -29,7 +29,7 @@ A Zona Franca de Manaus tem um **piso de R$ 34,28 bilhões** em benefícios fisc
 É uma avaliação **ex post** que combina análise de eficiência, avaliação de resultados e dados administrativos. **Não é uma avaliação de impacto.** O desenho é observacional e não há variação exógena nos incentivos, então ele não estima contrafactual nem efeito causal. Três perguntas avaliativas organizam o trabalho:
 
 1. Em que medida os subsetores diferem na eficiência relativa de conversão?
-2. As diferenças são distância à melhor prática do próprio perfil, hiato entre fronteiras de grupos, ou inadequação de escala?
+2. As diferenças são distância à melhor prática do próprio perfil, hiato entre fronteiras de clusters, ou inadequação de escala?
 3. Como a produtividade evoluiu entre 2018 e 2023, e qual componente explica a variação: eficiência pura, escala ou deslocamento da melhor prática?
 
 ## Dados e painel
@@ -40,7 +40,7 @@ A Zona Franca de Manaus tem um **piso de R$ 34,28 bilhões** em benefícios fisc
 | Investimento em capital fixo | insumo | Suframa (US$ → R$) |
 | Faturamento | resultado | Suframa |
 | Emprego médio mensal | resultado | Suframa |
-| Investimento/trabalhador, salário médio, incentivo/faturamento | razões estruturais (segmentação) | derivadas |
+| Investimento/trabalhador, salário médio, incentivo/faturamento | razões estruturais (clusterização) | derivadas |
 
 - **Câmbio:** o investimento é divulgado em dólares e foi convertido pela média anual das cotações diárias de compra e venda do Banco Central.
 - **Deflação:** todas as variáveis monetárias estão a preços de dezembro de 2023, pelo IPCA (SIDRA/IBGE).
@@ -77,38 +77,38 @@ Cada escolha da especificação tem uma justificativa:
 - **Regra de dimensionamento.** Com 2 insumos e 2 resultados, o mínimo usual é `max(m·s, 3(m+s)) = 12` DMUs por corte (Cooper, Seiford e Tone, 2007). Todos os anos têm 22 ou 23.
 - **Não paramétrico em vez de fronteira estocástica.** A heterogeneidade tecnológica dos 23 subsetores torna arriscada uma forma funcional comum, e uma especificação estocástica com dois produtos exigiria uma amostra maior. O custo é conhecido: a DEA atribui todo desvio da fronteira à ineficiência, sem separar erro aleatório.
 
-## Segmentação dos perfis produtivos
+## Clusterização por k-means dos perfis produtivos
 
-Antes da metafronteira, era preciso saber quais subsetores compartilham tecnologia. As médias 2018–2023 das três razões estruturais, por subsetor, foram padronizadas (z-score) e agrupadas por **k-médias com inicialização k-means++** (Arthur e Vassilvitskii, 2007).
+Antes da metafronteira, era preciso saber quais subsetores compartilham tecnologia. As médias 2018–2023 das três razões estruturais, por subsetor, foram padronizadas (z-score) e submetidas à **clusterização por k-means com inicialização k-means++** (Arthur e Vassilvitskii, 2007), um modelo de aprendizado de máquina não supervisionado.
 
-- **Escolha de k.** Cinco critérios internos de validação não convergiram para o mesmo número de grupos. A regra de desempate foi o maior **coeficiente de silhueta** médio (Milligan e Cooper, 1985): k = 3, com 0,5012, acima do limiar de 0,50 associado a uma estrutura razoável (Kaufman e Rousseeuw, 1990).
+- **Escolha de k.** Cinco critérios internos de validação não convergiram para o mesmo número de clusters. A regra de desempate foi o maior **coeficiente de silhueta** médio (Milligan e Cooper, 1985): k = 3, com 0,5012, acima do limiar de 0,50 associado a uma estrutura razoável (Kaufman e Rousseeuw, 1990).
 - **Estabilidade.** Por reamostragem, o **índice Rand ajustado (ARI)** médio foi 0,621.
-- **Corroboração.** Um agrupamento hierárquico por **ligação de Ward** chegou à mesma solução.
-- **Visualização.** A projeção por PCA explica 91,5% da variância, mas os grupos foram definidos no espaço tridimensional original, não na projeção.
+- **Corroboração.** Uma clusterização hierárquica por **ligação de Ward** chegou à mesma solução.
+- **Visualização.** A projeção por PCA explica 91,5% da variância, mas os clusters foram definidos no espaço tridimensional original, não na projeção.
 
 <PimClusters />
 
-| Grupo | Invest./trab. (R$ mil) | Salário médio (R$) | Incent./fat. | n |
+| Cluster | Invest./trab. (R$ mil) | Salário médio (R$) | Incent./fat. | n |
 |---|---|---|---|---|
 | 1 · dependência fiscal atípica | 49 | 5.112 | 0,631 | 1 |
 | 2 · diversificado | 225 | 4.259 | 0,057 | 16 |
 | 3 · capital-intensivo | 867 | 8.188 | 0,071 | 6 |
 
-O resultado mais contraintuitivo: o **Eletroeletrônico cai no grupo diversificado**, não no capital-intensivo. É o maior subsetor em faturamento, mas investe R$ 363 mil por trabalhador, contra R$ 867 mil da média do grupo 3. Isso é coerente com uma atividade predominantemente de montagem: grande em volume, mas não a mais intensiva em capital por posto. É o tipo de distinção que a análise agregada dissolve.
+O resultado mais contraintuitivo: o **Eletroeletrônico cai no cluster diversificado**, não no capital-intensivo. É o maior subsetor em faturamento, mas investe R$ 363 mil por trabalhador, contra R$ 867 mil da média do cluster 3. Isso é coerente com uma atividade predominantemente de montagem: grande em volume, mas não a mais intensiva em capital por posto. É o tipo de distinção que a análise agregada dissolve.
 
-<Callout type="warning" title="Uma ressalva da própria segmentação">
-As razões usadas no agrupamento compartilham componentes com as variáveis da fronteira. Parte da separação entre grupos incorpora, por construção, diferenças de produtividade parcial. Retirar a dependência fiscal do conjunto produz uma partição só moderadamente concordante.
+<Callout type="warning" title="Uma ressalva da própria clusterização">
+As razões usadas na clusterização compartilham componentes com as variáveis da fronteira. Parte da separação entre clusters incorpora, por construção, diferenças de produtividade parcial. Retirar a dependência fiscal do conjunto produz uma partição só moderadamente concordante.
 </Callout>
 
 ## Metafronteira e hiato tecnológico
 
-Cada grupo tem a sua fronteira, e a **metafronteira** envolve as tecnologias de todos (Battese, Rao e O'Donnell, 2004; O'Donnell, Rao e Battese, 2008). A **razão de hiato tecnológico** separa duas distâncias que pedem remédios diferentes:
+Cada cluster tem a sua fronteira, e a **metafronteira** envolve as tecnologias de todos (Battese, Rao e O'Donnell, 2004; O'Donnell, Rao e Battese, 2008). A **razão de hiato tecnológico** separa duas distâncias que pedem remédios diferentes:
 
 ```text
-TGR = θ_meta / θ_grupo
+TGR = θ_meta / θ_cluster
 ```
 
-- **Distância intragrupo** (θ do grupo abaixo de 1): deficiência de conversão em relação à melhor prática do mesmo perfil. É um problema gerencial.
+- **Distância intracluster** (θ do cluster abaixo de 1): deficiência de conversão em relação à melhor prática do mesmo perfil. É um problema gerencial.
 - **Hiato entre fronteiras** (TGR abaixo de 1): diferença estrutural, compatível com limitações tecnológicas do perfil. Melhorar a gestão não basta.
 
 A leitura é comparativa, não ontológica.
@@ -119,18 +119,18 @@ A eficiência técnica média é **0,818** pela média das médias por subsetor,
 
 <PimExplorer />
 
-| Grupo / subsetor | θ VRS | θ CRS | Escala | TGR |
+| Cluster / subsetor | θ VRS | θ CRS | Escala | TGR |
 |---|---|---|---|---|
-| Grupo 1 (n = 1) | 1,000 | 0,348 | 0,348 | 1,000 |
-| Grupo 2 (n = 16) | 0,866 | 0,457 | 0,538 | 0,990 |
-| Grupo 3 (n = 6) | 0,660 | 0,112 | 0,199 | 0,720 |
+| Cluster 1 (n = 1) | 1,000 | 0,348 | 0,348 | 1,000 |
+| Cluster 2 (n = 16) | 0,866 | 0,457 | 0,538 | 0,990 |
+| Cluster 3 (n = 6) | 0,660 | 0,112 | 0,199 | 0,720 |
 | Químico | 0,547 | 0,078 | 0,141 | 0,664 |
 | Ótico | 0,383 | 0,092 | 0,236 | 0,383 |
 | Mineral não metálico | 0,341 | 0,125 | 0,399 | 0,341 |
 
 - **Seis subsetores ficam na fronteira em todos os anos:** Brinquedos, Diversos, Eletroeletrônico, Madeireiro, Têxtil e Duas Rodas.
-- **O grupo 2 está praticamente alinhado à melhor prática do polo** (TGR 0,990).
-- **No grupo 3, o problema é de fronteira.** Duas Rodas, Isqueiros e Termoplástico ficam perto da metafronteira, mas Químico, Ótico e Mineral Não Metálico concentram os maiores hiatos mesmo quando eficientes dentro do grupo. Para esses três, intervenções só gerenciais podem não bastar.
+- **O cluster 2 está praticamente alinhado à melhor prática do polo** (TGR 0,990).
+- **No cluster 3, o problema é de fronteira.** Duas Rodas, Isqueiros e Termoplástico ficam perto da metafronteira, mas Químico, Ótico e Mineral Não Metálico concentram os maiores hiatos mesmo quando eficientes dentro do cluster. Para esses três, intervenções só gerenciais podem não bastar.
 
 <Callout type="note" title="Eficiente e fora de escala">
 O Eletroeletrônico é eficiente sob VRS em todos os anos e tem eficiência de escala de 0,138. Duas Rodas repete o padrão, com 0,187. Os dois convertem bem no porte em que operam; o porte é que está longe da escala tecnicamente mais produtiva.
@@ -158,7 +158,7 @@ O índice global e a tecnologia de referência são estimados sob retornos const
 
 <PimMalmquist />
 
-| Grupo | PEC | SC | EC | BPC | M_G |
+| Cluster | PEC | SC | EC | BPC | M_G |
 |---|---|---|---|---|---|
 | 1 · dependência fiscal atípica | 1,000 | 0,918 | 0,918 | 1,013 | 0,930 |
 | 2 · diversificado | 0,994 | 0,919 | 0,913 | 1,134 | 1,035 |
@@ -198,7 +198,7 @@ O TCC tinha uma regressão de Simar e Wilson (2007) explicando os escores por va
 - **Fluxo, não estoque.** O investimento anual aproxima mal o estoque de capital; "capital-intensivo" deve ser lido nesse sentido restrito.
 - **Insumo fiscal parcial.** A fronteira capta o ICMS restituído, não toda a renúncia vinculada ao regime.
 - **Faturamento, não valor adicionado.** O valor adicionado seria conceitualmente preferível, mas só cobre 11 dos 23 subsetores.
-- **Poucas DMUs por grupo.** As fronteiras de grupo, estimadas ano a ano, têm poucas unidades.
+- **Poucas DMUs por cluster.** As fronteiras de cluster, estimadas ano a ano, têm poucas unidades.
 - **Determinístico.** A DEA não separa ruído de ineficiência.
 
 ## Glossário
@@ -210,12 +210,12 @@ O TCC tinha uma regressão de Simar e Wilson (2007) explicando os escores por va
 | CCR / CRS | DEA com retornos constantes de escala |
 | BCC / VRS | DEA com retornos variáveis de escala (restrição de convexidade Σλ = 1) |
 | SE | eficiência de escala, θ CRS ÷ θ VRS |
-| Metafronteira | fronteira que envolve as tecnologias de todos os grupos |
-| TGR | razão de hiato tecnológico, θ meta ÷ θ grupo |
+| Metafronteira | fronteira que envolve as tecnologias de todos os clusters |
+| TGR | razão de hiato tecnológico, θ meta ÷ θ cluster |
 | Malmquist global | índice de produtividade contra uma tecnologia única formada por todo o painel |
 | EC, PEC, SC | mudança de eficiência, e seus componentes de eficiência pura e escala |
 | BPC | aproximação da melhor prática contemporânea à fronteira global |
-| Silhueta | coesão interna contra separação entre grupos, de −1 a 1 |
+| Silhueta | coesão interna contra separação entre clusters, de −1 a 1 |
 | ARI | concordância entre partições corrigida pelo acaso |
 | Separabilidade | hipótese de que variáveis ambientais não alteram a fronteira, só a distância até ela |
 

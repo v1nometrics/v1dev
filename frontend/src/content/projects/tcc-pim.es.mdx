@@ -26,7 +26,7 @@ links:
 
 En 2023, los beneficios fiscales directamente identificables de la Zona Franca de Manaus ascendieron al menos a 34.280 millones de reales, aproximadamente el 0,31 % del PIB brasileño. ¿Qué capacidad tienen los distintos subsectores para transformar esos recursos en actividad económica y empleo?
 
-Planteé tres preguntas. ¿Qué subsectores se acercan a la frontera de producción? ¿Cuánto de la distancia observada se explica por la tecnología disponible en cada grupo? ¿Qué parte del cambio de productividad se debe a la eficiencia, a la escala o al desplazamiento de la frontera?
+Planteé tres preguntas. ¿Qué subsectores se acercan a la frontera de producción? ¿Cuánto de la distancia observada se explica por la tecnología disponible en cada clúster? ¿Qué parte del cambio de productividad se debe a la eficiencia, a la escala o al desplazamiento de la frontera?
 
 ## Datos y panel
 
@@ -63,27 +63,27 @@ Con rendimientos variables a escala (BCC), comparo unidades de tamaño similar. 
 
 Con dos recursos y dos resultados, la regla de dimensión mínima exige 12 unidades por año. El panel tiene 22 o 23.
 
-## Agrupación de perfiles productivos
+## Clusterización con k-means de perfiles productivos
 
-Estandaricé las medias de 2018 a 2023 de los tres indicadores estructurales. Apliqué k-means en ese espacio tridimensional. El gráfico utiliza componentes principales para visualizar los grupos. Puedes alternar entre el mapa, las variables y los criterios para elegir k.
+Estandaricé las medias de 2018 a 2023 de los tres indicadores estructurales. Apliqué clusterización con k-means, un modelo de aprendizaje automático no supervisado, en ese espacio tridimensional. El gráfico utiliza componentes principales para visualizar los clústeres. Puedes alternar entre el mapa, las variables y los criterios para elegir k.
 
 <PimClusters />
 
-| Grupo | Inversión por trabajador (miles de R$) | Salario medio (R$) | Incentivo / facturación | n |
+| Clúster | Inversión por trabajador (miles de R$) | Salario medio (R$) | Incentivo / facturación | n |
 |---|---|---|---|---|
 | Dependencia fiscal atípica | 49 | 5112 | 0,631 | 1 |
 | Diversificado | 225 | 4259 | 0,057 | 16 |
 | Intensivo en capital | 867 | 8188 | 0,071 | 6 |
 
-<Callout type="warning" title="El límite de un grupo de una sola unidad">
-El primer grupo contiene un único subsector. Su eficiencia dentro del grupo es mecánica y exige cautela al compararla con la de los demás.
+<Callout type="warning" title="El límite de un clúster de una sola unidad">
+El primer clúster contiene un único subsector. Su eficiencia dentro del clúster es mecánica y exige cautela al compararla con la de los demás.
 </Callout>
 
-Algunos cocientes que definen los grupos comparten componentes con las variables de la frontera. Parte de la separación refleja, por construcción, diferencias de productividad parcial. Al excluir la dependencia fiscal, la concordancia entre las dos agrupaciones es moderada.
+Algunos cocientes que definen los clústeres comparten componentes con las variables de la frontera. Parte de la separación refleja, por construcción, diferencias de productividad parcial. Al excluir la dependencia fiscal, la concordancia entre las dos clusterizaciones es moderada.
 
 ## Metafrontera y brecha tecnológica
 
-La frontera de cada grupo describe lo que consiguen unidades con perfiles parecidos. La metafrontera permite compararlas con el conjunto del polo. Dividir la eficiencia respecto a la metafrontera por la eficiencia dentro del grupo da la razón de brecha tecnológica (TGR). Cuanto más se acerca a 1, menor es la distancia entre ambas fronteras.
+La frontera de cada clúster describe lo que consiguen unidades con perfiles parecidos. La metafrontera permite compararlas con el conjunto del polo. Dividir la eficiencia respecto a la metafrontera por la eficiencia dentro del clúster da la razón de brecha tecnológica (TGR). Cuanto más se acerca a 1, menor es la distancia entre ambas fronteras.
 
 ```text
 TGR = θ_meta / θ_group
@@ -95,7 +95,7 @@ La media de las 23 medias sectoriales es **0,818**. Si cada una de las 137 obser
 
 <PimExplorer />
 
-| Grupo | VRS | CRS | Escala | TGR |
+| Clúster | VRS | CRS | Escala | TGR |
 |---|---|---|---|---|
 | 1 | 1,000 | 0,348 | 0,348 | 1,000 |
 | 2 | 0,866 | 0,457 | 0,538 | 0,990 |
@@ -122,7 +122,7 @@ BPC  variación de la brecha entre la frontera del periodo y la global
 
 La variación de la eficiencia (EC) se descompone en eficiencia pura (PEC) y escala (SC). El índice global combina EC con el cambio en las mejores prácticas (BPC).
 
-| Grupo | PEC | SC | EC | BPC | Índice global |
+| Clúster | PEC | SC | EC | BPC | Índice global |
 |---|---|---|---|---|---|
 | 1 | 1,000 | 0,918 | 0,918 | 1,013 | 0,930 |
 | 2 | 0,994 | 0,919 | 0,913 | 1,134 | 1,035 |
@@ -156,7 +156,7 @@ Seis años dejan poco margen para contrastes temporales y el periodo 2020–2021
 | DMU | Unidad de decisión, aquí un subsector en un año |
 | VRS / CRS | Rendimientos variables o constantes a escala |
 | TGR | Razón de brecha tecnológica |
-| Silueta | Cohesión interna y separación entre grupos, de −1 a 1 |
+| Silueta | Cohesión interna y separación entre clústeres, de −1 a 1 |
 | Malmquist global | Variación de la productividad con una referencia común |
 
 ## Estado de la investigación
