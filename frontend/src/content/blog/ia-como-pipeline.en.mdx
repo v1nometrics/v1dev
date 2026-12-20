@@ -69,12 +69,16 @@ This is the part that pays off over time. Each mistake leaves the project a litt
 
 ## The same design in machine learning
 
-[SIP's comment classifier](/lab/sip-stance) runs every day and has processed more than 1.2 million comments. It works on the same principle. A small specialised model handles almost everything, and only the hard cases go up to an LLM. The current version makes 71% fewer LLM calls than the previous one, with 89.7% accuracy.
+This way of working is not confined to my coding environment. It is the same architecture I use in the AI systems that go into production.
 
-There is a gate there too. We trained five candidates to replace the model in production. The best one won on neutral comments and lost on positive and negative ones. The criterion had been written before training, and none of them passed.
+In [SIP's comment classifier](/lab/sip-stance), which runs daily and has processed more than 1.2 million comments, routing follows the same allocation logic. A small specialised model handles almost the entire volume with low latency and predictable cost. Only genuinely ambiguous cases escalate to an LLM. That cut LLM calls for sentiment classification by 71% compared with the previous version, while holding 89.7% accuracy.
+
+Model promotion works like a CI gate. When we trained five candidate models to replace the one in production, the strongest contender improved on neutral comments but regressed on positive and negative ones. Because the acceptance bar had been written before training, none of them shipped. The pipeline protected its own quality in the same way a required check protects the main branch.
 
 ## What stays with me
 
-I define the problem, the acceptance criterion and what must not break. I read the result and answer for it. With agents writing code, I have more time to improve the conditions it is written in.
+With this pipeline in place, my work does not disappear; it moves up a layer. Instead of fixing the same slips by hand in session after session, I spend my time on what cannot be delegated: framing the problem, choosing the architecture, judging where extra reasoning still pays off and answering for what reaches production.
 
-The models will change again next month. The rules, the types and the gates stay in the repository.
+The real advantage of this workflow is not the speed of a single session, but how each iteration compounds into the next. Every cycle improves two things at once: the product that ships and the engineering environment in which the next change will be written, tested and validated.
+
+That is why, when people ask which model I use, the most honest answer is still the one from the beginning. The leading models will change again in a few months. What holds up over time is the system around them: repository context, typed contracts, access to real infrastructure and the gates that keep the same mistake from getting through twice.
