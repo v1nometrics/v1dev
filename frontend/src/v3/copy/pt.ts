@@ -148,7 +148,7 @@ const pt = {
   about: {
     lab: "treze trabalhos em cinco áreas",
     blog: "artigos e notas",
-    refs: "livros, papers e artigos",
+    refs: "livros e artigos científicos",
     agora: "alicante, espanha",
     readme: "quem sou e trajetória",
   },

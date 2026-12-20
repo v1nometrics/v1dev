@@ -80,7 +80,7 @@
   },
   "refs": {
     "title": "refs",
-    "description": "curated library of books, papers, articles and resources that shape my thinking.",
+    "description": "books and papers, each paired with a question or example from the kind of work I do.",
     "categories": {
       "books": "books",
       "papers": "papers",

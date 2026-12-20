@@ -148,7 +148,7 @@ const en: Copy = {
   about: {
     lab: "thirteen works in five areas",
     blog: "articles and notes",
-    refs: "books, papers and articles",
+    refs: "books and papers",
     agora: "alicante, spain",
     readme: "who i am and how i got here",
   },

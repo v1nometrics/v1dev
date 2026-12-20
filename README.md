@@ -80,11 +80,6 @@ frontend/src/
 - [Meu uso de IA é um pipeline](https://v1torres.dev/pt-BR/blog/ia-como-pipeline) (PT + EN + ES)
 - `llms-nao-tornam-pipelines-obsoletos` (PT + EN + ES)
 
-### Em draft (no repo, ocultos na UI)
-
-- `cache-hierarquico-swr`
-- `embeddings-producao`
-
 ## Features
 
 ### i18n

@@ -80,7 +80,7 @@
   },
   "refs": {
     "title": "refs",
-    "description": "libros, estudios, artículos y recursos que han influido en mi forma de pensar.",
+    "description": "libros y artículos científicos con una pregunta o un ejemplo para llevar la lectura a la práctica.",
     "categories": {
       "books": "libros",
       "papers": "estudios",
