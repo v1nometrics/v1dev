@@ -40,11 +40,11 @@ function nowPage(){
  const timbr=find('timbr'),running=projects.filter(p=>p.group==='sip')
  const metric=p=>p.metrics[p.slug==='sip-central-pesquisas'?1:0]
  const parts=[
-  {label:'estudo',rail:`2026 — 2027<br>universidad de alicante`,mark:`<img class="org" src="${site.orgs.ua}" alt="">`,
+  {label:'estudo',rail:`${period('ua')}<br>universidad de alicante`,mark:`<img class="org" src="${site.orgs.ua}" alt="">`,
    note:`a grade tem dois módulos de cada uma das quatro áreas. antes de abrir o jupyter, escrevo a equação e a hipótese. se não consigo escrever, ainda não sei o que estou estimando.`,
    more:`<dl class="modules"><div><dt>dois módulos de cada</dt>${programme.pairs.map(m=>`<dd>${m}<span aria-hidden="true"><i></i><i></i></span></dd>`).join('')}</div><div><dt>e também</dt>${programme.rest.map(m=>`<dd>${m}</dd>`).join('')}</div></dl>`,
    links:[['#blog/econometria-modelo','escrever o modelo antes do código'],['#lab/tcc-pim','a pesquisa que fiz antes de vir']]},
-  {label:'trabalho',rail:`2026 — hoje<br>santana inteligência política`,mark:`<img class="org" src="${site.orgs.sip}" alt="">`,
+  {label:'trabalho',rail:`${period('sip')}<br>santana inteligência política`,mark:`<img class="org" src="${site.orgs.sip}" alt="">`,
    note:`de março a outubro de 2026, entregamos 679 relatórios e rondas a nove equipes de candidatos. os quatro sistemas que sustentam esse trabalho seguem em produção.`,
    more:`<div class="running">${running.map(p=>`<a href="${path(p)}" data-work="${p.slug}"><span class="thumb" data-morph>${mark(p)}</span><strong>${word(p)}</strong><small>${metric(p).value} ${metric(p).label}</small></a>`).join('')}</div>`,
    links:[['#lab/sip','o trabalho na sip']]},

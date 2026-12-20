@@ -1,4 +1,12 @@
 // The profile and the projects share the same records, but each entry has its own way in.
+// When each place started and ended, from the person and the published cv. null is today; a year alone is a month
+// nobody wrote down; '?' is the unrecorded point of 2021 where one job gave way to the next.
+const dates={ua:['2026-09','2027-09'],sip:['2026-01',null],innovatis:['2025-02','2026-01'],cinep:['2024','2024'],ufpb:['2021-03','2026-03'],v1:['2023-02',null],nacional:['2021?','2023-02'],infocus:['2021','2021?']}
+const when=s=>s===null?'hoje':s[4]==='-'?`${'jan fev mar abr mai jun jul ago set out nov dez'.split(' ')[+s.slice(5)-1]} ${s.slice(0,4)}`:s.slice(0,4)
+const period=k=>{const [a,b]=dates[k].map(when);return a===b?a:`${a} — ${b}`}
+for(const p of site.path)p.period=period(p.mark)
+for(const [group,k] of [['academico','ufpb'],['innovatis','innovatis'],['sip','sip'],['independente','v1']])site.groups[group].period=period(k)
+site.path.find(p=>p.mark==='innovatis').role='tech lead · ago 2025 — jan 2026<br>cientista de dados · fev — ago 2025'
 const pathNotes={
  ua:'o programa tem dois módulos de cada área, de econometria e machine learning a micro e macroeconomia. a grade inclui ainda programação avançada em python, gestão e análise de dados, matemática e o trabalho final de mestrado.',
  sip:'criamos ferramentas para acompanhar pesquisas eleitorais e analisar comentários nas redes. de março a outubro de 2026, entregamos 679 relatórios e rondas a nove equipes de candidatos.',
@@ -19,9 +27,10 @@ const uses=items=>projects.filter(p=>p.stack.some(x=>items.some(i=>tool(x)===too
 // The path read left to right: one row per place, so what happened at the same time sits one above the other.
 const short={ua:'alicante',sip:'sip',innovatis:'innovatis',cinep:'cinep',ufpb:'ufpb',v1:'independente',nacional:'nacional media',infocus:'infocus'}
 function span(p){
- const now=new Date(),y=now.getFullYear()+(now-new Date(now.getFullYear(),0,1))/(365.25*864e5)
- const [a,b]=p.period.split(' — '),last=b==='hoje'?y:+(b||a),ongoing=b==='hoje'||last>y
- return {from:+a,to:ongoing&&b!=='hoje'?last+1:b==='hoje'?y:Math.min(last+1,y),now:y,ongoing}
+ const d=new Date(),now=d.getFullYear()+(d-new Date(d.getFullYear(),0,1))/(365.25*864e5),[a,b]=dates[p.mark]
+ const point=(s,end)=>+s.slice(0,4)+(s[4]==='-'?(+s.slice(5,7)-(end?0:1))/12:s[4]==='?'?.5:end?1:0)
+ const from=point(a),to=b===null?now:point(b,true)
+ return {from,to,now,ongoing:b===null||to>now,soft:a[4]==='?'?'left':b?.[4]==='?'?'right':''}
 }
 function years(){
  const rows=site.path.map((p,i)=>({p,i,...span(p)})).sort((a,b)=>a.from-b.from||a.to-b.to)
@@ -29,7 +38,7 @@ function years(){
  const list=[];for(let y=lo;y<hi;y++)list.push(y)
  return `<div class="gantt" style="--y:${hi-lo};--now:${at(now).toFixed(4)}" role="group" aria-label="a trajetória em anos; escolha um lugar para ler sobre ele">
  <div class="axis" aria-hidden="true"><span></span><span class="ticks">${list.map(y=>`<em><i>${String(y).slice(0,2)}</i>${String(y).slice(2)}</em>`).join('')}</span></div>
- ${rows.map(({p,i,from,to,ongoing})=>`<button class="lane" data-event="${i}" ${ongoing?'data-on':''} aria-label="${p.org}, ${p.period}"><span class="who">${org(p.mark)}${short[p.mark]}</span><span class="lapse"><b style="left:${(at(from)*100).toFixed(2)}%;right:${((1-at(to))*100).toFixed(2)}%;--cut:${to>now?((now-from)/(to-from)*100).toFixed(1):100}%"></b></span></button>`).join('')}
+ ${rows.map(({p,i,from,to,ongoing,soft})=>`<button class="lane" data-event="${i}" ${ongoing?'data-on':''} ${soft?`data-soft="${soft}"`:''} aria-label="${p.org}, ${p.period}"><span class="who">${org(p.mark)}${short[p.mark]}</span><span class="lapse"><b style="left:${(at(from)*100).toFixed(2)}%;right:${((1-at(to))*100).toFixed(2)}%;--cut:${to>now?((now-from)/(to-from)*100).toFixed(1):100}%"></b></span></button>`).join('')}
  <div class="today" aria-hidden="true"><span>hoje</span></div></div>`
 }
 function pathEntry(p){
@@ -61,7 +70,7 @@ function profile(){
  <p>eu era o primeiro cientista de dados da empresa. conforme a demanda por análises cresceu, montei a equipe de dados e assumi a liderança técnica. também ajudei a planejar o trabalho de campo, migrei nossos serviços para uma rede própria na aws e automatizei os deploys para podermos <a href="#lab/infra-aws">voltar a uma versão conhecida</a>.</p>
  <p>depois de me formar, em 2026, vim para alicante, na espanha, cursar o mestrado. em paralelo aos estudos, lidero o time da sip. trabalho diretamente com joão santana, estrategista das campanhas que elegeram lula em 2006 e dilma rousseff em 2010 e 2014. nossas ferramentas ajudam nove grandes campanhas no brasil a <a href="#lab/sip-central-pesquisas">acompanhar as pesquisas</a> e <a href="#lab/sip-stance">entender a reação do público nas redes</a>.</p>
  </div><aside class="rail current"><h2>agora</h2><p>${c.now.edition}</p><ul>${site.now.map(t=>`<li>${t}</li>`).join('')}</ul><a href="#agora" class="link">ver a edição →</a></aside></section>
- ${sec('trajetória',`${years()}<ol class="path">${site.path.map(pathEntry).join('')}</ol>`,{id:'trajetoria',rail:`<p>formação e trabalho. no quadro, por ano, dá para ver o que aconteceu junto.</p>`})}
+ ${sec('trajetória',`${years()}<ol class="path">${site.path.map(pathEntry).join('')}</ol>`,{id:'trajetoria',rail:`<p>formação e trabalho. no quadro dá para ver o que aconteceu junto.</p>`})}
  ${sec(c.principles.title,`<div class="prose"><p>a economia me ensinou a perguntar o que uma comparação de fato mede. na sip, colocamos cinco modelos novos diante dos mesmos comentários classificados por pessoas. o melhor dos cinco acertava mais nos comentários neutros e menos nos positivos e nos negativos. mantivemos o que já estava em produção.</p>
  <p>quando a classificação ficou lenta sob carga, mantivemos o modelo e passamos as chamadas ao llm para uma fila separada. a etapa principal ficou de quatro a cinco vezes mais rápida. <a href="#lab/sip-stance">${c.bio.case} →</a></p></div><ol class="principles">${c.principles.items.map(t=>`<li class="rise">${t}</li>`).join('')}</ol><a class="link" href="#blog/agentes-e-testes">${c.principles.link} →</a>`,{id:'metodo'})}
  ${sec('stack',`<dl class="skills">${site.stack.map(s=>`<div><dt>${s.label}</dt><dd>${s.items.join(' · ')}${uses(s.items).length?`<p class="uses">aparece em ${uses(s.items).map(p=>`<a href="${path(p)}">${word(p)}</a>`).join(', ')}</p>`:''}</dd></div>`).join('')}</dl>`,{id:'ferramentas',rail:'<p>as ferramentas e os trabalhos em que aparecem</p>'})}

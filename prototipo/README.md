@@ -30,6 +30,8 @@ O roteiro inteiro mora em `roteiro.js`: ordem, perguntas, critérios, o motivo d
 - **lab**: resumo, número principal, situação, período e stack de cada trabalho; logo e história de cada lugar.
 - **home**: projetos selecionados com número, situação e origem. **blog**: mesmo tempo de leitura do site. **refs**: exportar xml. **rodapé**: código-fonte e rss.
 
+Os meses de cada período estão em `dates`, no começo de `perfil.js`. O site publicado só registra anos; ao integrar, leve os meses para `lib/profile.ts`. A passagem da infocus para a nacional media em 2021 não tem mês e aparece esmaecida.
+
 ## agora
 
 As três frases vêm de `lib/profile.ts`. Os horários e a luz do dia são calculados para alicante e joão pessoa no momento da visita. Os módulos, números e sistemas vêm dos textos já publicados. Ao trocar a edição, revise `agora.js` junto.
