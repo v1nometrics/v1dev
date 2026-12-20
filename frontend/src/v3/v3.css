@@ -381,6 +381,9 @@ input::-webkit-search-cancel-button{filter:grayscale(1)}
 .bulletin .thumb{grid-column:1/3}
 .bulletin .thumb svg{width:min(100%,150px);stroke-width:1.1}
 .bulletin .org{width:60px;height:60px}
+/* the university mark is a solid tile, like the original; it needs the same visual weight as the drawings beside it */
+.bulletin .org[src$="/ua.png"]{width:84px;height:84px}
+.doing .org[src$="/ua.png"]{width:76px;height:76px}
 .bulletin .what{grid-column:3/10}
 
 /* colofão */
@@ -482,6 +485,7 @@ body:has(dialog[open]){overflow:hidden}
   .controls label,.controls .sort{grid-column:1/10}
   .bulletin li{grid-template-columns:76px minmax(0,1fr)}
   .bulletin .thumb,.bulletin .what{grid-column:auto}
+  .bulletin .org[src$="/ua.png"]{width:60px;height:60px}
   .next .why,.next .word,.next .title,.next .sub{grid-column:1/13}
   .near{grid-template-columns:64px minmax(0,1fr) 22px;column-gap:14px}
   .near .thumb,.near .what{grid-column:auto}
@@ -751,6 +755,7 @@ body:has(dialog[open]){overflow:hidden}
  .doing .thumb{padding:0 0 14px}
  .doing .thumb svg{width:96px}
  .doing .org{width:44px;height:44px}
+ .doing .org[src$="/ua.png"]{width:60px;height:60px}
  .task .evidence,.task .links{margin-left:0}
  .modules{grid-template-columns:1fr;gap:22px}
 }
