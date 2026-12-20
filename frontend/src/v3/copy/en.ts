@@ -135,7 +135,7 @@ const en: Copy = {
     "trecho-coletor": "i moved a separate collector into the extension. it reads followers on five networks.",
   },
   story: {
-    thesis: "economics taught me to ask what a comparison actually measures.",
+    thesis: "economics taught me\nto ask how things work.\ncuriosity did the rest.",
     promise: "thirteen works, from joão pessoa to alicante. each starts with a question and shows the criterion i used to answer it.",
     mine: "my story",
   },

@@ -120,7 +120,12 @@ kbd{font:inherit;color:var(--mute);margin-left:6px}
 /* a pergunta: a frase se escreve com a rolagem */
 .thesis{padding-block:clamp(70px,20svh,220px)}
 .spoken{grid-column:1/12;font:470 min(8.4vw,11.5svh,124px)/1 var(--sans);letter-spacing:-.055em;margin-left:-.04em;text-wrap:balance}
-.spoken span{opacity:clamp(.16,calc(var(--p,0)*16 - var(--i)),1)}
+.spoken>span{display:block}
+.spoken span span{opacity:clamp(.16,calc(var(--p,1)*var(--words) - var(--i)),1)}
+@media(min-width:821px){
+  .spoken{grid-column:1/13;font-size:min(7.7vw,11.5svh,124px)}
+  .spoken:not(:lang(en)){font-size:min(4.65vw,10svh,110px)}
+}
 .thesis .lead{grid-column:4/11;margin-top:clamp(28px,6svh,64px)}
 
 /* capítulos: a imagem conta a história enquanto se rola */
@@ -435,7 +440,8 @@ body:has(dialog[open]){overflow:hidden}
   .beats li{grid-template-columns:minmax(0,1fr);align-content:start;padding:.26em 0}
   .beats li span{padding:0 0 2px}
   .also{display:none}.kin{margin:0 -8px 0 0;gap:0}.kin a{padding:6px 8px}.kin svg{width:44px}
-  .spoken{font-size:min(12.4vw,84px)}
+  .spoken{font-size:min(8.7vw,72px)}
+  .spoken:not(:lang(en)){font-size:min(7.5vw,62px)}
   .spoken,.thesis .lead{grid-column:1/13}
   .head{padding-top:calc(56px + 5svh)}
   .head h1{font-size:min(26vw,220px)}

@@ -135,7 +135,7 @@ const es: Copy = {
     "trecho-coletor": "llevé a la extensión un recolector que existía por separado. lee seguidores en cinco redes.",
   },
   story: {
-    thesis: "la economía me enseñó a preguntar qué mide de verdad una comparación.",
+    thesis: "la economía me enseñó\na preguntarme cómo funcionan las cosas.\nla curiosidad hizo el resto.",
     promise: "son trece trabajos, de joão pessoa a alicante. cada uno empieza con una pregunta y muestra con qué criterio respondí.",
     mine: "mi historia",
   },

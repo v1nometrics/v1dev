@@ -135,7 +135,7 @@ const pt = {
     "trecho-coletor": "levei para a extensão um coletor que existia separado. ele lê seguidores em cinco redes.",
   } as Record<string, string>,
   story: {
-    thesis: "a economia me ensinou a perguntar o que uma comparação de fato mede.",
+    thesis: "a economia me ensinou\na perguntar como as coisas funcionam.\na curiosidade fez o resto.",
     promise: "são treze trabalhos, de joão pessoa a alicante. cada um começa com uma pergunta e mostra com que critério respondi.",
     mine: "minha história",
   },

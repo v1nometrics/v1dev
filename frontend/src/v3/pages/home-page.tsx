@@ -27,6 +27,7 @@ export function V3HomePage({
   writing: ContentMeta[];
 }) {
   const c = copyFor(locale);
+  const words = c.story.thesis.split(/\s+/);
   const m = msgByLocale[locale];
   const ordered = orderedProjects(projects);
   const bySlug = new Map(ordered.map((p) => [p.slug, p]));
@@ -94,12 +95,17 @@ export function V3HomePage({
 
       <section className="thesis" data-tone="papel" data-stop={c.ui.question}>
         <div className="g band">
-          <h2 className="spoken" aria-label={c.story.thesis}>
-            {c.story.thesis.split(" ").map((w, i) => (
-              <span key={i} aria-hidden="true" style={{ ["--i" as string]: i }}>
-                {w}{" "}
-              </span>
-            ))}
+          <h2 className="spoken" aria-label={words.join(" ")} style={{ ["--words" as string]: words.length }}>
+            {c.story.thesis.split("\n").map((line, row, lines) => {
+              const offset = lines.slice(0, row).reduce((n, l) => n + l.split(" ").length, 0);
+              return (
+                <span key={row} aria-hidden="true">
+                  {line.split(" ").map((word, i) => (
+                    <span key={i} style={{ ["--i" as string]: offset + i }}>{word}{" "}</span>
+                  ))}
+                </span>
+              );
+            })}
           </h2>
           <p className="lead">
             {c.story.promise}{" "}
