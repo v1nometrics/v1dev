@@ -1,0 +1,80 @@
+---
+title: "Mi forma de usar la IA es un pipeline"
+date: "2026-12-20"
+tags: ["agentes de IA", "T3 Code", "MCP", "tipado", "CI"]
+summary: "Un harness con todos los modelos, enrutamiento por tarea, toda la infraestructura al alcance del agente y controles que se vuelven más exigentes con cada error."
+---
+
+Cuando me preguntan cómo uso la IA en el trabajo, suelen esperar el nombre de un modelo. El modelo es la pieza que más cambio. Lo que permanece es el camino que recorre una tarea hasta convertirse en código en producción, y ahí es donde invierto mi tiempo.
+
+<Flow
+  caption="el camino de una tarea; la última etapa alimenta la segunda"
+  steps={[
+    { label: "tarea", note: "qué tiene que cambiar y cómo sabré que ha funcionado" },
+    { label: "contexto", note: "reglas del repositorio, skills y decisiones anteriores" },
+    { label: "enrutamiento", note: "qué modelo y con cuánto razonamiento" },
+    { label: "ejecución", note: "código, base de datos, logs y nube, por MCP o terminal" },
+    { label: "controles", note: "tipos, pruebas, build y revisión de otro modelo" },
+    { label: "el error se vuelve regla", note: "lo que se escapó pasa a las instrucciones o al CI" },
+  ]}
+/>
+
+## Todos los modelos en el mismo sitio
+
+Trabajo en T3 Code con GPT, Claude, Antigravity, Grok, Muse y OpenCode conectados. Todos ven el mismo repositorio, y puedo empezar una tarea con un modelo y terminarla con otro.
+
+Eso cambia la pregunta. En lugar de buscar el mejor modelo, decido cuánto razonamiento merece cada tarea. Renombrar un campo en treinta archivos pide un modelo rápido y barato. Averiguar por qué una cola se bloquea con concurrencia pide el más capaz que tenga, con tiempo para pensar.
+
+Soy economista, y para mí esto es asignación de recursos. Más razonamiento cuesta dinero y espera. Merece la pena pagarlo mientras la mejora de la respuesta compense, y en buena parte de las tareas deja de compensar pronto.
+
+La revisión sigue la misma lógica. Quien ha escrito el código tiende a repetir al revisarlo las suposiciones que hizo al escribirlo. Por eso le paso el cambio a otro modelo.
+
+## El agente tiene que ver el sistema
+
+Un agente que solo lee código adivina lo que pasa en producción. Por eso he conectado por MCP prácticamente toda la infraestructura de los proyectos: bases de datos, nube, observabilidad, GitHub y despliegue.
+
+Lo que no tiene MCP lo usa desde el terminal. Los modelos actuales son muy buenos en eso: leen el `--help`, encadenan comandos y corrigen el rumbo cuando algo falla. Una buena CLI ya es una integración lista.
+
+En la práctica, si una consulta va lenta, el agente abre el plan de ejecución, comprueba los índices, lee los logs de esa hora y solo entonces propone el cambio. La conversación empieza con evidencia.
+
+## Proyectos que a la IA le cuesta romper
+
+La decisión que más mejora el código generado llega antes del primer prompt: la elección del stack.
+
+Me encantan los proyectos tipados, y con los agentes me gustan todavía más. En la plataforma de SIP, el contrato de la API es un paquete compartido entre frontend y backend. Si el agente cambia un campo en un lado y se olvida del otro, el compilador señala el archivo y la línea. Lee el error y lo corrige antes de que yo abra el diff.
+
+Las reglas del repositorio completan el trabajo. Cada área tiene las suyas, y una vale para todas: el contrato es la fuente de la verdad, y nadie relaja el tipado para que pase una comprobación. Sin esa regla, un `any` elimina el error y esconde el problema.
+
+Con tipos estrictos y la regla por escrito, los errores de tipado casi no me llegan. Me queda atención para lo que el compilador no ve, como una regla de negocio mal entendida.
+
+## Los controles se van puliendo
+
+Ningún proyecto empieza con los controles adecuados. Aparecen a medida que las cosas se rompen.
+
+[timbr](/es/lab/timbr), mi app de audio para macOS, es de código abierto y permite ver cómo ocurre. En noviembre rehíce la interfaz con agentes. El build pasaba en mi ordenador y fallaba en GitHub, porque el CI usaba una versión anterior de Swift, más estricta con la concurrencia. Corregí el código y dejé escrita la diferencia en las [instrucciones de los agentes](https://github.com/v1nometrics/timbr/blob/main/AGENTS.md). Hoy, cualquier modelo que abre el proyecto ya empieza sabiéndolo.
+
+Algunas reglas dejaron de ser texto y pasaron a ser código en el [script de verificación](https://github.com/v1nometrics/timbr/blob/main/scripts/ci_check.sh):
+
+| Lo que no quería volver a ver | Lo que lo frena hoy |
+|---|---|
+| un botón estándar del sistema en medio de la interfaz | el CI lo busca y falla |
+| un color fuera de una identidad de negro, blanco y gris | el CI lee la paleta y falla |
+| una animación que arranca despacio y parece atascada | el generador rechaza la curva |
+
+La rama principal solo acepta un cambio con esa comprobación en verde, también cuando el cambio es mío.
+
+Una instrucción depende de que el modelo la recuerde. Un control funciona con cualquier modelo, en cualquier sesión. Cuando no basta con escribir la regla, se convierte en un control.
+
+Es la parte que da fruto con el tiempo. Cada error deja el proyecto un poco más difícil de romper, y el siguiente modelo, el siguiente proyecto y quien se sume al equipo parten de ahí.
+
+## El mismo diseño en machine learning
+
+El [clasificador de comentarios de SIP](/es/lab/sip-stance) funciona todos los días y ya ha procesado más de 1,2 millones de comentarios. Sigue el mismo principio. Un modelo pequeño y especializado resuelve casi todo, y solo los casos difíciles suben a un LLM. La versión actual hace un 71 % menos de llamadas al LLM que la anterior, con un 89,7 % de exactitud.
+
+Allí también hay un control. Entrenamos cinco candidatos para sustituir el modelo en producción. El mejor ganó en los comentarios neutros y perdió en los positivos y los negativos. El criterio estaba escrito antes del entrenamiento, y ninguno lo superó.
+
+## Lo que sigue en mis manos
+
+Defino el problema, el criterio de aceptación y lo que no se puede romper. Leo el resultado y respondo por él. Con agentes escribiendo código, me queda más tiempo para mejorar las condiciones en las que se escribe.
+
+Los modelos volverán a cambiar el mes que viene. Las reglas, los tipos y los controles se quedan en el repositorio.

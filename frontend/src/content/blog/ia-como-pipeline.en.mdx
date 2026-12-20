@@ -1,0 +1,80 @@
+---
+title: "My AI workflow is a pipeline"
+date: "2026-12-20"
+tags: ["ai agents", "T3 Code", "MCP", "typing", "CI"]
+summary: "One harness for every model, routing by task, the whole infrastructure within the agent's reach, and gates that get stricter with every mistake."
+---
+
+When people ask how I use AI at work, they usually expect the name of a model. The model is the part I swap most often. What stays is the path a task takes until it becomes code in production, and that is where I put my time.
+
+<Flow
+  caption="the path of a task; the last step feeds the second"
+  steps={[
+    { label: "task", note: "what has to change and how I will know it worked" },
+    { label: "context", note: "repository rules, skills and earlier decisions" },
+    { label: "routing", note: "which model, with how much reasoning" },
+    { label: "execution", note: "code, database, logs and cloud, through MCP or the terminal" },
+    { label: "gates", note: "types, tests, build and review by another model" },
+    { label: "mistakes become rules", note: "whatever slipped through goes into the instructions or CI" },
+  ]}
+/>
+
+## Every model in one place
+
+I work in T3 Code with GPT, Claude, Antigravity, Grok, Muse and OpenCode connected. They all see the same repository, and I can start a task with one model and finish it with another.
+
+That changes the question. Instead of looking for the best model, I decide how much reasoning each task deserves. Renaming a field across thirty files calls for something fast and cheap. Finding out why a queue stalls under concurrency calls for the most capable model I have, with time to think.
+
+I am an economist, and to me this is resource allocation. More reasoning costs money and waiting. It is worth paying for while the answer keeps improving enough, and for a good share of tasks that stops early.
+
+Review follows the same logic. Whoever wrote the code tends to carry the same assumptions into the review, so I hand the change to a different model.
+
+## The agent has to see the system
+
+An agent that only reads code is guessing about production. So I connected practically all of my projects' infrastructure through MCP: databases, cloud, observability, GitHub and deployment.
+
+Whatever has no MCP, it uses from the terminal. Current models are very good at this: they read the `--help`, chain commands and change course when something fails. A good CLI is already an integration.
+
+In practice, if a query is slow, the agent opens the execution plan, checks the indexes, reads the logs from that hour and only then proposes a change. The conversation starts with evidence.
+
+## Projects that are hard for AI to break
+
+The decision that most improves generated code comes before the first prompt: choosing the stack.
+
+I love typed projects, and working with agents made me like them even more. On SIP's platform, the API contract is a package shared by the frontend and the backend. If the agent changes a field on one side and forgets the other, the compiler points to the file and the line. It reads the error and fixes it before I open the diff.
+
+Repository rules do the rest. Each area has its own, and one applies everywhere: the contract is the source of truth, and nobody loosens the types to make a check pass. Without that rule, an `any` clears the error and hides the problem.
+
+With strict types and the rule in writing, typing mistakes rarely reach me. That leaves my attention for what the compiler cannot see, such as a misunderstood business rule.
+
+## Gates get refined over time
+
+No project starts with the right gates. They show up as things break.
+
+[timbr](/lab/timbr), my audio app for macOS, is open source, so you can watch it happen. In November I rebuilt the interface with agents. The build passed on my machine and failed on GitHub, because CI ran an earlier version of Swift that is stricter about concurrency. I fixed the code and wrote the difference into the [agent instructions](https://github.com/v1nometrics/timbr/blob/main/AGENTS.md). Any model that opens the project now starts out knowing it.
+
+Some rules stopped being text and became code in the [check script](https://github.com/v1nometrics/timbr/blob/main/scripts/ci_check.sh):
+
+| What I did not want to see again | What stops it now |
+|---|---|
+| a stock system button in the middle of the interface | CI searches for it and fails |
+| colour outside an identity that is only black, white and grey | CI reads the palette and fails |
+| an animation that starts slowly and feels stuck | the generator rejects the curve |
+
+The main branch only takes a change once that check is green, including when the change is mine.
+
+An instruction depends on the model remembering it. A gate works with any model, in any session. When writing the rule down is not enough, it becomes a gate.
+
+This is the part that pays off over time. Each mistake leaves the project a little harder to break, and the next model, the next project and whoever joins the team start from there.
+
+## The same design in machine learning
+
+[SIP's comment classifier](/lab/sip-stance) runs every day and has processed more than 1.2 million comments. It works on the same principle. A small specialised model handles almost everything, and only the hard cases go up to an LLM. The current version makes 71% fewer LLM calls than the previous one, with 89.7% accuracy.
+
+There is a gate there too. We trained five candidates to replace the model in production. The best one won on neutral comments and lost on positive and negative ones. The criterion had been written before training, and none of them passed.
+
+## What stays with me
+
+I define the problem, the acceptance criterion and what must not break. I read the result and answer for it. With agents writing code, I have more time to improve the conditions it is written in.
+
+The models will change again next month. The rules, the types and the gates stay in the repository.

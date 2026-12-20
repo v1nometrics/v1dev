@@ -77,7 +77,7 @@ frontend/src/
 
 ### Posts publicados agora
 
-- [O que fica no repositório depois de uma sessão com IA](https://v1torres.dev/pt-BR/blog/agentes-e-testes) (PT + EN + ES)
+- [Meu uso de IA é um pipeline](https://v1torres.dev/pt-BR/blog/ia-como-pipeline) (PT + EN + ES)
 - `llms-nao-tornam-pipelines-obsoletos` (PT + EN + ES)
 
 ### Em draft (no repo, ocultos na UI)
