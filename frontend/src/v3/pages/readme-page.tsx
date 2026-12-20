@@ -186,6 +186,10 @@ export function V3ReadmePage({
                 {parts.map((part, j) =>
                   typeof part === "string" ? (
                     <Fragment key={j}>{part}</Fragment>
+                  ) : resolveHref(locale, part.to).external ? (
+                    <a key={j} href={part.to} target="_blank" rel="noopener noreferrer">
+                      {part.text}
+                    </a>
                   ) : (
                     <Link key={j} href={resolveHref(locale, part.to).href}>
                       {part.text}
