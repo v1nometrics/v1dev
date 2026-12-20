@@ -69,12 +69,16 @@ Es la parte que da fruto con el tiempo. Cada error deja el proyecto un poco más
 
 ## El mismo diseño en machine learning
 
-El [clasificador de comentarios de SIP](/es/lab/sip-stance) funciona todos los días y ya ha procesado más de 1,2 millones de comentarios. Sigue el mismo principio. Un modelo pequeño y especializado resuelve casi todo, y solo los casos difíciles suben a un LLM. La versión actual hace un 71 % menos de llamadas al LLM que la anterior, con un 89,7 % de exactitud.
+Esta forma de trabajar no se limita a mi entorno de desarrollo. Es el mismo diseño que aplico a los sistemas de IA que llegan a producción.
 
-Allí también hay un control. Entrenamos cinco candidatos para sustituir el modelo en producción. El mejor ganó en los comentarios neutros y perdió en los positivos y los negativos. El criterio estaba escrito antes del entrenamiento, y ninguno lo superó.
+En el [clasificador de comentarios de SIP](/es/lab/sip-stance), que corre a diario y ya ha procesado más de 1,2 millones de comentarios, el enrutamiento sigue la misma lógica de asignación. Un modelo pequeño y especializado resuelve casi todo el volumen con baja latencia y coste predecible. Solo los casos realmente ambiguos suben a un LLM. Eso redujo en un 71 % las llamadas al LLM para clasificar sentimiento respecto a la versión anterior, manteniendo un 89,7 % de exactitud.
+
+El criterio de promoción funciona igual que un control de CI. Cuando entrenamos cinco modelos candidatos para sustituir al de producción, el mejor avanzó en los comentarios neutros pero empeoró en los positivos y en los negativos. Como el umbral estaba definido antes del entrenamiento, ninguno pasó a producción. El pipeline protegió su propia calidad del mismo modo que un check protege la rama principal.
 
 ## Lo que sigue en mis manos
 
-Defino el problema, el criterio de aceptación y lo que no se puede romper. Leo el resultado y respondo por él. Con agentes escribiendo código, me queda más tiempo para mejorar las condiciones en las que se escribe.
+Con este pipeline en marcha, mi trabajo no desaparece; cambia de capa. En lugar de corregir a mano los mismos fallos en cada conversación, dedico el tiempo a lo que no se puede delegar: definir el problema, elegir la arquitectura, decidir hasta dónde compensa pagar por más razonamiento y responder por lo que llega a producción.
 
-Los modelos volverán a cambiar el mes que viene. Las reglas, los tipos y los controles se quedan en el repositorio.
+La verdadera ventaja de este flujo no es la velocidad de una sesión aislada, sino el efecto compuesto de una iteración sobre la siguiente. Cada entrega mejora dos cosas a la vez: el producto que recibe el usuario y el entorno de ingeniería en el que se escribirá, probará y validará el siguiente cambio.
+
+Por eso, cuando me preguntan qué modelo uso, la respuesta más honesta sigue siendo la del principio. Los modelos volverán a cambiar de liderazgo en pocos meses. Lo que sostiene el trabajo a largo plazo es el sistema que los rodea: el contexto en el repositorio, los contratos tipados, el acceso a la infraestructura real y los controles que impiden que el mismo error pase dos veces.

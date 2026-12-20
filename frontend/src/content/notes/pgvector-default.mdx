@@ -1,24 +1,22 @@
 ---
-title: "Heurística rápida: quando usar Postgres + pgvector?"
-date: "2026-01-16"
-tags: ["ml", "infra", "postgres"]
-summary: "Se você quer um stack simples e tem volume moderado, pgvector costuma ser o melhor default."
+title: "Por que começo busca vetorial no Postgres com pgvector"
+date: "2026-12-17"
+tags: ["ml", "infra", "postgres", "pgvector"]
+summary: "Em produção, quase nenhuma busca semântica é só distância entre vetores. Quase sempre é vetor cruzado com filtro relacional, regra de negócio e atualização diária."
 ---
 
-Use pgvector quando:
+Grande parte das discussões sobre bancos vetoriais compara latência em benchmarks sintéticos de dezenas de milhões de vetores isolados. Nos sistemas que eu construí, o gargalo raramente foi esse.
 
-- Você **já usa Postgres** e quer evitar "mais um banco"
-- Seus vetores **cabem em RAM/SSD** razoavelmente (menos de 10M vetores)
-- Você **mede recall/latência** e aceita aproximação controlada
-- Você quer **transações ACID** com seus dados vetoriais
+## Busca semântica quase nunca anda sozinha
 
-Considere alternativas quando:
+No [SAEP](/pt-BR/lab/saep), mais de 35 mil registros públicos de emendas parlamentares passam pelo pipeline todos os dias. A distância entre embeddings ajuda a aproximar descrições escritas com palavras diferentes, mas nunca decide sozinha. Toda consulta precisa cruzar similaridade vetorial com filtros de programa, elegibilidade, status atualizado na coleta daquele dia e regras de negócio.
 
-- Volume muito alto (mais de 100M vetores)
-- Precisa de sharding nativo
-- Multi-tenancy complexa com isolamento forte
-- Latência p99 menor que 10ms é crítica
+Com os vetores dentro do PostgreSQL (usando `pgvector` e índice HNSW), tudo isso acontece na mesma transação e na mesma consulta SQL, com tempo de resposta abaixo de 1 segundo. Não existe um segundo banco esperando sincronização nem o risco de o filtro relacional dizer uma coisa enquanto o índice vetorial ainda guarda a versão de ontem.
 
-<Callout type="decision">
-pgvector é o "boring technology" de busca vetorial. Na dúvida, comece com ele.
-</Callout>
+## O custo real de adicionar outro banco
+
+Separar os vetores em um serviço dedicado cobra um imposto operacional imediato: mais um pipeline de sincronização, mais uma superfície para inconsistência quando um registro muda e mais complexidade para depurar por que um resultado apareceu ou sumiu.
+
+## Quando eu sairia do pgvector
+
+Eu só pagaria o custo de um banco vetorial dedicado quando o próprio sistema provasse que o Postgres chegou no limite, seja por memória, perda de recall sob filtros pesados ou necessidade real de sharding. Até essa evidência aparecer nos números, manter vetores e metadados no mesmo banco economiza meses de manutenção.

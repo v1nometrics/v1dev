@@ -1,24 +1,22 @@
 ---
-title: "Quick heuristic: when to use Postgres + pgvector?"
-date: "2026-01-16"
-tags: ["ml", "infra", "postgres"]
-summary: "If you want a simple stack and moderate volume, pgvector is usually the best default."
+title: "Why I start vector search in Postgres with pgvector"
+date: "2026-12-17"
+tags: ["ml", "infra", "postgres", "pgvector"]
+summary: "In production, almost no semantic search is pure vector distance. It is almost always vectors joined to relational filters, business rules and daily updates."
 ---
 
-Use pgvector when:
+Most discussions around vector databases compare latency on synthetic benchmarks with tens of millions of isolated embeddings. In the systems I have built, that has rarely been the bottleneck.
 
-- You **already use Postgres** and want to avoid "yet another database"
-- Your vectors **fit reasonably in RAM/SSD** (under ~10M vectors)
-- You **measure recall/latency** and accept controlled approximation
-- You want **ACID transactions** with your vector data
+## Semantic search rarely stands alone
 
-Consider alternatives when:
+In [SAEP](/lab/saep), more than 35,000 public budget amendment records move through the pipeline every day. Cosine similarity between embeddings helps match descriptions phrased in different words, yet it never decides on its own. Every query has to combine vector distance with program filters, eligibility constraints, fields updated in that day's scrape and business rules.
 
-- Volume is very high (over 100M vectors)
-- You need native sharding
-- Multi-tenancy is complex with strong isolation
-- p99 latency under 10ms is critical
+Keeping the vectors inside PostgreSQL (with `pgvector` and an HNSW index) puts all of that in the same transaction and the same SQL query, with search latency under 1 second. There is no second store waiting for sync and no gap where relational metadata says one thing while the vector index still holds yesterday's state.
 
-<Callout type="decision">
-pgvector is the "boring technology" of vector search. When in doubt, start with it.
-</Callout>
+## The hidden tax of a second database
+
+Moving embeddings into a dedicated service charges an immediate operational tax: another sync pipeline to maintain, another place for state to drift when a record changes and harder debugging whenever an expected match disappears.
+
+## When I would move off pgvector
+
+I only pay the operational cost of a dedicated vector database once the system itself proves Postgres has hit a wall, whether in memory footprint, recall degradation under heavy filtering or genuine sharding needs. Until the numbers show that limit, keeping vectors and operational tables in the same database saves months of maintenance.

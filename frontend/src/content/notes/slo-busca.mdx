@@ -1,34 +1,24 @@
 ---
-title: "Check: SLO para API de busca"
-date: "2026-01-14"
-tags: ["sre", "system-design"]
-summary: "SLO simples que evita autoengano: p95 latência, erro, e disponibilidade."
+title: "O que realmente importa medir num pipeline de busca e dados"
+date: "2026-12-15"
+tags: ["sre", "dados", "infraestrutura"]
+summary: "Latência p95 e taxa de erro 5xx são o piso. Em sistemas de busca e dados em produção, as falhas caras quase sempre acontecem com HTTP 200."
 ---
 
-## SLOs mínimos para API de busca
+Painéis clássicos de SLO costumam olhar para três números: latência p95, taxa de erro 5xx e disponibilidade. Eles são indispensáveis como piso, mas dizem apenas se o servidor respondeu. Não dizem se o dado chegou inteiro, no horário certo e dentro do custo esperado.
 
-| Métrica | Target | Janela |
-|---------|--------|--------|
-| Latência p95 | < 300ms | 7 dias |
-| Taxa de erro 5xx | < 0.1% | 7 dias |
-| Disponibilidade | ≥ 99.9% | 30 dias |
+## Janela de entrega, não só tempo de resposta
 
-<Callout type="warning">
-Se você não mede, você não sabe. Defina SLOs antes de dizer que "está funcionando".
-</Callout>
+Nos [relatórios diários da SIP](/pt-BR/lab/sip-relatorios), entregues a 9 equipes de candidatos, um pipeline que termina sem erros duas horas depois da janela da manhã falhou no que mais importava para quem toma decisão. Medir a hora de conclusão do lote pesa tanto quanto medir o p95 da API.
 
-## Como medir
+## Cobertura reconciliada contra falhas silenciosas
 
-```sql
--- Latência p95 (se você loga em tabela)
-SELECT percentile_cont(0.95) WITHIN GROUP (ORDER BY latency_ms)
-FROM api_logs
-WHERE endpoint = '/search'
-  AND created_at > NOW() - INTERVAL '7 days';
-```
+No scraping diário do [SAEP](/pt-BR/lab/saep) (mais de 35 mil registros por dia) e na [coleta de redes sociais da SIP](/pt-BR/lab/sip-coleta), um retorno HTTP 200 pode esconder uma resposta incompleta, um campo ausente ou um perfil que ficou de fora. Se o monitoramento não reconcilia o volume coletado contra o esperado, o sistema parece verde enquanto degrada a comparação do dia.
 
-## Error budget
+## Custo por consulta sob pico
 
-Com 99.9% de disponibilidade em 30 dias:
-- **Budget**: 43 minutos de downtime
-- **Burn rate**: monitore quanto do budget está sendo consumido
+Quando a resposta depende de uma chamada paga, como a API de rotas na [plataforma territorial da Innovatis](/pt-BR/lab/geo-estrategia) ou a escalada para LLM no [classificador de comentários da SIP](/pt-BR/lab/sip-stance), um serviço rápido e estável ainda pode estourar o orçamento num pico de uso. Taxa de acerto de cache e taxa de escalada precisam morar no mesmo painel que a latência.
+
+## O checklist que realmente uso
+
+Além de latência e erro 5xx, todo sistema de busca ou dados que coloco em produção precisa responder três perguntas no painel: o dado está fresco dentro da janela combinada, a cobertura foi reconciliada e o custo por unidade de trabalho está dentro da faixa esperada?

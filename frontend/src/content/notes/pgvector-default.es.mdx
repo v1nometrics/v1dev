@@ -1,14 +1,22 @@
 ---
-title: "¿Cuándo conviene usar Postgres con pgvector?"
-date: "2026-01-16"
-tags: ["ml", "infra", "postgres"]
-summary: "Con un volumen moderado, pgvector suele ser un buen punto de partida si ya trabajas con Postgres."
+title: "Por qué empiezo la búsqueda vectorial en Postgres con pgvector"
+date: "2026-12-17"
+tags: ["ml", "infra", "postgres", "pgvector"]
+summary: "En producción, casi ninguna búsqueda semántica es solo distancia entre vectores. Casi siempre son vectores cruzados con filtros relacionales, reglas de negocio y cambios diarios."
 ---
 
-Elegiría pgvector si ya utilizas Postgres, necesitas transacciones ACID y los vectores caben con holgura en memoria o en SSD. Como referencia, pienso en menos de diez millones de vectores. Mide la latencia y la proporción de vecinos que recupera la búsqueda aproximada.
+La mayoría de las comparativas entre bases vectoriales miden latencia sobre benchmarks sintéticos con decenas de millones de vectores aislados. En los sistemas que he construido, ese casi nunca ha sido el cuello de botella.
 
-Estudiaría alternativas si superas los cien millones de vectores, necesitas particionado horizontal nativo, el aislamiento entre clientes es complejo o el percentil 99 de latencia debe mantenerse por debajo de 10 ms.
+## La búsqueda semántica rara vez va sola
 
-<Callout type="decision">
-Antes de añadir otra base de datos, prueba pgvector con tus consultas reales.
-</Callout>
+En [SAEP](/es/lab/saep), más de 35.000 registros públicos de enmiendas parlamentarias pasan por el pipeline cada día. La similitud entre embeddings ayuda a conectar descripciones redactadas con palabras distintas, pero nunca decide por sí sola. Cada consulta cruza distancia vectorial con filtros de programa, elegibilidad, campos actualizados en la captura de ese día y reglas de negocio.
+
+Guardar los vectores dentro de PostgreSQL (con `pgvector` e índice HNSW) resuelve todo en la misma transacción y la misma consulta SQL, respondiendo por debajo de 1 segundo. No hay un segundo almacén pendiente de sincronización ni riesgo de que las tablas relacionales muestren un dato mientras el índice vectorial aún conserva el de ayer.
+
+## El coste oculto de otra base de datos
+
+Separar los embeddings en un servicio dedicado introduce un coste operativo inmediato: otro pipeline de sincronización que mantener, otro punto donde el estado puede desfasarse cuando cambia un registro y más fricción al depurar por qué un resultado dejó de aparecer.
+
+## Cuándo saldría de pgvector
+
+Solo pagaría el coste de una base vectorial dedicada cuando el propio sistema demuestre que Postgres llegó a su límite, ya sea por memoria, caída de recall bajo filtros exigentes o necesidad real de sharding. Hasta que las cifras muestren ese techo, mantener vectores y tablas operativas en la misma base ahorra meses de mantenimiento.

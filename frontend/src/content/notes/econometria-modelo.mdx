@@ -1,29 +1,30 @@
 ---
-title: "Econometria: sempre escreva o modelo antes do código"
-date: "2026-01-17"
-tags: ["econometria", "estatistica"]
-summary: "Uma linha de equação economiza 200 linhas de debugging."
+title: "Escreva o estimando antes de abrir o código"
+date: "2026-12-19"
+tags: ["econometria", "estatística", "modelagem"]
+summary: "A maior parte dos erros de modelagem não está na regressão nem no código, mas em tentar responder duas perguntas diferentes com o mesmo número."
 ---
 
-Antes de abrir o Jupyter, escreva:
+Quando um modelo falha em produção ou numa análise empírica, raramente o problema começa na biblioteca escolhida. Quase sempre ele começa antes: ninguém deixou por escrito qual é exatamente a grandeza que aquele número deveria medir.
 
-1. **Variável dependente**: o que você quer explicar
-2. **Regressoras**: o que você acha que explica
-3. **Efeitos fixos / controles**: o que você precisa "limpar"
-4. **Hipótese de identificação**: por que sua estimativa é causal (ou não)
-5. **Erros padrão**: clustered? robust? bootstrap?
+## Três perguntas que não podem se misturar
 
-```latex
-Y_{it} = \alpha + \beta X_{it} + \gamma Z_{it} + \mu_i + \epsilon_{it}
-```
+Na [central de pesquisas eleitorais da SIP](/pt-BR/lab/sip-central-pesquisas), a tentação óbvia era produzir um único número consolidado a partir dos levantamentos recentes. O problema é que quem decide estratégia faz três perguntas distintas: o que diz a média ponderada das pesquisas recentes, qual é o cenário se a eleição fosse hoje e o que esperar no dia da votação, carregando a incerteza do tempo restante.
 
-<Callout type="tip">
-Se você não consegue escrever a equação, você não sabe o que está estimando.
-</Callout>
+Separar esses três estimandos no papel antes de escrever o código mudou a arquitetura inteira. Cada pergunta ganhou seu próprio modelo, seus próprios intervalos e sua própria leitura na interface, em vez de um índice híbrido impossível de auditar.
 
-## Por que isso importa?
+## Quando limpar o dado esconde o fenômeno
 
-- Força clareza sobre o que você está testando
-- Evita "fishing" de variáveis
-- Documenta decisões metodológicas
-- Facilita code review e replicação
+No meu [TCC sobre o Polo Industrial de Manaus](/pt-BR/lab/tcc-pim), analisei 137 observações de 23 subsetores em fronteiras de eficiência (DEA). Aplicar winsorização automática nos percentis 1 e 99 parecia higiene estatística de livro, mas alterava escores individuais em até 0,14.
+
+Como a especificação estava escrita antes, ficou evidente que aparar caudas ali não corrigia ruído: apagava justamente a dependência fiscal atípica que o estudo queria medir. Mantive a série sem recorte, totalmente reproduzível.
+
+## O que escrevo antes do primeiro script
+
+Antes de abrir o editor, anoto três respostas curtas:
+
+1. **Qual pergunta este número responde** (e quais perguntas parecidas ele não responde).
+2. **Qual transformação nos dados pode alterar a conclusão** sem avisar.
+3. **Que resultado me faria descartar o modelo**, antes de olhar as métricas.
+
+Se essas três linhas não fecham, escrever código só acelera o caminho até uma resposta convincente para a pergunta errada.

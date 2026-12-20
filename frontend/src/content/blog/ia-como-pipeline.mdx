@@ -69,12 +69,16 @@ Uma instrução depende de o modelo lembrar dela. Um gate funciona com qualquer 
 
 ## O mesmo desenho em machine learning
 
-O [classificador de comentários da SIP](/pt-BR/lab/sip-stance) roda todos os dias e já processou mais de 1,2 milhão de comentários. Ele funciona com o mesmo princípio. Um modelo pequeno e especializado resolve quase tudo, e só os casos difíceis sobem para uma LLM. A versão atual faz 71% menos chamadas de LLM que a anterior, com 89,7% de acurácia.
+Esse jeito de pensar não fica restrito ao meu ambiente de desenvolvimento. É o mesmo desenho que aplico nos sistemas de IA que vão para produção.
 
-O gate também existe ali. Treinamos cinco candidatos para substituir o modelo em produção. O melhor ganhou nos comentários neutros e perdeu nos positivos e nos negativos. O critério estava escrito antes do treino, e nenhum passou.
+No [classificador de comentários da SIP](/pt-BR/lab/sip-stance), que roda diariamente e já processou mais de 1,2 milhão de comentários, o roteamento segue a mesma lógica de alocação. Um modelo pequeno e especializado resolve quase todo o volume, com latência baixa e custo previsível. Só os casos genuinamente ambíguos sobem para uma LLM. Isso reduziu em 71% as chamadas de LLM na classificação de sentimento em relação à versão anterior, mantendo 89,7% de acurácia.
+
+O critério de promoção funciona como um gate de CI. Quando treinamos cinco modelos candidatos para substituir o que estava em produção, o melhor deles avançou nos comentários neutros, mas piorou nos positivos e nos negativos. Como a régua estava definida antes do treino, nenhum subiu. O sistema protegeu a própria qualidade do mesmo jeito que um check protege a branch principal.
 
 ## O que continua comigo
 
-Defino o problema, o critério de aceite e o que não pode quebrar. Leio o resultado e respondo por ele. Com agentes escrevendo código, sobra mais tempo para melhorar as condições em que ele é escrito.
+Com esse pipeline no lugar, o meu trabalho não some; ele muda de camada. Em vez de corrigir os mesmos deslizes manualmente a cada conversa, concentro meu tempo no que não dá para delegar: definir o problema, escolher a arquitetura, decidir até onde vale pagar por mais raciocínio e responder pelo que vai para produção.
 
-Os modelos vão mudar de novo no mês que vem. As regras, os tipos e os gates continuam no repositório.
+A maior vantagem desse fluxo não é a velocidade de uma sessão isolada, mas o efeito composto de uma iteração sobre a seguinte. Cada entrega melhora duas coisas ao mesmo tempo: o produto que o usuário recebe e o ambiente de engenharia em que a próxima mudança será escrita, testada e validada.
+
+Por isso, quando me perguntam qual modelo eu uso, a resposta mais honesta continua sendo a do início. Os modelos vão trocar de liderança de novo nos próximos meses. O que sustenta o trabalho no longo prazo é o sistema ao redor deles: o contexto no repositório, os contratos tipados, o acesso à infraestrutura real e os gates que não deixam o mesmo erro passar duas vezes.
