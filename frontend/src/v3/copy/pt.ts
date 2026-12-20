@@ -283,8 +283,6 @@ const pt = {
       "a economia me ensinou a perguntar o que uma comparação de fato mede. na sip, colocamos cinco modelos novos diante dos mesmos comentários classificados por pessoas. o melhor dos cinco acertava mais nos comentários neutros e menos nos positivos e nos negativos. mantivemos o que já estava em produção.",
       "quando a classificação ficou lenta sob carga, mantivemos o modelo e passamos as chamadas ao llm para uma fila separada. a etapa principal ficou de quatro a cinco vezes mais rápida.",
     ],
-    stackRail: "as ferramentas e os trabalhos em que aparecem",
-    appears: "aparece em",
     contributions: "contribuições em",
     activityLabel: "atividade por dia em",
     record: "registro de",

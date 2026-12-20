@@ -4,7 +4,6 @@ import { Fragment, useMemo, useState } from "react";
 import Link from "next/link";
 import { profiles } from "@/config/site";
 import type { Locale } from "@/i18n";
-import type { ProjectMeta } from "@/lib/content";
 import { monthNames, pathDates, type PathMark } from "@/lib/dates";
 import type { GithubYear } from "@/lib/github";
 import { nowItems, pathItems, stack } from "@/lib/profile";
@@ -16,9 +15,7 @@ import { copyFor } from "../copy";
 import {
   areaHref,
   formatDay,
-  orderedProjects,
   pageHref,
-  plain,
   postHref,
   resolveHref,
   workHref,
@@ -36,13 +33,6 @@ const periodLinks: Partial<Record<PathMark, string[]>> = {
   v1: ["timbr", "operacao-anuncios"],
 };
 
-function toolKey(t: string) {
-  return plain(t)
-    .replace(/k-means/, "k-medias")
-    .replace(/[\s-]+/g, " ")
-    .replace(/ \d+$/, "");
-}
-
 function parseDatePoint(s: string, end = false): number {
   const year = Number(s.slice(0, 4));
   if (s[4] === "-") {
@@ -54,16 +44,13 @@ function parseDatePoint(s: string, end = false): number {
 
 export function V3ReadmePage({
   locale,
-  projects,
   github,
 }: {
   locale: Locale;
-  projects: ProjectMeta[];
   github: GithubYear;
 }) {
   const c = copyFor(locale);
   const m = msgByLocale[locale].readme;
-  const ordered = useMemo(() => orderedProjects(projects), [projects]);
   const [hoverIdx, setHoverIdx] = useState<number>(-1);
 
   const email = profiles.find((p) => p.label === "email")?.url ?? "mailto:contato@v1torres.dev";
@@ -130,18 +117,6 @@ export function V3ReadmePage({
     el.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "start" });
     el.tabIndex = -1;
     el.focus({ preventScroll: true });
-  }
-
-  function worksUsing(tools: string[]) {
-    return ordered.filter((p) =>
-      p.stack.some((x) =>
-        tools.some((t) => {
-          const tx = toolKey(x);
-          const tt = toolKey(t);
-          return tx === tt || tx.startsWith(tt + " ") || tx.replace(/\d+$/, "") === tt;
-        }),
-      ),
-    );
   }
 
   const cert = m.languages.certificate;
@@ -389,32 +364,14 @@ export function V3ReadmePage({
           </Link>
         </Section>
 
-        <Section label="stack" id="ferramentas" rail={<p>{c.profile.stackRail}</p>}>
+        <Section label="stack" id="ferramentas">
           <dl className="skills">
-            {stack.map((s) => {
-              const matched = worksUsing(s.items);
-              return (
-                <div key={s.key}>
-                  <dt>{s.label[locale]}</dt>
-                  <dd>
-                    {s.items.join(" · ")}
-                    {matched.length > 0 && (
-                      <p className="uses">
-                        {c.profile.appears}{" "}
-                        {matched.map((p, idx) => (
-                          <Fragment key={p.slug}>
-                            {idx > 0 && ", "}
-                            <Link href={workHref(locale, p.slug)}>
-                              {c.works[p.slug as WorkSlug].word}
-                            </Link>
-                          </Fragment>
-                        ))}
-                      </p>
-                    )}
-                  </dd>
-                </div>
-              );
-            })}
+            {stack.map((s) => (
+              <div key={s.key}>
+                <dt>{s.label[locale]}</dt>
+                <dd>{s.items.join(" · ")}</dd>
+              </div>
+            ))}
           </dl>
         </Section>
 

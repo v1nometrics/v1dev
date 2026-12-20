@@ -281,8 +281,6 @@ const en: Copy = {
       "economics taught me to ask what a comparison actually measures. at sip, we put five new models in front of the same comments labelled by people. the best of the five did better on neutral comments and worse on positive and negative ones. we kept the one already in production.",
       "when classification slowed down under load, we kept the model and moved the llm calls to a separate queue. the main step became four to five times faster.",
     ],
-    stackRail: "the tools and the works they appear in",
-    appears: "appears in",
     contributions: "contributions in",
     activityLabel: "daily activity in",
     record: "recorded on",

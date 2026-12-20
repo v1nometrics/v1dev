@@ -606,7 +606,6 @@ body:has(dialog[open]){overflow:hidden}
 .skills>div{border-top:1px dotted var(--line);padding-top:14px}
 .skills dt{font:450 23px/1.2 var(--sans);letter-spacing:-.035em;margin-bottom:12px}
 .skills dd{color:var(--mute);overflow-wrap:anywhere}
-.skills a{color:var(--ink)}
 .calendar{min-width:640px}
 .months{display:grid;grid-template-columns:repeat(12,1fr);margin-bottom:8px;color:var(--mute);font-size:var(--small)}
 .languages li{font:400 clamp(17px,1.5vw,25px)/1.35 var(--sans);letter-spacing:-.02em;margin-bottom:10px}
@@ -684,9 +683,6 @@ body:has(dialog[open]){overflow:hidden}
 .today{position:absolute;top:24px;bottom:0;left:calc(var(--who) + (100% - var(--who))*var(--now));border-left:1px dashed var(--ink);pointer-events:none}
 .today span{position:absolute;bottom:0;right:6px;font-size:var(--small);line-height:18px}
 .portrait figcaption span{display:block;color:var(--mute)}
-.uses{margin-top:8px}
-.uses a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line);padding-block:6px}
-.uses a:hover{text-decoration-color:currentColor}
 /* lab: each work says what it is before asking for a click */
 .row .sum{font:400 clamp(15px,1.05vw,18px)/1.5 var(--sans);letter-spacing:-.012em;max-width:40em;text-wrap:pretty}
 .row .state{margin-top:8px}

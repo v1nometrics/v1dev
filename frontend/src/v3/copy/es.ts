@@ -281,8 +281,6 @@ const es: Copy = {
       "la economía me enseñó a preguntar qué mide de verdad una comparación. en sip, pusimos cinco modelos nuevos ante los mismos comentarios clasificados por personas. el mejor de los cinco acertaba más en los neutros y menos en los positivos y negativos. mantuvimos el que ya estaba en producción.",
       "cuando la clasificación se volvió lenta bajo carga, mantuvimos el modelo y pasamos las llamadas al llm a una cola separada. la etapa principal quedó entre cuatro y cinco veces más rápida.",
     ],
-    stackRail: "las herramientas y los trabajos en los que aparecen",
-    appears: "aparece en",
     contributions: "contribuciones en",
     activityLabel: "actividad por día en",
     record: "registro del",

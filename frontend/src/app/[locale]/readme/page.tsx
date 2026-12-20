@@ -1,6 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n";
-import { getAllProjects } from "@/lib/content";
 import { loadGithubYear } from "@/lib/github";
 import { indexMetadata } from "@/lib/metadata";
 import { V3ReadmePage } from "@/v3/pages/readme-page";
@@ -12,6 +11,6 @@ export default async function ReadmePage({ params }: { params: Promise<{ locale:
   const loc = locale as Locale;
   setRequestLocale(loc);
 
-  const [github, projects] = await Promise.all([loadGithubYear(), Promise.resolve(getAllProjects(loc))]);
-  return <V3ReadmePage locale={loc} projects={projects} github={github} />;
+  const github = await loadGithubYear();
+  return <V3ReadmePage locale={loc} github={github} />;
 }
