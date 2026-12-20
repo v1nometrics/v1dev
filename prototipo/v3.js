@@ -8,6 +8,8 @@ const home='https://v1torres.dev'
 // ——— conteúdo ———
 // One spoken word per project, used wherever the full title would be too long.
 const words={'sip-stance':'comentários','sip-central-pesquisas':'pesquisas','sip-coleta':'coleta','sip-relatorios':'relatórios',saep:'saep','geo-estrategia':'rotas','rbac-console':'acesso','infra-aws':'nuvem','tcc-pim':'manaus',timbr:'timbr','operacao-anuncios':'anúncios','trecho-coletor':'trecho',rasc:'rasc'}
+// Roteiro de cor: os significados estão em v3.css. Toda tela passa por aqui; nenhuma fica sem cor própria.
+const screens={inicio:'papel',readme:'papel',lab:'papel',blog:'nevoa',refs:'areia',agora:'atlantico'}
 const tones={sip:'titanio',innovatis:'salvia',academico:'nevoa',independente:'grafite',colaboracao:'areia'}
 const groupNames={sip:'sip',innovatis:'innovatis',academico:'pesquisa',independente:'independente',colaboracao:'colaborações'}
 const states=copy.lab.status
@@ -29,7 +31,7 @@ const all=[...projects,...posts,...notes]
 const find=slug=>all.find(p=>p.slug===slug)
 const isWork=p=>!!p.group
 const path=p=>(isWork(p)?'#lab/':'#blog/')+p.slug
-const tone=p=>isWork(p)?tones[p.group]:'papel'
+const tone=p=>isWork(p)?tones[p.group]:'nevoa'
 const mark=p=>site.marks[p.slug]
 const day=s=>new Date(s+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric'}).replaceAll('.','')
 const minutes=p=>Math.max(1,Math.ceil(texts[p.slug].replace(/<[^>]+>/g,' ').trim().split(/\s+/).length/220))
@@ -59,7 +61,7 @@ function card(p){
 }
 const strip=current=>`<nav class="strip" aria-label="os 13 projetos">${projects.map(p=>`<a href="${path(p)}" aria-label="${words[p.slug]}" ${p===current?'aria-current="page"':''}>${mark(p)}<span aria-hidden="true">${words[p.slug]}</span></a>`).join('')}</nav>`
 const entry=p=>`<a class="entry rise" href="${path(p)}"><time datetime="${p.date}">${day(p.date)}</time><div class="what"><h3>${p.title}</h3><p>${p.summary}</p></div><span class="arrow" aria-hidden="true">→</span></a>`
-const sec=(label,body,{id='',cls='',rail=''}={})=>`<section class="sec g ${cls}" ${id?`id="${id}"`:''}><div class="rail"><h2>${label}</h2>${rail}</div><div class="body">${body}</div></section>`
+const sec=(label,body,{id='',cls='',rail='',hue=''}={})=>`<section class="sec g ${cls}" ${id?`id="${id}"`:''} ${hue?`data-tone="${hue}"`:''}><div class="rail"><h2>${label}</h2>${rail}</div><div class="body">${body}</div></section>`
 const head=(title,lead,rail='')=>`<header class="head band g"><h1>${title}</h1><div class="rail">${rail}</div><p class="lead">${lead}</p></header>`
 
 function homePage(){
@@ -78,7 +80,7 @@ function homePage(){
  <ol class="beats">${ch.lines.map(l=>`<li>${l}</li>`).join('')}</ol><a class="link" href="${path(p)}">${p.group==='academico'?'ler a pesquisa':'abrir o projeto'} →</a></div>
  <figure class="print"><a href="${path(p)}" tabindex="-1" aria-hidden="true">${card(p)}</a><figcaption aria-hidden="true"><span data-note></span></figcaption></figure></div></section>`}).join('')}
  <div class="after" data-tone="papel"><section class="open band"><h2 class="big">outros trabalhos</h2><div class="wall">${rest.map(p=>`<a class="tile rise" data-tone="${tone(p)}" data-work="${p.slug}" href="${path(p)}"><div class="thumb" data-morph>${mark(p)}</div><div><h3>${words[p.slug]}</h3><small>${short[p.slug]}</small></div></a>`).join('')}</div></section>
- <section class="open band"><h2 class="big">últimos textos</h2>${[...posts,...notes].slice(0,3).map(entry).join('')}<div class="links"><a class="link" href="#blog">todos os textos</a></div></section></div>`
+ <section class="open band" data-tone="${tone(posts[0])}"><h2 class="big">últimos textos</h2>${[...posts,...notes].slice(0,3).map(entry).join('')}<div class="links"><a class="link" href="#blog">todos os textos</a></div></section></div>`
 }
 const short={'sip-central-pesquisas':'agregação e projeção eleitoral','sip-coleta':'instagram, facebook e mídia paga','sip-relatorios':'ronda diária, semanal e tracking',saep:'busca em emendas parlamentares','geo-estrategia':'rotas e cobertura territorial','rbac-console':'quem acessa o quê, com auditoria','infra-aws':'rede isolada e deploy automático','operacao-anuncios':'aluguel por temporada, ponta a ponta','trecho-coletor':'um coletor no navegador',rasc:'primeiro uso de um app para mac'}
 
@@ -93,10 +95,10 @@ function workPage(p){
  <figure class="print">${card(p)}<figcaption><span data-note>${note?'':p.period}</span>${note?'<button class="turn">virar ↻</button>':`<span>${states[p.status]}</span>`}</figcaption></figure></div>${strip(p)}</section>
  ${sec('ficha',`${p.metrics?`<dl class="metrics">${p.metrics.map(m=>`<div class="rise"><dt>${m.label}</dt><dd>${m.value}</dd></div>`).join('')}</dl>`:''}<dl class="sheet">
  <div><dt>papel</dt><dd>${p.role}</dd></div><div><dt>período</dt><dd>${p.period}</dd></div><div><dt>situação</dt><dd>${states[p.status]}</dd></div><div><dt>stack</dt><dd>${p.stack.join(', ')}</dd></div>
- ${p.links?`<div><dt>links</dt><dd class="links">${p.links.map(l=>{const h=local(l.href);return `<a class="link" ${out(h)}>${l.label} ${h[0]==='#'?'→':'↗'}</a>`}).join('')}</dd></div>`:''}</dl>`)}
+ ${p.links?`<div><dt>links</dt><dd class="links">${p.links.map(l=>{const h=local(l.href);return `<a class="link" ${out(h)}>${l.label} ${h[0]==='#'?'→':'↗'}</a>`}).join('')}</dd></div>`:''}</dl>`,{hue:tone(p)})}
  ${reading(p)}</article>${nextUp(p)}`
 }
-const postPage=p=>`<article><header class="head band g"><h1 class="long">${p.title}</h1><div class="rail"><p>${p.date<'2026-02'||notes.includes(p)?'nota':'artigo'} · ${day(p.date)}</p><p>${minutes(p)} min de leitura</p></div><p class="lead">${p.summary}</p></header>${reading(p)}</article>${nextUp(p)}`
+const postPage=p=>`<article><header class="head band g" data-tone="${tone(p)}"><h1 class="long">${p.title}</h1><div class="rail"><p>${p.date<'2026-02'||notes.includes(p)?'nota':'artigo'} · ${day(p.date)}</p><p>${minutes(p)} min de leitura</p></div><p class="lead">${p.summary}</p></header>${reading(p)}</article>${nextUp(p)}`
 function reading(p){
  const heads=(texts[p.slug].match(/<h2/g)||[]).length
  return `<section class="sec g reading"><div class="rail">${heads>2?`<nav id="toc" aria-label="capítulos"></nav><select id="chapters" aria-label="ir para o capítulo"></select>`:`<h2>${isWork(p)?'sobre o trabalho':'texto'}</h2>`}</div>
@@ -106,7 +108,7 @@ function nextUp(p){
  const q=find(follows[p.slug])
  return isWork(q)
   ?`<a class="next" data-tone="${tone(q)}" data-work="${q.slug}" href="${path(q)}"><div class="g band"><p class="label">continue por aqui</p><h2 class="word" style="--n:${words[q.slug].length}">${words[q.slug]}</h2><div class="thumb" data-morph>${mark(q)}</div><p class="sub"><span>${q.title}</span><span class="arrow" aria-hidden="true">→</span></p></div></a>`
-  :`<a class="next" data-tone="nevoa" href="${path(q)}"><div class="g band"><p class="label">continue por aqui</p><h2 class="title">${q.title}</h2><p class="sub"><span>${minutes(q)} min de leitura</span><span class="arrow" aria-hidden="true">→</span></p></div></a>`
+  :`<a class="next" data-tone="${tone(q)}" href="${path(q)}"><div class="g band"><p class="label">continue por aqui</p><h2 class="title">${q.title}</h2><p class="sub"><span>${minutes(q)} min de leitura</span><span class="arrow" aria-hidden="true">→</span></p></div></a>`
 }
 
 const row=p=>{
@@ -118,7 +120,7 @@ function labPage(){
  const keys=Object.keys(site.groups)
  return `${head('lab',copy.lab.description,`<p>${projects.length} projetos</p>`)}
  <div class="band g"><div class="filters pick" role="group" aria-label="filtrar por área">${[['','todos',projects.length],...keys.map(k=>[k,groupNames[k],projects.filter(p=>p.group===k).length])].map(([k,l,n])=>`<button data-group="${k}" aria-pressed="${k===labGroup}">${l}<sup>${n}</sup></button>`).join('')}</div></div>
- ${keys.map(k=>{const g=site.groups[k];return sec(g.name,projects.filter(p=>p.group===k).map(row).join(''),{id:'g-'+k,cls:'brief',rail:`<p>${g.role}<br>${g.period}</p><p>${g.note}</p>`})}).join('')}`
+ ${keys.map(k=>{const g=site.groups[k];return sec(g.name,projects.filter(p=>p.group===k).map(row).join(''),{id:'g-'+k,cls:'brief',hue:tones[k],rail:`<p>${g.role}<br>${g.period}</p><p>${g.note}</p>`})}).join('')}`
 }
 function filterLab(){
  for(const b of $$('[data-group]')){b.setAttribute('aria-pressed',b.dataset.group===labGroup)}
@@ -188,7 +190,7 @@ function render(played){
  route=resolve(location.hash)
  const {kind,p}=route
  view.innerHTML=p?(isWork(p)?workPage(p):postPage(p)):pages[kind]()
- view.dataset.tone=p||kind!=='inicio'?'papel':''
+ view.dataset.tone=p?'papel':screens[kind]
  document.title=(p?(isWork(p)?words[p.slug]:p.title)+' · ':kind==='inicio'?'':kind+' · ')+'vinícius torres'
  for(const a of $$('#nav a')){if(a.hash==='#'+kind)a.setAttribute('aria-current',p?'true':'page');else a.removeAttribute('aria-current')}
  chapterPrints=[];cover=null
@@ -227,7 +229,7 @@ function watch(){
 
 // ——— rolagem ———
 const pinned=matchMedia('(min-height:580px) and (prefers-reduced-motion:no-preference)')
-let lastY=0,queued=false,heads=[]
+let lastY=0,queued=false,heads=[],painted=false
 function measure(){
  queued=false
  const y=scrollY,vh=innerHeight
@@ -237,8 +239,13 @@ function measure(){
  if(Math.abs(delta)>6||y<80)lastY=y
  // The header borrows the colour of whatever is under it.
  let under='papel'
- for(const el of $$('[data-tone]',view).concat(colophon)){if(!el.dataset.tone||el.matches('.tile'))continue;const r=el.getBoundingClientRect();if(r.top<=30&&r.bottom>30)under=el.dataset.tone}
- if(top_.dataset.tone!==under){top_.dataset.tone=under;$('meta[name=theme-color]').content=getComputedStyle(top_).getPropertyValue('--paper').trim()}
+ for(const el of [view,...$$('[data-tone]',view),colophon]){if(el.matches('.tile'))continue;const r=el.getBoundingClientRect();if(r.top<=30&&r.bottom>30)under=el.dataset.tone}
+ if(top_.dataset.tone!==under||!painted){
+   painted=true;top_.dataset.tone=under
+   // Browser bar and overscroll belong to the same screen.
+   const paper=getComputedStyle(top_).getPropertyValue('--paper').trim()
+   $('meta[name=theme-color]').content=paper;document.documentElement.style.background=paper
+ }
  for(const {a,ch,beats} of chapterPrints){
    const r=ch.getBoundingClientRect()
    if(r.bottom<-vh*.2||r.top>vh*1.2)continue
@@ -273,7 +280,7 @@ const rise=()=>{scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'});co
 // ——— leitura ———
 function furnish(p){
  const story=$('.story')
- estudos.mount(studyCSS);dressStudies()
+ estudos.mount(studyCSS)
  for(const a of $$('a[href]',story)){
    if(a.closest('.after-read'))continue
    const u=new URL(a.href),own=u.origin===home&&u.pathname.endsWith('/'+p.slug)
@@ -299,7 +306,6 @@ function furnish(p){
    pick.onchange=()=>glide(heads[pick.selectedIndex])
  }
 }
-function dressStudies(){const dark=document.documentElement.dataset.theme==='dark';for(const n of $$('[data-study]'))n.shadowRoot?.querySelector('.reader')?.classList.toggle('dark',dark)}
 async function copyText(text,button,node){
  const label=button.textContent
  try{await navigator.clipboard.writeText(text);button.textContent='copiado ✓';$('#say').textContent='copiado'}
@@ -409,14 +415,7 @@ $('#index').onclick=openFinder
 $('#skip').onclick=()=>{view.tabIndex=-1;view.focus()}
 $('#copymail').onclick=e=>copyText(address,e.currentTarget,$('.mail a'))
 
-// ——— tema e relógios ———
-function theme(dark){
- if(dark)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme
- $('#theme').setAttribute('aria-pressed',dark)
- dressStudies()
- $('meta[name=theme-color]').content=getComputedStyle(top_).getPropertyValue('--paper').trim()
-}
-$('#theme').onclick=()=>{const dark=document.documentElement.dataset.theme!=='dark';theme(dark);try{localStorage.setItem('v3-tema',dark?'escuro':'claro')}catch{}}
+// ——— relógios ———
 function clock(){
  const at=z=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:z})
  const text=`alicante ${at('Europe/Madrid')} · joão pessoa ${at('America/Fortaleza')}`
@@ -426,6 +425,5 @@ setInterval(clock,5000)
 addEventListener('pagehide',()=>{try{sessionStorage.setItem('v3-lugar',JSON.stringify([location.hash,scrollY]))}catch{}})
 
 render()
-theme(document.documentElement.dataset.theme==='dark')
 if(performance.getEntriesByType('navigation')[0]?.type==='reload'){try{const [h,y]=JSON.parse(sessionStorage.getItem('v3-lugar'));if(h===location.hash){scrollTo({top:y,behavior:'instant'});lastY=y;measure()}}catch{}}
 document.fonts.load('27px M').then(()=>document.fonts.load('500 150px G')).then(()=>{for(const a of prints)a.touch()})
