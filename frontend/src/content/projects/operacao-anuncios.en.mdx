@@ -1,13 +1,13 @@
 ---
-title: "Listing onboarding automation for vacation rentals"
+title: "Property onboarding for a US property manager"
 group: "independente"
-org: "client · US vacation-rental manager"
+org: "client · US property manager"
 role: "end-to-end engineering"
 status: "production"
 period: "2026"
 order: 3
 stack: ["Python", "React", "Cloud Run", "Firestore", "IAP", "OpenRouter", "Guesty", "Breezeway", "PriceLabs"]
-summary: "From the owner's signed form to a live listing: ten gated steps, listing copy written with AI and approved by a person, and a launch that only counts once the channels read back what was sent."
+summary: "A new house goes from the owner's signed contract to bookable on the rental platforms in one guided flow, with AI writing the copy and nothing going live without a check."
 metrics:
   - value: "10"
     label: "steps, each unlocked by the one before"
@@ -23,7 +23,7 @@ A new owner comes in through a signed form. The system turns the answers into th
 
 ## Where AI comes in
 
-The listing's name and description are written by a language model from the confirmed property facts, then reviewed and approved by a person. Credentials and sensitive fields never come from the form or the model: they are typed in by hand.
+The property's name and description are written by a language model from the confirmed property facts, then reviewed and approved by a person. Credentials and sensitive fields never come from the form or the model: they are typed in by hand.
 
 ## Decisions
 
@@ -32,8 +32,8 @@ Launch runs a pre-flight read, publishes to the connected channels, opens the ca
 </Callout>
 
 - **Revision fencing**: two people editing the same property cannot overwrite each other. A save made against an old revision is refused.
-- **Sync that can stop and resume**: sending the listing to the platform can be cancelled and resumed without repeating work.
-- **Separate production and training listings**: the team learns in the same flow without risking a test listing going live.
+- **Sync that can stop and resume**: sending the property to the platform can be cancelled and resumed without repeating work.
+- **Separate production and training**: the team learns in the same flow without risking a test property going live.
 - **One flow, three brands**: the brand is the company that signed the owner's contract. It sets the logo and the copy, and locks after the first automation.
 - **Identity-aware access (IAP)**: internal tools are not exposed to the internet.
 - **Tests as a contract**: more than 900 backend tests guard the integrations, which is exactly where the flow breaks.

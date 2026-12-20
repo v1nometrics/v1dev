@@ -69,7 +69,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       role: "own products & client engineering",
       period: period("v1", "en"),
       mark: "v1",
-      note: "software i design, ship and maintain outside full-time roles. spans open-source native macos engineering, like timbr, and end-to-end operational and data platforms built for clients, including, for a vacation-rental operator in the united states, a listing onboarding automation and an ai lead engine that finds new owners.",
+      note: "software i design, ship and maintain outside full-time roles. spans open-source native macos engineering, like timbr, and end-to-end operational and data platforms built for clients, including, for a property manager in the united states, property onboarding and an ai lead engine that finds new owners.",
     },
     colaboracao: {
       name: "collaborations",
@@ -105,7 +105,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       role: "produtos próprios e engenharia para clientes",
       period: period("v1", "pt-BR"),
       mark: "v1",
-      note: "software que projeto, publico e mantenho em paralelo aos cargos principais. reúne engenharia nativa de código aberto para macos, como o timbr, e plataformas completas de operação e dados para clientes, como, para uma gestora de imóveis por temporada nos estados unidos, uma automação do onboarding de anúncios e um coletor de leads com ia que encontra novos proprietários.",
+      note: "software que projeto, publico e mantenho em paralelo aos cargos principais. reúne engenharia nativa de código aberto para macos, como o timbr, e plataformas completas de operação e dados para clientes, como, para uma gestora de imóveis nos estados unidos, o onboarding de imóveis e um coletor de leads com ia que encontra novos proprietários.",
     },
     colaboracao: {
       name: "colaborações",
@@ -141,7 +141,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       role: "productos propios e ingeniería para clientes",
       period: period("v1", "es"),
       mark: "v1",
-      note: "software que diseño, publico y mantengo en paralelo a mis puestos principales. abarca ingeniería nativa de código abierto para macos, como timbr, y plataformas completas de operaciones y datos para clientes, incluidos, para una gestora de alquiler vacacional en estados unidos, una automatización del alta de anuncios y un captador de leads con ia que encuentra nuevos propietarios.",
+      note: "software que diseño, publico y mantengo en paralelo a mis puestos principales. abarca ingeniería nativa de código abierto para macos, como timbr, y plataformas completas de operaciones y datos para clientes, incluidos, para una gestora de inmuebles en estados unidos, el alta de inmuebles y un captador de leads con ia que encuentra nuevos propietarios.",
     },
     colaboracao: {
       name: "colaboraciones",

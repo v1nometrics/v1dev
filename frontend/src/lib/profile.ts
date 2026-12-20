@@ -10,19 +10,19 @@ export const nowItems: Record<Locale, string[]> = {
   es: [
     "estudiando el máster en economics with data science en la universidad de alicante",
     "dirigiendo el equipo de sip en los proyectos de 2027",
-    "construyendo un captador de leads con ia que encuentra propietarios de alquiler vacacional en ee. uu.",
+    "construyendo un captador de leads con ia que encuentra propietarios de casas en ee. uu.",
     "divirtiéndome con timbr, mi notch para audiófilos en macos, en beta abierta",
   ],
   "pt-BR": [
     "mestrando em economics with data science na universidad de alicante",
     "liderando o time da sip em novos projetos para 2027",
-    "construindo um coletor de leads com ia que encontra proprietários de aluguel por temporada nos eua",
+    "construindo um coletor de leads com ia que encontra proprietários de imóveis nos eua",
     "me divertindo com o timbr, meu notch audiófilo para macos, no beta aberto",
   ],
   en: [
     "master’s student in economics with data science at the university of alicante",
     "leading the sip team on new projects for 2027",
-    "building an ai lead engine that finds vacation-rental owners in the united states",
+    "building an ai lead engine that finds property owners in the united states",
     "having fun with timbr, my audiophile notch for macos, in open beta",
   ],
 };
@@ -76,7 +76,7 @@ const places: Record<Locale, PathItem[]> = {
       org: "independente",
       role: "produtos próprios e projetos para clientes",
       mark: "v1",
-      note: "entre os projetos recentes estão o timbr, um mixer de áudio de código aberto para macos, uma automação que leva um imóvel por temporada da assinatura do proprietário ao anúncio no ar e, para o mesmo cliente, um coletor de leads com ia que encontra os próximos proprietários.",
+      note: "entre os projetos recentes estão o timbr, um mixer de áudio de código aberto para macos, o onboarding de imóveis de uma gestora, do contrato assinado à casa disponível para reserva e, para o mesmo cliente, um coletor de leads com ia que encontra os próximos proprietários.",
       href: "/lab/timbr",
     },
     {
@@ -132,7 +132,7 @@ const places: Record<Locale, PathItem[]> = {
       org: "independiente",
       role: "productos propios y proyectos para clientes",
       mark: "v1",
-      note: "entre los más recientes están timbr, un mezclador de audio de código abierto para macos, una automatización que lleva una vivienda de alquiler vacacional desde la firma del propietario hasta el anuncio publicado y, para el mismo cliente, un captador de leads con ia que encuentra a los próximos propietarios.",
+      note: "entre los más recientes están timbr, un mezclador de audio de código abierto para macos, el alta de inmuebles de una gestora, del contrato firmado a la casa disponible para reservar y, para el mismo cliente, un captador de leads con ia que encuentra a los próximos propietarios.",
       href: "/lab/timbr",
     },
     {
@@ -188,7 +188,7 @@ const places: Record<Locale, PathItem[]> = {
       org: "independent",
       role: "my own products and client work",
       mark: "v1",
-      note: "recent projects include timbr, an open-source audio mixer for macos, an automation that takes a vacation rental from the owner’s signature to a live listing and, for the same client, an ai lead engine that finds the next owners.",
+      note: "recent projects include timbr, an open-source audio mixer for macos, property onboarding for a manager, from signed contract to a bookable house and, for the same client, an ai lead engine that finds the next owners.",
       href: "/lab/timbr",
     },
     {

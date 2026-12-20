@@ -1,13 +1,13 @@
 ---
-title: "Automação do onboarding de anúncios para aluguel por temporada"
+title: "Onboarding de imóveis para uma gestora nos EUA"
 group: "independente"
-org: "cliente · gestora de aluguel por temporada nos EUA"
+org: "cliente · gestora de imóveis nos EUA"
 role: "engenharia ponta a ponta"
 status: "production"
 period: "2026"
 order: 3
 stack: ["Python", "React", "Cloud Run", "Firestore", "IAP", "OpenRouter", "Guesty", "Breezeway", "PriceLabs"]
-summary: "Do formulário assinado pelo proprietário ao anúncio no ar: dez etapas encadeadas, texto do anúncio escrito com IA e aprovado por uma pessoa, e um lançamento que só conta depois que os canais devolvem o que receberam."
+summary: "Uma casa nova vai do contrato assinado pelo proprietário a disponível para reserva nas plataformas num fluxo guiado só, com a IA escrevendo o texto e nada indo ao ar sem conferência."
 metrics:
   - value: "10"
     label: "etapas, cada uma liberada pela anterior"
@@ -23,7 +23,7 @@ Um proprietário novo entra por um formulário assinado. O sistema transforma as
 
 ## Onde entra a IA
 
-O nome e a descrição do anúncio são escritos por um modelo de linguagem a partir dos dados confirmados do imóvel, e depois revisados e aprovados por uma pessoa. Credenciais e campos sensíveis nunca vêm do formulário nem do modelo: são digitados à mão.
+O nome e a descrição do imóvel são escritos por um modelo de linguagem a partir dos dados confirmados do imóvel, e depois revisados e aprovados por uma pessoa. Credenciais e campos sensíveis nunca vêm do formulário nem do modelo: são digitados à mão.
 
 ## Decisões
 
@@ -32,10 +32,10 @@ O lançamento faz uma leitura prévia, publica nos canais conectados, abre o cal
 </Callout>
 
 - **Controle de revisão**: duas pessoas editando o mesmo imóvel não sobrescrevem uma à outra. Um salvamento feito sobre uma revisão antiga é recusado.
-- **Sincronização que para e retoma**: o envio do anúncio para a plataforma pode ser cancelado e retomado sem repetir trabalho.
-- **Anúncios de produção e de treino separados**: a equipe aprende no mesmo fluxo sem risco de publicar um anúncio de teste.
+- **Sincronização que para e retoma**: o envio do imóvel para a plataforma pode ser cancelado e retomado sem repetir trabalho.
+- **Produção e treino separados**: a equipe aprende no mesmo fluxo sem risco de publicar um imóvel de teste.
 - **Um fluxo, três marcas**: a marca é a da empresa que assinou o contrato com o proprietário. Ela define logo e texto e trava depois da primeira automação.
 - **Acesso por identidade (IAP)**: as ferramentas internas não ficam expostas na internet.
 - **Testes como contrato**: mais de 900 testes de backend protegem as integrações, que são justamente onde o fluxo quebra.
 
-O mesmo cliente usa também um [coletor de leads com IA](/pt-BR/lab/prospeccao-proprietarios) que construí para achar os próximos proprietários.
+O mesmo cliente usa também um [coletor de leads com IA](/pt-BR/lab/prospeccao-proprietarios) que construí para encontrar os próximos proprietários.

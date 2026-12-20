@@ -1,13 +1,13 @@
 ---
-title: "Automatización del alta de anuncios de alquiler vacacional"
+title: "Alta de inmuebles para una gestora en EE. UU."
 group: "independente"
-org: "cliente · gestor de alquileres vacacionales en EE. UU."
+org: "cliente · gestora de inmuebles en EE. UU."
 role: "desarrollo integral"
 status: "production"
 period: "2026"
 order: 3
 stack: ["Python", "React", "Cloud Run", "Firestore", "IAP", "OpenRouter", "Guesty", "Breezeway", "PriceLabs"]
-summary: "Del formulario firmado por el propietario al anuncio publicado: diez etapas encadenadas, textos escritos con IA y aprobados por una persona, y un lanzamiento que solo cuenta cuando los canales devuelven lo que recibieron."
+summary: "Una casa nueva pasa del contrato firmado por el propietario a estar disponible para reservar en las plataformas en un solo flujo guiado, con la IA escribiendo los textos y nada publicado sin comprobación."
 metrics:
   - value: "10"
     label: "etapas, cada una desbloqueada por la anterior"
@@ -23,7 +23,7 @@ Un propietario nuevo entra por un formulario firmado. El sistema transforma las 
 
 ## Dónde entra la IA
 
-El nombre y la descripción del anuncio los escribe un modelo de lenguaje a partir de los datos confirmados de la vivienda, y después una persona los revisa y aprueba. Las credenciales y los campos sensibles nunca vienen del formulario ni del modelo: se escriben a mano.
+El nombre y la descripción del inmueble los escribe un modelo de lenguaje a partir de los datos confirmados de la vivienda, y después una persona los revisa y aprueba. Las credenciales y los campos sensibles nunca vienen del formulario ni del modelo: se escriben a mano.
 
 ## Decisiones
 
@@ -32,8 +32,8 @@ El lanzamiento hace una lectura previa, publica en los canales conectados, abre 
 </Callout>
 
 - **Control de revisiones**: dos personas que editan la misma vivienda no se sobrescriben. Un guardado hecho sobre una revisión antigua se rechaza.
-- **Sincronización que se detiene y se reanuda**: el envío del anuncio a la plataforma se puede cancelar y reanudar sin repetir trabajo.
-- **Anuncios de producción y de formación separados**: el equipo aprende en el mismo flujo sin riesgo de publicar un anuncio de prueba.
+- **Sincronización que se detiene y se reanuda**: el envío del inmueble a la plataforma se puede cancelar y reanudar sin repetir trabajo.
+- **Producción y formación separadas**: el equipo aprende en el mismo flujo sin riesgo de publicar un inmueble de prueba.
 - **Un flujo, tres marcas**: la marca es la de la empresa que firmó el contrato con el propietario. Define el logo y los textos, y se bloquea tras la primera automatización.
 - **Acceso por identidad (IAP)**: las herramientas internas no quedan expuestas a internet.
 - **Pruebas como contrato**: más de 900 pruebas de backend protegen las integraciones, que es justo donde el flujo se rompe.
