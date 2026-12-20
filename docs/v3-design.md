@@ -10,9 +10,9 @@ A ordem editorial, os tons, as ligações laterais e os caminhos moram em `front
 
 | área | trabalhos, na ordem | por que vem aqui |
 |---|---|---|
-| pesquisa | manaus | a primeira pergunta veio do curso de economia |
-| innovatis | saep, rotas, acesso, nuvem | a comparação passa a ser entre textos, todo dia |
-| sip | coleta, comentários, pesquisas, relatórios | o caminho do dado: coletar, entender, projetar, entregar |
+| sip | coleta, comentários, pesquisas, relatórios | o trabalho atual, da coleta à entrega |
+| innovatis | saep, rotas, acesso, nuvem | a formação da equipe de dados e a infraestrutura |
+| pesquisa | manaus | a base em economia e o estudo de seis anos |
 | independente | timbr, anúncios | a mesma regra, por conta própria |
 | colaborações | trecho, rasc | ferramentas criadas por outras pessoas |
 

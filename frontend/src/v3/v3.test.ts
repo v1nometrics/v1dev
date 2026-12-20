@@ -73,3 +73,12 @@ test("v3 routes map to art-directed fixed tones across all locales", () => {
   assert.equal(pageHref("pt-BR", "agora"), "/pt-BR/now");
   assert.equal(workHref("es", "timbr"), "/es/lab/timbr");
 });
+
+test("SIP opens the portfolio and the project sequence follows the chapters", () => {
+  assert.deepEqual(areas.map(a => a.key), ["sip", "innovatis", "academico", "independente", "colaboracao"]);
+  assert.deepEqual(trail.map(t => t.slug), [
+    "sip-coleta", "sip-stance", "sip-central-pesquisas", "sip-relatorios",
+    "saep", "geo-estrategia", "rbac-console", "infra-aws", "tcc-pim",
+    "timbr", "operacao-anuncios", "trecho-coletor", "rasc",
+  ]);
+});

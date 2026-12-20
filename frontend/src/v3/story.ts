@@ -6,23 +6,23 @@ export type Tone = "papel" | "titanio" | "salvia" | "nevoa" | "grafite" | "areia
 
 /** One chapter per area, in the order used everywhere: home, lab, arrows, index and strip. */
 export const areas: { key: ProjectGroup; tone: Tone; lead: WorkSlug }[] = [
-  { key: "academico", tone: "nevoa", lead: "tcc-pim" },
-  { key: "innovatis", tone: "salvia", lead: "saep" },
   { key: "sip", tone: "titanio", lead: "sip-stance" },
+  { key: "innovatis", tone: "salvia", lead: "saep" },
+  { key: "academico", tone: "nevoa", lead: "tcc-pim" },
   { key: "independente", tone: "grafite", lead: "timbr" },
   { key: "colaboracao", tone: "areia", lead: "trecho-coletor" },
 ];
 
 export const trail = [
-  { slug: "tcc-pim", art: "manaus", near: ["econometria-modelo"] },
-  { slug: "saep", art: "saep", near: ["pgvector-default", "infra-aws"] },
-  { slug: "geo-estrategia", art: "rotas", near: ["rbac-console"] },
-  { slug: "rbac-console", art: "acesso", near: ["geo-estrategia"] },
-  { slug: "infra-aws", art: "nuvem", near: ["saep"] },
   { slug: "sip-coleta", art: "coleta", near: ["trecho-coletor"] },
   { slug: "sip-stance", art: "comments", near: ["llms-nao-tornam-pipelines-obsoletos", "ia-como-pipeline"] },
   { slug: "sip-central-pesquisas", art: "pesquisas", near: ["tcc-pim"] },
   { slug: "sip-relatorios", art: "relatorios", near: ["sip-coleta", "sip-stance"] },
+  { slug: "saep", art: "saep", near: ["pgvector-default", "infra-aws"] },
+  { slug: "geo-estrategia", art: "rotas", near: ["rbac-console"] },
+  { slug: "rbac-console", art: "acesso", near: ["geo-estrategia"] },
+  { slug: "infra-aws", art: "nuvem", near: ["saep"] },
+  { slug: "tcc-pim", art: "manaus", near: ["econometria-modelo"] },
   { slug: "timbr", art: "timbr", near: ["rasc", "ia-como-pipeline"] },
   { slug: "operacao-anuncios", art: "anuncios", near: ["ia-como-pipeline"] },
   { slug: "trecho-coletor", art: "trecho", near: ["sip-coleta"] },
