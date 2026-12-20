@@ -32,9 +32,10 @@ export function publicMetadata({
   const [, section, slug] = path.split("/");
   const work = section === "blog" ? reads[slug] : section === "lab" ? slug : undefined;
   const cover = trail.find((item) => item.slug === work)?.slug ?? "index";
+  const file = cover === "tcc-pim" ? cover + "-" + locale : cover;
   const images = [
     {
-      url: getAbsoluteUrl(`/share/v3/${cover}.png`),
+      url: getAbsoluteUrl(`/share/v3/${file}.png`),
       width: 1200,
       height: 630,
       type: "image/png",

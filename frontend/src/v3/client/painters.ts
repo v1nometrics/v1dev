@@ -48,7 +48,7 @@ export type MountedPrint = {
   play: (ms?: number) => void;
 };
 
-type ObsRow = [string, number, number, number, ...unknown[]];
+type ObsRow = [string, number, number, number, number, number, number];
 const obs = rawObs as unknown as ObsRow[];
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -335,85 +335,101 @@ function atlantic(c: CanvasRenderingContext2D, s: PrintState) {
 }
 
 // ——— Manaus ———
-type Sector = { name: string; rows: ObsRow[]; pts: [number, number, number][] };
-const sectors: Sector[] = (() => {
-  const names = [...new Set(obs.map((o) => o[0]))];
-  const span = (k: 2 | 3) => {
-    const v = obs.map((o) => o[k]);
-    return [Math.min(...v), Math.max(...v)] as const;
-  };
-  const [x0, x1] = span(2);
-  const [y0, y1] = span(3);
-  return names.map((name) => {
-    const rows = obs.filter((o) => o[0] === name).sort((a, b) => a[1] - b[1]);
-    const pts: [number, number, number][] = rows.map((o) => [
-      86 + ((o[2] - x0) / (x1 - x0)) * 788,
-      1096 - Math.pow((o[3] - y0) / (y1 - y0), 0.46) * 1010,
-      o[1],
-    ]);
-    return { name, rows, pts };
-  });
-})();
+const toys = "Brinquedos";
+const series = [...new Set(obs.map(([name]) => name))]
+  .sort((a, b) => Number(a === toys) - Number(b === toys))
+  .map(name => obs.filter(row => row[0] === name).sort((a,b) => a[1] - b[1]));
+const toyRows = series.find(rows => rows[0][0] === toys)!;
+const xYear = (year: number) => 105 + (year - 2018) * 150;
+const yRatio = (ratio: number) => 1040 - ratio * 515;
 
 function manaus(c: CanvasRenderingContext2D, s: PrintState) {
+  const lang = document.documentElement.lang;
+  const [label, metric] = lang === "es" ? ["juguetes", "incentivo fiscal / facturación"]
+    : lang.startsWith("pt") ? ["brinquedos", "incentivo fiscal / faturamento"]
+    : ["toys", "tax incentive / revenue"];
+  const { sans, mono } = fontFamilies();
+  const ink = "#fbfaf2", blue = "#96d3ff";
+  // Hold on each recorded year. Interpolate geometry only, never the printed ratio.
+  const phase = clamp(s.p * 6 - 0.5, 0, 5);
+  const step = Math.floor(phase);
+  const progress = step + ease(clamp((phase - step - 0.45) / 0.55));
+  const inspecting = s.p === 1 && s.px >= 0 && s.py > 300 && s.py < 1170;
+  const index = inspecting ? Math.round(clamp((s.px - 105) / 150, 0, 5)) : Math.floor(progress);
+  const [,year,,,,,ratio] = toyRows[index];
+  s.near = inspecting ? {name:String(year)} : null;
   c.fillStyle = "#101820";
-  c.fillRect(0, 0, 960, 1200);
-  const year = 2018 + 5 * clamp(s.p * 1.04);
-  let near: Sector | null = null;
-  let best = 52;
-  if (s.px >= 0) {
-    for (const q of sectors) {
-      for (const [x, y, n] of q.pts) {
-        if (n > year) continue;
-        const d = Math.hypot(x - s.px, y - s.py);
-        if (d < best) {
-          best = d;
-          near = q;
-        }
-      }
-    }
-  }
-  s.near = near;
-  const { sans } = fontFamilies();
-  c.textAlign = "right";
+  c.fillRect(0,0,960,1200);
   c.textBaseline = "alphabetic";
-  c.font = `500 150px ${sans}`;
-  if ("letterSpacing" in c) (c as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = "-9px";
-  c.fillStyle = "#26323d";
-  c.fillText(String(Math.floor(year + 0.02)), 890, 236);
-  if ("letterSpacing" in c) (c as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = "0px";
-  for (const q of sectors) {
-    const hot = q === near;
-    c.strokeStyle = hot ? "#ffffff" : "#aec5d6";
-    c.globalAlpha = near && !hot ? 0.16 : hot ? 1 : 0.5;
-    c.lineWidth = hot ? 4 : 2;
-    c.lineJoin = "round";
-    c.beginPath();
-    let last: [number, number, number] | null = null;
-    for (const [x, y, n] of q.pts) {
-      if (n <= year) {
-        c.lineTo(x, y);
-        last = [x, y, n];
-      } else {
-        if (last) {
-          const t = clamp((year - last[2]) / (n - last[2]));
-          c.lineTo(mix(last[0], x, t), mix(last[1], y, t));
-        }
-        break;
-      }
-    }
-    c.stroke();
-    c.fillStyle = "#fbfaf2";
-    for (const [x, y, n] of q.pts) {
-      const born = clamp((year - n) * 3 + (n === 2018 ? 1 : 0));
-      if (!born) continue;
-      c.globalAlpha = (near && !hot ? 0.22 : 1) * born;
-      c.beginPath();
-      c.arc(x, y, (4.4 + (n - 2018) * 1.75) * (hot ? 1.35 : 1) * born, 0, 7);
-      c.fill();
+  c.textAlign = "left";
+  c.fillStyle = blue;
+  c.font = `40px ${mono}`;
+  c.fillText(label, 62, 90);
+  c.font = `500 126px ${sans}`;
+  const value = (ratio * 100).toFixed(1);
+  c.fillText((lang === "en" ? value : value.replace(".", ",")) + "%", 55, 225);
+  c.textAlign = "right";
+  c.fillStyle = ink;
+  c.fillText(String(year), 904, 225);
+  c.textAlign = "left";
+  c.font = `36px ${mono}`;
+  c.fillText(metric, 62, 302);
+  for (const tick of [0, 0.5, 1]) {
+    const y = yRatio(tick);
+    c.fillStyle = tick === 1 ? "#b7c8d6" : "#647988";
+    c.fillRect(62, y, 836, 2);
+    if (tick) {
+      c.font = `31px ${mono}`;
+      c.fillStyle = "#b7c8d6";
+      c.fillText(tick * 100 + "%", tick === 1 ? 198 : 62, y - 16);
     }
   }
-  c.globalAlpha = 1;
+  c.textAlign = "center";
+  c.font = `34px ${mono}`;
+  for (const [,n] of toyRows) {
+    c.fillStyle = n === year ? blue : "#b7c8d6";
+    c.fillText(String(n), xYear(n), 1128);
+  }
+  c.lineJoin = "round";
+  c.lineCap = "round";
+  for (const rows of series) {
+    const main = rows[0][0] === toys;
+    c.strokeStyle = main ? blue : "#829bae";
+    c.lineWidth = main ? 8 : 2.5;
+    c.beginPath();
+    for (const [,n,,,,,v] of rows) c.lineTo(xYear(n), yRatio(v));
+    c.globalAlpha = main ? 0.2 : 0.12;
+    c.stroke();
+    c.save();
+    const clip = new Path2D();
+    clip.rect(0, 0, xYear(2018 + progress), 1200);
+    c.clip(clip);
+    c.globalAlpha = main ? 1 : 0.58;
+    c.stroke();
+    c.restore();
+    c.globalAlpha = 1;
+    const pos = inspecting ? index : progress;
+    const a = rows.find(row => row[1] === 2018 + Math.floor(pos));
+    if (!a) continue;
+    const b = rows.find(row => row[1] === a[1] + 1) ?? a;
+    const x = xYear(2018 + pos), y = yRatio(mix(a[6], b[6], pos % 1));
+    if (main) {
+      for (const [,n,,,,,v] of rows) {
+        c.fillStyle = n <= 2018 + progress ? blue : "#496173";
+        c.beginPath();
+        c.arc(xYear(n),yRatio(v),9,0,7);
+        c.fill();
+      }
+      c.beginPath();
+      c.arc(x,y,28,0,7);
+      c.lineWidth = 3;
+      c.stroke();
+    }
+    c.fillStyle = main ? ink : "#aac0d2";
+    c.beginPath();
+    c.arc(x,y,main ? 16 : 6,0,7);
+    c.fill();
+  }
   return false;
 }
 
@@ -1397,7 +1413,7 @@ export function mountPrint(canvas: HTMLCanvasElement, kind: ArtKind): MountedPri
       const step = (now: number) => {
         if (!canvas.isConnected) return;
         const t = clamp((now - from) / ms);
-        a.set(ease(t));
+        a.set(kind === "manaus" ? t : ease(t));
         if (t < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);

@@ -14,8 +14,8 @@ const pt = {
       rule: "a comparação é entre os próprios subsetores. ela não prova causa, e o trabalho diz isso.",
       then: "na innovatis, comecei como primeiro cientista de dados e formei a equipe.",
       near: ["a nota sobre escrever a equação antes do código"],
-      caption: "cada linha acompanha um subsetor entre 2018 e 2023. são 137 observações. comprimi a escala vertical na capa para separar as trajetórias. o estudo traz os gráficos na escala original.",
-      alt: "trajetória de 23 subsetores do polo industrial de manaus entre 2018 e 2023",
+      caption: "a linha azul acompanha o incentivo fiscal como proporção do faturamento em brinquedos. em 2021 e 2022, o icms restituído superou o faturamento declarado. as linhas cinza mostram os outros 22 subsetores. couros só aparece a partir de 2019.",
+      alt: "brinquedos em manaus · incentivo fiscal sobre faturamento de 2018 a 2023, em ordem anual: 24,3%, 41,3%, 61,1%, 123,3%, 109,5% e 19,1%.",
     },
     saep: {
       word: "saep",

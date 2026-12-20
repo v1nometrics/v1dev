@@ -15,8 +15,8 @@ const es: Copy = {
       rule: "la comparación es entre los propios subsectores. no demuestra causa, y el trabajo lo dice.",
       then: "en innovatis, empecé como primer científico de datos y formé el equipo.",
       near: ["la nota sobre escribir la ecuación antes del código"],
-      caption: "cada línea sigue un subsector entre 2018 y 2023. son 137 observaciones. comprimí la escala vertical en la portada para separar las trayectorias. el estudio muestra los gráficos en su escala original.",
-      alt: "trayectoria de 23 subsectores del polo industrial de manaus entre 2018 y 2023",
+      caption: "la línea azul muestra el incentivo fiscal como porcentaje de la facturación de juguetes. en 2021 y 2022, el icms devuelto superó la facturación declarada. las líneas grises representan los otros 22 subsectores. el cuero aparece a partir de 2019.",
+      alt: "juguetes en manaus · incentivo fiscal sobre facturación, año a año de 2018 a 2023: 24,3%, 41,3%, 61,1%, 123,3%, 109,5% y 19,1%.",
     },
     saep: {
       word: "saep",

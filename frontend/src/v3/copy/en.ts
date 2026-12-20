@@ -15,8 +15,8 @@ const en: Copy = {
       rule: "the comparison is between the subsectors themselves. it does not prove cause, and the study says so.",
       then: "at innovatis, i started as the first data scientist and built the team.",
       near: ["the note on writing the equation before the code"],
-      caption: "each line follows one subsector from 2018 to 2023. there are 137 observations. i compressed the vertical scale on the cover to pull the paths apart. the study has the charts at their original scale.",
-      alt: "paths of 23 subsectors of the manaus industrial pole between 2018 and 2023",
+      caption: "the blue line tracks tax incentives as a share of revenue in toy manufacturing. in 2021 and 2022, icms refunds exceeded reported revenue. the grey lines show the other 22 subsectors. leather first appears in 2019.",
+      alt: "toys in manaus · tax incentives as a share of revenue, annually from 2018 to 2023: 24.3%, 41.3%, 61.1%, 123.3%, 109.5% and 19.1%.",
     },
     saep: {
       word: "saep",

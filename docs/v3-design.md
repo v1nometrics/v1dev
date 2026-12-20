@@ -64,7 +64,7 @@ Em cada projeto, a capa e a ficha têm a cor do trabalho; o texto volta ao papel
 Feitas com dados ou números reais:
 
 - **atlântico**: mesma projeção e mesmos pontos de terra (`public/atlantic-land.bin`); as duas cidades estão nas coordenadas reais.
-- **manaus**: as 137 observações do tcc (`src/data/pim-obs.json`) no plano dos componentes principais. A escala vertical foi comprimida para separar as trajetórias; os gráficos exatos estão dentro da pesquisa.
+- **manaus** mostra incentivo fiscal sobre faturamento nas 137 observações do TCC. Brinquedos em azul, demais subsetores em cinza, escala linear fixa.
 - **comentários**: 1.000 pontos, 23 em destaque (2,3%). A posição é decorativa.
 - **relatórios**: 679 folhas, uma por relatório ou ronda entregue.
 

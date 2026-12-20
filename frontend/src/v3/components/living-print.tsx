@@ -50,7 +50,7 @@ export function LivingPrint({
     if (!canvas) return;
     const mounted = mountPrint(canvas, art);
     printRef.current = mounted;
-    if (mounted && autoPlay) mounted.play();
+    if (mounted && autoPlay) mounted.play(art === "manaus" ? 6000 : undefined);
     return () => {
       mounted?.off();
       printRef.current = null;
