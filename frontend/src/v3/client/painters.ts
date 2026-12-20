@@ -124,6 +124,8 @@ function sphere(lon: number, lat: number): [number, number, number] {
   ];
 }
 
+const INK = "#19191b";
+const PAPER = "#f1f0e8";
 const R = 640;
 const CX = 470;
 const CY = 604;
@@ -205,11 +207,12 @@ function globe(yaw: number, pitch: number, scale: number) {
   const see = camera(yaw, pitch);
   c.setTransform(scale, 0, 0, scale, 0, 0);
   c.globalAlpha = 1;
-  c.fillStyle = "#132f5b";
+  // Drawn like the project marks: ink line on paper, land as a fine stipple.
+  c.fillStyle = PAPER;
   c.fillRect(0, 0, 960, 1200);
-  c.strokeStyle = "#dfe8ea";
-  c.lineWidth = 1.5;
-  c.globalAlpha = 0.2;
+  c.strokeStyle = INK;
+  c.lineWidth = 1.4;
+  c.globalAlpha = 0.16;
   c.beginPath();
   for (const line of grid) {
     let down = false;
@@ -242,7 +245,7 @@ function globe(yaw: number, pitch: number, scale: number) {
     const y = CY + R * (Y * cp + q * sp);
     if (x < -6 || x > 966 || y < -6 || y > 1206) continue;
     const light = Math.max(0, 0.66 * z - (0.32 * (x - CX)) / R - (0.52 * (y - CY)) / R);
-    const r = 0.4 + 3 * Math.pow(z, 0.42) + light * 0.5;
+    const r = 0.5 + 2.1 * Math.pow(z, 0.42);
     const path = bins[Math.min(n - 1, Math.round(light * (n - 1)))];
     if (moving) path.rect(x - r * 0.88, y - r * 0.88, r * 1.76, r * 1.76);
     else {
@@ -250,9 +253,9 @@ function globe(yaw: number, pitch: number, scale: number) {
       path.arc(x, y, r, 0, 7);
     }
   }
-  c.fillStyle = "#e6ecec";
+  c.fillStyle = INK;
   bins.forEach((path, i) => {
-    c.globalAlpha = Math.min(1, 0.42 + (0.62 * i) / (n - 1));
+    c.globalAlpha = Math.min(1, 0.5 + (0.45 * i) / (n - 1));
     c.fill(path);
   });
 }
@@ -274,8 +277,8 @@ function atlantic(c: CanvasRenderingContext2D, s: PrintState) {
     return [u * u * ax + 2 * t * u * qx + t * t * bx, u * u * ay + 2 * t * u * qy + t * t * by];
   };
   const drawn = reduced ? 1 : ease(clamp((s.t - 0.35) / 1.3));
-  c.strokeStyle = "#fffdf2";
-  c.lineWidth = 4.4;
+  c.strokeStyle = INK;
+  c.lineWidth = 3.6;
   c.lineCap = "round";
   c.beginPath();
   for (let i = 0; i <= 60 * drawn; i++) {
@@ -289,9 +292,9 @@ function atlantic(c: CanvasRenderingContext2D, s: PrintState) {
     for (let k = 0; k < 14; k++) {
       const [x, y] = at(clamp(t - k * 0.011));
       c.globalAlpha = Math.sin(Math.PI * t) * (1 - k / 14);
-      c.fillStyle = "#fff";
+      c.fillStyle = INK;
       c.beginPath();
-      c.arc(x, y, 10 - k * 0.55, 0, 7);
+      c.arc(x, y, 8 - k * 0.45, 0, 7);
       c.fill();
     }
     c.globalAlpha = 1;
@@ -307,7 +310,7 @@ function atlantic(c: CanvasRenderingContext2D, s: PrintState) {
     const show = i ? clamp((drawn - 0.9) * 10) : 1;
     c.globalAlpha = show;
     const beat = reduced ? 0 : (s.t * 0.42 + i * 0.5) % 1;
-    c.strokeStyle = "#fffdf2";
+    c.strokeStyle = INK;
     c.lineWidth = 2.4;
     c.beginPath();
     c.arc(x, y, 20, 0, 7);
@@ -317,16 +320,16 @@ function atlantic(c: CanvasRenderingContext2D, s: PrintState) {
     c.arc(x, y, 20 + beat * 30, 0, 7);
     c.stroke();
     c.globalAlpha = show;
-    c.fillStyle = "#fffdf2";
+    c.fillStyle = INK;
     c.beginPath();
-    c.arc(x, y, 9, 0, 7);
+    c.arc(x, y, 8, 0, 7);
     c.fill();
     c.textAlign = i ? "right" : "left";
     const label = `${k.name}, ${countries[i]}`;
     const edge = c.measureText(label).width + 20;
     const lx = i ? Math.max(edge, x - 34) : Math.min(960 - edge, x + 42);
     const ly = i ? y - 46 : y + 40;
-    c.strokeStyle = "#132f5b";
+    c.strokeStyle = PAPER;
     c.lineWidth = 13;
     c.strokeText(label, lx, ly);
     c.fillText(label, lx, ly);
