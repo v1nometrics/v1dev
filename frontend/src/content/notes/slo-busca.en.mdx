@@ -1,34 +1,24 @@
 ---
-title: "Check: SLOs for a search API"
-date: "2026-01-14"
-tags: ["sre", "system-design"]
-summary: "A simple SLO that prevents self-deception: p95 latency, errors, and availability."
+title: "What is actually worth measuring in a search and data pipeline"
+date: "2026-12-15"
+tags: ["sre", "data", "infrastructure"]
+summary: "p95 latency and 5xx error rate are the floor. In production search and data systems, the expensive failures almost always return HTTP 200."
 ---
 
-## Minimum SLOs for a search API
+Standard SLO dashboards track three numbers: p95 latency, 5xx error rate and uptime. They are necessary as a baseline, yet they only tell you whether the server replied. They do not tell you whether the data arrived complete, on time for the decision window and within budget.
 
-| Metric | Target | Window |
-|--------|--------|--------|
-| p95 latency | < 300ms | 7 days |
-| 5xx error rate | < 0.1% | 7 days |
-| Availability | ≥ 99.9% | 30 days |
+## Delivery window, not just response time
 
-<Callout type="warning">
-If you do not measure, you do not know. Define SLOs before saying "it works".
-</Callout>
+In [SIP's daily intelligence briefings](/lab/sip-relatorios), delivered to 9 campaign teams, a pipeline that finishes with zero errors two hours past the morning deadline still missed the day. Tracking batch completion against the delivery window matters just as much as API p95.
 
-## How to measure
+## Reconciled coverage against silent gaps
 
-```sql
--- p95 latency (if you log into a table)
-SELECT percentile_cont(0.95) WITHIN GROUP (ORDER BY latency_ms)
-FROM api_logs
-WHERE endpoint = '/search'
-  AND created_at > NOW() - INTERVAL '7 days';
-```
+In [SAEP's daily scraping](/lab/saep) (more than 35,000 records a day) and [SIP's social media collectors](/lab/sip-coleta), an HTTP 200 can hide a partial response, a missing field or a skipped profile. If monitoring does not reconcile collected volume against expected coverage, the dashboard stays green while daily diffs quietly break.
 
-## Error budget
+## Cost per query under spikes
 
-With 99.9% availability over 30 days:
-- **Budget**: 43 minutes of downtime
-- **Burn rate**: monitor how much of the budget is being consumed
+Whenever an answer relies on a metered call, such as the routes API in [Innovatis's territorial platform](/lab/geo-estrategia) or LLM escalation in [SIP's comment classifier](/lab/sip-stance), a fast, healthy endpoint can still blow the budget during a traffic spike. Cache hit rate and escalation rate belong on the same dashboard as latency.
+
+## The checklist I actually use
+
+Beyond latency and 5xx errors, every search or data system I put in production needs to answer three questions at a glance: is the data fresh inside its window, was coverage reconciled and is cost per unit of work staying inside bounds?

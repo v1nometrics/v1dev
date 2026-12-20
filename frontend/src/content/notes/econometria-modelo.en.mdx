@@ -1,29 +1,30 @@
 ---
-title: "Econometrics: always write the model before the code"
-date: "2026-01-17"
-tags: ["econometrics", "statistics"]
-summary: "One equation line saves 200 lines of debugging."
+title: "Write the estimand before the code"
+date: "2026-12-19"
+tags: ["econometrics", "statistics", "modelling"]
+summary: "Most modelling mistakes are not in the regression or the code, but in trying to answer two different questions with the same number."
 ---
 
-Before opening Jupyter, write:
+When a model fails in production or in an empirical study, the mistake rarely starts with the library you picked. It almost always starts earlier: nobody wrote down the exact quantity that number is supposed to measure.
 
-1. **Dependent variable**: what you want to explain
-2. **Regressors**: what you think explains it
-3. **Fixed effects / controls**: what you need to "clean"
-4. **Identification hypothesis**: why your estimate is causal (or not)
-5. **Standard errors**: clustered? robust? bootstrap?
+## Three questions that cannot mix
 
-```latex
-Y_{it} = \alpha + \beta X_{it} + \gamma Z_{it} + \mu_i + \epsilon_{it}
-```
+In [SIP's election polling hub](/lab/sip-central-pesquisas), the obvious shortcut was to publish one consolidated average from recent polls. The trouble is that strategists ask three different questions: what recent polls say on average, what the race looks like if the election were today, and what to expect on election day once you account for the uncertainty of the weeks still ahead.
 
-<Callout type="tip">
-If you cannot write the equation, you do not know what you are estimating.
-</Callout>
+Writing those three estimands down before writing code reshaped the whole system. Each question got its own model, its own uncertainty intervals and its own slot in the interface, rather than a blended number nobody could audit.
 
-## Why this matters
+## When cleaning the data hides the signal
 
-- Forces clarity about what you are testing
-- Avoids variable "fishing"
-- Documents methodological decisions
-- Makes code review and replication easier
+In my [undergraduate thesis on the Manaus Industrial Pole](/lab/tcc-pim), I evaluated 137 observations across 23 industrial subsectors using Data Envelopment Analysis (DEA). Automatic winsorising at the 1st and 99th percentiles looked like textbook data hygiene, yet it shifted individual efficiency scores by up to 0.14.
+
+Because the specification was settled upfront, it was clear that trimming the tails was not removing noise: it was erasing the atypical fiscal dependence the study was meant to explain. I kept the raw specification, transparent and fully reproducible.
+
+## What I write before the first script
+
+Before opening the editor, I jot down three short answers:
+
+1. **What question this number answers** (and which adjacent questions it does not).
+2. **Which data transformation could quietly flip the conclusion**.
+3. **What result would make me reject the model**, decided before seeing the scores.
+
+If those three lines are fuzzy, writing code only gets you faster to a clean-looking answer for the wrong question.

@@ -1,32 +1,24 @@
 ---
-title: "Objetivos de servicio para una API de búsqueda"
-date: "2026-01-14"
-tags: ["sre", "system-design"]
-summary: "Tres medidas para saber si el buscador cumple lo prometido."
+title: "Qué merece la pena medir en un pipeline de búsqueda y datos"
+date: "2026-12-15"
+tags: ["sre", "datos", "infraestructura"]
+summary: "La latencia p95 y la tasa de errores 5xx son el mínimo. En sistemas de búsqueda y datos en producción, los fallos caros casi siempre devuelven HTTP 200."
 ---
 
-## Objetivos mínimos para una API de búsqueda
+Los paneles clásicos de SLO suelen mirar tres cifras: latencia p95, tasa de errores 5xx y disponibilidad. Son imprescindibles como suelo, pero solo confirman que el servidor respondió. No dicen si el dato llegó completo, a tiempo para la decisión y dentro del coste previsto.
 
-| Métrica | Objetivo | Ventana |
-|---|---|---|
-| Latencia p95 | Menos de 300 ms | 7 días |
-| Tasa de errores 5xx | Menos del 0,1 % | 7 días |
-| Disponibilidad | ≥ 99,9 % | 30 días |
+## Ventana de entrega, no solo tiempo de respuesta
 
-<Callout type="warning">
-Define los objetivos y cómo vas a medirlos antes de dar el servicio por bueno.
-</Callout>
+En los [informes diarios de SIP](/es/lab/sip-relatorios), entregados a 9 equipos de candidatos, un pipeline que termina sin errores dos horas después de la ventana matinal ya falló en lo más importante. Medir la hora de cierre del lote pesa tanto como el p95 de la API.
 
-## Cómo medir la latencia
+## Cobertura reconciliada frente a fallos silenciosos
 
-```sql
--- p95 latency (if you log into a table)
-SELECT percentile_cont(0.95) WITHIN GROUP (ORDER BY latency_ms)
-FROM api_logs
-WHERE endpoint = '/search'
-  AND created_at > NOW() - INTERVAL '7 days';
-```
+En el scraping diario de [SAEP](/es/lab/saep) (más de 35.000 registros al día) y en la [recolección de redes sociales de SIP](/es/lab/sip-coleta), un HTTP 200 puede ocultar una respuesta parcial, un campo vacío o un perfil omitido. Si la monitorización no reconcilia el volumen recogido frente al esperado, el panel sigue en verde mientras se degradan las comparaciones del día.
 
-## Presupuesto de error
+## Coste por consulta bajo picos
 
-Una disponibilidad del 99,9 % en 30 días permite unos 43 minutos de interrupción. Vigila también a qué ritmo se consume ese margen.
+Cuando una respuesta depende de una llamada de pago, como la API de rutas en la [plataforma territorial de Innovatis](/es/lab/geo-estrategia) o el escalado al LLM en el [clasificador de comentarios de SIP](/es/lab/sip-stance), un servicio rápido y estable puede disparar la factura en un pico de demanda. La tasa de acierto de caché y la tasa de escalado deben vivir en el mismo panel que la latencia.
+
+## La lista que realmente uso
+
+Más allá de la latencia y los errores 5xx, cada sistema de búsqueda o datos que llevo a producción debe responder tres preguntas en el panel: si los datos están frescos dentro de su ventana, si la cobertura quedó reconciliada y si el coste por unidad de trabajo sigue dentro del rango esperado.

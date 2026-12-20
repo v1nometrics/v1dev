@@ -1,26 +1,30 @@
 ---
-title: "Econometría · primero el modelo, después el código"
-date: "2026-01-17"
-tags: ["econometrics", "statistics"]
-summary: "Una ecuación puede ahorrarte doscientas líneas de depuración."
+title: "Escribe el estimando antes del código"
+date: "2026-12-19"
+tags: ["econometría", "estadística", "modelado"]
+summary: "La mayoría de los fallos de modelado no están en la regresión ni en el código, sino en intentar responder dos preguntas distintas con el mismo número."
 ---
 
-Antes de abrir Jupyter, escribe qué quieres estimar.
+Cuando un modelo falla en producción o en un análisis empírico, el problema rara vez empieza en la librería elegida. Casi siempre empieza antes: nadie dejó por escrito cuál es exactamente la magnitud que ese número debería medir.
 
-1. **Variable dependiente**. ¿Qué quieres explicar?
-2. **Regresores**. ¿Qué variables podrían explicarlo?
-3. **Efectos fijos y controles**. ¿Qué factores necesitas aislar?
-4. **Supuesto de identificación**. ¿Qué permite interpretar el resultado como causal?
-5. **Errores estándar**. ¿Robustos, agrupados o estimados mediante bootstrap?
+## Tres preguntas que no deben mezclarse
 
-```latex
-Y_{it} = \alpha + \beta X_{it} + \gamma Z_{it} + \mu_i + \epsilon_{it}
-```
+En la [central de encuestas electorales de SIP](/es/lab/sip-central-pesquisas), el atajo obvio era publicar un único promedio consolidado de los sondeos recientes. El problema es que quien decide estrategia hace tres preguntas distintas: qué dicen las encuestas recientes en promedio, cuál sería el escenario si se votara hoy y qué cabe esperar el día de la elección al sumar la incertidumbre del tiempo que falta.
 
-<Callout type="tip">
-Si no puedes escribir la ecuación, aún no sabes qué estás estimando.
-</Callout>
+Separar esos tres estimandos antes de escribir código cambió toda la arquitectura. Cada pregunta tuvo su propio modelo, sus propios intervalos y su espacio en la interfaz, en lugar de un número mezclado imposible de auditar.
 
-## Por qué importa
+## Cuando limpiar los datos oculta el fenómeno
 
-Escribir el modelo te obliga a concretar la hipótesis antes de probar variables. También deja constancia de las decisiones metodológicas y facilita la revisión del código y la replicación.
+En mi [tesis sobre el Polo Industrial de Manaus](/es/lab/tcc-pim), analicé 137 observaciones de 23 subsectores mediante fronteras de eficiencia (DEA). Aplicar winsorización automática en los percentiles 1 y 99 parecía higiene estadística de manual, pero alteraba puntuaciones individuales hasta en 0,14.
+
+Como la especificación estaba definida de antemano, quedó claro que recortar las colas no limpiaba ruido: borraba precisamente la dependencia fiscal atípica que el estudio buscaba medir. Mantuve la especificación sin recortes, transparente y reproducible.
+
+## Lo que escribo antes del primer script
+
+Antes de abrir el editor, anoto tres respuestas breves:
+
+1. **Qué pregunta responde este número** (y qué preguntas cercanas no responde).
+2. **Qué transformación de los datos podría cambiar la conclusión** sin avisar.
+3. **Qué resultado me llevaría a descartar el modelo**, decidido antes de ver las métricas.
+
+Si esas tres líneas no están claras, escribir código solo te lleva más rápido a una respuesta convincente para la pregunta equivocada.
