@@ -169,7 +169,13 @@ export function V3HomePage({
             <div className="pin g band">
               <div className="chapter-text">
                 <p className="kicker">
-                  <span>{areaInfo.name}</span>
+                  <span className="who-mark">
+                    {groupCopy[locale][a.key].mark && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img className="org" src={`/marks/${groupCopy[locale][a.key].mark}.png`} alt="" width={18} height={18} />
+                    )}
+                    {areaInfo.name}
+                  </span>
                   <span>{groupCopy[locale][a.key].period}</span>
                 </p>
                 <p className="intro">{areaInfo.intro}</p>

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import type { Locale } from "@/i18n";
 import type { ContentMeta, ProjectMeta } from "@/lib/content";
-import { statusLabel } from "@/components/lab/lab-shared";
+import { groupCopy, statusLabel } from "@/components/lab/lab-shared";
 import { copyFor } from "../copy";
 import { areaForProject, areaHref, orderedProjects, plain, resolveHref, workHref } from "../helpers";
 import { trail, type WorkSlug } from "../story";
@@ -45,7 +45,13 @@ export function V3WorkPage({
           <div className="g band">
             <div className="cover-text">
               <p className="kicker">
-                <Link href={areaHref(locale, project.group)}>{areaInfo.name}</Link>
+                <span className="who-mark">
+                  {groupCopy[locale][project.group].mark && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="org" src={`/marks/${groupCopy[locale][project.group].mark}.png`} alt="" width={18} height={18} />
+                  )}
+                  <Link href={areaHref(locale, project.group)}>{areaInfo.name}</Link>
+                </span>
                 <span>{plain(project.org) === plain(areaInfo.name) ? project.role : project.org}</span>
               </p>
               <h1>

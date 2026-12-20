@@ -221,6 +221,8 @@ a.row:hover h3,.entry:hover h3{text-decoration:underline;text-decoration-thickne
 .cover h1 .full{display:block;font:450 clamp(23px,2.2vw,39px)/1.12 var(--sans);letter-spacing:-.038em;max-width:21em;margin-top:.8em;text-wrap:balance}
 .cover .lead{max-width:33em}
 .cover .print{grid-column:8/13;justify-self:end;width:min(100%,51svh,580px)}
+.kicker .who-mark{display:inline-flex;align-items:center;gap:8px}
+.kicker .org{width:18px;height:18px;flex:none;opacity:.9}
 .kicker a{display:inline-flex;align-items:center;min-height:44px;margin-block:-13px;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--line)}
 .kicker a:hover{text-decoration-color:currentColor}
 .big.name{margin-bottom:clamp(24px,4svh,40px);max-width:24em}
