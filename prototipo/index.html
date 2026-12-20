@@ -1778,7 +1778,7 @@ document.addEventListener('focusout',e=>{const box=host(e.target);if(box&&!box.c
 // The profile and the projects share the same records, but each entry has its own way in.
 // When each place started and ended, from the person and the published cv. null is today; a year alone is a month
 // nobody wrote down; '?' is the unrecorded point of 2021 where one job gave way to the next.
-const dates={ua:['2026-09','2027-09'],sip:['2026-01',null],innovatis:['2025-02','2026-01'],cinep:['2024','2024'],ufpb:['2021-03','2026-03'],v1:['2023-02',null],nacional:['2021?','2023-02'],infocus:['2021','2021?']}
+const dates={ua:['2026-09','2027-09'],sip:['2026-01',null],innovatis:['2025-02','2026-01'],cinep:['2024-02','2025-02'],ufpb:['2021-03','2026-03'],v1:['2023-02',null],nacional:['2021?','2023-02'],infocus:['2021','2021?']}
 const when=s=>s===null?'hoje':s[4]==='-'?`${'jan fev mar abr mai jun jul ago set out nov dez'.split(' ')[+s.slice(5)-1]} ${s.slice(0,4)}`:s.slice(0,4)
 const period=k=>{const [a,b]=dates[k].map(when);return a===b?a:`${a} — ${b}`}
 for(const p of site.path)p.period=period(p.mark)
@@ -1805,7 +1805,7 @@ const uses=items=>projects.filter(p=>p.stack.some(x=>items.some(i=>tool(x)===too
 const short={ua:'alicante',sip:'sip',innovatis:'innovatis',cinep:'cinep',ufpb:'ufpb',v1:'independente',nacional:'nacional media',infocus:'infocus'}
 function span(p){
  const d=new Date(),now=d.getFullYear()+(d-new Date(d.getFullYear(),0,1))/(365.25*864e5),[a,b]=dates[p.mark]
- const point=(s,end)=>+s.slice(0,4)+(s[4]==='-'?(+s.slice(5,7)-(end?0:1))/12:s[4]==='?'?.5:end?1:0)
+ const point=(s,end)=>+s.slice(0,4)+(s[4]==='-'?(+s.slice(5,7)-1)/12:s[4]==='?'?.5:end?1:0)
  const from=point(a),to=b===null?now:point(b,true)
  return {from,to,now,ongoing:b===null||to>now,soft:a[4]==='?'?'left':b?.[4]==='?'?'right':''}
 }
