@@ -1,6 +1,6 @@
 const pt = {
   areas: {
-    academico: { name: "pesquisa", at: "na pesquisa", intro: "no fim da graduação na ufpb, estudei o polo industrial de manaus." },
+    academico: { name: "pesquisa", at: "na pesquisa", intro: "no fim da graduação na universidade federal da paraíba (ufpb), estudei o polo industrial de manaus." },
     innovatis: { name: "innovatis", at: "na innovatis", intro: "na innovatis, comecei como primeiro cientista de dados e formei a equipe." },
     sip: { name: "sip", at: "na sip", intro: "na sip (santana inteligência política), lidero a equipe que acompanha pesquisas e a reação do público nas redes." },
     independente: { name: "independente", at: "por conta própria", intro: "entre um projeto e outro, escrevo software para o mac que uso todo dia." },
