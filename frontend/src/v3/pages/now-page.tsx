@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import type { Locale } from "@/i18n";
 import type { ContentMeta, ProjectMeta } from "@/lib/content";
@@ -17,22 +17,6 @@ import { PageHead, Section, WritingEntry } from "../components/pieces";
 
 const msgByLocale = { "pt-BR": ptMessages, en: enMessages, es: esMessages };
 
-const cities = [
-  { key: "alicante", name: "alicante", zone: "Europe/Madrid" },
-  { key: "joao-pessoa", name: "joão pessoa", zone: "America/Fortaleza" },
-] as const;
-
-type SkySnapshot = { key: string; name: string; clock: string };
-
-function computeSkies(locale: Locale, now: number): SkySnapshot[] {
-  const tag = locale === "en" ? "en-GB" : locale === "es" ? "es-ES" : "pt-BR";
-  return cities.map((city) => ({
-    key: city.key,
-    name: city.name,
-    clock: new Date(now).toLocaleTimeString(tag, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: city.zone }),
-  }));
-}
-
 export function V3NowPage({
   locale,
   projects,
@@ -47,17 +31,6 @@ export function V3NowPage({
   const ordered = useMemo(() => orderedProjects(projects), [projects]);
   const running = useMemo(() => ordered.filter((p) => p.group === "sip"), [ordered]);
   const timbr = useMemo(() => ordered.find((p) => p.slug === "timbr"), [ordered]);
-  const [skies, setSkies] = useState<SkySnapshot[]>(() =>
-    cities.map((city) => ({ key: city.key, name: city.name, clock: "" })),
-  );
-
-  useEffect(() => {
-    const update = () => setSkies(computeSkies(locale, Date.now()));
-    update();
-    const id = window.setInterval(update, 15000);
-    return () => window.clearInterval(id);
-  }, [locale]);
-
   const nowList = nowItems[locale];
   const metricOf = (p: ProjectMeta) => p.metrics[p.slug === "sip-central-pesquisas" ? 1 : 0] ?? p.metrics[0];
 
@@ -75,17 +48,6 @@ export function V3NowPage({
           </>
         }
       />
-
-      <Section label={c.now.here} cls="here" rail={<p>{c.now.hereRail}</p>}>
-        <div className="skies">
-          {skies.map((s) => (
-            <div key={s.key} className="sky" data-city={s.key}>
-              <p>{s.name}</p>
-              <p className="clock">{s.clock}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
 
       {/* Study */}
       <Section
