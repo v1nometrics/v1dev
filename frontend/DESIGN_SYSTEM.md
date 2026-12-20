@@ -27,7 +27,7 @@ O nome abre a leitura, no peso 300, para não competir com o globo. Apresentar V
 | Retrato | Fotografia real em preto e branco, fundo recortado, sobre um degradê cinza próprio de cada tema. Fica no topo da coluna direita do Readme (no celular, acima da biografia). Não pontilhar nem inverter. | [WebP](public/portrait.webp) |
 | Marcas da trajetória | 22 px. O desenho fica centrado no quadrado e a caixa fica no centro da primeira linha do nome, com o mesmo deslocamento em todas. Preto sobre transparência; no tema escuro, inverter. | [Trajetória](src/app/[locale]/readme/readme-content.tsx) |
 | Atlântico | Ilustração principal. Preservar as duas cidades, o arco, os relógios e a proporção 540 × 400. | [Atlantic](src/components/identity/atlantic.tsx) |
-| Imagem de compartilhamento | 1200 × 630 px. O quadrado central, o recorte do WhatsApp, contém o nome e o globo inteiros. | [PNG](public/v1torres-card.png) |
+| Imagem de compartilhamento | 1200 × 630 px. O quadrado central preserva o nome na capa principal e a arte nas capas dos projetos. | [PNG](public/share/v3/index.png) |
 
 Usar fundo sólido, elementos planos e traço fino. Manter espaço livre em torno da assinatura. Evitar molduras, gradientes, brilhos, sombras, cartões arredondados, emojis e bibliotecas de ícones. O contraste vem da escala do texto, da densidade dos pontos, da espessura das linhas e do espaço em branco.
 
@@ -137,7 +137,7 @@ Conferir os dois AVIF, a amostra de terra `atlantic-land.bin` e os pontos impres
 (cd "$studio" && node share.mjs http://localhost:3000/)
 ```
 
-Inspecionar o resultado em tamanho cheio e em miniatura antes de copiar o PNG final para `public/v1torres-card.png`. O recorte quadrado central (miniatura do WhatsApp) precisa conter o nome e o globo inteiros.
+Conferir as 14 capas em formato panorâmico e no recorte quadrado central. Copiar os PNGs de `$studio/public/share/v3/` para `public/share/v3/`. Os artigos e notas usam a capa do projeto associado em `reads`. Ao substituir uma edição publicada, versionar também os URLs em `src/lib/metadata.ts` para renovar o cache.
 
 ## Interação e movimento
 

@@ -1,54 +1,61 @@
-// Render the actual site fonts, wordmark and Atlantic projection on a 1.91:1 canvas.
+// Run from frontend with a production build serving locally and Playwright installed.
 import { chromium } from "playwright";
 import sharp from "sharp";
-
-const site = process.argv[2] ?? "http://localhost:3000/";
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
-try {
-  const page = await browser.newPage({
-    viewport: { width: 1200, height: 630 },
-    deviceScaleFactor: 2,
-    reducedMotion: "reduce",
-    colorScheme: "dark",
-  });
-  await page.goto(site);
-  await page.locator(".atlas").waitFor();
-  await page.addStyleTag({
-    content: `
-    #share-card { position:relative; width:1200px; height:630px; overflow:hidden; }
-    #share-card header { position:absolute; left:52px; right:52px; top:36px; display:flex; justify-content:space-between; align-items:center; }
-    #share-card header div { font-size:21px; color:#cecece; }
-    #share-card .wordmark { font-size:35px; }
-    #share-card .atlas { position:absolute; left:322px; top:-4px; width:556px; margin:0; }
-    #share-card .atlas-place, #share-card .atlas-callout { display:none; }
-    #share-card .atlas-route { stroke-width:2.6; }
-    #share-card h1 { position:absolute; left:285px; width:630px; bottom:38px; margin:0; text-align:center; font-family:var(--font-display); font-size:112px; line-height:.88; font-weight:500; letter-spacing:-.063em; color:#f5f5f5; text-shadow:0 0 18px #0c0c0c,0 0 6px #0c0c0c; }
-    #share-card .city { position:absolute; bottom:44px; font-size:21px; color:#9a9a9a; }
-  `,
-  });
-  await page.evaluate(() => {
-    const root = document.createElement("div");
-    const logo = document.querySelector(".wordmark").cloneNode(true);
-    const globe = document.querySelector(".atlas").cloneNode(true);
-    globe.querySelector("picture source")?.remove();
-    globe.querySelectorAll("time").forEach((el, i) => {
-      el.textContent = ["br", "es"][i];
-    });
-    root.id = "share-card";
-    root.innerHTML = `<header><div>v1torres.dev</div></header>
-      <h1>vinícius<br>torres</h1>
-      <div class="city" style="left:52px">joão pessoa · br</div>
-      <div class="city" style="right:52px">alicante · es</div>`;
-    root.querySelector("header").prepend(logo);
-    root.insertBefore(globe, root.querySelector("h1"));
-    document.body.prepend(root);
-  });
-  await page.evaluate(async () => {
-    await document.querySelector("#share-card img").decode();
-    await document.fonts.ready;
-  });
-  const image = await page.locator("#share-card").screenshot({ animations: "disabled" });
-  await sharp(image).resize(1200, 630).grayscale().png({ compressionLevel: 9 }).toFile("v1torres.png");
-} finally {
-  await browser.close();
+import fs from "node:fs";
+const base = new URL(process.argv[2] || "http://localhost:3000").origin;
+const dir = "public/share/v3";
+async function generate() {
+  fs.mkdirSync(dir, {recursive:true});
+  const browser = await chromium.launch({executablePath:process.env.CHROME_PATH});
+  try {
+    const page = await browser.newPage({viewport:{width:1600,height:1100}, deviceScaleFactor:2, reducedMotion:"reduce"});
+    await page.goto(base + "/lab");
+    const paths = await page.locator("main a[href^='/lab/']").evaluateAll(as => [...new Set(as.map(a => a.pathname))]);
+    for (const path of ["/", ...paths]) {
+      await page.goto(base + path);
+      await page.waitForLoadState("networkidle");
+      const slug = path.split("/").pop() || "index";
+      await page.evaluate(async ({home, number}) => {
+        await document.fonts.ready;
+        const canvas = document.querySelector("main canvas");
+        const art = new Image();
+        art.src = canvas.toDataURL();
+        await art.decode();
+        const img = new Image();
+        img.src = "/portrait.webp";
+        await img.decode();
+        const sans = getComputedStyle(document.querySelector("h1 span")).fontFamily;
+        const mono = getComputedStyle(document.querySelector(".logo")).fontFamily;
+        const card = document.createElement("section");
+        card.id = "social";
+        card.style.cssText = "position:fixed;inset:0 auto auto 0;width:1200px;height:630px;z-index:99999;background:#eeede6;color:#19191b;overflow:hidden";
+        function place(node,css) {
+          node.style.cssText = "position:absolute;max-width:none;" + css;
+          card.append(node);
+        }
+        function text(t,css) {
+          const el = document.createElement("div");
+          el.innerText = t;
+          place(el,css);
+        }
+        if(home){
+          place(art,"width:390px;height:488px;left:-125px;top:82px;transform:rotate(-7deg)");
+          place(img,"width:310px;height:488px;right:-44px;top:62px;object-fit:cover;transform:rotate(7deg);filter:grayscale(1)");
+          text("›v1_", "top:62px;left:300px;width:600px;text-align:center;font:500 50px "+mono);
+          text("vinícius\ntorres", "left:300px;top:161px;width:600px;text-align:center;letter-spacing:-.08em;font:500 163px/.92 "+sans);
+          text("joão pessoa  →  alicante", "left:300px;top:529px;width:600px;text-align:center;font:400 25px "+mono);
+        } else {
+          place(art,"width:504px;height:630px;left:348px;top:0");
+          text("›v1_", "left:44px;top:39px;font:500 50px "+mono);
+          text("vinícius\ntorres","left:44px;bottom:48px;letter-spacing:-.065em;font:500 64px/.94 "+sans);
+          text("v1torres.dev","right:44px;bottom:48px;font:400 27px "+mono);
+          text(number,"right:44px;top:50px;font:400 32px "+mono);
+        }
+        document.body.append(card);
+      }, {home:path === "/", number:String(paths.indexOf(path)+1).padStart(2,"0")+" / "+paths.length});
+      const png = await page.locator("#social").screenshot();
+      await sharp(png).resize(1200,630).png({palette:true,quality:95}).toFile(dir+"/"+slug+".png");
+    }
+  } finally {await browser.close()}
 }
+generate().catch(e=>{console.error(e);process.exitCode=1});

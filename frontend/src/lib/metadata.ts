@@ -1,3 +1,4 @@
+import { reads, trail } from "@/v3/story";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { localPath, rssPath, sections } from "@/config/site";
@@ -28,15 +29,16 @@ export function publicMetadata({
 }): Metadata {
   const languages = languageUrls(path);
   const url = languages[locale];
+  const [, section, slug] = path.split("/");
+  const work = section === "blog" ? reads[slug] : section === "lab" ? slug : undefined;
+  const cover = trail.find((item) => item.slug === work)?.slug ?? "index";
   const images = [
     {
-      url: getAbsoluteUrl("/v1torres-card.png"),
+      url: getAbsoluteUrl(`/share/v3/${cover}.png`),
       width: 1200,
       height: 630,
-      alt:
-        locale === "es" ? "Vinícius Torres · de João Pessoa a Alicante" : locale === "en"
-          ? "Vinícius Torres · João Pessoa to Alicante"
-          : "Vinícius Torres · de João Pessoa a Alicante",
+      type: "image/png",
+      alt: cover === "index" ? "Vinícius Torres · João Pessoa → Alicante" : `Vinícius Torres · ${title}`,
     },
   ];
   return {
