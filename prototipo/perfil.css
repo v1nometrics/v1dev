@@ -108,7 +108,7 @@
  .bio-top{padding-bottom:22px}
 }
 /* the path, left to right */
-.gantt{--who:calc(14ch + 34px);position:relative;max-width:1040px;margin-bottom:clamp(40px,7svh,72px);padding-bottom:22px}
+.gantt{--who:calc(17ch + 34px);position:relative;max-width:1040px;margin-bottom:clamp(40px,7svh,72px);padding-bottom:22px}
 .axis,.lane{display:grid;grid-template-columns:var(--who) 1fr;width:100%}
 .ticks{display:grid;grid-template-columns:repeat(var(--y),1fr);font-size:var(--small);color:var(--mute);font-variant-numeric:tabular-nums}
 .ticks em{font-style:normal;padding:0 0 8px 6px;border-left:1px solid var(--line)}
@@ -140,7 +140,7 @@
 #colophon .credit a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
 #colophon .credit a:hover{text-decoration:underline;text-underline-offset:5px}
 @media(max-width:820px){
- .gantt{--who:calc(14ch + 26px)}
+ .gantt{--who:calc(17ch + 26px)}
  .who{gap:7px}
  .ticks em{padding-left:4px}
  .library .rail{position:static}
@@ -150,9 +150,10 @@
 .filters sup{display:inline-block}
 .profile .path li{scroll-margin-top:38svh}
 @media(max-width:420px){
- .gantt{--who:calc(14ch + 22px)}
+ .gantt{--who:calc(17ch + 22px)}
  .ticks i{display:none}
  .who .org{width:14px;height:14px}
 }
 .lane[data-soft=right] b{-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent);mask-image:linear-gradient(90deg,#000 40%,transparent)}
 .lane[data-soft=left] b{-webkit-mask-image:linear-gradient(270deg,#000 70%,transparent);mask-image:linear-gradient(270deg,#000 70%,transparent)}
+@media(max-width:350px){.ticks{font-size:10px}.ticks em{padding-left:2px}}

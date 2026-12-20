@@ -25,7 +25,7 @@ const periodLinks={
 const tool=t=>plain(t).replace(/k-means/,'k-medias').replace(/[\s-]+/g,' ').replace(/ \d+$/,'')
 const uses=items=>projects.filter(p=>p.stack.some(x=>items.some(i=>tool(x)===tool(i)||tool(x).startsWith(tool(i)+' ')||tool(x).replace(/\d+$/,'')===tool(i))))
 // The path read left to right: one row per place, so what happened at the same time sits one above the other.
-const short={ua:'alicante',sip:'sip',innovatis:'innovatis',cinep:'cinep',ufpb:'ufpb',v1:'independente',nacional:'nacional media',infocus:'infocus'}
+const short={ua:'univ. de alicante',sip:'sip',innovatis:'innovatis',cinep:'cinep',ufpb:'univ. da paraíba',v1:'independente',nacional:'nacional media',infocus:'infocus'}
 function span(p){
  const d=new Date(),now=d.getFullYear()+(d-new Date(d.getFullYear(),0,1))/(365.25*864e5),[a,b]=dates[p.mark]
  const point=(s,end)=>+s.slice(0,4)+(s[4]==='-'?(+s.slice(5,7)-1)/12:s[4]==='?'?.5:end?1:0)
