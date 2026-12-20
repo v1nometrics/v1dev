@@ -720,16 +720,9 @@ body:has(dialog[open]){overflow:hidden}
 .lane[data-soft=left] b{-webkit-mask-image:linear-gradient(270deg,#000 70%,transparent);mask-image:linear-gradient(270deg,#000 70%,transparent)}
 @media(max-width:350px){.ticks{font-size:10px}.ticks em{padding-left:2px}}
 /* agora */
-.skies{display:grid;gap:clamp(26px,4.5svh,44px)}
-.sky{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gut);align-items:center}
-.sky-text{grid-column:1/3;font-size:var(--small);color:var(--mute)}
+.skies{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,96px)}
+.sky{font-size:var(--small);color:var(--mute)}
 .sky .clock{font:450 clamp(34px,3.3vw,58px)/1.08 var(--sans);letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--ink)}
-.band-day{grid-column:3/10;position:relative;height:88px}
-.band-day:before{content:'';position:absolute;inset:26px 0 auto;border-top:1px dotted var(--line)}
-.band-day b{position:absolute;top:4px;height:44px;background:var(--ink);opacity:.92}
-.band-day i{position:absolute;top:60px;translate:-50% 0;font-style:normal;font-size:var(--small);color:var(--mute)}
-.band-day i:before{content:'';position:absolute;left:50%;top:-8px;height:5px;border-left:1px solid var(--line)}
-.band-day u{position:absolute;left:50%;top:-6px;height:64px;width:3px;margin-left:-1.5px;background:var(--ink);box-shadow:0 0 0 4px var(--paper)}
 .task .rail{position:sticky;top:84px;align-self:start}
 .doing{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gut)}
 .doing .thumb{grid-column:1/3;padding-top:8px}
@@ -756,9 +749,7 @@ body:has(dialog[open]){overflow:hidden}
 .facts span{display:block;margin-top:5px;font-size:var(--small);color:var(--mute)}
 @media(max-width:1100px){.running,.facts{grid-template-columns:1fr 1fr}}
 @media(max-width:820px){
- .sky{display:block}
- .sky-text{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px;margin-bottom:10px}
- .sky .clock{font-size:30px;order:-1}
+ .sky .clock{font-size:30px}
  .task .rail{position:static}
  .doing{display:block}
  .doing .thumb{padding:0 0 14px}

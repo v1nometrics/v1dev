@@ -295,7 +295,7 @@ const en: Copy = {
     lead: "three things fill this month: the master’s, the sip team and timbr.",
     where: "alicante, spain",
     here: "here and there",
-    hereRail: "the line marks this instant. the light band is daytime in each city.",
+    hereRail: "the time in each place, right now.",
     study: "study",
     university: "university of alicante",
     studyNote: "the programme has two modules in each of its four areas. before opening jupyter, i write the equation and the hypothesis. if i cannot write them, i do not yet know what i am estimating.",
@@ -316,9 +316,6 @@ const en: Copy = {
     latest: "latest writing",
     how: "how i got here",
     actions: ["see the career", "see the work at sip", "open timbr"],
-    dayUntil: "daylight until",
-    nightUntil: "night until",
-    yours: "your time",
   },
 };
 

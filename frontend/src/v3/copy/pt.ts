@@ -297,7 +297,7 @@ const pt = {
     lead: "três coisas ocupam este mês: o mestrado, o time da sip e o timbr.",
     where: "alicante, espanha",
     here: "aqui e lá",
-    hereRail: "a linha marca este instante. o claro é o dia em cada cidade.",
+    hereRail: "a hora em cada lugar, agora.",
     study: "estudo",
     university: "universidad de alicante",
     studyNote: "a grade tem dois módulos de cada uma das quatro áreas. antes de abrir o jupyter, escrevo a equação e a hipótese. se não consigo escrever, ainda não sei o que estou estimando.",
@@ -318,9 +318,6 @@ const pt = {
     latest: "últimos textos",
     how: "como cheguei aqui",
     actions: ["ver a trajetória", "ver o trabalho na sip", "abrir o timbr"],
-    dayUntil: "dia até",
-    nightUntil: "noite até",
-    yours: "seu horário",
   },
 };
 
