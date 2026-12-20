@@ -255,7 +255,7 @@ export const stack: { key: string; label: Record<Locale, string>; items: string[
   {
     key: "observability",
     label: { es: "observabilidad", "pt-BR": "observabilidade", en: "observability" },
-    items: ["Prometheus"],
+    items: ["Prometheus", "PostHog"],
   },
 ];
 
