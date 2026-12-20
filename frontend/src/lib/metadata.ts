@@ -5,6 +5,9 @@ import { localPath, rssPath, sections } from "@/config/site";
 import type { Locale } from "@/i18n";
 import { getAbsoluteUrl } from "./utils";
 
+// Bump when a share image changes: WhatsApp and others cache previews by URL.
+const SHARE_VERSION = "20261221";
+
 export function languageUrls(path: string) {
   return {
     "pt-BR": getAbsoluteUrl(localPath("pt-BR", path)),
@@ -35,7 +38,7 @@ export function publicMetadata({
   const file = cover === "tcc-pim" ? cover + "-" + locale : cover;
   const images = [
     {
-      url: getAbsoluteUrl(`/share/v3/${file}.png`),
+      url: getAbsoluteUrl(`/share/v3/${file}.png?v=${SHARE_VERSION}`),
       width: 1200,
       height: 630,
       type: "image/png",
