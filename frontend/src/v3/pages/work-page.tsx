@@ -7,7 +7,7 @@ import { copyFor } from "../copy";
 import { areaForProject, areaHref, orderedProjects, plain, resolveHref, workHref } from "../helpers";
 import { trail, type WorkSlug } from "../story";
 import { LivingPrint } from "../components/living-print";
-import { NearLink, NextBand, NextPageBand, Section, WorkStrip } from "../components/pieces";
+import { NearLink, NextBand, NextPageBand, Section, Spoken, WorkStrip } from "../components/pieces";
 import type { ArtKind } from "../client/painters";
 
 export function V3WorkPage({
@@ -151,7 +151,7 @@ export function V3WorkPage({
         {body}
 
         <Section label={c.ui.criterion} cls="close">
-          <p className="big">{w.rule}</p>
+          <Spoken className="big" text={w.rule} />
           <h3 className="tag">{c.ui.linked}</h3>
           {(trailEntry?.near ?? []).map((nearSlug, i) => (
             <NearLink

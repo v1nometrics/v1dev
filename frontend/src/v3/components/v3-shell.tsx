@@ -219,6 +219,23 @@ export function V3Shell({
         }
       }
 
+      // Thesis sentence scroll illumination
+      view.querySelectorAll<HTMLElement>(".spoken").forEach((said) => {
+        const hold = said.closest<HTMLElement>(".thesis .hold");
+        if (hold && pinned.matches) {
+          // Pinned: the whole stretch of the section is the reading, words first, the promise after.
+          const r = hold.getBoundingClientRect();
+          const t = clamp(-r.top / Math.max(1, r.height - vh));
+          said.style.setProperty("--p", clamp(t / 0.7).toFixed(3));
+          hold.style.setProperty("--end", clamp((t - 0.7) / 0.3).toFixed(3));
+          return;
+        }
+        const r = said.getBoundingClientRect();
+        if (r.top < vh && r.bottom > 0) {
+          said.style.setProperty("--p", pinned.matches ? clamp((vh * 0.86 - r.top) / (vh * 0.4)).toFixed(3) : "1");
+        }
+      });
+
       // Home scroll-driven chapters
       if (info.kind === "inicio") {
         view.querySelectorAll<HTMLElement>(".chapter").forEach((ch) => {
@@ -234,15 +251,6 @@ export function V3Shell({
             b.toggleAttribute("data-now", idx === Math.max(0, lit));
           });
         });
-
-        // Thesis sentence scroll illumination
-        const said = view.querySelector<HTMLElement>(".spoken");
-        if (said) {
-          const r = said.getBoundingClientRect();
-          if (r.top < vh && r.bottom > 0) {
-            said.style.setProperty("--p", pinned.matches ? clamp((vh * 0.86 - r.top) / (vh * 0.5)).toFixed(3) : "1");
-          }
-        }
 
         // Home stops itinerary
         const stops = Array.from(view.querySelectorAll<HTMLElement>("[data-stop]"));

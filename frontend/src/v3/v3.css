@@ -127,7 +127,15 @@ kbd{font:inherit;color:var(--mute);margin-left:6px}
 .thesis{padding-block:clamp(70px,20svh,220px)}
 .spoken{grid-column:1/12;font:470 min(8.4vw,11.5svh,124px)/1 var(--sans);letter-spacing:-.055em;margin-left:-.04em;text-wrap:balance}
 .spoken>span{display:block}
-.spoken span span{opacity:clamp(.16,calc(var(--p,1)*var(--words) - var(--i)),1)}
+.spoken span span{--l:clamp(.16,calc(var(--p,1)*var(--words) - var(--i)),1);opacity:var(--l);translate:0 calc((1 - var(--l)) * .16em)}
+/* a frase da tese fica presa na tela enquanto as palavras acendem, uma a uma */
+@media(min-height:580px) and (prefers-reduced-motion:no-preference){
+  .thesis{padding-top:0}
+  .thesis .hold{height:230svh}
+  .thesis .hold>.g{position:sticky;top:0;min-height:100svh;align-content:center;align-items:center}
+  .thesis .lead{opacity:clamp(0,calc(var(--end,0) * 2 - .4),1);translate:0 calc((1 - clamp(0,calc(var(--end,0) * 2 - .4),1)) * 18px)}
+}
+.close .spoken{max-width:22em}
 @media(min-width:821px){
   .spoken{grid-column:1/13;font-size:min(7.7vw,11.5svh,124px)}
   .spoken:not(:lang(en)){font-size:min(4.65vw,10svh,110px)}

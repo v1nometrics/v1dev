@@ -7,6 +7,28 @@ import { copyFor } from "../copy";
 import { areaHref, formatDay, orderedProjects, pageHref, pageLabel, postHref, workHref } from "../helpers";
 import { areas, reads, screens, type PageKey, type Tone, type WorkSlug } from "../story";
 
+/** A sentence whose words light up one by one as it scrolls into view (driven by v3-shell). */
+export function Spoken({ text, as: Tag = "p", className = "" }: { text: string; as?: "p" | "h2"; className?: string }) {
+  const lines = text.split("\n");
+  const total = text.split(/\s+/).length;
+  return (
+    <Tag className={`spoken ${className}`.trim()} aria-label={text.replace(/\s+/g, " ")} style={{ ["--words" as string]: total }}>
+      {lines.map((line, row) => {
+        const offset = lines.slice(0, row).reduce((n, l) => n + l.split(" ").length, 0);
+        return (
+          <span key={row} aria-hidden="true">
+            {line.split(" ").map((word, i) => (
+              <span key={i} style={{ ["--i" as string]: offset + i }}>
+                {word}{" "}
+              </span>
+            ))}
+          </span>
+        );
+      })}
+    </Tag>
+  );
+}
+
 export function Section({
   label,
   id,
