@@ -6,12 +6,14 @@ role: "end-to-end engineering"
 status: "development"
 period: "2026"
 order: 2
-stack: ["Python", "Firestore", "Cloud Run", "IAP", "Guesty", "Breezeway", "PriceLabs"]
-summary: "From the owner's signed intake form to a published listing, and from county property records to an outreach list, with human review where mistakes are expensive."
+stack: ["Python", "Firestore", "Cloud Run", "IAP", "Google Sheets", "Playwright", "Guesty", "Breezeway", "PriceLabs"]
+summary: "From the owner's signed intake form to a published listing, and from each new vacation-rental listing on the market to an owner the team can approach, without guessing on the way."
 metrics:
-  - value: "699"
+  - value: "4"
+    label: "county registries connected"
+  - value: "1,400+"
     label: "backend tests"
-  - value: "55"
+  - value: "100+"
     label: "browser tests"
 ---
 
@@ -19,14 +21,23 @@ metrics:
 
 **Listing operations.** A new owner comes in through a signed form. From there the system drafts the listing in the property-management platform, schedules field operations, connects dynamic pricing and organises photo and copy review before publishing.
 
-**Owner outreach.** By crossing vacation-rental market data with the county's public parcel and permit records, the system builds a list of promising properties and their owners, with an aerial-imagery review centre.
+**Owner outreach.** Every day the system collects new vacation-rental listings on the market and works out which property each one is: the parcel and the unit, checked against the county registry and by comparing the listing photos with imagery of the address. Only then does it look for the owner's contact, and only for owners who are not already clients. The result lands in a spreadsheet the team reads in the morning. Email and SMS campaigns, with consent, stop as soon as someone replies and hand the conversation over to Slack.
+
+The registries of four markets are connected: Arizona, Colorado, North Carolina and all 67 counties in Florida.
 
 ## Decisions
 
-<Callout type="decision" title="When in doubt, stop">
-Addresses and parcel numbers only move forward when the match is unambiguous. Any ambiguity goes to human review instead of becoming a letter to the wrong address.
+<Callout type="decision" title="When in doubt, abstain">
+Addresses and parcel numbers only move forward when the match is unambiguous. When the evidence is not enough, the system records why and leaves the listing out, instead of turning a guess into a message to the wrong person.
 </Callout>
 
+- **Pay only at the end**: contact lookups cost money, so they only start once identification has closed, within a monthly budget. The pilot is capped at 15 lookups per batch.
+- **Precision before volume**: before scaling, each identification method has to show, on a fresh sample, at least 95% accuracy at the lower bound of the confidence interval.
+- **An owner counts once**: the same email or phone on another day, or on another property, is marked as a repeat. A matching name alone does not merge two owners.
 - **Separate production and training destinations**: the team learns in the same flow without risking a test listing going live.
 - **Identity-aware access (IAP)**: internal tools are not exposed to the internet.
-- **Tests as a contract**: 699 backend tests and 55 browser tests guard the integrations, which is exactly where the flow breaks.
+- **Tests as a contract**: more than 1,400 backend tests and 100 browser tests guard the integrations, which is exactly where the flow breaks.
+
+## Where it stands
+
+December 2026. Listing operations run in production. The outreach panel is in production too, and the automatic daily delivery has passed its local tests. Acceptance stays open until a pilot with real contacts, of up to 15 listings, reconciles end to end.

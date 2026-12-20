@@ -6,12 +6,14 @@ role: "engenharia ponta a ponta"
 status: "development"
 period: "2026"
 order: 2
-stack: ["Python", "Firestore", "Cloud Run", "IAP", "Guesty", "Breezeway", "PriceLabs"]
-summary: "Do formulário assinado do proprietário ao anúncio publicado, e da base de imóveis do condado à lista de proprietários para abordar, com revisão humana onde o erro custa caro."
+stack: ["Python", "Firestore", "Cloud Run", "IAP", "Google Sheets", "Playwright", "Guesty", "Breezeway", "PriceLabs"]
+summary: "Do formulário assinado do proprietário ao anúncio publicado, e de cada anúncio novo de aluguel por temporada no mercado a um proprietário que a equipe pode abordar, sem chutes no caminho."
 metrics:
-  - value: "699"
+  - value: "4"
+    label: "cadastros de condado conectados"
+  - value: "1.400+"
     label: "testes de backend"
-  - value: "55"
+  - value: "100+"
     label: "testes de navegador"
 ---
 
@@ -19,14 +21,23 @@ metrics:
 
 **Operação de anúncios.** Um proprietário novo entra por um formulário assinado. A partir daí o sistema monta o rascunho do anúncio na plataforma de gestão, agenda a operação de campo, conecta a precificação dinâmica e organiza a revisão de fotos e textos antes de publicar.
 
-**Prospecção de proprietários.** Cruzando dados de mercado de aluguel por temporada com as bases públicas de lotes e licenças do condado, o sistema monta uma lista de imóveis com potencial e de quem são, com uma central de revisão por imagem aérea.
+**Prospecção de proprietários.** Todo dia o sistema coleta os anúncios novos de aluguel por temporada no mercado e descobre qual imóvel é cada um: o lote e a unidade, conferidos no cadastro do condado e na comparação das fotos do anúncio com imagens do endereço. Só depois disso procura o contato do proprietário, e só de quem ainda não é cliente. O resultado chega numa planilha que a equipe lê de manhã. As campanhas por e-mail e SMS, com consentimento, param assim que alguém responde e passam a conversa para o Slack.
+
+Os cadastros de quatro mercados estão conectados: Arizona, Colorado, Carolina do Norte e os 67 condados da Flórida.
 
 ## Decisões
 
-<Callout type="decision" title="Na dúvida, não segue">
-Endereço e número de lote só avançam quando a correspondência é inequívoca. Qualquer ambiguidade vai para revisão humana, em vez de virar uma carta no endereço errado.
+<Callout type="decision" title="Na dúvida, se abstém">
+Endereço e número de lote só avançam quando a correspondência é inequívoca. Quando a evidência não basta, o sistema registra o motivo e deixa o anúncio de fora, em vez de transformar um chute numa mensagem para a pessoa errada.
 </Callout>
 
+- **Pagar só no fim**: a consulta de contato custa dinheiro, então só começa depois que a identificação termina, dentro de um orçamento mensal. No piloto, o teto é de 15 consultas por lote.
+- **Precisão antes de volume**: antes de escalar, cada método de identificação precisa mostrar, numa amostra nova, pelo menos 95% de acerto no limite inferior do intervalo de confiança.
+- **Um proprietário conta uma vez**: o mesmo e-mail ou telefone em outro dia, ou em outro imóvel, é marcado como repetido. Nome igual sozinho não junta dois proprietários.
 - **Destinos separados para produção e treino**: a equipe aprende no mesmo fluxo sem risco de publicar um anúncio de teste.
 - **Acesso por identidade (IAP)**: as ferramentas internas não ficam expostas na internet.
-- **Testes como contrato**: 699 testes de backend e 55 de navegador protegem as integrações, que são justamente onde o fluxo quebra.
+- **Testes como contrato**: mais de 1.400 testes de backend e 100 de navegador protegem as integrações, que são justamente onde o fluxo quebra.
+
+## Onde está
+
+Dezembro de 2026. A operação de anúncios roda em produção. O painel de prospecção também está em produção, e a entrega diária automática passou nos testes locais. O aceite fica aberto até um piloto com contatos reais, de até 15 anúncios, fechar de ponta a ponta.

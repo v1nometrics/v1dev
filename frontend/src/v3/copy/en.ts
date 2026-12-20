@@ -101,8 +101,8 @@ const en: Copy = {
     },
     "operacao-anuncios": {
       word: "listings",
-      ask: "how do you take a property from a form to a listing without publishing anything wrong?",
-      rule: "when in doubt, it stops: it goes to a person, not to the wrong address.",
+      ask: "how do you take a property from a form to a listing, and find the next owners, without getting anything wrong?",
+      rule: "when in doubt, it abstains and says why, instead of writing to the wrong person.",
       then: "trecho and rasc are rafael torres’s. here i tell what i did in each.",
       near: ["when an instruction deserves to become a gate"],
       caption: "each lit window is a finished step. a dotted outline means someone still has to check the property.",
@@ -292,7 +292,7 @@ const en: Copy = {
     econometricsNote: "note on econometrics",
   },
   now: {
-    lead: "three things fill this month: the master’s, the sip team and timbr.",
+    lead: "four things fill this month: the master’s, the sip team, a client project and timbr.",
     where: "alicante, spain",
     study: "study",
     university: "university of alicante",
@@ -306,6 +306,10 @@ const en: Copy = {
     company: "santana inteligência política",
     workNote: "from march to october 2026, we delivered 679 reports and briefings to nine candidate teams. the four systems behind that work are still in production.",
     workLink: "the work at sip",
+    client: "client project",
+    clientRail: "independent",
+    clientNote: "every day, the new listings on the market go in and a sheet of owners the team can approach comes out. each property is identified in the county registry before anyone pays for a contact. listing operations already run in production; outreach is in a pilot before the client signs off.",
+    clientLink: "see the project",
     own: "own project",
     ownRail: "open source",
     ownNote: "one volume per app on the mac. you can turn a call down without touching the music. the equaliser and the record of the sound path live in the same place.",
@@ -313,7 +317,7 @@ const en: Copy = {
     ownLink: "try the notch",
     latest: "latest writing",
     how: "how i got here",
-    actions: ["see the career", "see the work at sip", "open timbr"],
+    actions: ["see the career", "see the work at sip", "see the client project", "open timbr"],
   },
 };
 

@@ -39,7 +39,12 @@ export function V3HomePage({
 
   const featuredCards = m.home.projects as Record<string, { title: string; caption: string }>;
   const featured = ordered.filter((p) => featuredProjectSlugs.includes(p.slug) && featuredCards[p.slug]);
-  const bulletinLinks = [pageHref(locale, "readme"), areaHref(locale, "sip"), workHref(locale, "timbr")];
+  const bulletinLinks = [
+    pageHref(locale, "readme"),
+    areaHref(locale, "sip"),
+    workHref(locale, "operacao-anuncios"),
+    workHref(locale, "timbr"),
+  ];
 
   return (
     <>
@@ -252,6 +257,8 @@ export function V3HomePage({
                     <img className="org" src="/marks/ua.png" alt="" width={60} height={60} />
                   ) : i === 1 ? (
                     <ProjectMark slug="sip-stance" />
+                  ) : i === 2 ? (
+                    <ProjectMark slug="operacao-anuncios" />
                   ) : (
                     <ProjectMark slug="timbr" />
                   )}

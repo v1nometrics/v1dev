@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { locales } from "@/i18n";
 import { pathDates, period } from "@/lib/dates";
-import { pathItems } from "@/lib/profile";
+import { nowItems, pathItems } from "@/lib/profile";
 import { copyFor } from "./copy";
 import { areas, order, trail } from "./story";
 import { pageHref, routeMeta, workHref } from "./helpers";
@@ -49,7 +49,8 @@ test("all 3 locales define complete v3 copy, works, areas, and Infocus/Nacional 
         assert.ok(c.onward[page], `${locale} missing onward bridge for: ${page}`);
       }
     }
-    assert.ok(!/dark band|franja oscura/i.test(c.now.hereRail), `${locale} hereRail mentions dark band`);
+    assert.equal(nowItems[locale].length, c.now.actions.length, `${locale} now items and actions differ`);
+    assert.ok(c.now.client && c.now.clientNote && c.now.clientLink, `${locale} missing client project copy`);
     const entries = pathItems[locale];
     const infocus = entries.find((e) => e.mark === "infocus");
     const nacional = entries.find((e) => e.mark === "nacional");

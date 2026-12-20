@@ -100,8 +100,8 @@ const pt = {
     },
     "operacao-anuncios": {
       word: "anúncios",
-      ask: "como levar um imóvel do formulário ao anúncio sem publicar nada errado?",
-      rule: "na dúvida, não segue: vai para uma pessoa, e não para o endereço errado.",
+      ask: "como levar um imóvel do formulário ao anúncio, e achar os próximos proprietários, sem errar no caminho?",
+      rule: "na dúvida, se abstém e diz por quê, em vez de escrever para a pessoa errada.",
       then: "o trecho e o rasc são do rafael torres. aqui conto o que fiz em cada um.",
       near: ["quando uma instrução merece virar gate"],
       caption: "cada janela acesa representa uma etapa concluída. o contorno pontilhado indica que alguém ainda precisa conferir o imóvel.",
@@ -294,7 +294,7 @@ const pt = {
     econometricsNote: "nota sobre econometria",
   },
   now: {
-    lead: "três coisas ocupam este mês: o mestrado, o time da sip e o timbr.",
+    lead: "quatro coisas ocupam este mês: o mestrado, o time da sip, um projeto para cliente e o timbr.",
     where: "alicante, espanha",
     study: "estudo",
     university: "universidad de alicante",
@@ -308,6 +308,10 @@ const pt = {
     company: "santana inteligência política",
     workNote: "de março a outubro de 2026, entregamos 679 relatórios e rondas a nove equipes de candidatos. os quatro sistemas que sustentam esse trabalho seguem em produção.",
     workLink: "o trabalho na sip",
+    client: "projeto para cliente",
+    clientRail: "independente",
+    clientNote: "todo dia, entram os anúncios novos do mercado e sai uma planilha de proprietários que a equipe pode abordar. cada imóvel é identificado no cadastro do condado antes de alguém pagar por um contato. a operação de anúncios já roda em produção; a prospecção está em piloto antes do aceite do cliente.",
+    clientLink: "ver o projeto",
     own: "projeto próprio",
     ownRail: "código aberto",
     ownNote: "um volume para cada aplicativo do mac. dá para baixar a chamada sem mexer na música. o equalizador e o registro do caminho do som ficam no mesmo lugar.",
@@ -315,7 +319,7 @@ const pt = {
     ownLink: "experimentar o notch",
     latest: "últimos textos",
     how: "como cheguei aqui",
-    actions: ["ver a trajetória", "ver o trabalho na sip", "abrir o timbr"],
+    actions: ["ver a trajetória", "ver o trabalho na sip", "ver o projeto do cliente", "abrir o timbr"],
   },
 };
 

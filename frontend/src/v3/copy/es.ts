@@ -101,8 +101,8 @@ const es: Copy = {
     },
     "operacao-anuncios": {
       word: "anuncios",
-      ask: "¿cómo llevar una vivienda del formulario al anuncio sin publicar nada mal?",
-      rule: "ante la duda, no sigue: va a una persona, y no a la dirección equivocada.",
+      ask: "¿cómo llevar una vivienda del formulario al anuncio, y encontrar a los próximos propietarios, sin equivocarse por el camino?",
+      rule: "ante la duda, se abstiene y dice por qué, en lugar de escribir a la persona equivocada.",
       then: "trecho y rasc son de rafael torres. aquí cuento lo que hice en cada uno.",
       near: ["cuándo una instrucción merece volverse un control"],
       caption: "cada ventana encendida es un paso terminado. el contorno punteado indica que alguien aún tiene que revisar la vivienda.",
@@ -292,7 +292,7 @@ const es: Copy = {
     econometricsNote: "nota sobre econometría",
   },
   now: {
-    lead: "tres cosas ocupan este mes: el máster, el equipo de sip y timbr.",
+    lead: "cuatro cosas ocupan este mes: el máster, el equipo de sip, un proyecto para un cliente y timbr.",
     where: "alicante, españa",
     study: "estudio",
     university: "universidad de alicante",
@@ -306,6 +306,10 @@ const es: Copy = {
     company: "santana inteligência política",
     workNote: "de marzo a octubre de 2026 entregamos 679 informes y resúmenes a nueve equipos de candidatos. los cuatro sistemas que sostienen ese trabajo siguen en producción.",
     workLink: "el trabajo en sip",
+    client: "proyecto para cliente",
+    clientRail: "independiente",
+    clientNote: "cada día entran los anuncios nuevos del mercado y sale una hoja de propietarios a los que el equipo puede contactar. cada vivienda se identifica en el registro del condado antes de pagar por un contacto. la gestión de anuncios ya funciona en producción; la captación está en piloto antes de la aceptación del cliente.",
+    clientLink: "ver el proyecto",
     own: "proyecto propio",
     ownRail: "código abierto",
     ownNote: "un volumen para cada aplicación del mac. se puede bajar la llamada sin tocar la música. el ecualizador y el registro del camino del sonido están en el mismo sitio.",
@@ -313,7 +317,7 @@ const es: Copy = {
     ownLink: "probar el notch",
     latest: "últimos textos",
     how: "cómo llegué aquí",
-    actions: ["ver la trayectoria", "ver el trabajo en sip", "abrir timbr"],
+    actions: ["ver la trayectoria", "ver el trabajo en sip", "ver el proyecto del cliente", "abrir timbr"],
   },
 };
 

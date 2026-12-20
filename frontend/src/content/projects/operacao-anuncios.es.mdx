@@ -6,12 +6,14 @@ role: "desarrollo integral"
 status: "development"
 period: "2026"
 order: 2
-stack: ["Python", "Firestore", "Cloud Run", "IAP", "Guesty", "Breezeway", "PriceLabs"]
-summary: "Desde el formulario firmado hasta la publicación del anuncio, y desde el registro de la propiedad hasta la lista de posibles clientes."
+stack: ["Python", "Firestore", "Cloud Run", "IAP", "Google Sheets", "Playwright", "Guesty", "Breezeway", "PriceLabs"]
+summary: "Desde el formulario firmado hasta la publicación del anuncio, y desde cada anuncio nuevo de alquiler vacacional en el mercado hasta un propietario al que el equipo puede contactar, sin suposiciones por el camino."
 metrics:
-  - value: "699"
+  - value: "4"
+    label: "registros de condado conectados"
+  - value: "1.400+"
     label: "pruebas de backend"
-  - value: "55"
+  - value: "100+"
     label: "pruebas en navegador"
 ---
 
@@ -19,12 +21,23 @@ metrics:
 
 Para dar de alta una vivienda, el sistema transforma las respuestas del propietario en los datos que necesitan Guesty, Breezeway y PriceLabs. El equipo revisa el contenido antes de publicar el anuncio.
 
-Para la captación, el punto de partida son los registros de propiedad de los condados de Estados Unidos. La aplicación organiza los datos para que el equipo pueda revisar a quién contactar.
+Para la captación, el sistema recoge cada día los anuncios nuevos de alquiler vacacional del mercado y averigua qué vivienda es cada uno: la parcela y la unidad, comprobadas en el registro del condado y comparando las fotos del anuncio con imágenes de la dirección. Solo entonces busca el contacto del propietario, y solo de quien todavía no es cliente. El resultado llega a una hoja de cálculo que el equipo lee por la mañana. Las campañas por correo y SMS, con consentimiento, se detienen en cuanto alguien responde y pasan la conversación a Slack.
+
+Están conectados los registros de cuatro mercados: Arizona, Colorado, Carolina del Norte y los 67 condados de Florida.
 
 ## Decisiones
 
 Separé la preparación de los datos de las acciones con efectos externos. Un error en un borrador se puede corregir antes de que llegue a un portal o a un propietario. El servicio se ejecuta en Cloud Run, con Firestore para el estado e IAP para controlar el acceso.
 
-<Callout type="decision" title="Cuándo detener el envío">
-La dirección y la referencia de la parcela deben coincidir de forma inequívoca. Si hay dudas, una persona revisa el caso antes de que se envíe una carta al propietario equivocado.
+<Callout type="decision" title="Ante la duda, se abstiene">
+La dirección y la referencia de la parcela deben coincidir de forma inequívoca. Cuando la evidencia no basta, el sistema registra el motivo y deja el anuncio fuera, en lugar de convertir una suposición en un mensaje a la persona equivocada.
 </Callout>
+
+- **Pagar solo al final**: la consulta de contacto cuesta dinero, así que solo empieza cuando la identificación ha terminado, dentro de un presupuesto mensual. En el piloto, el tope es de 15 consultas por lote.
+- **Precisión antes que volumen**: antes de escalar, cada método de identificación tiene que demostrar, en una muestra nueva, al menos un 95% de acierto en el límite inferior del intervalo de confianza.
+- **Un propietario cuenta una vez**: el mismo correo o teléfono otro día, o en otra vivienda, se marca como repetido. Un nombre igual por sí solo no une a dos propietarios.
+- **Pruebas como contrato**: más de 1.400 pruebas de backend y 100 en navegador protegen las integraciones, que es justo donde el flujo se rompe.
+
+## Dónde está
+
+Diciembre de 2026. La gestión de anuncios funciona en producción. El panel de captación también está en producción, y la entrega diaria automática ha pasado las pruebas locales. La aceptación sigue abierta hasta que un piloto con contactos reales, de hasta 15 anuncios, cuadre de principio a fin.

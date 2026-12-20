@@ -152,6 +152,34 @@ export function V3NowPage({
         </div>
       </Section>
 
+      {/* Client project */}
+      <Section
+        label={c.now.client}
+        cls="task"
+        rail={
+          <p>
+            2026 — {todayWord}
+            <br />
+            {c.now.clientRail}
+          </p>
+        }
+      >
+        <div className="doing">
+          <div className="thumb">
+            <ProjectMark slug="operacao-anuncios" />
+          </div>
+          <div className="what">
+            <p className="big">{nowList[2]}</p>
+            <p className="detail-now">{c.now.clientNote}</p>
+          </div>
+        </div>
+        <div className="links">
+          <Link className="link" href={workHref(locale, "operacao-anuncios")}>
+            {c.now.clientLink} →
+          </Link>
+        </div>
+      </Section>
+
       {/* Own project */}
       <Section
         label={c.now.own}
@@ -169,7 +197,7 @@ export function V3NowPage({
             <ProjectMark slug="timbr" />
           </div>
           <div className="what">
-            <p className="big">{nowList[2]}</p>
+            <p className="big">{nowList[3]}</p>
             <p className="detail-now">{c.now.ownNote}</p>
           </div>
         </div>
