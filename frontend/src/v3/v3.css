@@ -99,16 +99,22 @@ kbd{font:inherit;color:var(--mute);margin-left:6px}
 .hero .lead{margin-bottom:18px}
 .lead a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:var(--line)}
 .lead a:hover{text-decoration-color:currentColor}
+/* apresentação: cada frase começa na própria linha, sem espaço de parágrafo */
+.line{display:block;text-wrap:pretty}
+@media(min-width:421px){.line a{white-space:nowrap}}
+/* no desktop da home a apresentação usa o vão até o globo, para cada frase caber em uma linha */
+@media(min-width:1101px){.hero .lead{max-width:none;width:clamp(100%,calc(100vw - 2 * clamp(20px,4vw,72px) - min(51svh,560px) - 40px),44em)}}
 .hero .print{grid-column:8/13;justify-self:end;width:min(100%,51svh,560px)}
 .strip{border-top:1px dotted var(--line);padding-inline:max(0px,calc(max(var(--pad),calc((100vw - 1760px)/2)) - 12px))}
-.track{display:grid;grid-template-columns:repeat(13,minmax(0,1fr))}
-.group{grid-column:span var(--c);display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));border-left:1px dotted var(--line)}
+/* cada grupo divide a faixa pelo número de trabalhos, mas nunca fica menor que o próprio nome */
+.track{display:flex}
+.group{flex:var(--c) 1 0%;min-width:calc(var(--ch)*1ch + 42px);display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));border-left:1px dotted var(--line)}
 .group:first-child{border-left:0}
 .area{grid-column:1/-1;justify-self:start;display:flex;align-items:center;gap:8px;min-height:34px;padding:8px 12px 0;font-size:var(--small);white-space:nowrap;color:var(--mute)}
 .area::before{content:"";flex:none;width:9px;height:9px;background:var(--tone);box-shadow:0 0 0 1px var(--line)}
 .area:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 [data-here] .area{color:var(--ink)}
-.stamp{position:relative;display:grid;place-items:center;padding:10px 12px 14px;min-height:66px;transition:background-color .25s,color .25s}
+.stamp{position:relative;display:grid;place-items:center;padding:10px clamp(4px,.9vw,12px) 14px;min-height:66px;transition:background-color .25s,color .25s}
 .strip svg{width:100%;max-width:74px;stroke-width:1.25}
 /* a miniatura responde com a cor da área; na própria área, com a tinta */
 .stamp:hover{background:var(--tone);color:var(--tone-ink);--bg-primary:var(--tone);--fg-primary:var(--tone-ink)}
@@ -420,7 +426,8 @@ body:has(dialog[open]){overflow:hidden}
   /* no celular a fileira corre de lado, com os nomes escritos */
   .strip{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding-inline:calc(var(--pad) - 12px)}
   .strip::-webkit-scrollbar{display:none}
-  .track{grid-template-columns:repeat(13,88px);width:max-content}
+  .track{width:max-content}
+  .group{flex:none;width:calc(var(--c)*88px)}
   .area{position:sticky;left:0;color:var(--ink)}
   .stamp{padding:8px 10px 10px;min-height:84px;align-content:space-between}
   .stamp span{position:static;opacity:1;translate:none;background:none;color:inherit;padding:4px 0 0;transition:none}

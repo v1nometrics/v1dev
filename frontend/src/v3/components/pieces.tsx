@@ -77,7 +77,7 @@ export function WorkStrip({
             <div
               key={a.key}
               className="group"
-              style={{ ["--c" as string]: own.length }}
+              style={{ ["--c" as string]: own.length, ["--ch" as string]: c.areas[a.key].name.length }}
               data-hue={a.tone}
               data-here={current?.group === a.key ? "" : undefined}
             >

@@ -14,6 +14,7 @@ import esMessages from "@/locales/es.json";
 import { copyFor } from "../copy";
 import {
   areaHref,
+  bind,
   formatDay,
   pageHref,
   postHref,
@@ -130,8 +131,15 @@ export function V3ReadmePage({
             <p>{c.profile.route}</p>
             <h1>vinícius torres</h1>
             <p className="intro-me">
-              {c.profile.intro}
-              <Link href={areaHref(locale, "sip")}>{c.profile.company}</Link>.
+              {c.profile.intro.map((sentence) => (
+                <Fragment key={sentence}>
+                  <span className="line">{bind(sentence)}</span>{" "}
+                </Fragment>
+              ))}
+              <span className="line">
+                {c.profile.leading}
+                <Link href={areaHref(locale, "sip")}>{bind(c.profile.company)}</Link>.
+              </span>
             </p>
             <div className="links">
               <a className="link" href={email}>

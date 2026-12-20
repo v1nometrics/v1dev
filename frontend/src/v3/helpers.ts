@@ -198,3 +198,6 @@ export function formatDualClocks(locale: Locale, now = new Date()): string {
   const at = (zone: string) => now.toLocaleTimeString(tag, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: zone });
   return `alicante ${at("Europe/Madrid")} · joão pessoa ${at("America/Fortaleza")}`;
 }
+
+/** Keep the last two words together, so a narrow screen never strands one. */
+export const bind = (text: string) => text.replace(/ (\S+)$/, "\u00a0$1");

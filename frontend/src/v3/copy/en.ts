@@ -264,7 +264,8 @@ const en: Copy = {
   },
   profile: {
     route: "joão pessoa → alicante",
-    intro: "i am an economist and ai engineer. in alicante, i am studying for a master’s in economics with data science. from here, i lead the data, ai and product team at ",
+    intro: ["i am an economist and ai engineer.", "in alicante, i am studying for a master’s in economics with data science."],
+    leading: "from here, i lead the data, ai and product team at ",
     company: "santana inteligência política",
     onPage: "on this page",
     sections: { about: "about me", path: "career", method: "how i work", stack: "stack", activity: "github", languages: "languages" },
@@ -278,7 +279,7 @@ const en: Copy = {
     edition: "see this edition",
     pathRail: "study and work. the chart shows what happened at the same time.",
     method: [
-      "economics taught me to ask what a comparison actually measures. at sip, we put five new models in front of the same comments labelled by people. the best of the five did better on neutral comments and worse on positive and negative ones. we kept the one already in production.",
+      "economics taught me to ask what a comparison actually measures. at sip, we trained five models to replace the one in production and set the bar first: get no worse than it on the same comments labelled by people. the best of the five did better on neutral ones and worse on positive and negative ones. it did not clear the bar, so we kept what was already running.",
       "when classification slowed down under load, we kept the model and moved the llm calls to a separate queue. the main step became four to five times faster.",
     ],
     contributions: "contributions in",

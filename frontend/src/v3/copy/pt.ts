@@ -265,7 +265,8 @@ const pt = {
   },
   profile: {
     route: "joão pessoa → alicante",
-    intro: "sou economista e engenheiro de ia. em alicante, faço o mestrado em economics with data science. daqui, lidero o time de dados, ia e produto da ",
+    intro: ["sou economista e engenheiro de ia.", "em alicante, faço o mestrado em economics with data science."],
+    leading: "daqui, lidero o time de dados, ia e produto da ",
     company: "santana inteligência política",
     onPage: "nesta página",
     sections: { about: "quem sou", path: "trajetória", method: "como trabalho", stack: "stack", activity: "github", languages: "idiomas" },
@@ -280,7 +281,7 @@ const pt = {
     edition: "ver a edição",
     pathRail: "formação e trabalho. no quadro dá para ver o que aconteceu junto.",
     method: [
-      "a economia me ensinou a perguntar o que uma comparação de fato mede. na sip, colocamos cinco modelos novos diante dos mesmos comentários classificados por pessoas. o melhor dos cinco acertava mais nos comentários neutros e menos nos positivos e nos negativos. mantivemos o que já estava em produção.",
+      "a economia me ensinou a perguntar o que uma comparação de fato mede. na sip, treinamos cinco modelos para substituir o que estava em produção e definimos a régua antes: não piorar em relação a ele nos mesmos comentários classificados por pessoas. o melhor dos cinco acertava mais nos neutros e menos nos positivos e nos negativos. não passou na régua, então mantivemos o que já rodava.",
       "quando a classificação ficou lenta sob carga, mantivemos o modelo e passamos as chamadas ao llm para uma fila separada. a etapa principal ficou de quatro a cinco vezes mais rápida.",
     ],
     contributions: "contribuições em",

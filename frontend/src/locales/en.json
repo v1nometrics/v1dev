@@ -16,7 +16,8 @@
   "home": {
     "greeting": "hi, i'm",
     "name": "vinícius torres",
-    "bio": "i’m an ai engineer and economist from joão pessoa, brazil. i moved to spain for a ",
+    "bio": "i’m an ai engineer and economist from joão pessoa, brazil.",
+    "move": "i moved to spain for a ",
     "now": {
       "title": "now",
       "description": "what i'm currently doing"
@@ -29,8 +30,9 @@
       "title": "latest writing"
     },
     "degree": "master’s in economics with data science",
-    "abroad": " at the university of alicante. from here, i lead the data, ai and product team at ",
-    "team": ". our systems support 9 major political campaigns in brazil.",
+    "abroad": " at the university of alicante.",
+    "leading": "from here, i lead the data, ai and product team at ",
+    "team": "our systems support 9 major political campaigns in brazil.",
     "projects": {
       "sip-stance": {
         "title": "comment classification pipeline",

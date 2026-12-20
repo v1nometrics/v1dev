@@ -16,7 +16,8 @@
   "home": {
     "greeting": "olá, sou",
     "name": "vinícius torres",
-    "bio": "sou economista e engenheiro de ia. saí de joão pessoa, no brasil, para cursar o ",
+    "bio": "sou economista e engenheiro de ia.",
+    "move": "saí de joão pessoa, no brasil, para cursar o ",
     "now": {
       "title": "agora",
       "description": "o que estou fazendo atualmente"
@@ -29,8 +30,9 @@
       "title": "últimos textos"
     },
     "degree": "mestrado em economics with data science",
-    "abroad": " na universidad de alicante, na espanha. daqui, lidero o time de dados, ia e produto da ",
-    "team": ". nossos sistemas apoiam 9 grandes campanhas políticas no brasil.",
+    "abroad": " na universidad de alicante, na espanha.",
+    "leading": "daqui, lidero o time de dados, ia e produto da ",
+    "team": "nossos sistemas apoiam 9 grandes campanhas políticas no brasil.",
     "projects": {
       "sip-stance": {
         "title": "pipeline de comentários",

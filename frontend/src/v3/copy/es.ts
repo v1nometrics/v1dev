@@ -264,7 +264,8 @@ const es: Copy = {
   },
   profile: {
     route: "joão pessoa → alicante",
-    intro: "soy economista e ingeniero de ia. en alicante, curso el máster en economics with data science. desde aquí, dirijo el equipo de datos, ia y producto de ",
+    intro: ["soy economista e ingeniero de ia.", "en alicante, curso el máster en economics with data science."],
+    leading: "desde aquí, dirijo el equipo de datos, ia y producto de ",
     company: "santana inteligência política",
     onPage: "en esta página",
     sections: { about: "quién soy", path: "trayectoria", method: "cómo trabajo", stack: "stack", activity: "github", languages: "idiomas" },
@@ -278,7 +279,7 @@ const es: Copy = {
     edition: "ver la edición",
     pathRail: "formación y trabajo. en el cuadro se ve lo que ocurrió a la vez.",
     method: [
-      "la economía me enseñó a preguntar qué mide de verdad una comparación. en sip, pusimos cinco modelos nuevos ante los mismos comentarios clasificados por personas. el mejor de los cinco acertaba más en los neutros y menos en los positivos y negativos. mantuvimos el que ya estaba en producción.",
+      "la economía me enseñó a preguntar qué mide de verdad una comparación. en sip, entrenamos cinco modelos para sustituir al que estaba en producción y fijamos antes el listón: no empeorar respecto a él con los mismos comentarios clasificados por personas. el mejor de los cinco acertaba más en los neutros y menos en los positivos y negativos. no superó el listón, así que mantuvimos el que ya funcionaba.",
       "cuando la clasificación se volvió lenta bajo carga, mantuvimos el modelo y pasamos las llamadas al llm a una cola separada. la etapa principal quedó entre cuatro y cinco veces más rápida.",
     ],
     contributions: "contribuciones en",

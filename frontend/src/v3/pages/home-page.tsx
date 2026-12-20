@@ -9,7 +9,7 @@ import ptMessages from "@/locales/pt-BR.json";
 import enMessages from "@/locales/en.json";
 import esMessages from "@/locales/es.json";
 import { copyFor } from "../copy";
-import { areaHref, orderedProjects, pageHref, statusGlyph, workHref } from "../helpers";
+import { areaHref, bind, orderedProjects, pageHref, statusGlyph, workHref } from "../helpers";
 import { areas, screens, trail, type WorkSlug } from "../story";
 import { LivingPrint } from "../components/living-print";
 import { WorkStrip, WritingEntry } from "../components/pieces";
@@ -55,11 +55,17 @@ export function V3HomePage({
               ))}
             </h1>
             <p className="lead">
-              {m.home.bio}
-              <Link href={pageHref(locale, "readme")}>{m.home.degree}</Link>
-              {m.home.abroad}
-              <Link href={areaHref(locale, "sip")}>santana inteligência política</Link>
-              {m.home.team}
+              <span className="line">{m.home.bio}</span>{" "}
+              <span className="line">
+                {m.home.move}
+                <Link href={pageHref(locale, "readme")}>{m.home.degree}</Link>
+                {m.home.abroad}
+              </span>{" "}
+              <span className="line">
+                {m.home.leading}
+                <Link href={areaHref(locale, "sip")}>{bind("santana inteligência política")}</Link>.
+              </span>{" "}
+              <span className="line">{bind(m.home.team)}</span>
             </p>
             <div className="links">
               <Link className="link" href={pageHref(locale, "lab")}>
