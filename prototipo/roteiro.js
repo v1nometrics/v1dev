@@ -7,11 +7,11 @@
 // Cada área é um capítulo e uma cor. A ordem é a mesma na home, no lab, nas setas, no índice e na fileira de miniaturas.
 // intro: a frase que abre o capítulo na home. lead: o trabalho que conta a área.
 const areas=[
- {key:'academico',name:'pesquisa',at:'na pesquisa',tone:'nevoa',lead:'tcc-pim',intro:'a primeira pergunta veio do curso de economia.'},
- {key:'innovatis',name:'innovatis',at:'na innovatis',tone:'salvia',lead:'saep',intro:'ainda na graduação, entrei na innovatis. ali a comparação era entre textos, e todo dia.'},
- {key:'sip',name:'sip',at:'na sip',tone:'titanio',lead:'sip-stance',intro:'hoje lidero o time de dados, ia e produto da sip. são milhões de registros, e a pergunta é a mesma.'},
- {key:'independente',name:'independente',at:'por conta própria',tone:'grafite',lead:'timbr',intro:'no que faço por conta própria, sigo a mesma regra.'},
- {key:'colaboracao',name:'colaborações',at:'com colegas',tone:'areia',lead:'trecho-coletor',intro:'também trabalho em ferramentas criadas por outras pessoas.'}
+ {key:'academico',name:'pesquisa',at:'na pesquisa',tone:'nevoa',lead:'tcc-pim',intro:'no fim da graduação na ufpb, estudei o polo industrial de manaus.'},
+ {key:'innovatis',name:'innovatis',at:'na innovatis',tone:'salvia',lead:'saep',intro:'na innovatis, comecei como primeiro cientista de dados e formei a equipe.'},
+ {key:'sip',name:'sip',at:'na sip',tone:'titanio',lead:'sip-stance',intro:'na sip, lidero a equipe que acompanha pesquisas e a reação do público nas redes.'},
+ {key:'independente',name:'independente',at:'por conta própria',tone:'grafite',lead:'timbr',intro:'entre um projeto e outro, escrevo software para o mac que uso todo dia.'},
+ {key:'colaboracao',name:'colaborações',at:'com colegas',tone:'areia',lead:'trecho-coletor',intro:'o trecho e o rasc são do rafael torres. aqui conto o que fiz em cada um.'}
 ]
 const screens={inicio:'papel',readme:'papel',lab:'papel',blog:'nevoa',refs:'areia',agora:'atlantico'}
 
@@ -20,7 +20,7 @@ const trail=[
  {slug:'tcc-pim',word:'manaus',
   ask:'quais subsetores convertem melhor incentivo e investimento em faturamento e emprego?',
   rule:'a comparação é entre os próprios subsetores. ela não prova causa, e o trabalho diz isso.',
-  then:'ainda na graduação, entrei na innovatis. ali a comparação era entre textos, e todo dia.',
+  then:'na innovatis, comecei como primeiro cientista de dados e formei a equipe.',
   near:[['econometria-modelo','a nota sobre escrever a equação antes do código']]},
  {slug:'saep',word:'saep',
   ask:'quais emendas podem financiar cada programa, e por quê?',
@@ -70,7 +70,7 @@ const trail=[
  {slug:'operacao-anuncios',word:'anúncios',
   ask:'como levar um imóvel do formulário ao anúncio sem publicar nada errado?',
   rule:'na dúvida, não segue: vai para uma pessoa, e não para o endereço errado.',
-  then:'também trabalho em ferramentas criadas por outras pessoas.',
+  then:'o trecho e o rasc são do rafael torres. aqui conto o que fiz em cada um.',
   near:[['agentes-e-testes','quando uma instrução merece virar teste']]},
  {slug:'trecho-coletor',word:'trecho',
   ask:'como registrar o que só aparece numa sessão humana?',
@@ -110,7 +110,7 @@ const story={
 const chapters={
  'tcc-pim':'comparei 23 subsetores do polo industrial de manaus, ano a ano, de 2018 a 2023.',
  saep:'todo dia, o sistema lê mais de 35 mil registros públicos e aproxima textos que dizem a mesma coisa com outras palavras.',
- 'sip-stance':'um modelo especializado leu 1.210.360 comentários. na análise de sentimento, só 2,3% sobem para o modelo de linguagem.',
+ 'sip-stance':'de jan. a out. de 2026, classificamos 1.210.360 comentários. hoje, só 2,3% passam pelo llm na análise de sentimento.',
  timbr:'o timbr mora no notch: um mixer, um equalizador e o registro do caminho do som.',
  'trecho-coletor':'levei para a extensão um coletor que existia separado. ele lê seguidores em cinco redes.'
 }

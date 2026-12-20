@@ -42,10 +42,11 @@ main:focus,h1:focus,h2:focus{outline:none}
 .band{padding-inline:max(var(--pad),calc((100vw - 1760px)/2))}
 
 /* cabeçalho */
-#top{position:fixed;inset:0 0 auto;z-index:40;height:60px;padding-inline:max(var(--pad),calc((100vw - 1760px)/2));display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center;transition:transform .34s var(--out),background-color .28s,color .28s;view-transition-name:top}
+#top{position:fixed;inset:0 0 auto;z-index:40;height:60px;padding-inline:max(var(--pad),calc((100vw - 1760px)/2));display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center;transition:transform .34s var(--out),background-color .28s,color .28s}
 #top[data-away]:not(:focus-within){transform:translateY(-101%)}
 .logo{grid-column:1/4;justify-self:start;font:400 18px/44px M;letter-spacing:-.04em}
-.logo i{font-style:normal}
+.logo i{display:inline-block;font-style:normal;animation:blink 1.22s step-end infinite}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
 #nav{grid-column:4/10;display:flex;gap:clamp(14px,2vw,32px)}
 #nav a,.tools button{display:inline-flex;align-items:center;min-height:44px}
 #nav a{position:relative}
@@ -513,8 +514,6 @@ body:has(dialog[open]){overflow:hidden}
 
 @media(prefers-reduced-motion:no-preference){
   :is(.strip,.kin)[data-hold] .project-mark *{animation-play-state:paused!important}
-  .logo i{animation:blink 1.22s step-end infinite}
-  @keyframes blink{50%{opacity:0}}
   .hero-text>*{animation:enter .9s var(--out) backwards}
   .hero-text>:nth-child(2){animation-delay:.05s}.hero-text>:nth-child(3){animation-delay:.12s}.hero-text>:nth-child(4){animation-delay:.18s}
   @keyframes enter{from{opacity:0;transform:translateY(16px)}}
@@ -548,6 +547,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+  .logo i{animation:none}
 }
 @media(forced-colors:active){.stamp[aria-current],#hits a[aria-selected=true]{outline:2px solid}}
 @media print{#top,#colophon .credit button,.strip,.next,.print,.step,.kin{display:none!important}.cover,.chapter,.pin{height:auto;min-height:0;position:static}.rise{animation:none!important}}

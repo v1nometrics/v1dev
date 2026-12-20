@@ -20,7 +20,9 @@ const path=p=>(isWork(p)?'#lab/':'#blog/')+p.slug
 const tone=p=>isWork(p)?areaOf(p).tone:screens.blog
 const mark=p=>site.marks[p.slug]
 const day=s=>new Date(s+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric'}).replaceAll('.','')
-const minutes=p=>Math.max(1,Math.ceil(texts[p.slug].replace(/<[^>]+>/g,' ').trim().split(/\s+/).length/220))
+const minutes=p=>site.minutes[p.slug]
+const glyph={production:'●',development:'◐',completed:'○',archived:'□'}
+const state=p=>`<span aria-hidden="true">${glyph[p.status]}</span> ${states[p.status]}`
 const two=n=>String(n).padStart(2,'0')
 const local=href=>{
  const u=new URL(href,home)
@@ -42,7 +44,7 @@ const address=email.replace('mailto:','')
 const card=p=>`<div class="card" data-morph><div class="face"><canvas width="960" height="1200" data-art="${art[p.slug]}" role="img" aria-label="${alt[art[p.slug]]}"></canvas></div><div class="face back"><div class="plate">${mark(p)}</div></div></div>`
 const strip=current=>`<nav class="strip" aria-label="os ${projects.length} trabalhos, na ordem"><div class="track">${areas.map(a=>{const own=projects.filter(p=>p.group===a.key)
  return `<div class="group" style="--c:${own.length}" data-hue="${a.tone}" ${current?.group===a.key?'data-here':''}><a class="area" href="#lab/${a.key}">${a.name}</a>${own.map(p=>`<a class="stamp" href="${path(p)}" aria-label="${word(p)}" ${p===current?'aria-current="page"':''}>${mark(p)}<span aria-hidden="true">${word(p)}</span></a>`).join('')}</div>`}).join('')}</div></nav>`
-const entry=p=>`<a class="entry rise" href="${path(p)}"><span class="when"><time datetime="${p.date}">${day(p.date)}</time><br>ligado a ${word(find(reads[p.slug][0]))}</span><div class="what"><h3>${p.title}</h3><p>${p.summary}</p></div><span class="arrow" aria-hidden="true">→</span></a>`
+const entry=p=>`<a class="entry rise" href="${path(p)}"><span class="when"><time datetime="${p.date}">${day(p.date)}</time><br>${minutes(p)} min · ${word(find(reads[p.slug][0]))}</span><div class="what"><h3>${p.title}</h3><p>${p.summary}</p><small class="metadata">${p.tags.join(" · ")}</small></div><span class="arrow" aria-hidden="true">→</span></a>`
 const sec=(label,body,{id='',cls='',rail='',hue=''}={})=>`<section class="sec g ${cls}" ${id?`id="${id}"`:''} ${hue?`data-tone="${hue}"`:''}><div class="rail"><h2>${label}</h2>${rail}</div><div class="body">${body}</div></section>`
 const head=(title,lead,rail='')=>`<header class="head band g"><h1>${title}</h1><div class="rail">${rail}</div><p class="lead">${lead}</p></header>`
 // A lateral link always says why it is there.
@@ -62,7 +64,7 @@ function homePage(){
  <figure class="print" id="atlas"><div class="card"><div class="face"><canvas width="960" height="1200" data-art="atlantic" role="img" aria-label="${alt.atlantic}"></canvas></div><div class="face back"><img src="${photo}" alt="retrato de vinícius torres"></div></div>
  <figcaption><span data-clocks></span><button class="turn">virar ↻</button></figcaption></figure></div>
  ${strip()}</section>
- <section class="thesis" data-tone="papel" data-stop="a pergunta"><div class="g band"><h2 class="spoken" aria-label="${story.thesis}">${story.thesis.split(' ').map((w,i)=>`<span aria-hidden="true" style="--i:${i}">${w}</span>`).join(' ')}</h2><p class="lead">${story.promise}</p></div></section>
+ <section class="thesis" data-tone="papel" data-stop="a pergunta"><div class="g band"><h2 class="spoken" aria-label="${story.thesis}">${story.thesis.split(' ').map((w,i)=>`<span aria-hidden="true" style="--i:${i}">${w}</span>`).join(' ')}</h2><p class="lead">${story.promise} <a class="link" href="#readme">minha história →</a></p>${highlights()}</div></section>
  ${areas.map(chapter).join('')}
  <div class="after"><section class="open band" data-tone="${screens.blog}" data-stop="textos"><h2 class="big">o que aprendi fazendo</h2>${writing.slice(0,3).map(entry).join('')}<div class="links"><a class="link" href="#blog">todos os textos</a></div></section>
  <section class="open band" data-tone="${screens.agora}" data-stop="agora"><h2 class="big">agora, em alicante</h2>${bulletin()}<div class="links"><a class="link" href="#agora">o que mais está acontecendo</a></div></section></div>`
@@ -85,15 +87,15 @@ function workPage(p){
  <h1><span class="word" style="--n:${t.word.length}">${t.word}</span> <span class="full">${t.ask}</span></h1><p class="lead">${p.summary}</p></div>
  <figure class="print">${card(p)}<figcaption><span data-note data-rest="${p.period}">${p.period}</span><button class="turn">virar ↻</button></figcaption></figure></div>${strip(p)}</section>
  ${sec('ficha',`<p class="big name">${p.title}</p>${p.metrics?`<dl class="metrics">${p.metrics.map(m=>`<div class="rise"><dt>${m.label}</dt><dd>${m.value}</dd></div>`).join('')}</dl>`:''}<dl class="sheet">
- <div><dt>papel</dt><dd>${p.role}</dd></div><div><dt>período</dt><dd>${p.period}</dd></div><div><dt>situação</dt><dd>${states[p.status]}</dd></div><div><dt>stack</dt><dd>${p.stack.join(', ')}</dd></div>
- ${p.links?`<div><dt>links</dt><dd class="links">${p.links.map(l=>{const h=local(l.href);return `<a class="link" ${out(h)}>${l.label} ${h[0]==='#'?'→':'↗'}</a>`}).join('')}</dd></div>`:''}</dl>`,{hue:tone(p)})}
+ <div><dt>para</dt><dd>${p.org}</dd></div><div><dt>papel</dt><dd>${p.role}</dd></div><div><dt>período</dt><dd>${p.period}</dd></div><div><dt>situação</dt><dd>${states[p.status]}</dd></div><div><dt>stack</dt><dd>${p.stack.join(', ')}</dd></div>
+ ${p.links?`<div><dt>links</dt><dd class="links">${p.links.map(l=>{const h=local(l.href);return `<a class="link" ${out(h)}>${l.label} ${h[0]==='#'?'→':'↗'}</a>`}).join('')}</dd></div>`:''}</dl>`,{hue:tone(p),rail:`<p>${minutes(p)} min de leitura</p><p class="plate-note"><strong>sobre a capa</strong><br>${captions[p.slug]}</p><a class="link" href="#lab/${p.group}">← voltar à área</a>`})}
  ${reading(p)}${sec('o critério',`<p class="big">${t.rule}</p><h3 class="tag">ligado a</h3>${t.near.map(n=>link(...n)).join('')}`,{cls:'close'})}</article>
  ${after?toWork(after,t.then):toPage('agora',t.then)}`
 }
 function postPage(p){
  const after=writing[writing.indexOf(p)+1]
- return `<article><header class="head band g" data-tone="${tone(p)}"><h1 class="long">${p.title}</h1><div class="rail"><p>${notes.includes(p)?'nota':'artigo'} · ${day(p.date)}</p><p>${minutes(p)} min de leitura</p></div><p class="lead">${p.summary}</p></header>${reading(p)}${sec('ligado a',link(...reads[p.slug]),{cls:'close'})}</article>
- ${after?band({href:path(after),why:!notes.includes(after)?'o próximo texto.':notes.includes(p)?'a próxima nota.':'depois dos artigos, as notas.',hue:tone(after),title:after.title,sub:minutes(after)+' min de leitura',spoken:false}):toPage('refs',onward.blog[1])}`
+ return `<article><header class="head band g" data-tone="${tone(p)}"><h1 class="long">${p.title}</h1><div class="rail"><p>${notes.includes(p)?'nota':'artigo'} · ${day(p.date)}</p><p>${minutes(p)} min de leitura</p><p>${p.tags.join(" · ")}</p><a class="link" href="#blog">← todos os textos</a></div><p class="lead">${p.summary}</p></header>${reading(p)}${sec('ligado a',link(...reads[p.slug]),{cls:'close'})}</article>
+ ${after?band({href:path(after),why:bridges[p.slug],hue:tone(after),title:after.title,sub:minutes(after)+' min de leitura',spoken:false}):toPage('refs',onward.blog[1])}`
 }
 function reading(p){
  const heads=(texts[p.slug].match(/<h2/g)||[]).length
@@ -103,51 +105,51 @@ function reading(p){
 
 const row=p=>{
  const m=p.metrics?.[p.slug==='sip-central-pesquisas'?1:0]
- return `<a class="row rise" data-work="${p.slug}" href="${path(p)}"><div class="thumb" data-morph>${mark(p)}</div><div class="what"><h3>${word(p)}</h3><p class="formal">${p.title}</p><p>${cue[p.slug].ask}</p></div><div class="fact"><div>${m?`<b>${m.value}</b>${m.label}`:states[p.status]}</div><span class="arrow" aria-hidden="true">→</span></div></a>`
+ return `<a class="row rise" data-work="${p.slug}" href="${path(p)}"><div class="thumb" data-morph>${mark(p)}</div><div class="what"><h3>${word(p)}</h3><p class="formal">${p.title}</p><p class="sum">${p.summary}</p><small class="metadata">${p.stack.slice(0,4).join(" · ")}${p.stack.length>4?` +${p.stack.length-4}`:''}</small></div><div class="fact"><div>${m?`<b>${m.value}</b>${m.label}`:''}<p class="state">${state(p)}<br>${p.period}</p></div><span class="arrow" aria-hidden="true">→</span></div></a>`
 }
 let labGroup=''
 function labPage(){
  return `${head('lab',copy.lab.description,`<p>${projects.length} projetos</p>`)}
  <div class="band g"><div class="filters pick" role="group" aria-label="filtrar por área">${[['','todos',projects.length],...areas.map(a=>[a.key,a.name,projects.filter(p=>p.group===a.key).length])].map(([k,l,n])=>`<button data-group="${k}" aria-pressed="${k===labGroup}">${l}<sup>${n}</sup></button>`).join('')}</div></div>
- ${areas.map(a=>{const g=site.groups[a.key];return sec(g.name,projects.filter(p=>p.group===a.key).map(row).join(''),{id:'g-'+a.key,cls:'brief',hue:a.tone,rail:`<p>${g.role}<br>${g.period}</p><p>${g.note}</p>`})}).join('')}${toPage(...onward.lab)}`
+ ${areas.map(a=>{const g=site.groups[a.key];return sec(g.name,projects.filter(p=>p.group===a.key).map(row).join(''),{id:'g-'+a.key,cls:'brief',hue:a.tone,rail:`${g.mark?org(g.mark):''}<p>${g.role}<br>${g.period}</p><p>${g.note}</p>`})}).join('')}${toPage(...onward.lab)}`
 }
 function filterLab(){
  for(const b of $$('[data-group]')){b.setAttribute('aria-pressed',b.dataset.group===labGroup)}
  for(const s of $$('.brief'))s.hidden=!!labGroup&&s.id!=='g-'+labGroup
 }
 
-function readmePage(){
- const c=copy.readme,b=c.bio
- const year=site.github,lead=new Date(year.first+'T12:00:00').getDay()
- const made=p=>{const a=p.mark&&areas.find(a=>site.groups[a.key].mark===p.mark);return a?`<p class="made">${projects.filter(q=>q.group===a.key).map(q=>`<a class="link" href="${path(q)}">${word(q)}</a>`).join('')}</p>`:''}
- return `${head('readme',c.description,'<p>joão pessoa → alicante</p>')}
- <section class="sec g"><div class="rail"><figure class="portrait"><img src="${photo}" alt="retrato de vinícius torres" width="640" height="800"></figure></div><div class="body prose"><p>${b.content}</p><p>${b.contentMore}</p><p>${b.engineering}</p><p>${b.method} <a href="#lab/sip-stance">${b.case} →</a></p></div></section>
- ${sec(c.path.title,`<ol class="path">${site.path.map(p=>{const h=p.href&&local(p.href);return `<li class="rise"><div class="when">${org(p.mark)}<span>${p.period}</span></div><div class="what"><h3>${h?`<a ${out(h)}>${p.org} ${h[0]==='#'?'→':'↗'}</a>`:p.org}</h3><p>${p.role}</p>${p.note?`<p class="note">${p.note}</p>`:''}${made(p)}</div></li>`}).join('')}</ol>`,{id:'trajetoria'})}
- ${sec(c.stack.title,`<dl class="sheet">${site.stack.map(s=>`<div><dt>${s.label}</dt><dd>${s.items.join(', ')}</dd></div>`).join('')}</dl>`,{rail:`<p>${c.stack.description}</p>`})}
- ${sec(c.github.title,`<a class="link" ${out(github)}>${year.total.toLocaleString('pt-BR')} contribuições em ${year.year} ↗</a><div class="year-scroll" tabindex="0" role="img" aria-label="contribuições por dia em ${year.year}"><div class="year">${'<i data-l="x"></i>'.repeat(lead)}${[...year.levels].map(l=>`<i data-l="${l}"></i>`).join('')}</div></div>`)}
- ${sec(c.principles.title,`<ol class="principles">${c.principles.items.map(t=>`<li class="rise">${t}</li>`).join('')}</ol><a class="link" href="#blog/agentes-e-testes">${c.principles.link} →</a>`)}
- ${sec(c.languages.title,`<ul>${c.languages.items.map(t=>`<li>${t}</li>`).join('')}</ul><p class="cert">${c.languages.certificate.title}<br><span class="mute">${c.languages.certificate.issued} · ${c.languages.certificate.code}</span></p><a class="link" ${out(home+'/cambridge-fce-b2.webp')}>${c.languages.certificate.open} ↗</a>`)}
- ${toPage(...onward.readme)}`
-}
+const readmePage=profile
 
 function blogPage(){
  const c=copy.blog
- return `${head('blog',c.description)}${sec(c.articles.title,posts.map(entry).join(''),{rail:`<p>${c.articles.description}</p>`})}${sec(c.notes.title,notes.map(entry).join(''),{rail:`<p>${c.notes.description}</p>`})}${toPage(...onward.blog)}`
+ return `${head('blog',c.description,`<p>${posts.length} artigos</p><p>${notes.length} notas</p>`)}${sec(c.articles.title,posts.map(entry).join(''),{rail:`<p>decisões que precisei tomar em produção, com os testes e os números que mudaram minha opinião.</p>`})}${sec(c.notes.title,notes.map(entry).join(''),{rail:`<p>uma equação, uma escolha de banco e uma forma de medir o tempo de resposta de uma busca.</p>`})}${toPage(...onward.blog)}`
 }
 
 const ref={q:'',cat:'',sort:'year'}
 function refsPage(){
  const c=copy.refs,cats=[...new Set(site.refs.map(r=>r.category))]
- return `${head('refs',c.description,`<p>${site.refs.length} referências</p>`)}<section class="sec g"><div class="rail"><h2>biblioteca</h2><p id="found" role="status"></p></div><div class="body"><div class="controls"><label><span class="sr">buscar nas referências</span><input type="search" id="refq" autocomplete="off" placeholder="${c.search}" value="${esc(ref.q)}"></label><label class="sort"><span class="sr">${c.sort}</span><select id="refsort">${[['year','mais recentes'],['title','título'],['author','autor']].map(([v,l])=>`<option value="${v}" ${v===ref.sort?'selected':''}>${l}</option>`).join('')}</select></label>
+ return `${head('refs',c.description,`<p>${site.refs.length} referências</p>`)}<section class="sec g library"><div class="rail"><h2>biblioteca</h2><p>cada livro ou paper leva ao trabalho ou ao texto de mesmo tema.</p><p id="found" role="status"></p><button class="link" id="export">${c.export} ↓</button></div><div class="body"><div class="controls"><label><span class="sr">buscar nas referências</span><input type="search" id="refq" autocomplete="off" placeholder="${c.search}" value="${esc(ref.q)}"></label><label class="sort"><span class="sr">${c.sort}</span><select id="refsort">${[['year','mais recentes'],['title','título'],['author','autor']].map(([v,l])=>`<option value="${v}" ${v===ref.sort?'selected':''}>${l}</option>`).join('')}</select></label>
  <div class="filters" role="group" aria-label="filtrar por tipo">${[['','tudo'],...cats.map(k=>[k,c.categories[k]])].map(([k,l])=>`<button data-cat="${k}">${l}<sup>${k?site.refs.filter(r=>r.category===k).length:site.refs.length}</sup></button>`).join('')}</div></div><div id="shelf"></div></div></section>${toPage(...onward.refs)}`
 }
-function shelve(){
+const found=()=>{
  const q=plain(ref.q.trim())
- const hits=site.refs.filter(r=>(!ref.cat||r.category===ref.cat)&&plain([r.title,r.author,r.year,r.description,...r.tags].join(' ')).includes(q))
+ return site.refs.filter(r=>(!ref.cat||r.category===ref.cat)&&plain([r.title,r.author,r.year,r.description,...r.tags].join(' ')).includes(q))
    .sort((a,b)=>ref.sort==='year'?b.year-a.year||a.title.localeCompare(b.title):a[ref.sort].localeCompare(b[ref.sort]))
+}
+// The same file the published library exports, with whatever the filters left on the shelf.
+function exportRefs(){
+ const tag=(k,v)=>`    <${k}>${esc(v)}</${k}>`
+ const items=found().map(r=>`  <reference id="${r.id}">\n${[['title',r.title],['author',r.author],['category',r.category],['year',r.year],['url',r.url],['description',r.description],['tags',r.tags.join(', ')]].filter(([,v])=>v).map(([k,v])=>tag(k,v)).join('\n')}\n  </reference>`).join('\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n<references source="v1torres.dev" locale="pt-BR" exported="${new Date().toISOString()}">\n${items}\n</references>`],{type:'application/xml'}))
+ a.download='v1torres-references.xml';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ $('#say').textContent='arquivo xml criado'
+}
+function shelve(){
+ const hits=found()
  for(const b of $$('[data-cat]'))b.setAttribute('aria-pressed',b.dataset.cat===ref.cat)
  $('#found').textContent=hits.length===site.refs.length?'':hits.length+(hits.length===1?' resultado':' resultados')
- $('#shelf').innerHTML=hits.map(r=>`<a class="entry" ${out(r.url)}><span class="when">${r.year}<br>${esc(r.author)}</span><div class="what"><h3>${r.title}</h3><p>${r.description}</p></div><span class="arrow" aria-hidden="true">↗</span></a>`).join('')||`<p class="empty">${copy.refs.empty} <button class="link" data-clear>${copy.refs.clear}</button></p>`
+ $('#shelf').innerHTML=hits.map(shelfItem).join('')||`<p class="empty">${copy.refs.empty} <button class="link" data-clear>${copy.refs.clear}</button></p>`
 }
 
 function bulletin(){
@@ -155,11 +157,10 @@ function bulletin(){
  const links=[['#readme','ver a trajetória'],['#lab/sip','ver o trabalho na sip'],['#lab/timbr','abrir o timbr']]
  return `<ol class="bulletin">${site.now.map((t,i)=>`<li class="rise"><div class="thumb">${marks[i]}</div><div class="what"><p class="big">${t}</p><a class="link" href="${links[i][0]}">${links[i][1]} →</a></div></li>`).join('')}</ol>`
 }
-const nowPage=()=>`${head('agora',copy.home.now.description+'.',`<p>${copy.readme.now.edition}</p><p>alicante, espanha</p>`)}${sec('neste mês',bulletin())}${sec('último texto',entry(posts[0]))}`
 
 colophon.innerHTML=`<div class="g band"><h2 class="sr">contato</h2><div class="mail"><a href="${email}">${address}</a><button class="link" id="copymail">copiar endereço</button></div>
 <div class="links"><a class="link" ${out(linkedin)}>linkedin ↗</a><a class="link" ${out(github)}>github ↗</a><a class="link" ${out(home+'/cv.pdf')}>currículo em pdf ↗</a></div>
-<p class="credit"><span>publicado por ›v1_</span><span data-clocks></span><button data-up>topo ↑</button></p></div>`
+<p class="credit"><span>publicado por ›v1_</span><span data-clocks></span><a ${out('https://github.com/v1nometrics/v1dev')}>código-fonte ↗</a><a ${out(home+'/rss.xml')}>rss ↗</a><button data-up>topo ↑</button></p></div>`
 
 // ——— rotas ———
 const pages={inicio:homePage,readme:readmePage,lab:labPage,blog:blogPage,refs:refsPage,agora:nowPage}
@@ -221,6 +222,7 @@ function render(played){
  }
  if(kind==='lab'&&!p)filterLab()
  if(kind==='refs')shelve()
+ if(kind==='agora')drawSkies()
  if($('.story'))furnish(p)
  watch();clock();measure()
  const mine=$('.stamp[aria-current]'),rail=$('.strip')
@@ -236,17 +238,6 @@ const eye=new IntersectionObserver(list=>{for(const {target:t,isIntersecting:on}
 function watch(){
  eye.disconnect()
  for(const t of $$('.project-mark,.reveal,.rise',view))eye.observe(t)
- for(const m of $$('.project-mark',view)){
-   const box=m.closest('a,.print')||m;let timer
-   const play=()=>{if(reduced.matches)return;clearTimeout(timer);m.setAttribute('data-hot','');timer=setTimeout(()=>m.removeAttribute('data-hot'),2400)}
-   for(const e of ['pointerenter','focus','pointerdown'])box.addEventListener(e,play)
-   box.addEventListener('pointermove',e=>{
-     if(e.pointerType==='touch'||reduced.matches)return
-     const r=box.getBoundingClientRect()
-     m.style.setProperty('--mx',(8*((e.clientX-r.left)/r.width-.5)).toFixed(2));m.style.setProperty('--my',(8*((e.clientY-r.top)/r.height-.5)).toFixed(2))
-   })
-   box.addEventListener('pointerleave',()=>{m.style.setProperty('--mx',0);m.style.setProperty('--my',0)})
- }
 }
 
 // ——— rolagem ———
@@ -284,6 +275,11 @@ function measure(){
    if(i!==halt){halt=i;const name=j=>s[j]&&{href:'#inicio',name:s[j].dataset.stop};sign({i,n:s.length,prev:name(i-1),next:name(i+1)})}
  }
  if(cover&&route.kind==='inicio'&&!reduced.matches&&y<vh*1.1){const turn=Math.round(-.34*y/vh*110)/110;if(turn!==cover.s.turn){cover.s.turn=turn;cover.touch()}}
+ if(route.kind==='readme'){
+   const events=$$('.path li'),bars=$$('.years button')
+   const current=events.findLast(li=>li.getBoundingClientRect().top<=vh*.42)||events[0]
+   events.forEach((li,i)=>{li.toggleAttribute('data-current',li===current);bars[i].toggleAttribute('data-current',li===current)})
+ }
  const read=$('.reading')
  if(read){
    const r=read.getBoundingClientRect()
@@ -298,7 +294,7 @@ function measure(){
 const queue=()=>{if(!queued){queued=true;requestAnimationFrame(measure)}}
 // The thirteen drawings hold their breath while the page moves, so scrolling stays smooth on slow machines.
 let resting
-addEventListener('scroll',()=>{queue();for(const st of $$('.strip,.kin'))st.dataset.hold='';clearTimeout(resting);resting=setTimeout(()=>{for(const st of $$('[data-hold]'))st.removeAttribute('data-hold')},140)},{passive:true});addEventListener('resize',queue)
+addEventListener('scroll',()=>{queue();for(const st of $$('.strip,.kin,.highlights,.made,.running'))st.dataset.hold='';clearTimeout(resting);resting=setTimeout(()=>{for(const st of $$('[data-hold]'))st.removeAttribute('data-hold')},140)},{passive:true});addEventListener('resize',queue)
 pinned.addEventListener('change',queue)
 function glide(el){
  el.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'})
@@ -381,7 +377,7 @@ finder.addEventListener('click',e=>{if(e.target===finder||e.target.closest('[dat
 // ——— navegação ———
 history.scrollRestoration='manual'
 const spots=new Map()
-let here=location.hash,followed=false,way=''
+let here=location.hash,followed=false,way='',activeT=null
 const areaTop=()=>route.area?Math.max(0,$('#g-'+route.area).getBoundingClientRect().top+scrollY-60):0
 function morphable(slug){return slug&&$$('[data-morph]',view).find(m=>{if(m.closest('[data-work]').dataset.work!==slug)return false;const r=m.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight-40})}
 addEventListener('hashchange',()=>{
@@ -409,14 +405,17 @@ addEventListener('hashchange',()=>{
  if(!document.startViewTransition||reduced.matches){const s=change();if(s)s.style.viewTransitionName='';return}
  let sink
  document.documentElement.dataset.way=going
- const t=document.startViewTransition(()=>{sink=change()})
- t.finished.finally(()=>{if(sink)sink.style.viewTransitionName='';delete document.documentElement.dataset.way})
+ top_.style.viewTransitionName='top'
+ const t=activeT=document.startViewTransition(()=>{sink=change()})
+ t.finished.catch(()=>{}).finally(()=>{if(sink)sink.style.viewTransitionName='';if(activeT===t){top_.style.viewTransitionName='';delete document.documentElement.dataset.way}})
 })
 document.addEventListener('click',e=>{
  const el=e.target.closest('a,button');if(!el)return
  if(el.dataset.head){e.preventDefault();glide(heads[el.dataset.head]);return}
+ if(el.dataset.event){glide($$('.path li')[el.dataset.event]);return}
  if(el.dataset.jump){e.preventDefault();const t=document.getElementById(el.dataset.jump);if(t)glide(t);return}
  if('up' in el.dataset){rise();return}
+ if(el.id==='export'){exportRefs();return}
  if('group' in el.dataset){labGroup=el.dataset.group;filterLab();queue();return}
  if('cat' in el.dataset){ref.cat=el.dataset.cat;shelve();return}
  if('clear' in el.dataset){ref.q=ref.cat='';$('#refq').value='';shelve();$('#refq').focus();return}
@@ -436,6 +435,12 @@ function flip(print){
  $('#say').textContent=print.id==='atlas'?(turned?'retrato':'globo'):(turned?'miniatura do projeto':'imagem do projeto')
 }
 view.addEventListener('input',e=>{if(e.target.id==='refq'){ref.q=e.target.value;shelve()}if(e.target.id==='refsort'){ref.sort=e.target.value;shelve()}})
+// The path and its parallel years point at each other.
+view.addEventListener('pointerover',e=>{
+ if(route.kind!=='readme')return
+ const li=e.target.closest('.path li'),i=li?$$('.path li').indexOf(li):-1
+ $$('.years button').forEach((b,n)=>b.toggleAttribute('data-near',n===i))
+})
 // The Manaus print answers with the name of the trajectory under the pointer.
 view.addEventListener('pointermove',e=>{
  const box=e.target.closest('.print'),c=box&&$('canvas[data-art=manaus]',box);if(!c)return
@@ -458,6 +463,7 @@ function clock(){
  const at=z=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:z})
  const text=`alicante ${at('Europe/Madrid')} · joão pessoa ${at('America/Fortaleza')}`
  for(const el of $$('[data-clocks]'))if(el.textContent!==text)el.textContent=text
+ if(route.kind==='agora')drawSkies()
 }
 setInterval(clock,5000)
 addEventListener('pagehide',()=>{try{sessionStorage.setItem('v3-lugar',JSON.stringify([location.hash,scrollY]))}catch{}})

@@ -24,6 +24,16 @@ O roteiro inteiro mora em `roteiro.js`: ordem, perguntas, critérios, o motivo d
 - **nenhum fim de linha**: toda página termina com uma frase que explica por que a próxima vem agora. Esse convite e a seta → levam ao mesmo lugar.
 - **ligações com motivo**: cada trabalho aponta para textos e trabalhos relacionados e diz qual é a relação. A trajetória no readme leva aos trabalhos de cada lugar; cada texto leva ao trabalho de onde saiu. `#lab/innovatis`, `#lab/sip` etc. abrem o lab na área.
 
+## o que veio da v2
+
+- **readme**: a linha do tempo completa, com logo, papel e descrição de cada lugar; agora ao lado dela há um gráfico dos anos em que as coisas aconteceram juntas. Também estão aqui os quatro parágrafos de apresentação, contato com whatsapp, stack, github, idiomas e certificado.
+- **lab**: resumo, número principal, situação, período e stack de cada trabalho; logo e história de cada lugar.
+- **home**: projetos selecionados com número, situação e origem. **blog**: mesmo tempo de leitura do site. **refs**: exportar xml. **rodapé**: código-fonte e rss.
+
+## agora
+
+As três frases vêm de `lib/profile.ts`. Os horários e a luz do dia são calculados para alicante e joão pessoa no momento da visita. Os módulos, números e sistemas vêm dos textos já publicados. Ao trocar a edição, revise `agora.js` junto.
+
 ## a forma
 
 Cada trabalho é uma edição, com uma palavra, uma cor e uma imagem. A influência é a edição independente: capas sem explicação, muito papel em branco e dados impressos como arte. Não há nomes, imagens ou códigos de outras obras.
@@ -73,6 +83,9 @@ Desenhos da ideia, com dados inventados:
 ## arquivos
 
 - `roteiro.js`: a história e os caminhos.
+- `miniaturas.js`, `miniaturas.css`: como as miniaturas reagem ao ponteiro.
+- `perfil.js`, `perfil.css`: o readme (textos, linha do tempo, anos em paralelo, stack ligada aos trabalhos), os projetos selecionados da home, as legendas das capas e as ligações da biblioteca.
+- `agora.js`, `agora.css`: as duas cidades no mesmo instante e o que ocupa o mês.
 - `modelo.html`, `v3.css`, `artes.js`, `v3.js`: estrutura, estilo, imagens e comportamento.
 - `dados.json`, `leituras.json`, `marcas.svg`, `estudos.*`: conteúdo extraído do site publicado.
 - `python3 gerar.py` monta o `index.html`.

@@ -1,0 +1,33 @@
+/* Miniaturas: tudo que reage ao ponteiro é função de --h (miniaturas.js).
+   translate e scale somam com os ciclos de marks.css, que usam transform. */
+@property --h{syntax:"<number>";inherits:true;initial-value:0}
+.project-mark{--amp:calc(1 + var(--h) * 1.1);--lo:calc(.62 - var(--h) * .34);--form:var(--h);transition:color .12s}
+.project-mark[data-on]{color:var(--fg-primary)}
+.project-mark .layer,.project-mark .edges path{transition:none}
+.project-mark[data-on] :is(.node,.band,.dot,.bar,.swarm,.comet){animation-play-state:running,running}
+.project-mark:not([data-mark=timbr]) .mark-body{scale:calc(1 + var(--h) * .07);transition:none}
+.project-mark .draw{stroke-width:calc(1.35px + var(--h) * .6px)}
+
+.project-mark[data-mark=sip-stance] .node{scale:calc(1 + var(--h) * .5)}
+.project-mark[data-mark=sip-stance] .edges path{opacity:calc(.42 + var(--h) * .45)}
+.project-mark[data-mark=sip-central-pesquisas] .band{translate:0 calc((var(--i) - 5) * var(--h) * 1.3px)}
+.project-mark[data-mark=tcc-pim]{--burst:calc(var(--h) * .2)}
+.project-mark[data-mark=tcc-pim] .layer:last-child .p{scale:calc(1 + var(--h) * .35)}
+.project-mark[data-mark=saep] .p{scale:calc(1 + var(--h) * .25)}
+
+.project-mark[data-mark=infra-aws] .part:nth-child(1){translate:0 calc(var(--h) * -5px)}
+.project-mark[data-mark=infra-aws] .part:nth-child(3){translate:0 calc(var(--h) * 4px)}
+.project-mark[data-mark=infra-aws] .part:nth-child(n+4):nth-child(-n+7){opacity:calc(1 - var(--h) * .8)}
+.project-mark[data-mark=rbac-console] .part:is(:nth-child(1),:nth-child(5),:nth-child(7)){fill:currentColor;fill-opacity:var(--h)}
+.project-mark[data-mark=sip-coleta] .part:nth-child(n+6):nth-child(-n+8){scale:1 calc(1 + var(--h) * .6)}
+.project-mark[data-mark=sip-relatorios] .part:nth-child(-n+4){transform-origin:center bottom;scale:1 calc(1 + var(--h) * .22)}
+.project-mark[data-mark=sip-relatorios] .part:nth-child(6){translate:0 calc(var(--h) * -5px)}
+.project-mark[data-mark=operacao-anuncios] .part:nth-child(n+2):nth-child(-n+4){transform-origin:center bottom;scale:1 calc(1 + var(--h) * .16)}
+.project-mark[data-mark=trecho-coletor] .part:nth-child(n+6):nth-child(-n+8){transform-origin:left center;scale:calc(1 + var(--h) * .14) 1}
+.project-mark[data-mark=trecho-coletor] .part:nth-child(n+9):nth-child(-n+10){translate:0 calc(var(--h) * 4px)}
+.project-mark[data-mark=rasc] .part:nth-child(n+2):nth-child(-n+5){transform-origin:left center;scale:calc(1 + var(--h) * .13) 1}
+.project-mark[data-mark=rasc] .part:nth-child(n+6){translate:calc(var(--h) * -5px) 0}
+
+/* timbr abre como o notch do app: já é transição, só ficou mais pronta. */
+.project-mark[data-hot] .island{transition-duration:.34s}
+.project-mark[data-hot] .faders{transition:opacity .18s .05s}
