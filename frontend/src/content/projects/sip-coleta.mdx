@@ -49,15 +49,17 @@ No clipping, **a mesma manchete pode significar três coisas diferentes**. Se o 
 
 No Mar Aberto, cruzamos essas menções com a escuta social e verificamos a relevância por pessoa, estado e região. O material selecionado alimenta o Radar Político e os [relatórios de cada equipe](/pt-BR/lab/sip-relatorios).
 
-## Quando uma fonte falha de madrugada
+## O que roda sozinho de madrugada
 
-Uma publicação pode chegar inteira e trazer só a primeira página de comentários. Refazer a coleta do perfil inteiro gastaria parte da janela da manhã repetindo trabalho que já deu certo.
+Um **cron no backend** inicia a coleta diária dos perfis configurados. Ninguém precisa abrir o painel ou disparar os scrapers. O sistema distribui as tarefas por filas e limita quantas podem rodar ao mesmo tempo em cada plataforma.
+
+Mais tarde, outra rotina confere quais perfis ficaram pelo caminho. Ela pula os que já terminaram e os que ainda estão em execução. Uma terceira verificação procura resultados parciais, inclusive em tarefas marcadas como concluídas.
 
 <Callout type="decision" title="Recuperar a parte que falhou">
-Se já temos o vídeo e faltam respostas, preservamos o vídeo e colocamos as respostas pendentes de volta na fila. Enquanto isso, os outros perfis continuam a sincronizar.
+Imagine que já salvamos o vídeo e a primeira página de comentários quando a conexão cai. Se a fonte permite retomar a leitura, guardamos o ponto de parada e voltamos dali. Enquanto isso, os outros perfis continuam a sincronizar.
 </Callout>
 
-Separamos as filas por tipo de trabalho, limitamos a concorrência por plataforma e comparamos o que chegou com os totais disponíveis na origem. Em uma segunda passagem, conferimos se uma publicação recente ficou fora do feed. As tentativas têm limite. Quando chega a hora do relatório, o analista consegue distinguir um período sem atividade de uma coleta parcial.
+As tentativas têm limite. Quando a plataforma informa o total de itens, comparamos esse número com o que chegou. Se ainda faltar algo na hora do relatório, o analista consegue distinguir uma noite tranquila de uma lacuna na coleta.
 
 ## Quando vale chamar uma LLM
 

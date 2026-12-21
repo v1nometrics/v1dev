@@ -49,15 +49,17 @@ En el resumen de prensa, **un mismo titular puede significar tres cosas distinta
 
 Cruzamos las noticias con publicaciones en redes que mencionan a las mismas personas. Comprobamos qué menciones son relevantes en cada estado y región. Los analistas usan esa selección para estudiar relaciones políticas y preparar los [informes diarios de cada campaña](/es/lab/sip-relatorios).
 
-## Cuando una fuente falla de madrugada
+## Qué se automatiza de madrugada
 
-Podemos recibir el vídeo completo y solo la primera página de comentarios. Volver a recorrer todo el perfil consumiría parte del tiempo disponible antes del informe de la mañana.
+Una **tarea cron en el servidor** inicia la recogida diaria de los perfiles con seguimiento automático. Nadie tiene que abrir el panel ni lanzar los scrapers. El sistema distribuye las tareas en colas y limita cuántas pueden ejecutarse a la vez en cada plataforma.
+
+Más tarde, una segunda tarea comprueba qué perfiles quedaron pendientes. Omite los que ya terminaron y los que siguen en curso. Una tercera revisión busca resultados parciales, incluso en tareas marcadas como completadas.
 
 <Callout type="decision" title="Recuperar solo lo que falta">
-Si ya tenemos el vídeo y faltan respuestas, guardamos el vídeo y devolvemos las respuestas pendientes a la cola. Los demás perfiles siguen sincronizándose.
+Imaginemos que se corta la conexión después de guardar el vídeo y la primera página de comentarios. Si la fuente permite reanudar la lectura, guardamos el punto en que se interrumpió y continuamos desde ahí. Los demás perfiles siguen sincronizándose.
 </Callout>
 
-Separamos las colas por tarea, limitamos la concurrencia por plataforma y comparamos los datos recibidos con los totales que ofrece cada fuente. En una segunda pasada comprobamos si falta alguna publicación reciente. Limitamos los reintentos. Cuando llega la hora del informe, el analista puede distinguir una noche tranquila de una laguna en la cobertura.
+Limitamos los reintentos y comparamos lo recibido con los totales que ofrece cada plataforma. Si aún faltan datos a la hora del informe, el analista puede distinguir una laguna en la recogida de una noche tranquila.
 
 ## Cuándo merece la pena recurrir a un LLM
 

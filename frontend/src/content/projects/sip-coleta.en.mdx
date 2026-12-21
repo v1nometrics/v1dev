@@ -49,15 +49,17 @@ For the press desk, **the same headline can mean three different things**. When 
 
 We match press coverage with public posts about the same people, then check which mentions matter in each state and region. Analysts use the results to trace political relationships and prepare [daily briefings for campaign teams](/lab/sip-relatorios).
 
-## When a source fails overnight
+## What runs on its own overnight
 
-A video can arrive intact with only the first page of comments. Collecting the entire account again would spend part of the morning briefing window repeating work we already did.
+A **cron job on the server** starts the daily collection for accounts with automatic monitoring enabled. Nobody needs to open a dashboard or launch the scrapers. The backend queues the work by task and limits how many jobs can run at once on each platform.
+
+Later, a second job checks which accounts still need attention. It skips work that has finished or is still running. A third pass looks for partial results, even in jobs marked as complete.
 
 <Callout type="decision" title="Retry only the missing work">
-If we have the video but some replies are missing, we keep the video and put the outstanding replies back in the queue. Other accounts continue to sync.
+Imagine the connection drops after we save a video and the first page of comments. Where the source supports it, we save our place and resume from that checkpoint. Other accounts continue to sync in the meantime.
 </Callout>
 
-We split queues by task, limit concurrency per platform and compare what arrived against any totals the source provides. A second pass checks for recent posts missing from the feed. We cap retries. By the time the briefing is due, analysts can tell a quiet night from a gap in coverage.
+We cap retries and compare what arrived with any totals the platform provides. If a gap remains when the briefing is due, analysts can tell it apart from a quiet night.
 
 ## When an LLM call earns its keep
 
