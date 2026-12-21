@@ -374,8 +374,6 @@ a.row:hover h3,.entry:hover h3{text-decoration:underline;text-decoration-thickne
 .year{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:clamp(2px,.2vw,4px);width:100%;min-width:640px;aspect-ratio:53/7}
 .year i{background:var(--ink);opacity:.1}
 .year i[data-l="1"]{opacity:.34}.year i[data-l="2"]{opacity:.55}.year i[data-l="3"]{opacity:.76}.year i[data-l="4"]{opacity:1}.year i[data-l=x]{visibility:hidden}
-.principles li{padding:16px 0;border-top:1px dotted var(--line);font:430 clamp(19px,1.62vw,27px)/1.34 var(--sans);letter-spacing:-.026em;max-width:36em;text-wrap:pretty}
-.principles li:first-child{border:0;padding-top:0}
 
 .cert{margin-top:14px}
 
@@ -632,9 +630,6 @@ body:has(dialog[open]){overflow:hidden}
  .path li[data-seen] h3,.path li[data-seen] .note{animation:enter .55s var(--out) backwards}
  .path li[data-seen] .note{animation-delay:.06s}
 }
-.profile .principles{margin-top:28px;counter-reset:n}
-.profile .principles li{display:flex;gap:20px}
-.profile .principles li:before{counter-increment:n;content:counter(n,decimal-leading-zero);font:13px/2 var(--mono);letter-spacing:0;color:var(--mute)}
 .skills{display:grid;grid-template-columns:1fr 1fr;gap:20px var(--gut)}
 .skills>div{border-top:1px dotted var(--line);padding-top:14px}
 .skills dt{font:450 23px/1.2 var(--sans);letter-spacing:-.035em;margin-bottom:12px}

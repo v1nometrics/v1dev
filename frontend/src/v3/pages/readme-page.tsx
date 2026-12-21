@@ -53,6 +53,26 @@ export function V3ReadmePage({
 }) {
   const c = copyFor(locale);
   const m = msgByLocale[locale].readme;
+  function renderParagraphs(paragraphs: typeof c.profile.story) {
+    return paragraphs.map((parts, idx) => (
+      <p key={idx}>
+        {parts.map((part, j) =>
+          typeof part === "string" ? (
+            <Fragment key={j}>{part}</Fragment>
+          ) : resolveHref(locale, part.to).external ? (
+            <a key={j} href={part.to} target="_blank" rel="noopener noreferrer">
+              {part.text}
+            </a>
+          ) : (
+            <Link key={j} href={resolveHref(locale, part.to).href}>
+              {part.text}
+            </Link>
+          ),
+        )}
+      </p>
+    ));
+  }
+
   const [hoverIdx, setHoverIdx] = useState<number>(-1);
 
   const email = profiles.find((p) => p.label === "email")?.url ?? "mailto:contato@v1torres.dev";
@@ -182,23 +202,7 @@ export function V3ReadmePage({
         <section className="sec g origin" id="sobre">
           <div className="body prose">
             <h2><Translated text={c.profile.sections.about} /></h2>
-            {c.profile.story.map((parts, idx) => (
-              <p key={idx}>
-                {parts.map((part, j) =>
-                  typeof part === "string" ? (
-                    <Fragment key={j}>{part}</Fragment>
-                  ) : resolveHref(locale, part.to).external ? (
-                    <a key={j} href={part.to} target="_blank" rel="noopener noreferrer">
-                      {part.text}
-                    </a>
-                  ) : (
-                    <Link key={j} href={resolveHref(locale, part.to).href}>
-                      {part.text}
-                    </Link>
-                  ),
-                )}
-              </p>
-            ))}
+            {renderParagraphs(c.profile.story)}
           </div>
 
           <aside className="rail current">
@@ -358,24 +362,7 @@ export function V3ReadmePage({
         </Section>
 
         <Section label={m.principles.title} id="metodo">
-          <div className="prose">
-            <p>
-              {c.profile.recurringCost}{" "}
-              <Link href={workHref(locale, "sip-coleta")}>{c.profile.monitoringLink} →</Link>
-            </p>
-            <p>{c.profile.method[0]}</p>
-            <p>
-              {c.profile.method[1]}{" "}
-              <Link href={workHref(locale, "sip-stance")}>{m.bio.case} →</Link>
-            </p>
-          </div>
-          <ol className="principles">
-            {m.principles.items.map((t, i) => (
-              <li key={i} className="rise">
-                {t}
-              </li>
-            ))}
-          </ol>
+          <div className="prose">{renderParagraphs(c.profile.method)}</div>
           <Link className="link" href={postHref(locale, "ia-como-pipeline")}>
             {m.principles.link} →
           </Link>

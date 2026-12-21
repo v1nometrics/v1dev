@@ -140,11 +140,6 @@
     },
     "principles": {
       "title": "como trabalho",
-      "items": [
-        "começo com um modelo simples. quanto ganhamos em precisão pelo tempo e custo extras?",
-        "peço a um segundo agente que encontre um caso em que o código falha. eu mesmo reviso as mudanças e rodo o teste.",
-        "quando corrijo um bug, quero deixar um teste que avise se ele voltar."
-      ],
       "link": "meu pipeline de ia"
     },
     "contact": {

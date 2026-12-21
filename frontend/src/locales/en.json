@@ -140,11 +140,6 @@
     },
     "principles": {
       "title": "how i work",
-      "items": [
-        "i start with a simple baseline. how much accuracy do we gain for the extra time and cost?",
-        "i ask a second agent to find a case that breaks the code. i review the changes and run the test myself.",
-        "when i fix a bug, i want the next person to have a test that catches it."
-      ],
       "link": "my ai pipeline"
     },
     "contact": {
