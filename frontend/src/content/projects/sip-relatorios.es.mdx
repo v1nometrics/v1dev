@@ -1,36 +1,54 @@
 ---
-title: "Informes de inteligencia y seguimiento electoral"
+title: "Inteligencia política a partir de una base histórica propia"
 group: "sip"
 org: "SIP · Santana Inteligência Política"
 role: "producto e ingeniería"
 status: "production"
 period: "2026 — actualidad"
 order: 4
-stack: ["React", "NestJS", "LLM", "transcription", "WhatsApp", "E2E tests"]
-summary: "De los comentarios clasificados al informe que recibe cada equipo de campaña por WhatsApp."
+stack: ["React", "NestJS", "PostgreSQL", "LLM", "transcripción", "WhatsApp", "E2E tests"]
+summary: "En SIP dirigí al equipo que construyó una base histórica propia con 2,97 millones de mediciones. Nueve campañas usan nuestros informes para comparar sus resultados con los de aliados y adversarios y decidir qué investigar primero."
 metrics:
   - value: "679"
-    label: "informes y resúmenes aprobados entre marzo y octubre de 2026"
+    label: "informes y resúmenes aprobados · mar–oct 2026"
   - value: "9"
     label: "equipos de campaña"
+  - value: "2.973.367"
+    label: "mediciones de perfiles · ene–oct 2026"
+  - value: "507"
+    label: "perfiles monitorizados · ene–oct 2026"
 ---
 
-## El problema
+## El dato que solo se veía ayer
 
-Antes de la primera reunión del día, cada equipo necesita saber qué ha cambiado desde el último informe. Para comprobar el contexto de una cita, el analista necesita poder abrir la publicación original.
+Abre hoy un vídeo publicado hace un mes. Puedes ver cuántas reproducciones acumula. ¿Cuántas llevaba antes de la entrevista del domingo? ¿Cuántas llegaron después de que un adversario compartiera un fragmento?
 
-## Los productos
+Para responder, teníamos que haberlo medido antes. Esa es la parte más valiosa de lo que construimos en SIP. **El vídeo puede seguir disponible durante años. El contador de ayer ya cambió.**
 
-- **Resumen diario** de lo ocurrido desde el día anterior, con destacados y enlaces.
-- **Informe semanal** con tendencias, comparaciones entre perfiles y cambios en la conversación.
-- **Panel de seguimiento** con series diarias y pruebas de extremo a extremo en producción.
-- **Archivo de discursos** transcritos y analizados con apoyo de modelos de lenguaje.
-- **Biblioteca audiovisual** y distribución de informes por WhatsApp.
+En cada captura registramos la métrica, su valor, la hora de la observación y el perfil o la publicación a la que corresponde. Con la [recogida periódica de datos](/es/lab/sip-coleta) construimos una base histórica propia. De enero a octubre de 2026 registramos **2.973.367 mediciones en 507 perfiles**.
 
-<Callout type="note" title="Revisión humana">
-El modelo ayuda a leer y resumir. Una persona revisa y aprueba cada informe antes del envío.
-</Callout>
+## La comparación que cambia la reunión
 
-## Alcance
+Una campaña tiene acceso a las estadísticas de sus propias cuentas. Lo difícil es reconstruir después cómo les iba a sus **aliados, adversarios y otros perfiles de referencia** en ese mismo momento. Seguimos esas cuentas a lo largo de la campaña y comparamos métricas públicas de la misma red durante el mismo periodo.
 
-Entre marzo y octubre de 2026 se aprobaron y entregaron 679 informes y resúmenes a 9 equipos de campaña.
+Imagina que tres perfiles ganan 700 seguidores cada uno en una semana. Selecciona el lunes y después el domingo.
+
+<ReportSnapshots />
+
+El lunes, el aliado ganó 410 seguidores y el adversario, 10. El domingo se invirtieron las cifras. El candidato mantuvo el mismo ritmo los siete días.
+
+**¿Qué publicaciones abrirías primero en la reunión del lunes?** Yo empezaría por lo que circuló sobre el adversario durante el fin de semana. Revisaría las publicaciones, la cobertura de prensa y los comentarios. El gráfico indica dónde investigar. La coincidencia temporal por sí sola no demuestra la causa del pico.
+
+## Qué recibe el equipo
+
+**El resumen diario** reúne los cambios desde la edición anterior. Separamos los resultados de los canales del candidato, la repercusión fuera de ellos y la comparación con los perfiles de referencia. Un candidato puede aparecer mucho más en la prensa sin ganar un solo seguidor.
+
+**El informe semanal** permite comparar los siete días. Las series de seguidores, interacción y [sentimiento de los comentarios](/es/lab/sip-stance) ayudan a distinguir un pico aislado de un cambio sostenido. El panel de seguimiento conserva la serie diaria para consultar semanas anteriores. Una prueba de extremo a extremo verifica el funcionamiento del panel de seguimiento en producción.
+
+**Para verificar una cita**, los analistas pueden consultar la publicación original, la transcripción o el archivo audiovisual. Desarrollamos un sistema de transcripción para localizar el pasaje y escuchar la respuesta completa antes de citar un fragmento.
+
+## De la medición a WhatsApp
+
+El sistema calcula los indicadores del periodo. Un modelo de lenguaje se apoya en esos resultados para resumir el material. Un analista comprueba las fuentes, selecciona los puntos destacados, ordena las diapositivas y aprueba la versión que se envía por WhatsApp.
+
+De marzo a octubre de 2026, **nueve equipos de campaña recibieron 679 informes y resúmenes aprobados**. Cuando vuelven a la semana de la entrevista, pueden consultar las cifras disponibles en aquel momento, aunque el vídeo haya seguido acumulando reproducciones.

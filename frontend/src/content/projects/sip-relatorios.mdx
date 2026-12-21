@@ -1,37 +1,54 @@
 ---
-title: "Relatórios de inteligência: ronda diária, semanal e tracking"
+title: "Inteligência política com uma base histórica própria"
 group: "sip"
 org: "SIP · Santana Inteligência Política"
 role: "produto e engenharia"
 status: "production"
 period: "2026 — hoje"
 order: 4
-stack: ["React", "NestJS", "LLM", "transcrição", "WhatsApp", "testes E2E"]
-summary: "A camada que transforma coleta e classificação em leitura: ronda diária, relatório semanal, tracking diário, corpus de discursos e distribuição por WhatsApp."
+stack: ["React", "NestJS", "PostgreSQL", "LLM", "transcrição", "WhatsApp", "testes E2E"]
+summary: "Na SIP, liderei a equipe que construiu uma base histórica própria com 2,97 milhões de medições. Nove campanhas usam os relatórios para comparar seu desempenho com o de aliados e adversários e decidir o que investigar primeiro."
 metrics:
   - value: "679"
-    label: "relatórios e rondas aprovados (mar–out 2026)"
+    label: "rondas e relatórios aprovados · mar–out 2026"
   - value: "9"
-    label: "equipes de candidatos"
+    label: "equipes de campanha"
+  - value: "2.973.367"
+    label: "medições de perfis · jan–out 2026"
+  - value: "507"
+    label: "perfis acompanhados · jan–out 2026"
 ---
 
-## O problema
+## O dado que só existia ontem
 
-Antes da primeira reunião do dia, cada equipe precisa saber o que mudou desde a última ronda. Para conferir um comentário ou uma fala no contexto, o analista precisa conseguir abrir a publicação original.
+Abra hoje um vídeo publicado há um mês. Dá para ver quantas visualizações ele acumulou. Quantas ele já tinha antes da entrevista de domingo? E quantas vieram depois que um adversário publicou um trecho?
 
-## Os produtos
+Para responder, precisávamos ter medido o vídeo antes. Essa é a parte mais valiosa do que construímos na SIP. **A publicação pode continuar no ar por anos. O contador de ontem já mudou.**
 
-- **Ronda diária**: o que aconteceu desde ontem, com destaques e links para a origem.
-- **Relatório semanal**: tendência, comparação entre perfis e o que mudou na conversa.
-- **Central de tracking diário**: a série contínua dos indicadores, com teste ponta a ponta rodando em produção.
-- **Corpus de discursos**: falas transcritas por um pipeline próprio, com leitura editorial assistida por LLM.
-- **Central audiovisual**: organização do material em vídeo e áudio.
-- **Distribuição por WhatsApp**: o relatório chega onde a pessoa já está.
+Em cada snapshot, guardamos o valor observado, a métrica, o horário e o perfil ou a publicação a que ele pertence. A [coleta recorrente](/pt-BR/lab/sip-coleta) transforma essas observações em uma base histórica própria. De janeiro a outubro de 2026, registramos **2.973.367 medições em 507 perfis**.
 
-<Callout type="note" title="Revisão humana no meio">
-Todo relatório passa por aprovação antes de sair. O LLM ajuda a ler e resumir; a decisão sobre o que vai para o cliente é de uma pessoa.
-</Callout>
+## A comparação que muda a reunião
 
-## Escala
+Uma campanha conhece os próprios canais por dentro. O que ela dificilmente consegue recuperar depois é como estavam os perfis de **aliados, adversários e outras referências** no mesmo momento. Por isso, acompanhamos esses perfis ao longo da disputa e comparamos as métricas públicas disponíveis na mesma rede e no mesmo período.
 
-De março a outubro de 2026, 679 relatórios e rondas foram aprovados e entregues para 9 equipes de candidatos.
+Imagine que três perfis terminaram a semana com um ganho de 700 seguidores cada. Selecione segunda e depois domingo.
+
+<ReportSnapshots />
+
+Na segunda, o aliado ganhou 410 seguidores e o adversário, 10. No domingo, os números se inverteram. O candidato manteve o mesmo ritmo nos sete dias.
+
+**Qual publicação vale abrir primeiro na reunião de segunda?** Eu começaria pelo que circulou no fim de semana em torno do adversário. Conferiria as publicações, a repercussão na imprensa e os comentários. O gráfico indica onde investigar. A coincidência de horários, sozinha, não prova o que causou o pico.
+
+## O que a equipe recebe
+
+**Na ronda diária**, o analista reúne as mudanças desde a última edição. A equipe vê o desempenho dos canais do candidato, o que circulou fora deles e a comparação com os perfis de referência. Cada parte responde a uma pergunta diferente. Um aumento de menções na imprensa, por exemplo, pode acontecer sem que o perfil do candidato ganhe seguidores.
+
+**No relatório semanal**, colocamos os sete dias lado a lado. As séries de seguidores, engajamento e [sentimento dos comentários](/pt-BR/lab/sip-stance) ajudam a distinguir um pico isolado de uma mudança que persistiu. A central de tracking mantém a sequência diária para consultar outras semanas. Um teste de ponta a ponta verifica em produção se o painel de tracking continua funcionando.
+
+**Para conferir uma fala**, a equipe pode voltar à publicação original, à transcrição ou ao acervo de áudio e vídeo. Construímos o fluxo de transcrição para que o analista consiga encontrar a passagem e ouvir a resposta completa antes de citar um recorte.
+
+## Da medição ao WhatsApp
+
+O sistema calcula os indicadores para o período do relatório. O modelo de linguagem recebe esses resultados e ajuda a resumir o material. O analista confere as fontes, escolhe os destaques, organiza os slides e aprova a versão que segue pelo WhatsApp.
+
+De março a outubro de 2026, **nove equipes receberam 679 rondas e relatórios aprovados**. Quando uma delas volta à semana da entrevista, pode consultar os números que estavam disponíveis naquela ocasião, mesmo que o vídeo tenha continuado a ganhar audiência desde então.

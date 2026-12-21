@@ -14,6 +14,7 @@ import { Compare, Delta, Diagram, Flow } from "@/components/mdx/diagrams";
 import { PimClusters, PimExplorer, PimMalmquist, PimSeries } from "@/components/lab/pim-charts";
 import type { Locale } from "@/i18n";
 import { ClusterStudy } from "@/components/lab/cluster-study";
+import { ReportSnapshots } from "@/components/lab/report-snapshots";
 import { TimbrNotch } from "@/components/lab/timbr-notch";
 
 // Code always sits on dark paper, including in the light theme.
@@ -80,6 +81,7 @@ export async function MdxArticle({
     ClusterStudy: () => <ClusterStudy locale={locale} />,
     PimClusters: () => <PimClusters locale={locale} />,
     PimMalmquist: () => <PimMalmquist locale={locale} />,
+    ReportSnapshots: () => <ReportSnapshots locale={locale} />,
     TimbrNotch: () => <TimbrNotch locale={locale} />,
     pre: CodeSample,
     // Wide tables scroll inside their own box instead of widening the page.

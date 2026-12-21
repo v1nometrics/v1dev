@@ -1,0 +1,45 @@
+.figure {
+  --row: clamp(72px, 8vw, 104px);
+  font: var(--small)/1.35 var(--mono);
+  letter-spacing: -.025em;
+  border-block: 1px solid var(--ink);
+  padding-block: 14px;
+}
+.figure .caption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 14px;
+}
+.caption span:first-child { color: var(--ink) }
+.chart {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1.65fr) repeat(7, minmax(0, 1fr)) minmax(max-content, 1.3fr);
+}
+.chart > * { display: grid; grid-template-rows: 36px repeat(3, var(--row)); min-width: 0 }
+.chart button { text-align: center; color: var(--mute); transition: background-color .18s, color .18s }
+.chart button:hover { background: var(--wash) }
+.chart button[aria-pressed=true] { color: var(--paper); background: var(--ink) }
+.chart button > span:first-child, .totals > span { align-self: center }
+.cell, .labels div, .totals div {
+  display: flex;
+  justify-content: center;
+  border-bottom: 1px dotted var(--line);
+}
+.cell { align-items: flex-end; padding-block: 10px }
+.cell span { background: currentColor; width: 48%; min-height: 2px }
+.labels { padding-top: 36px; grid-template-rows: repeat(3, var(--row)) }
+.labels div { flex-direction: column; padding-right: 6px }
+.labels b, .totals div { font: 470 clamp(19px, 2vw, 30px)/1.2 var(--sans); letter-spacing: -.045em; font-variant-numeric: tabular-nums }
+.totals { text-align: right; padding-left: 6px; color: var(--mute) }
+.totals div { justify-content: flex-end; align-items: center }
+.compact { display: none }
+.hint { color: var(--mute); margin-top: 12px }
+@media(max-width: 600px) {
+  .chart { grid-template-columns: max-content repeat(7, 1fr) }
+  .chart .totals { display: none }
+  .compact { display: block; margin-top: 12px }
+  .chart button { font-size: 11px }
+}
+@media(prefers-reduced-motion: reduce) { .chart button { transition: none } }

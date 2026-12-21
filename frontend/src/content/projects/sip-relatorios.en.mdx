@@ -1,37 +1,54 @@
 ---
-title: "Intelligence reports: daily round-up, weekly and tracking"
+title: "Campaign briefings built on proprietary historical data"
 group: "sip"
 org: "SIP · Santana Inteligência Política"
 role: "product and engineering"
 status: "production"
 period: "2026 — now"
 order: 4
-stack: ["React", "NestJS", "LLM", "transcription", "WhatsApp", "E2E tests"]
-summary: "The layer that turns collection and classification into reading: daily round-up, weekly report, daily tracking, a speech corpus and WhatsApp delivery."
+stack: ["React", "NestJS", "PostgreSQL", "LLM", "transcription", "WhatsApp", "E2E tests"]
+summary: "At SIP, I led the team that built a historical dataset from 2.97 million measurements. Nine campaigns use our briefings to compare their performance with allies and opponents and decide what to investigate first."
 metrics:
   - value: "679"
-    label: "reports and round-ups approved (Mar–Oct 2026)"
+    label: "approved reports and briefings · Mar–Oct 2026"
   - value: "9"
-    label: "candidate teams"
+    label: "campaign teams"
+  - value: "2,973,367"
+    label: "profile metric snapshots · Jan–Oct 2026"
+  - value: "507"
+    label: "accounts tracked · Jan–Oct 2026"
 ---
 
-## The problem
+## The number you could only see yesterday
 
-Before the first meeting of the day, each team needs to know what changed since the last briefing. If a quote looks surprising, the analyst needs a link to the original post to check the context.
+Open a month-old video today and you can see how many views it has. How many had it already received before Sunday’s interview? How many came after an opponent shared a clip?
 
-## The products
+To answer that, we needed an earlier reading. That was the most valuable part of what we built at SIP. **The video can stay online for years. Yesterday’s view count is already gone.**
 
-- **Daily round-up**: what happened since yesterday, with highlights and links to the origin.
-- **Weekly report**: trends, profile comparisons and what changed in the conversation.
-- **Daily tracking hub**: the continuous series of indicators, with an end-to-end test running in production.
-- **Speech corpus**: speeches transcribed by an in-house pipeline, with LLM-assisted editorial reading.
-- **Audiovisual hub**: organisation of video and audio material.
-- **WhatsApp delivery**: the report arrives where the reader already is.
+Each snapshot records the metric, its value, the time we observed it and the account or post it belongs to. Through [repeated collection](/lab/sip-coleta), we built our own historical dataset. From January to October 2026, we recorded **2,973,367 snapshots across 507 accounts**.
 
-<Callout type="note" title="Human review in the middle">
-Every report is approved before it goes out. The LLM helps read and summarise; deciding what reaches the client is a person's call.
-</Callout>
+## The comparison that changes the meeting
 
-## Scale
+Campaigns have access to their own analytics. What’s much harder to reconstruct later is how **allies, opponents and other benchmark accounts** were performing at the same time. We track those accounts throughout the race and compare public metrics on the same platform over the same period.
 
-From March to October 2026, 679 reports and round-ups were approved and delivered to 9 candidate teams.
+Imagine three accounts each gained 700 followers in a week. Select Monday, then Sunday.
+
+<ReportSnapshots />
+
+On Monday, the ally gained 410 followers and the opponent gained 10. By Sunday those figures had flipped. The candidate grew at a steady pace all seven days.
+
+**Which posts would you open first on Monday morning?** I’d start with what circulated about the opponent over the weekend. I’d check the posts, press coverage and comments. The chart tells me where to look. Timing alone can’t tell me what caused the spike.
+
+## What reaches the campaign team
+
+**The daily briefing** brings together what changed since the previous edition. We separate performance on the candidate’s own channels, coverage elsewhere and comparisons with benchmark accounts. A candidate can get a surge of press attention without gaining a single follower.
+
+**The weekly report** puts all seven days side by side. We track follower growth, engagement and [comment sentiment](/lab/sip-stance) so the team can see whether a spike lasted. The tracking dashboard keeps the daily series available for comparisons with earlier weeks. An end-to-end test checks the tracking dashboard in production.
+
+**To verify a quote**, analysts can go back to the original post, the transcript or the audio and video archive. We built a transcription pipeline so they can locate the passage and listen to the full answer before quoting a clip.
+
+## From measurement to WhatsApp
+
+Our software calculates the figures for the reporting period. A language model works from those results to help summarise the material. An analyst checks the sources, picks the highlights, orders the slides and approves the version sent via WhatsApp.
+
+From March to October 2026, **nine campaign teams received 679 approved reports and briefings**. When a team revisits the week of the interview, it can still see the numbers available at the time, even if the video has kept gaining views ever since.

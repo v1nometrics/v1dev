@@ -71,7 +71,7 @@ Feitas com dados ou números reais:
 - **atlântico**: globo em tinta pontilhada sobre papel, no estilo das miniaturas; mesmos pontos de terra (`public/atlantic-land.bin`); joão pessoa e alicante nas coordenadas reais, com país ao lado.
 - **manaus**: eficiência técnica (DEA, VRS, média 2018–2023) dos 23 subsetores, ordenados contra a fronteira de 100%. Mostra a média (81,8%, linha tracejada) e quantos estão na fronteira (6/23). Os pontos correm até o valor com a rolagem; o ponteiro lê um subsetor. Cores pelos clusters do k-means.
 - **comentários**: 1.000 pontos, 23 em destaque (2,3%). A posição é decorativa.
-- **relatórios**: 679 folhas, uma por relatório ou ronda entregue.
+- **relatórios**: 679 folhas, uma por relatório ou ronda entregue. No corpo, `ReportSnapshots` simula três perfis com o mesmo saldo semanal e trajetórias diferentes. Os dados do exercício são fictícios. Toque, clique ou use as setas com foco no gráfico para comparar dias.
 
 Desenhos da ideia, com dados inventados:
 

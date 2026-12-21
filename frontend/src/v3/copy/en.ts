@@ -83,10 +83,10 @@ const en: Copy = {
     },
     "sip-relatorios": {
       word: "reports",
-      ask: "what changed since yesterday, and where does that come from?",
-      rule: "the model helps to read. what goes to the client is approved by a person.",
+      ask: "the candidate gained followers. did they gain ground?",
+      rule: "a number earns a place in the morning briefing when the team can see what changed, who to compare it with and where to check.",
       then: "before sip, my job at innovatis was to search thousands of budget amendments for ones that could fund a project.",
-      near: ["where the data comes from", "how the comments are read"],
+      near: ["how we built the historical record over time", "how we interpret audience reactions"],
       caption: "one sheet per delivery. these are the 679 reports and briefings that reached nine candidate teams between march and october 2026.",
       alt: "679 sheets, one for each report or briefing delivered",
     },

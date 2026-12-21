@@ -82,10 +82,10 @@ const pt = {
     },
     "sip-relatorios": {
       word: "relatórios",
-      ask: "o que mudou desde ontem, e de onde vem essa informação?",
-      rule: "o modelo ajuda a ler. o que sai para o cliente, uma pessoa aprova.",
+      ask: "o candidato ganhou seguidores. ganhou terreno também?",
+      rule: "um número muda a pauta da reunião quando a equipe sabe o que mudou, em relação a quem e onde conferir.",
       then: "antes da sip, na innovatis, eu precisava encontrar entre milhares de emendas as que podiam financiar um projeto.",
-      near: ["de onde vêm os dados", "como os comentários são lidos"],
+      near: ["como construímos o histórico, coleta por coleta", "como interpretamos as reações do público"],
       caption: "uma folha por entrega. são os 679 relatórios e rondas que chegaram a nove equipes de candidatos entre março e outubro de 2026.",
       alt: "679 folhas, uma para cada relatório ou ronda entregue",
     },
