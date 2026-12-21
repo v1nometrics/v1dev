@@ -21,12 +21,12 @@ O nome abre a leitura, no peso 300, para não competir com o globo. Apresentar V
 
 | Peça | Aplicação | Fonte |
 | --- | --- | --- |
-| `›v1_` | Retorno à página inicial. Geist Mono 400 em 18 px (17 px no celular, 16 px até 360 px), em uma linha, com a seta `›` e o cursor `_` em `--fg-muted`. | [Wordmark](src/components/identity/wordmark.tsx) |
+| `›v1_` | Retorno à página inicial. Geist Mono 400 em 18 px (17 px no celular, 16 px até 360 px), em uma linha, com a seta `›` e o cursor `_` em `--fg-muted`. | [v3-shell.tsx](src/v3/components/v3-shell.tsx) |
 | `v1_` | Versão para o espaço reduzido da aba do navegador. | [Ícone SVG](src/app/icon.svg) |
-| vinícius torres | Nome em texto selecionável, com acento e em uma linha quando houver largura. Peso 300. | [Home](src/components/home/home-content.tsx) |
+| vinícius torres | Nome em texto selecionável, com acento e em uma linha quando houver largura. Peso 300. | [home-page.tsx](src/v3/pages/home-page.tsx) |
 | Retrato | Fotografia real em preto e branco, fundo recortado, sobre um degradê cinza próprio de cada tema. Fica no topo da coluna direita do Readme (no celular, acima da biografia). Não pontilhar nem inverter. | [WebP](public/portrait.webp) |
-| Marcas da trajetória | 22 px. O desenho fica centrado no quadrado e a caixa fica no centro da primeira linha do nome, com o mesmo deslocamento em todas. Preto sobre transparência; no tema escuro, inverter. | [Trajetória](src/app/[locale]/readme/readme-content.tsx) |
-| Atlântico | Ilustração principal. Preservar as duas cidades, o arco, os relógios e a proporção 540 × 400. | [Atlantic](src/components/identity/atlantic.tsx) |
+| Marcas da trajetória | 22 px. O desenho fica centrado no quadrado e a caixa fica no centro da primeira linha do nome, com o mesmo deslocamento em todas. Preto sobre transparência; nos tons escuros (atlântico, grafite), inverter. | [readme-page.tsx](src/v3/pages/readme-page.tsx) |
+| Atlântico | Ilustração principal: globo em tinta pontilhada sobre papel, com joão pessoa e alicante e o arco entre elas. | [painters.ts](src/v3/client/painters.ts) |
 | Imagem de compartilhamento | 1200 × 630 px. O quadrado central preserva o nome na capa principal e a arte nas capas dos projetos. | [PNG](public/share/v3/index.png) |
 
 Usar fundo sólido, elementos planos e traço fino. Manter espaço livre em torno da assinatura. Evitar molduras, gradientes, brilhos, sombras, cartões arredondados, emojis e bibliotecas de ícones. O contraste vem da escala do texto, da densidade dos pontos, da espessura das linhas e do espaço em branco.
@@ -49,7 +49,7 @@ Usar algarismos tabulares nos relógios e comparações. Respeitar o tamanho bas
 
 ## Cor e contraste
 
-O primeiro acesso usa o tema escuro. O seletor oferece claro, escuro e sistema. A escolha é guardada em `v1-theme`. As variáveis em [globals.css](src/app/globals.css) também alimentam as classes do Tailwind.
+Não existe tema claro ou escuro nem seletor de tema: a direção de arte fixa a cor de cada tela (ver o roteiro de cor em [docs/v3-design.md](../docs/v3-design.md)), e a página declara `color-scheme: only light`. As variáveis em [globals.css](src/app/globals.css) alimentam as classes do Tailwind usadas nos gráficos e no MDX; a tabela abaixo é o registro histórico das duas paletas da v2.
 
 | Variável | Escuro | Claro | Uso |
 | --- | --- | --- | --- |
@@ -87,7 +87,7 @@ A largura útil máxima é **1120 px**. A margem lateral varia entre 20 e 72 px,
 - **Refs.** Busca por título, autor ou assunto, filtro, ordenação e exportação XML do conjunto visível. O link direto para uma referência revela e realça o item.
 - **Readme.** Biografia à esquerda. À direita, de cima para baixo: retrato, agora, contato, idiomas e como trabalho (`#workflow`). Mostrar critérios de decisão com exemplos verificáveis. A biografia leva ao classificador no Lab e a seção de trabalho aponta para o artigo sobre agentes e testes. A trajetória lista cada instituição com a marca alinhada ao nome. Abaixo da trajetória ficam a stack e o ano público do GitHub. Em idiomas, o inglês é B2 e o certificado Cambridge fica no cartão logo abaixo da lista. Manter a lista completa das tecnologias em [profile.ts](src/lib/profile.ts).
 
-Os pontos de quebra seguem a largura do conteúdo. Conferir os três idiomas e ambos os temas, especialmente nas transições de 740, 780, 850 e 940 px. Os estilos ficam separados em [identidade e home](src/app/identity.css), [índices](src/app/indexes.css) e [leitura](src/app/reader.css).
+Os pontos de quebra seguem a largura do conteúdo. Conferir os três idiomas, especialmente nas transições de 740, 780, 850 e 940 px. Os estilos da v3 ficam em [v3.css](src/v3/v3.css); miniaturas e notch em [marks.css](src/app/marks.css) e [notch.css](src/app/notch.css).
 
 ## Ilustrações e dados
 
@@ -155,7 +155,9 @@ Respeitar `prefers-reduced-motion`. Preservar foco visível, link para saltar a 
 
 ## Manutenção editorial
 
-- A URL determina o idioma. Inglês é o padrão universal e usa a raiz. Português usa `/pt-BR` e espanhol da Espanha usa `/es`. Entrar em v1torres.dev abre inglês, sem olhar o idioma do navegador. A chave `v1-locale` registra a escolha local. A troca preserva a página, a consulta e a seção equivalente quando disponível.
+- A URL determina o idioma. Inglês é o padrão universal e usa a raiz. Português usa `/pt-BR` e espanhol da Espanha usa `/es`. A única exceção é a primeira visita a um endereço sem prefixo: o país da pessoa escolhe o idioma (lusófonos → `/pt-BR`, Espanha e América Latina hispânica → `/es`, o resto → inglês), uma vez por navegador, guardada no cookie `v1-lang`. Robôs e prévias de link nunca são redirecionados. Regras completas no [README](../README.md#idioma). A chave `v1-locale` registra a escolha local. A troca preserva a página, a consulta e a seção equivalente quando disponível.
+- Siglas por extenso na primeira menção (SAEP, SIP, UFPB). No TCC, sempre "cluster" e "clusterização por k-means", nunca "grupo".
+- Ao trocar uma imagem de prévia, aumentar `SHARE_VERSION` em [metadata.ts](src/lib/metadata.ts). A medição de visitas e leituras está em [site-analytics.tsx](src/components/site-analytics.tsx); para não contar as próprias visitas, abrir `?owner=on` em cada navegador.
 - As mensagens vivem em [pt-BR.json](src/locales/pt-BR.json), [en.json](src/locales/en.json) e [es.json](src/locales/es.json). Manter a ordem das seções nos três arquivos MDX para preservar a posição na troca de idioma. Os dados de perfil que aparecem em mais de um lugar vêm de [profile.ts](src/lib/profile.ts).
 - Ao selecionar um projeto para a home, revisar o título curto e a métrica nos três idiomas. Guardar o valor numérico com o projeto, na abertura do MDX.
 - SIP: o time sustenta 9 grandes campanhas políticas no Brasil. Relatórios e rondas chegam a 9 equipes de candidatos, não a “pessoas”.
@@ -166,7 +168,7 @@ Respeitar `prefers-reduced-motion`. Preservar foco visível, link para saltar a 
 - Preservar a mesma ordem dos títulos nas traduções MDX para que os links de capítulos continuem correspondentes. Usar `Callout`, `Diagram`, `Flow`, `Compare` e `Delta` para notas e figuras. O sumário usa os próprios títulos gerados na compilação. Declarar a linguagem de cada bloco de código para exibir a sintaxe em tons de cinza e a opção de copiar.
 - A busca e o mapa do site listam somente páginas públicas. As referências têm identificadores permanentes e URLs próprias na biblioteca. Rascunhos e propostas comerciais ficam fora desses índices.
 
-Antes de publicar, rodar `bun run lint`, `bun test`, `bun run build` e `./node_modules/.bin/tsc --noEmit`. Conferir telas pequenas, navegação pelo teclado, histórico nos três idiomas, filtros, artigos, gráficos, RSS, prévias de link e acessibilidade. Após publicar, repetir os fluxos críticos no domínio público.
+Antes de publicar, rodar `bun run lint`, `bun test`, `bun run build` e `./node_modules/.bin/tsc --noEmit`. Conferir telas pequenas (320 e 390 px, Chromium e WebKit: nada rola para o lado, alvos de toque com pelo menos 36 px, nenhum texto abaixo de 11 px), navegação pelo teclado, histórico nos três idiomas, filtros, artigos, gráficos, RSS, prévias de link e acessibilidade. Após publicar, repetir os fluxos críticos no domínio público.
 
 ### Notch do timbr
 

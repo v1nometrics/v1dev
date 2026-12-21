@@ -2,129 +2,122 @@
 
 Site pessoal e blog de Vinícius Torres, engenheiro de IA e economista. Projetos e textos sobre econometria, aprendizado de máquina e infraestrutura de produção.
 
+O desenho editorial (história, ordem dos trabalhos, cores e imagens) está em [docs/v3-design.md](./docs/v3-design.md). As regras de identidade, movimento e manutenção estão em [frontend/DESIGN_SYSTEM.md](./frontend/DESIGN_SYSTEM.md).
+
 ## Stack
 
-- **Framework:** Next.js 16 (App Router)
+- **Framework:** Next.js 16 (App Router), React 19
 - **Runtime:** Bun
-- **Styling:** CSS próprio (`identity.css`, `indexes.css`, `reader.css`, `marks.css`, `notch.css`) e variáveis em `globals.css`
-- **Conteúdo:** MDX + frontmatter Zod
-- **i18n:** next-intl. Inglês na raiz. Português em `/pt-BR` e espanhol da Espanha em `/es`
-- **Tema:** next-themes (dark/light/system)
-- **Font:** Geist nos títulos, Geist Mono na interface
-- **Highlight:** Shiki via `rehype-pretty-code`
+- **Estilo:** CSS próprio. A v3 vive em `src/v3/v3.css`; `marks.css` e `notch.css` cuidam das miniaturas e do estudo do timbr
+- **Conteúdo:** MDX + frontmatter validado com Zod
+- **i18n:** next-intl. Inglês na raiz, português em `/pt-BR`, espanhol da Espanha em `/es`
+- **Cor:** sem tema claro ou escuro. A direção de arte fixa a cor de cada tela (`color-scheme: only light`)
+- **Fontes:** Geist para ler, Geist Mono para informar
+- **Código:** Shiki via `rehype-pretty-code`
+- **Medição:** Vercel Web Analytics e Speed Insights, sem cookies de rastreamento
+- **Hospedagem:** Vercel, publicando a cada push em `main`
 
 ## Estrutura
 
 ```
 frontend/src/
+├── proxy.ts                     # Idioma da primeira visita pelo país e roteamento do next-intl
 ├── app/
-│   ├── globals.css              # Tokens
-│   ├── identity.css             # Home, marca, globo
-│   ├── indexes.css              # Lab, blog, readme, trajetória
-│   ├── reader.css               # Artigos e páginas de projeto
-│   ├── marks.css                # Cenas das miniaturas
-│   ├── notch.css                # Estudo do notch na página do timbr
-│   ├── rss.xml/route.ts         # Feed em inglês. Acrescentar `?lang=es` ou `?lang=pt-BR` para os outros idiomas
-│   └── [locale]/
-│       ├── page.tsx             # Home
-│       ├── blog/
-│       ├── lab/                 # Índice e página de cada projeto
-│       ├── refs/
-│       └── readme/
+│   ├── [locale]/                # Home, blog, lab, refs, readme, now
+│   ├── rss.xml/route.ts         # Feed em inglês. `?lang=es` ou `?lang=pt-BR` para os outros idiomas
+│   ├── sitemap.ts, robots.ts
+│   ├── marks.css, notch.css
+│   └── globals.css
+├── v3/
+│   ├── story.ts                 # Ordem dos 14 trabalhos, áreas, cores, ligações
+│   ├── copy/{pt,en,es}.ts       # Textos editoriais nos três idiomas
+│   ├── pages/                   # Uma página por rota
+│   ├── components/              # Casca, navegação, imagens vivas, leitura
+│   ├── client/                  # painters.ts (imagens em canvas), marks.ts (mola das miniaturas)
+│   └── v3.css
 ├── components/
-│   ├── blog/                    # UI da listagem
-│   ├── home/                    # UI da home
-│   ├── mdx/                     # Callout, Diagram, Flow, Compare, Delta
-│   ├── layout/                  # Header, Footer
-│   ├── ui/                      # Theme/Language toggle, T
-│   └── providers/
+│   ├── site-analytics.tsx       # Visitas, leituras e exclusão do dono
+│   ├── identity/                # Miniaturas dos projetos
+│   ├── lab/                     # Gráficos interativos dos projetos
+│   └── mdx/                     # Callout, Diagram, Flow, Compare, Delta
 ├── content/
-│   ├── blog/                    # Artigos: slug.mdx (pt-BR) + slug.en.mdx + slug.es.mdx
-│   ├── notes/                   # Notas (mesmo padrão trilíngue)
-│   └── projects/                # Cases (MDX; lab ainda usa dados embutidos)
-├── i18n/
-├── locales/
-│   ├── pt-BR.json
-│   ├── en.json
-│   └── es.json
-└── lib/
-    ├── content.ts               # Loader MDX + draft + locale
-    └── utils.ts
+│   ├── blog/                    # slug.mdx (pt-BR) + slug.en.mdx + slug.es.mdx
+│   ├── notes/                   # Mesmo padrão
+│   └── projects/                # Um MDX por trabalho, nos três idiomas
+├── data/                        # Dados reais usados nos gráficos (TCC, GitHub)
+├── lib/                         # profile.ts, dates.ts, content.ts, metadata.ts, search
+└── locales/{pt-BR,en,es}.json
 ```
 
 ## Rotas
 
 | Rota | Descrição |
 |------|-----------|
-| `/` | Home em inglês, o padrão de quem entra |
-| `/pt-BR` | A mesma home em português |
-| `/es` | Home em espanhol da Espanha |
-| `/blog`, `/lab`, `/refs`, `/readme` | Índices e leitura em inglês |
-| `/pt-BR/blog`, `/pt-BR/lab`, `/pt-BR/refs`, `/pt-BR/readme` | Os mesmos índices em português |
-| `/es/blog`, `/es/lab`, `/es/refs`, `/es/readme` | Os mesmos índices em espanhol |
+| `/` | Home em inglês |
+| `/pt-BR`, `/es` | A mesma home em português e em espanhol |
+| `/blog`, `/lab`, `/refs`, `/readme`, `/now` | Índices e leitura em inglês; os mesmos caminhos existem sob `/pt-BR` e `/es` |
+| `/lab/<slug>`, `/blog/<slug>` | Um trabalho ou um texto |
 | `/en/...` | Redireciona para a rota inglesa sem prefixo |
-| `/rss.xml` | Feed em inglês. Acrescentar `?lang=es` ou `?lang=pt-BR` para os outros idiomas |
+| `/agora`, `/ahora` | Redirecionam para `/now` |
+| `/rss.xml` | Feed em inglês. `?lang=es` ou `?lang=pt-BR` para os outros idiomas |
+
+## Idioma
+
+- **A URL decide o idioma.** Inglês na raiz, português em `/pt-BR`, espanhol em `/es`.
+- **Primeira visita pelo país** (`src/proxy.ts`). Quem abre um endereço sem prefixo pela primeira vez vai para o idioma do país informado pela Vercel (`x-vercel-ip-country`):
+  - Brasil, Portugal, Angola, Moçambique, Cabo Verde, Guiné-Bissau, São Tomé e Príncipe e Timor-Leste → `/pt-BR`
+  - Espanha e América Latina hispânica → `/es`
+  - Qualquer outro país → inglês
+- **Decidido uma vez por navegador.** O cookie `v1-lang` guarda a escolha. Depois disso, o seletor de idioma e os links mandam, sem novo redirecionamento.
+- **Nunca redireciona** robôs, prévias de link (WhatsApp, LinkedIn, Slack…), a navegação interna do Next.js nem endereços que já trazem `/pt-BR` ou `/es`. A página, a consulta e o caminho são preservados.
+- A troca de idioma embaralha o texto anterior até o novo, em 900 ms.
+
+## Medição de acessos
+
+`src/components/site-analytics.tsx`, carregado no layout.
+
+- **Visitas por página, país, origem, aparelho e navegador:** Vercel Web Analytics. Precisa estar ligado no painel do projeto (`v1dev` → Analytics); sem isso o script responde 404 e nada é contado.
+- **Leituras:** quem chega ao fim de um texto ou trabalho depois de 30 s na página gera uma segunda visita em `<caminho>/read`. No painel, `/blog/x` são aberturas e `/blog/x/read` são leituras até o fim.
+- **Desempenho real:** Speed Insights.
+- **Sem contar o dono:** abrir qualquer página com `?owner=on` marca aquele navegador, e as visitas dele deixam de ser enviadas. `?owner=off` desfaz. Repetir em cada navegador e aparelho.
+- Visitas anteriores à ativação não se recuperam.
+
+## Prévias de link
+
+Cada página aponta para uma imagem em `public/share/v3/` (o TCC tem uma por idioma). WhatsApp e outros guardam a prévia pelo endereço da imagem. Ao trocar uma imagem, aumentar `SHARE_VERSION` em `src/lib/metadata.ts`.
 
 ## Conteúdo (MDX)
 
 - Arquivos em `frontend/src/content/{blog,notes,projects}/`
-- **pt-BR:** `slug.mdx` (arquivo base; se faltar a tradução, o site usa este)
-- **EN:** `slug.en.mdx` (fallback para pt-BR se faltar tradução)
-- **ES:** `slug.es.mdx` (espanhol da Espanha). Preservar a ordem das seções e localizar links internos.
-- Frontmatter validado com Zod: `title`, `date`, `tags`, `summary`, `draft?`, `readingTime?`
-- `draft: true` oculta de listagem, home, slug (404), RSS e `generateStaticParams`
-- Componentes MDX: `Callout`, `Diagram`, `Flow`, `Compare`, `Delta`
+- **pt-BR:** `slug.mdx` (arquivo base; se faltar tradução, o site usa este)
+- **EN:** `slug.en.mdx`. **ES:** `slug.es.mdx` (espanhol da Espanha)
+- Preservar a ordem das seções entre idiomas. Links internos ficam no idioma do arquivo: `/lab/x` no inglês, `/pt-BR/lab/x` no português, `/es/lab/x` no espanhol. Nunca `/en/...`
+- Frontmatter validado com Zod. `draft: true` oculta de listagens, home, busca, RSS, sitemap e da própria rota
+- Componentes: `Callout`, `Diagram`, `Flow`, `Compare`, `Delta`, além dos gráficos de `components/lab`
 
-### Posts publicados agora
+### Publicado
 
-- [Meu uso de IA é um pipeline](https://v1torres.dev/pt-BR/blog/ia-como-pipeline) (PT + EN + ES)
-- `llms-nao-tornam-pipelines-obsoletos` (PT + EN + ES)
-
-## Features
-
-### i18n
-- Inglês é o padrão universal e não tem prefixo. Entrar em `v1torres.dev` abre inglês
-- Português fica em `/pt-BR` e espanhol em `/es`
-- `/en/...` redireciona para a rota inglesa sem prefixo
-- O endereço decide o idioma. O navegador não escolhe
-- A troca embaralha o texto anterior até o novo, em 900 ms
-- O manual completo é [frontend/DESIGN_SYSTEM.md](./frontend/DESIGN_SYSTEM.md)
-
-### Design System
-- Monocromático: preto, branco, cinza
-- Geist nos títulos, Geist Mono na interface, em minúsculas
-- Bordas pontilhadas
-- Miniaturas reagem com uma cena ao passar o mouse, não só com um realce
-- Detalhes, movimento, notch, clusters e trajetória: [frontend/DESIGN_SYSTEM.md](./frontend/DESIGN_SYSTEM.md)
-
-### Blog
-- Pipeline MDX real (não placeholder)
-- Artigos + notas
-- Diagramas tipográficos no artigo (box-drawing)
-- Metadata/OG por post
-- Data de calendário sem drift de fuso; `readingTime` opcional no frontmatter
-
-### RSS
-- Agrega posts e notes **publicados**
-- Ordenado por data
-- Cache: 1h + stale-while-revalidate 24h
+- Artigos: `ia-como-pipeline`, `llms-nao-tornam-pipelines-obsoletos`
+- Notas: `econometria-modelo`, `pgvector-default`, `slo-busca`
+- Trabalhos: os 14 listados em `src/v3/story.ts`
 
 ## Desenvolvimento
 
 ```bash
 cd frontend
-
-# Instalar dependências
 bun install
-
-# Dev server
 bun run dev
-
-# Build
-bun run build
-
-# Lint
-bun run lint
 ```
 
-App em `frontend/` (não na raiz do monorepo).
+Antes de publicar:
+
+```bash
+bun run lint
+bun test
+./node_modules/.bin/tsc --noEmit
+bun run build
+```
+
+Depois de publicar, repetir no domínio público os fluxos tocados, nos três idiomas e em tela estreita (320 e 390 px), em Chromium e WebKit.
+
+App em `frontend/` (não na raiz do repositório).

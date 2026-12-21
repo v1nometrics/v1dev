@@ -6,7 +6,7 @@ inclusion: "frontend/**"
 
 # v1torres.dev — Development Guidelines
 
-Identidade, movimento, cenas das miniaturas, notch, clusters, trajetória e o idioma vigente estão em [frontend/DESIGN_SYSTEM.md](../../frontend/DESIGN_SYSTEM.md). Quando este arquivo discordar desse manual, vale o manual.
+Identidade, movimento, cenas das miniaturas, notch, clusters, trajetória e o idioma vigente estão em [frontend/DESIGN_SYSTEM.md](../../frontend/DESIGN_SYSTEM.md). A história, a ordem dos trabalhos e as cores estão em [docs/v3-design.md](../../docs/v3-design.md); idioma por país, medição e prévias de link, no [README](../../README.md). Quando este arquivo discordar desses documentos, valem eles.
 
 > **Versao:** 3.0 — Janeiro 2026  
 > **Autor:** Vinicius Torres

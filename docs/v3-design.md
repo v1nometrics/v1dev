@@ -4,23 +4,23 @@ Design system e arquitetura editorial de `v1torres.dev`, integrados diretamente 
 
 ## a história
 
-"a economia me ensinou a perguntar o que uma comparação de fato mede." A frase já estava no readme do site e virou o fio de tudo. São treze trabalhos, de joão pessoa a alicante, sempre contados do mesmo jeito: **a pergunta, o trabalho e o critério**.
+"a economia me ensinou / a perguntar como as coisas funcionam. / a curiosidade fez o resto." A frase abre a home, presa na tela enquanto as palavras acendem com a rolagem, e é o fio de tudo. São catorze trabalhos, de joão pessoa a alicante, sempre contados do mesmo jeito: **a pergunta, o trabalho e o critério**.
 
 A ordem editorial, os tons, as ligações laterais e os caminhos moram em `frontend/src/v3/story.ts`; os textos localizados em `frontend/src/v3/copy/{pt,en,es}.ts`. Para mudar a história, muda-se só essa camada.
 
 | área | trabalhos, na ordem | por que vem aqui |
 |---|---|---|
 | sip | coleta, comentários, pesquisas, relatórios | o trabalho atual, da coleta à entrega |
-| innovatis | saep, rotas, acesso, nuvem | a formação da equipe de dados e a infraestrutura |
+| innovatis | emendas (saep), rotas, acesso, nuvem | a formação da equipe de dados e a infraestrutura |
 | pesquisa | manaus | a base em economia e o estudo de seis anos |
-| independente | timbr, anúncios | a mesma regra, por conta própria |
+| independente | timbr, leads, onboarding | a mesma regra, por conta própria e para um cliente nos EUA (anônimo) |
 | colaborações | trecho, rasc | ferramentas criadas por outras pessoas |
 
 ## os caminhos
 
 - **uma ordem só**: a fileira de miniaturas, os capítulos, o lab, o índice e as setas seguem o roteiro.
-- **treze trabalhos iguais**: todos têm imagem própria, miniatura no verso, pergunta na capa, critério e ligações no fim.
-- **um par de setas**, sempre no mesmo lugar do cabeçalho e também no teclado (← →). Na home, passa pelas nove paradas; num trabalho, segue os treze e termina em agora; num texto, segue os textos e termina em refs; nas páginas, segue o menu.
+- **catorze trabalhos iguais**: todos têm imagem própria, miniatura no verso, pergunta na capa, critério e ligações no fim.
+- **um par de setas**, sempre no mesmo lugar do cabeçalho e também no teclado (← →). Na home, passa pelas nove paradas; num trabalho, segue os catorze e termina em agora; num texto, segue os textos e termina em refs; nas páginas, segue o menu.
 - **nenhum fim de linha**: toda página termina com uma frase que explica por que a próxima vem agora. Esse convite e a seta → levam ao mesmo lugar.
 - **ligações com motivo**: cada trabalho aponta para textos e trabalhos relacionados e diz qual é a relação. A trajetória no readme leva aos trabalhos de cada lugar; cada texto leva ao trabalho de onde saiu. `/lab#innovatis`, `/lab#sip` etc. abrem o lab já filtrado na área.
 
@@ -29,11 +29,12 @@ A ordem editorial, os tons, as ligações laterais e os caminhos moram em `front
 - **readme**: a linha do tempo completa, com logo, papel e descrição de cada lugar; no alto dela há um quadro horizontal em oito faixas, um lugar por linha, mostrando o que rodou em paralelo. Também estão aqui os quatro parágrafos de apresentação, contato com whatsapp, stack ligada aos trabalhos, github, idiomas e certificado Cambridge B2.
 - **datas exatas**: definidas em `frontend/src/lib/dates.ts` e compartilhadas por `profile.ts`, `lab-shared.ts` e o quadro horizontal do readme (UFPB mar 2021 – mar 2026; Infocus 2021 – out 2021; Nacional Media out 2021 – fev 2023; Independente fev 2023 – hoje; Cinep fev 2024 – fev 2025; Innovatis fev 2025 – jan 2026; SIP jan 2026 – hoje; Universidad de Alicante set 2026 – set 2027).
 - **lab**: resumo, número principal, situação, período e stack de cada trabalho; logo e história de cada lugar.
+- **cabeçalhos**: na capa de cada trabalho e em cada capítulo da home, a marca da organização (18 px) vem antes do nome da área. Nos tons escuros, inverte para branco.
 - **home**: projetos selecionados com número, situação e origem. **blog**: tempo de leitura real do MDX. **refs**: exportar xml, busca, ordenação e filtros. **rodapé**: código-fonte, relógios ao vivo e rss.
 
 ## agora (`/now`)
 
-As três frases vêm de `frontend/src/lib/profile.ts`. Os horários e a luz real do dia são calculados para Alicante e João Pessoa no instante da visita. Os módulos do mestrado, os sistemas da SIP em produção, a ficha do timbr e os textos recentes acompanham os três idiomas. `/agora`, `/pt-BR/agora` e `/es/ahora` redirecionam permanentemente para `/now`.
+As quatro frases vêm de `nowItems` em `frontend/src/lib/profile.ts` (mestrado, time da SIP, coletor de leads para um cliente, timbr) e aparecem também no boletim da home, cada uma com sua marca centrada na mesma moldura. Não há relógios nesta página; os relógios ao vivo ficam só no rodapé. Os módulos do mestrado, os sistemas da SIP em produção, a ficha do timbr e os textos recentes acompanham os três idiomas. `/agora`, `/pt-BR/agora` e `/es/ahora` redirecionam permanentemente para `/now`.
 
 ## a forma
 
@@ -51,9 +52,9 @@ Não existe tema claro ou escuro. A cor faz parte da leitura, é decidida pela d
 |---|---|---|
 | papel `#eeede6` | onde se lê | início, readme, abertura do lab, todo texto corrido |
 | titânio `#c5c8ca` | santana inteligência política | comentários, pesquisas, coleta, relatórios |
-| sálvia `#b5bfae` | innovatis | saep, rotas, acesso, nuvem |
+| sálvia `#b5bfae` | innovatis | emendas (saep), rotas, acesso, nuvem |
 | névoa `#adbfcd` | pesquisa e escrita | manaus, blog, abertura dos textos |
-| grafite `#19191b` | trabalho independente | timbr, anúncios |
+| grafite `#19191b` | trabalho independente | timbr, leads, onboarding |
 | areia `#d9d6ca` | o que é de outras pessoas | trecho, rasc, refs |
 | atlântico `#132c51` | onde estou | agora, contato |
 
@@ -63,8 +64,8 @@ Em cada projeto, a capa e a ficha têm a cor do trabalho; o texto volta ao papel
 
 Feitas com dados ou números reais:
 
-- **atlântico**: mesma projeção e mesmos pontos de terra (`public/atlantic-land.bin`); as duas cidades estão nas coordenadas reais.
-- **manaus** mostra incentivo fiscal sobre faturamento nas 137 observações do TCC. Brinquedos em azul, demais subsetores em cinza, escala linear fixa.
+- **atlântico**: globo em tinta pontilhada sobre papel, no estilo das miniaturas; mesmos pontos de terra (`public/atlantic-land.bin`); joão pessoa e alicante nas coordenadas reais, com país ao lado.
+- **manaus**: eficiência técnica (DEA, VRS, média 2018–2023) dos 23 subsetores, ordenados contra a fronteira de 100%. Mostra a média (81,8%, linha tracejada) e quantos estão na fronteira (6/23). Os pontos correm até o valor com a rolagem; o ponteiro lê um subsetor. Cores pelos clusters do k-means.
 - **comentários**: 1.000 pontos, 23 em destaque (2,3%). A posição é decorativa.
 - **relatórios**: 679 folhas, uma por relatório ou ronda entregue.
 
@@ -77,7 +78,8 @@ Desenhos da ideia, com dados inventados:
 - **coleta**: os círculos vazios são o que existe na plataforma e não veio.
 - **pesquisas**: o passado em pontos, hoje em uma linha e o futuro em muitos caminhos. Não representa candidato nem pesquisa real.
 - **timbr**: três ondas; só a do meio aumenta.
-- **anúncios**: as janelas acendem quando a casa fica pronta; as casas pontilhadas esperam uma pessoa.
+- **onboarding** (`anuncios`): as janelas acendem quando a casa fica pronta; as casas pontilhadas esperam uma pessoa.
+- **leads**: cada ponto é um anúncio novo; anéis procuram os lotes em volta; quando um lote bate, acende e vira uma linha da planilha; quando nenhum bate, o anel some.
 - **trecho**: uma página lida linha a linha; cinco colunas, uma por rede.
 - **rasc**: a fala vira escrita.
 
@@ -85,10 +87,20 @@ Desenhos da ideia, com dados inventados:
 
 - `frontend/src/lib/dates.ts`: datas mensais da trajetória e formatação localizada.
 - `frontend/src/lib/profile.ts`: apresentação, trajetória, stack, idiomas, certificado e "agora" nos 3 idiomas.
-- `frontend/src/v3/story.ts`: roteiro, ordem dos 13 trabalhos, tons e ligações laterais.
+- `frontend/src/v3/story.ts`: roteiro, ordem dos 14 trabalhos, tons e ligações laterais.
 - `frontend/src/v3/copy/{pt,en,es}.ts`: textos editoriais da v3 nos três idiomas.
 - `frontend/src/v3/v3.css`: sistema visual completo (grid de 12 colunas, tons, perfil, agora, física das miniaturas, MDX).
 - `frontend/src/v3/client/painters.ts`: as 14 imagens vivas em `<canvas>`.
 - `frontend/src/v3/client/marks.ts`: resposta por mola das miniaturas `.project-mark`.
 - `frontend/src/v3/components/{v3-shell,living-print,pieces,reading-section}.tsx`: casca, navegação, busca ⌘K, troca de idioma e leitura.
 - `frontend/src/v3/pages/{home,readme,lab,work,blog,post,refs,now}-page.tsx`: todas as páginas em Next.js App Router.
+
+## idioma, medição e prévias
+
+O idioma da primeira visita vem do país (`frontend/src/proxy.ts`), a medição de visitas e leituras de `frontend/src/components/site-analytics.tsx`, e as prévias de link de `public/share/v3/` com a versão em `frontend/src/lib/metadata.ts`. As regras estão no [README](../README.md).
+
+## palavras
+
+- **siglas** aparecem por extenso na primeira menção: saep (sistema de análises de emendas parlamentares), sip (santana inteligência política), ufpb (universidade federal da paraíba).
+- **clusters**: no TCC é sempre "cluster" e "clusterização por k-means", um modelo de aprendizado de máquina não supervisionado. Nunca "grupo".
+- **cliente nos EUA**: anônimo. "uma gestora de imóveis nos eua"; nenhum nome de empresa, pessoa ou fornecedor.
