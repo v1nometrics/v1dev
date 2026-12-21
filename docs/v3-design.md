@@ -10,7 +10,7 @@ A ordem editorial, os tons, as ligações laterais e os caminhos moram em `front
 
 | área | trabalhos, na ordem | por que vem aqui |
 |---|---|---|
-| sip | coleta, comentários, pesquisas, relatórios | o trabalho atual, da coleta à entrega |
+| sip | monitoramento, comentários, pesquisas, relatórios | o trabalho atual, da coleta à entrega |
 | innovatis | emendas (saep), rotas, acesso, nuvem | a formação da equipe de dados e a infraestrutura |
 | pesquisa | manaus | a base em economia e o estudo de seis anos |
 | independente | timbr, leads, onboarding | a mesma regra, por conta própria e para um cliente nos EUA (anônimo) |
@@ -55,7 +55,7 @@ Não existe tema claro ou escuro. A cor faz parte da leitura, é decidida pela d
 | tom | significado | telas |
 |---|---|---|
 | papel `#eeede6` | onde se lê | início, readme, abertura do lab, todo texto corrido |
-| titânio `#c5c8ca` | santana inteligência política | comentários, pesquisas, coleta, relatórios |
+| titânio `#c5c8ca` | santana inteligência política | comentários, pesquisas, monitoramento, relatórios |
 | sálvia `#b5bfae` | innovatis | emendas (saep), rotas, acesso, nuvem |
 | névoa `#adbfcd` | pesquisa e escrita | manaus, blog, abertura dos textos |
 | grafite `#19191b` | trabalho independente | timbr, leads, onboarding |
@@ -79,7 +79,7 @@ Desenhos da ideia, com dados inventados:
 - **rotas**: o território só acende onde alguém passou. O trajeto é calculado de verdade, sobre pontos fictícios.
 - **acesso**: pessoas por sistemas; o ponteiro responde "quem pode ver isso?".
 - **nuvem**: redes dentro de redes, com uma porta em cada camada.
-- **coleta**: os círculos vazios são o que existe na plataforma e não veio.
+- **monitoramento** (arte `coleta`): simulação da recuperação por fila em 4,6 s. Três fluxos retomam o trabalho e preenchem as lacunas enquanto os demais continuam. Uma coluna de círculos vazios indica a pendência que restou. As quantidades do desenho são ilustrativas.
 - **pesquisas**: o passado em pontos, hoje em uma linha e o futuro em muitos caminhos. Não representa candidato nem pesquisa real.
 - **timbr**: três ondas; só a do meio aumenta.
 - **onboarding** (`anuncios`): as janelas acendem quando a casa fica pronta; as casas pontilhadas esperam uma pessoa.

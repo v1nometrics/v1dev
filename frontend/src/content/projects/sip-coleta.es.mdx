@@ -1,40 +1,54 @@
 ---
-title: "Scrapers propios a gran escala para redes sociales"
+title: "Scrapers propios, escucha social y seguimiento de prensa"
 group: "sip"
 org: "SIP · Santana Inteligência Política"
 role: "ingeniería de datos"
 status: "production"
 period: "2026 — actualidad"
 order: 3
-stack: ["Instagram", "Facebook", "Meta Graph API", "Ad Library", "Native Messaging", "workers"]
-summary: "Desarrollamos herramientas propias para Instagram y Facebook, la biblioteca de anuncios y el navegador. Medimos la cobertura real de cada fuente."
+stack: ["TypeScript", "NestJS", "Playwright", "PostgreSQL", "Meta Graph API", "Ad Library", "Native Messaging"]
+summary: "En SIP dirijo al equipo que sigue a diario casi diez redes sociales. Solo en Instagram, nuestros scrapers generaron más de un millón de registros en menos de tres meses. En Mar Aberto cruzamos la escucha social con el seguimiento de prensa."
 metrics:
   - value: "1.014.598"
-    label: "eventos de recogida en Instagram"
+    label: "registros de recogida en Instagram · may–ago 2026"
   - value: "2.973.367"
-    label: "capturas de métricas de perfiles"
+    label: "mediciones de perfiles · ene–oct 2026"
   - value: "507"
-    label: "perfiles monitorizados"
+    label: "perfiles monitorizados · ene–oct 2026"
 ---
 
-## El problema
+## Dónde empieza la historia
 
-Si faltan publicaciones o comentarios, una caída aparente de actividad puede deberse a la recogida de datos. Antes de interpretar un cambio hay que comprobar la cobertura.
+Un diario local publica una entrevista. Otros medios se hacen eco del titular. Un fragmento circula por las redes y, horas después, el candidato publica el vídeo en su perfil. Si empezáramos por su cuenta, llegaríamos al final de la historia.
 
-## Fuentes
+En SIP, mi equipo desarrolló dos formas de seguir ese recorrido. Una analiza la **evolución de cada perfil**. La otra, **Mar Aberto**, busca menciones públicas en las redes y en la prensa, incluso allí donde la campaña nunca ha publicado.
 
-- Publicaciones, comentarios y métricas de perfiles de Instagram y Facebook.
-- Campañas de pago en la biblioteca de anuncios.
-- Datos que solo aparecen en una sesión del navegador, mediante [trecho](/es/lab/trecho-coletor) y Native Messaging.
+## Qué recogemos a diario
 
-## Criterios de trabajo
+Seguimos publicaciones, vídeos, interacciones y métricas de audiencia en redes como Instagram, Facebook, TikTok, X, YouTube y Kwai. Cada plataforma permite ver una parte distinta de esa actividad. Desarrollamos scrapers propios para consultar perfiles, recorrer publicaciones y extraer respuestas. Cuando se necesita una sesión autenticada, [Trecho](/es/lab/trecho-coletor) permite recoger los datos desde el navegador. La persona responsable se encarga de volver a iniciar sesión cuando hace falta.
 
-Contrastamos lo que devuelve cada fuente con lo que se ha guardado. Distinguimos el contenido orgánico del de pago y los datos incompletos de la ausencia de actividad.
+La publicidad requiere un análisis aparte. En las cuentas de la campaña usamos la **API Graph de Meta** para distinguir las interacciones orgánicas de las de pago. Para seguir los anuncios de terceros, consultamos la **Biblioteca de anuncios de Meta**.
 
-## Alcance
+## Mar Aberto y el seguimiento de prensa
 
-Seguimos 507 perfiles. Los 1.014.598 eventos de recogida de Instagram y las 2.973.367 capturas de métricas de perfiles miden cosas distintas. Un mismo perfil puede aparecer en muchas capturas.
+Nuestro scraper de prensa sigue a los medios, abre los artículos y extrae el texto. A veces el nombre de un candidato aparece por primera vez en el décimo párrafo. Guardamos el pasaje que lo menciona y el enlace a la fuente.
 
-<Callout type="decision" title="Cómo medimos la cobertura">
-Una tarea puede terminar sin errores y aun así dejar comentarios sin recoger. Comparamos el total obtenido con la cifra que indica la plataforma y mostramos la diferencia en el indicador de cobertura.
+En el resumen de prensa, **un mismo titular puede significar tres cosas distintas**. Si un medio repite la noticia, evitamos contarla dos veces. Si otro medio la publica, registramos su repercusión. Si el texto cambia bajo el mismo titular, señalamos la actualización.
+
+Mar Aberto cruza esas menciones con la escucha social. Comprobamos la relevancia por persona, estado y región antes de enviar la selección al Radar Político y a los [informes de cada campaña](/es/lab/sip-relatorios).
+
+## Cuando una fuente falla de madrugada
+
+Podemos recibir el vídeo completo y solo la primera página de comentarios. Volver a recorrer todo el perfil consumiría parte del tiempo disponible antes del informe de la mañana.
+
+<Callout type="decision" title="Recuperar solo lo que falta">
+Si ya tenemos el vídeo y faltan respuestas, guardamos el vídeo y devolvemos las respuestas pendientes a la cola. Los demás perfiles siguen sincronizándose.
 </Callout>
+
+Separamos las colas por tarea, limitamos la concurrencia por plataforma y comparamos los datos recibidos con los totales que ofrece cada fuente. En una segunda pasada comprobamos si falta alguna publicación reciente. Limitamos los reintentos. Cuando llega la hora del informe, el analista puede distinguir una noche tranquila de una laguna en la cobertura.
+
+## Dos medidas de escala
+
+Solo en Instagram procesamos **1.014.598 registros en 1.282 lotes** entre el 26 de mayo y el 10 de agosto de 2026. Una publicación puede aparecer en varios lotes a medida que avanza la conversación.
+
+Del 8 de enero al 25 de octubre de 2026 registramos **2.973.367 mediciones de 507 perfiles**. Esas observaciones sucesivas permiten comparar el ritmo de crecimiento de una cuenta antes y después de una entrevista.

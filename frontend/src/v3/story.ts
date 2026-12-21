@@ -14,7 +14,7 @@ export const areas: { key: ProjectGroup; tone: Tone; lead: WorkSlug }[] = [
 ];
 
 export const trail = [
-  { slug: "sip-coleta", art: "coleta", near: ["trecho-coletor"] },
+  { slug: "sip-coleta", art: "coleta", near: ["trecho-coletor", "slo-busca", "sip-relatorios"] },
   { slug: "sip-stance", art: "comments", near: ["llms-nao-tornam-pipelines-obsoletos", "ia-como-pipeline"] },
   { slug: "sip-central-pesquisas", art: "pesquisas", near: ["tcc-pim"] },
   { slug: "sip-relatorios", art: "relatorios", near: ["sip-coleta", "sip-stance"] },

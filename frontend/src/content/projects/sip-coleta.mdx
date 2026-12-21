@@ -1,44 +1,54 @@
 ---
-title: "Scrapers próprios em alta escala para redes sociais"
+title: "Scrapers próprios, escuta social e clipping de imprensa"
 group: "sip"
 org: "SIP · Santana Inteligência Política"
 role: "engenharia de dados"
 status: "production"
 period: "2026 — hoje"
 order: 3
-stack: ["Instagram", "Facebook", "Meta Graph API", "Ad Library", "Native Messaging", "workers"]
-summary: "Coletores próprios de Instagram e Facebook, mídia paga pela Ad Library e um coletor no navegador, com cobertura reconciliada em vez de presumida."
+stack: ["TypeScript", "NestJS", "Playwright", "PostgreSQL", "Meta Graph API", "Ad Library", "Native Messaging"]
+summary: "Na SIP, lidero a equipe que monitora quase dez redes diariamente. Só no Instagram, nossos scrapers geraram mais de um milhão de registros em menos de três meses. No Mar Aberto, cruzamos a escuta social com o clipping de imprensa."
 metrics:
   - value: "1.014.598"
-    label: "ocorrências de coleta no Instagram"
+    label: "registros de coleta no Instagram · mai–ago 2026"
   - value: "2.973.367"
-    label: "snapshots de métricas de perfil"
+    label: "medições de perfis · jan–out 2026"
   - value: "507"
-    label: "perfis acompanhados"
+    label: "perfis acompanhados · jan–out 2026"
 ---
 
-## O problema
+## Onde a história começa
 
-Inteligência política depende de saber o que foi publicado, quanto engajou e o que estava sendo impulsionado. Serviços de scraping de terceiros eram caros, instáveis e opacos sobre o que de fato coletavam.
+Uma entrevista sai num portal local. Outros veículos reproduzem a manchete. Um trecho circula nas redes e só mais tarde o candidato publica o vídeo no próprio perfil. Se começássemos pelo perfil, a história começaria no fim.
 
-## As fontes
+Na SIP, minha equipe construiu duas formas de acompanhar esse percurso. Uma segue **perfis ao longo do tempo**. A outra, o **Mar Aberto**, procura menções públicas nas redes e na imprensa, inclusive onde a campanha nunca publicou.
 
-- **Coletores próprios** de Instagram e Facebook para publicações, comentários e métricas de perfil.
-- **Meta Graph API** para interações orgânicas e pagas das contas próprias.
-- **Ad Library** para mídia paga de terceiros.
-- **Coletor no navegador**, via Native Messaging (veja [trecho](/pt-BR/lab/trecho-coletor)), para o que só aparece numa sessão humana.
-- **Mapa regional de temas** construído sobre o que foi coletado.
+## O que coletamos todos os dias
 
-## Regras do jogo
+Acompanhamos publicações, vídeos, interações e métricas de audiência em redes como Instagram, Facebook, TikTok, X, YouTube e Kwai. Cada plataforma expõe uma parte diferente dessa atividade. Construímos scrapers próprios para ler perfis, percorrer publicações e extrair respostas. Para os dados que exigem uma sessão autenticada, o [Trecho](/pt-BR/lab/trecho-coletor) permite coletar pelo navegador. A pessoa responsável resolve qualquer pedido de autenticação.
 
-<Callout type="decision" title="Concluído não é exaustivo">
-Um job que terminou sem erro não garante que pegou tudo. Cada coleta é reconciliada com o que a plataforma diz existir, e a diferença aparece como cobertura, não fica escondida.
+A mídia paga exige outra leitura. Nas contas da campanha, usamos a **Meta Graph API** para separar interações orgânicas e pagas. Para acompanhar anúncios de terceiros, consultamos a **Biblioteca de Anúncios da Meta**.
+
+## Mar Aberto e clipping de imprensa
+
+Nosso coletor de imprensa acompanha os veículos, abre as matérias e extrai o texto. Uma pessoa pode ser citada no décimo parágrafo sem aparecer no título. Por isso, guardamos o trecho que sustenta a menção e o link para a fonte.
+
+No clipping, **a mesma manchete pode significar três coisas diferentes**. Se o mesmo portal repete a matéria, evitamos contá-la duas vezes. Se outro veículo a publica, registramos a repercussão. Se o texto muda sob o mesmo título, tratamos a mudança como uma atualização.
+
+No Mar Aberto, cruzamos essas menções com a escuta social e verificamos a relevância por pessoa, estado e região. O material selecionado alimenta o Radar Político e os [relatórios de cada equipe](/pt-BR/lab/sip-relatorios).
+
+## Quando uma fonte falha de madrugada
+
+Uma publicação pode chegar inteira e trazer só a primeira página de comentários. Refazer a coleta do perfil inteiro gastaria parte da janela da manhã repetindo trabalho que já deu certo.
+
+<Callout type="decision" title="Recuperar a parte que falhou">
+Se já temos o vídeo e faltam respostas, preservamos o vídeo e colocamos as respostas pendentes de volta na fila. Enquanto isso, os outros perfis continuam a sincronizar.
 </Callout>
 
-- **Fronteira humana**: captcha e reautenticação são resolvidos por uma pessoa, nunca por automação que finge ser gente.
-- **Tetos documentados**: os limites de cada plataforma estão escritos e aparecem nos relatórios.
-- **Sem scraping terceirizado**: a decisão de não usar serviços como Apify deixou o custo e o comportamento sob nosso controle.
+Separamos as filas por tipo de trabalho, limitamos a concorrência por plataforma e comparamos o que chegou com os totais disponíveis na origem. Em uma segunda passagem, conferimos se uma publicação recente ficou fora do feed. As tentativas têm limite. Quando chega a hora do relatório, o analista consegue distinguir um período sem atividade de uma coleta parcial.
 
-## Escala
+## A escala em dois recortes
 
-Entre 26/05 e 10/08/2026 foram 1.014.598 ocorrências de coleta no Instagram, em 1.282 lotes. Entre 08/01 e 25/10/2026, 2.973.367 snapshots de métricas de 507 perfis.
+Só no Instagram, de 26 de maio a 10 de agosto de 2026, processamos **1.014.598 registros de coleta em 1.282 lotes**. Uma publicação pode aparecer em várias coletas à medida que a conversa evolui.
+
+De 8 de janeiro a 25 de outubro de 2026, registramos **2.973.367 medições de 507 perfis**. É essa sequência de observações que permite comparar o crescimento de uma conta antes e depois de uma entrevista.

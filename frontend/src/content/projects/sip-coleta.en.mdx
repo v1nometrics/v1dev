@@ -1,44 +1,54 @@
 ---
-title: "In-house large-scale social media scrapers"
+title: "In-house scrapers, social listening and press monitoring"
 group: "sip"
 org: "SIP · Santana Inteligência Política"
 role: "data engineering"
 status: "production"
 period: "2026 — now"
 order: 3
-stack: ["Instagram", "Facebook", "Meta Graph API", "Ad Library", "Native Messaging", "workers"]
-summary: "In-house Instagram and Facebook collectors, paid media from the Ad Library and an in-browser collector, with coverage reconciled rather than assumed."
+stack: ["TypeScript", "NestJS", "Playwright", "PostgreSQL", "Meta Graph API", "Ad Library", "Native Messaging"]
+summary: "I lead the team at SIP that monitors nearly ten social platforms daily. Our scrapers logged over a million records on Instagram alone in under three months. Mar Aberto combines social listening with press monitoring."
 metrics:
   - value: "1,014,598"
-    label: "Instagram collection events"
+    label: "Instagram collection events · May–Aug 2026"
   - value: "2,973,367"
-    label: "profile metric snapshots"
+    label: "profile metric snapshots · Jan–Oct 2026"
   - value: "507"
-    label: "profiles tracked"
+    label: "profiles tracked · Jan–Oct 2026"
 ---
 
-## The problem
+## Where the story starts
 
-Political intelligence depends on knowing what was posted, how much it engaged and what was being boosted. Third-party scraping services were expensive, unstable and opaque about what they actually collected.
+A local paper publishes an interview. Other outlets pick up the headline. A clip circulates on social media. Hours later, the candidate posts the video. If we started with the candidate’s account, we’d catch the story at the end.
 
-## Sources
+At SIP, my team built two ways to follow that story. One tracks **individual accounts over time**. The other, **Mar Aberto**, looks for public mentions across social platforms and the press, including places where the campaign has never posted.
 
-- **In-house collectors** for Instagram and Facebook posts, comments and profile metrics.
-- **Meta Graph API** for organic and paid interactions on owned accounts.
-- **Ad Library** for third-party paid media.
-- **In-browser collector**, via Native Messaging (see [trecho](/lab/trecho-coletor)), for what only shows up in a human session.
-- **Regional topic map** built on top of what was collected.
+## What we collect every day
 
-## Ground rules
+We track posts, videos, interactions and audience metrics across platforms including Instagram, Facebook, TikTok, X, YouTube and Kwai. Each platform exposes a different slice of that activity. We built our own scrapers to read profiles, work through feeds and extract replies. When access requires a signed-in session, [Trecho](/lab/trecho-coletor) lets an operator collect data in the browser. The operator handles any request to sign in again.
 
-<Callout type="decision" title="Completed is not exhaustive">
-A job that finished without errors does not mean it got everything. Each collection is reconciled against what the platform says exists, and the gap shows up as coverage instead of being hidden.
+Paid media raises a separate question. On campaign accounts, we use the **Meta Graph API** to distinguish organic from paid engagement. To track ads run by others, we use the **Meta Ad Library**.
+
+## Mar Aberto and the press desk
+
+Our press scraper follows news outlets, opens articles and extracts the body text. A candidate might first appear ten paragraphs into a story. We keep the passage that mentions them and a link to the source.
+
+For the press desk, **the same headline can mean three different things**. When the same outlet repeats a story, we avoid counting it twice. When another outlet picks it up, we record how far the story has spread. When the article changes under the same headline, we flag an update.
+
+Mar Aberto brings those mentions together with social listening. We check relevance by person, state and region before passing the selection to Radar Político and the [reports each campaign receives](/lab/sip-relatorios).
+
+## When a source fails overnight
+
+A video can arrive intact with only the first page of comments. Collecting the entire account again would spend part of the morning briefing window repeating work we already did.
+
+<Callout type="decision" title="Retry only the missing work">
+If we have the video but some replies are missing, we keep the video and put the outstanding replies back in the queue. Other accounts continue to sync.
 </Callout>
 
-- **Human boundary**: captchas and re-authentication are handled by a person, never by automation pretending to be one.
-- **Documented ceilings**: each platform's limits are written down and appear in reports.
-- **No outsourced scraping**: choosing not to use services like Apify kept cost and behaviour under our control.
+We split queues by task, limit concurrency per platform and compare what arrived against any totals the source provides. A second pass checks for recent posts missing from the feed. We cap retries. By the time the briefing is due, analysts can tell a quiet night from a gap in coverage.
 
-## Scale
+## Two measures of scale
 
-Between 26 May and 10 Aug 2026 there were 1,014,598 Instagram collection events in 1,282 batches. Between 8 Jan and 25 Oct 2026, 2,973,367 metric snapshots across 507 profiles.
+On Instagram alone, we processed **1,014,598 collection events in 1,282 batches** between 26 May and 10 August 2026. A post can appear in several batches as the conversation develops.
+
+From 8 January to 25 October 2026, we recorded **2,973,367 metric snapshots across 507 profiles**. Those repeated observations let us compare how fast an account grew before and after an interview.

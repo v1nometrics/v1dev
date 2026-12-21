@@ -877,13 +877,13 @@ const sources = (() => {
   const r = seeded(12);
   const n = 46;
   const xs = Array.from({ length: n }, () => 70 + r() * 820).sort((a, b) => a - b);
-  return xs.map((x, i) => ({ x, y: 60 + r() * 250, to: 75 + i * (810 / (n - 1)), k: r(), miss: [8, 19, 20, 37].includes(i) }));
+  return xs.map((x, i) => ({ x, y: 60 + r() * 250, to: 75 + i * (810 / (n - 1)), k: r(), retry: [8, 19, 37, 20].indexOf(i) }));
 })();
 
 function coleta(c: CanvasRenderingContext2D, s: PrintState) {
   ground(c, "#171b24");
-  const fall = ease(clamp(s.p / 0.7));
-  const rows = ease(clamp((s.p - 0.5) / 0.5));
+  const fall = ease(clamp(s.p / 0.42));
+  const rows = ease(clamp((s.p - 0.36) / 0.28));
   const path = (q: (typeof sources)[number], t: number): [number, number] => {
     const y = mix(q.y, 790, t);
     const k = ease(clamp((t - 0.12) / 0.76));
@@ -905,11 +905,15 @@ function coleta(c: CanvasRenderingContext2D, s: PrintState) {
   const reduced = isReduced();
   for (const q of sources) {
     const hot = q === near;
-    const end = q.miss ? 0.52 : 1;
+    // Three delayed streams catch up independently. One gap stays open.
+    const delayed = q.retry >= 0;
+    const recovery = delayed && q.retry < 3 ? clamp((s.p - 0.61 - q.retry * 0.09) / 0.2) : 0;
+    const end = delayed ? 0.52 + 0.48 * ease(clamp(recovery * 2)) : 1;
     const to = Math.min(fall, end);
-    c.strokeStyle = hot ? "#fff" : "#b4c1d6";
-    c.globalAlpha = near && !hot ? 0.2 : hot ? 1 : q.miss ? 0.36 : 0.56;
-    c.lineWidth = hot ? 3.4 : 1.9;
+    const recovering = recovery > 0 && recovery < 1;
+    c.strokeStyle = hot || recovering ? "#fff" : "#b4c1d6";
+    c.globalAlpha = near && !hot ? 0.2 : hot || recovering ? 1 : end < 1 ? 0.36 : 0.56;
+    c.lineWidth = hot || recovering ? 3.4 : 1.9;
     c.beginPath();
     for (let i = 0; i <= 34; i++) {
       const [px, py] = path(q, (to * i) / 34);
@@ -919,13 +923,13 @@ function coleta(c: CanvasRenderingContext2D, s: PrintState) {
     c.fillStyle = "#e9edf5";
     c.globalAlpha = near && !hot ? 0.3 : 1;
     dot(c, q.x, q.y, 5 + q.k * 5);
-    if (q.miss && fall >= end) {
+    if (end < 1 && fall >= end) {
       const [x, y] = path(q, end);
       c.lineWidth = 2;
       c.strokeStyle = "#e9edf5";
       ring(c, x, y, 7);
     }
-    if (fall >= 1 && !q.miss && !reduced) {
+    if (fall >= 1 && end === 1 && !reduced) {
       const t = (s.t * 0.13 + q.k) % 1.25;
       if (t < 1) {
         c.globalAlpha = near && !hot ? 0.25 : Math.sin(Math.PI * t);
@@ -937,8 +941,9 @@ function coleta(c: CanvasRenderingContext2D, s: PrintState) {
       const born = clamp(rows * 17 - r);
       const y = 812 + r * 21.5;
       if (!born) continue;
-      c.globalAlpha = born * (near && !hot ? 0.28 : 1) * (q.miss ? 0.8 : mix(0.95, 0.42, r / 16));
-      if (q.miss) {
+      const missing = delayed && (recovery - 0.5) * 32 <= r;
+      c.globalAlpha = born * (near && !hot ? 0.28 : 1) * (missing ? 0.8 : mix(0.95, 0.42, r / 16));
+      if (missing) {
         c.strokeStyle = "#b4c1d6";
         c.lineWidth = 1.5;
         ring(c, q.to, y, 4.2);
@@ -1508,7 +1513,7 @@ export function mountPrint(canvas: HTMLCanvasElement, kind: ArtKind): MountedPri
       const step = (now: number) => {
         if (!canvas.isConnected) return;
         const t = clamp((now - from) / ms);
-        a.set(kind === "manaus" ? t : ease(t));
+        a.set(kind === "manaus" || kind === "coleta" ? t : ease(t));
         if (t < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);

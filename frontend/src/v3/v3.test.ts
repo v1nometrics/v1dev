@@ -36,6 +36,7 @@ test("all 3 locales define complete v3 copy, works, areas, and Infocus/Nacional 
     for (const item of trail) {
       assert.ok(c.works[item.slug]?.word, `${locale} missing work word: ${item.slug}`);
       assert.ok(c.works[item.slug]?.ask, `${locale} missing work ask: ${item.slug}`);
+      assert.equal(c.works[item.slug].near.length, item.near.length, `${locale} related links for ${item.slug}`);
       assert.ok(c.works[item.slug]?.rule, `${locale} missing work rule: ${item.slug}`);
     }
     for (const area of areas) {
