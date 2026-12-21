@@ -47,7 +47,7 @@ export type PageKey = (typeof order)[number];
 
 /** Which work each published text came from. */
 export const reads: Record<string, WorkSlug> = {
-  "ia-como-pipeline": "sip-stance",
+  "ia-como-pipeline": "timbr",
   "llms-nao-tornam-pipelines-obsoletos": "sip-stance",
   "econometria-modelo": "tcc-pim",
   "pgvector-default": "saep",

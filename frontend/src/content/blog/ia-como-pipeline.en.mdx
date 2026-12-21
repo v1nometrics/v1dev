@@ -8,7 +8,7 @@ summary: "One harness for every model, routing by task, the whole infrastructure
 When people ask how I use AI at work, they usually expect the name of a model. The model is the part I swap most often. What stays is the path a task takes until it becomes code in production, and that is where I put my time.
 
 <Flow
-  caption="the path of a task; the last step feeds the second"
+  caption="the path of a task and what the next one inherits"
   steps={[
     { label: "task", note: "what has to change and how I will know it worked" },
     { label: "context", note: "repository rules, skills and earlier decisions" },
@@ -21,31 +21,43 @@ When people ask how I use AI at work, they usually expect the name of a model. T
 
 ## Every model in one place
 
-I work in T3 Code with GPT, Claude, Antigravity, Grok, Muse and OpenCode connected. They all see the same repository, and I can start a task with one model and finish it with another.
+I work in T3 Code with GPT, Claude, Antigravity, Grok, Muse and OpenCode connected. They all see the same repository. I pick the model myself and sometimes switch several times in one conversation.
 
-That changes the question. Instead of looking for the best model, I decide how much reasoning each task deserves. Renaming a field across thirty files calls for something fast and cheap. Finding out why a queue stalls under concurrency calls for the most capable model I have, with time to think.
+I might start investigating a bug with Claude, hand the implementation to Codex and go back to Claude when a test fails. If I had to explain the problem, what I’d tried and why I’d ruled out two solutions each time, I’d probably switch a lot less often.
 
-I am an economist, and to me this is resource allocation. More reasoning costs money and waiting. It is worth paying for while the answer keeps improving enough, and for a good share of tasks that stops early.
+This is where T3 saves me work. When I switch providers, it [carries part of the history](https://t3.codes/docs/portable-handoffs) into the new session. In a long conversation it prioritises the original request, recent messages and command results. If we made a decision much earlier, the agent can look up the message where we made it.
+
+Each provider keeps its own cache. The [savings on the dashboard](https://t3.codes/docs/usage) estimate the discount on cached input tokens at API rates. The time I’d spend bringing the next agent up to speed doesn’t figure in that calculation.
+
+I choose the model based on how much reasoning the task deserves. Renaming a field across thirty files calls for something fast and cheap. Finding out why a queue stalls under concurrency calls for the most capable model I have, with time to think.
+
+I’m an economist, so I think of this as resource allocation. More reasoning costs time and money. For many tasks, I reach the point of diminishing returns pretty quickly.
 
 Review follows the same logic. Whoever wrote the code tends to carry the same assumptions into the review, so I hand the change to a different model.
 
+For the stalled queue, I’d give the reviewer the diff and the test that reproduces the stall. I’d ask it to kill one of the two workers just after it claims an item. Can the other worker pick up the job, or does the queue stall again?
+
 ## The agent has to see the system
 
-An agent that only reads code is guessing about production. So I connected practically all of my projects' infrastructure through MCP: databases, cloud, observability, GitHub and deployment.
+An agent that only reads code is guessing about production. So I connected practically all of my projects' infrastructure through MCP, including databases, cloud services, observability tools, GitHub and deployments.
 
-Whatever has no MCP, it uses from the terminal. Current models are very good at this: they read the `--help`, chain commands and change course when something fails. A good CLI is already an integration.
+For anything without an MCP integration, the agent uses the terminal. Current models read the `--help`, chain commands and change course when something fails. A good CLI is an integration in its own right.
 
 In practice, if a query is slow, the agent opens the execution plan, checks the indexes, reads the logs from that hour and only then proposes a change. The conversation starts with evidence.
 
+When I can investigate in parallel, I split the work. While one agent checks what changed in the query, another can look through the logs to find out when it started slowing down. If that happened before the deployment, I already have a good reason to reconsider whether the latest change caused it.
+
 ## Projects that are hard for AI to break
 
-The decision that most improves generated code comes before the first prompt: choosing the stack.
+I make the decision that most improves generated code before the first prompt, when I choose the stack.
 
 I love typed projects, and working with agents made me like them even more. On SIP's platform, the API contract is a package shared by the frontend and the backend. If the agent changes a field on one side and forgets the other, the compiler points to the file and the line. It reads the error and fixes it before I open the diff.
 
-Repository rules do the rest. Each area has its own, and one applies everywhere: the contract is the source of truth, and nobody loosens the types to make a check pass. Without that rule, an `any` clears the error and hides the problem.
+Repository rules do the rest. Each area has its own rules, but the contract is the source of truth everywhere. Nobody loosens the types to make a check pass. Without that rule, an `any` clears the error and hides the problem.
 
 With strict types and the rule in writing, typing mistakes rarely reach me. That leaves my attention for what the compiler cannot see, such as a misunderstood business rule.
+
+When I find myself repeating a sequence of steps, I save it as a skill. Verifying a deployment, for instance, means identifying the revision that went live, testing the user flow that changed and looking for errors in the logs for that release. I can switch agents without having to explain each time what counts as a verified deployment.
 
 ## Gates get refined over time
 
@@ -53,7 +65,7 @@ No project starts with the right gates. They show up as things break.
 
 [timbr](/lab/timbr), my audio app for macOS, is open source, so you can watch it happen. In November I rebuilt the interface with agents. The build passed on my machine and failed on GitHub, because CI ran an earlier version of Swift that is stricter about concurrency. I fixed the code and wrote the difference into the [agent instructions](https://github.com/v1nometrics/timbr/blob/main/AGENTS.md). Any model that opens the project now starts out knowing it.
 
-Some rules stopped being text and became code in the [check script](https://github.com/v1nometrics/timbr/blob/main/scripts/ci_check.sh):
+Some rules stopped being text and became code in the [check script](https://github.com/v1nometrics/timbr/blob/main/scripts/ci_check.sh).
 
 | What I did not want to see again | What stops it now |
 |---|---|
@@ -65,20 +77,10 @@ The main branch only takes a change once that check is green, including when the
 
 An instruction depends on the model remembering it. A gate works with any model, in any session. When writing the rule down is not enough, it becomes a gate.
 
-This is the part that pays off over time. Each mistake leaves the project a little harder to break, and the next model, the next project and whoever joins the team start from there.
-
-## The same design in machine learning
-
-This way of working is not confined to my coding environment. It is the same architecture I use in the AI systems that go into production.
-
-In [SIP's comment classifier](/lab/sip-stance), which runs daily and has processed more than 1.2 million comments, routing follows the same allocation logic. A small specialised model handles almost the entire volume with low latency and predictable cost. Only genuinely ambiguous cases escalate to an LLM. That cut LLM calls for sentiment classification by 71% compared with the previous version, while holding 89.7% accuracy.
-
-Model promotion works like a CI gate. When we trained five candidate models to replace the one in production, the strongest contender improved on neutral comments but regressed on positive and negative ones. Because the acceptance bar had been written before training, none of them shipped. The pipeline protected its own quality in the same way a required check protects the main branch.
-
 ## What stays with me
 
-With this pipeline in place, my work does not disappear; it moves up a layer. Instead of fixing the same slips by hand in session after session, I spend my time on what cannot be delegated: framing the problem, choosing the architecture, judging where extra reasoning still pays off and answering for what reaches production.
+I’m still responsible for framing the problem, choosing the architecture, deciding how much reasoning is worth paying for and answering for what reaches production.
 
-The real advantage of this workflow is not the speed of a single session, but how each iteration compounds into the next. Every cycle improves two things at once: the product that ships and the engineering environment in which the next change will be written, tested and validated.
+That’s where one change starts to pay off for the next. If the queue stalls again when the reviewer kills the first worker, I want to come away with a test that fails before the fix and passes afterwards. The next time someone touches the queue, CI will simulate that crash even if nobody remembers the conversation.
 
-That is why, when people ask which model I use, the most honest answer is still the one from the beginning. The leading models will change again in a few months. What holds up over time is the system around them: repository context, typed contracts, access to real infrastructure and the gates that keep the same mistake from getting through twice.
+So when people ask which model I use, the answer can change by the end of the day. The next agent already has the typed contract, the instructions, access to the infrastructure and now one more test to pass.

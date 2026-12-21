@@ -162,7 +162,7 @@ const pt = {
     readme: "quem sou e trajetória",
   },
   reads: {
-    "ia-como-pipeline": "o classificador que o texto usa como exemplo.",
+    "ia-como-pipeline": "o app de áudio em que uso o ci para preservar as decisões de design.",
     "llms-nao-tornam-pipelines-obsoletos": "o sistema por trás do texto.",
     "econometria-modelo": "uma pesquisa que começa dizendo o que o desenho não estima.",
     "pgvector-default": "a busca vetorial que fiz com postgres e pgvector.",
@@ -170,7 +170,7 @@ const pt = {
   } as Record<string, string>,
   // Keyed by the text that comes next.
   bridges: {
-    "llms-nao-tornam-pipelines-obsoletos": "o texto anterior usa o classificador da sip como exemplo. aqui eu abro esse sistema e mostro quando vale a pena chamar um modelo de linguagem.",
+    "llms-nao-tornam-pipelines-obsoletos": "no próximo texto, mostro como decido quais comentários precisam passar por um modelo de linguagem.",
     "econometria-modelo": "antes de escolher um algoritmo, escrevo o que quero estimar. na próxima nota, faço isso com uma equação.",
     "pgvector-default": "outra decisão que prefiro tomar cedo é onde guardar os vetores de uma busca.",
     "slo-busca": "depois de escolher onde buscar, como saber se a resposta chega a tempo?",

@@ -162,14 +162,14 @@ const en: Copy = {
     readme: "who i am and how i got here",
   },
   reads: {
-    "ia-como-pipeline": "the classifier the article uses as its example.",
+    "ia-como-pipeline": "the audio app where i use ci to enforce design decisions.",
     "llms-nao-tornam-pipelines-obsoletos": "the system behind the article.",
     "econometria-modelo": "a study that starts by saying what its design does not estimate.",
     "pgvector-default": "the vector search i built with postgres and pgvector.",
     "slo-busca": "a search in production, answering in under a second.",
   },
   bridges: {
-    "llms-nao-tornam-pipelines-obsoletos": "the last article uses sip’s classifier as its example. here i open up that system and show when calling a language model is worth it.",
+    "llms-nao-tornam-pipelines-obsoletos": "in the next article, i explain how i decide which comments need a language model.",
     "econometria-modelo": "before picking an algorithm, i write down what i want to estimate. in the next note, i do that with an equation.",
     "pgvector-default": "another decision i like to make early is where to keep the vectors of a search.",
     "slo-busca": "once you know where to search, how do you know the answer arrives in time?",

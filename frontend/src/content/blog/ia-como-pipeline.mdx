@@ -8,7 +8,7 @@ summary: "Um harness com todos os modelos, roteamento por tarefa, a infraestrutu
 Quando me perguntam como uso IA no trabalho, a expectativa costuma ser o nome de um modelo. O modelo é a peça que mais troco. O que fica é o caminho que uma tarefa percorre até virar código em produção, e é nele que invisto meu tempo.
 
 <Flow
-  caption="o caminho de uma tarefa; a última etapa alimenta a segunda"
+  caption="o caminho de uma tarefa e o que a próxima herda dela"
   steps={[
     { label: "tarefa", note: "o que precisa mudar e como vou saber que deu certo" },
     { label: "contexto", note: "regras do repositório, skills e decisões anteriores" },
@@ -21,31 +21,43 @@ Quando me perguntam como uso IA no trabalho, a expectativa costuma ser o nome de
 
 ## Todos os modelos no mesmo lugar
 
-Trabalho no T3 Code com GPT, Claude, Antigravity, Grok, Muse e OpenCode conectados. Todos enxergam o mesmo repositório, e posso começar uma tarefa com um modelo e terminar com outro.
+Trabalho no T3 Code com GPT, Claude, Antigravity, Grok, Muse e OpenCode conectados. Todos enxergam o mesmo repositório. Escolho o modelo manualmente e chego a trocar várias vezes na mesma conversa.
 
-Isso muda a pergunta. Em vez de procurar o melhor modelo, decido quanto raciocínio cada tarefa merece. Renomear um campo em trinta arquivos pede um modelo rápido e barato. Descobrir por que uma fila trava sob concorrência pede o mais capaz que eu tiver, com tempo para pensar.
+Posso começar uma investigação com o Claude, passar a implementação para o Codex e voltar ao Claude quando um teste falha. Se eu tivesse que explicar de novo o problema, o que já testei e por que descartei duas soluções, provavelmente faria bem menos trocas.
+
+É aí que o T3 me poupa trabalho. Quando mudo de provedor, ele [leva parte do histórico](https://t3.codes/docs/portable-handoffs) para a nova sessão. Numa conversa longa, prioriza o pedido original, as mensagens recentes e resultados de comandos. Se uma decisão ficou lá atrás, o agente pode buscar a mensagem em que a tomamos.
+
+O cache fica com cada provedor. A [economia que aparece no painel](https://t3.codes/docs/usage) é uma estimativa do desconto sobre os tokens de entrada em cache, a preços de API. O tempo que eu levaria para colocar o próximo agente a par do problema fica fora dessa conta.
+
+Na hora de escolher, decido quanto raciocínio cada tarefa merece. Renomear um campo em trinta arquivos pede um modelo rápido e barato. Descobrir por que uma fila trava sob concorrência pede o mais capaz que eu tiver, com tempo para pensar.
 
 Sou economista, e para mim isso é alocação de recursos. Mais raciocínio custa dinheiro e espera. Vale pagar enquanto o ganho na resposta compensa, e em boa parte das tarefas ele para de compensar cedo.
 
 A revisão segue a mesma lógica. Quem escreveu o código tende a repetir na revisão as suposições que fez ao escrever. Por isso passo a mudança para outro modelo.
 
+No caso da fila, eu passaria ao revisor o diff e o teste que reproduz o travamento. Pediria que derrubasse um dos dois workers logo depois de ele reservar um item. O outro consegue assumir o trabalho ou a fila volta a travar?
+
 ## O agente precisa enxergar o sistema
 
-Um agente que só lê código dá palpite sobre produção. Por isso conectei praticamente toda a infraestrutura dos projetos via MCP: banco de dados, nuvem, observabilidade, GitHub e deploy.
+Um agente que só lê código dá palpite sobre produção. Por isso conectei praticamente toda a infraestrutura dos projetos via MCP, do banco de dados aos serviços de nuvem, observabilidade, GitHub e deploy.
 
-O que não tem MCP, ele usa pelo terminal. Os modelos atuais são muito bons nisso: leem o `--help`, encadeiam comandos e corrigem a rota quando algo falha. Uma boa CLI já é uma integração pronta.
+O que não tem MCP, ele usa pelo terminal. Os modelos atuais leem o `--help`, encadeiam comandos e corrigem a rota quando algo falha. Uma boa CLI já é uma integração pronta.
 
 Na prática, se uma consulta está lenta, o agente abre o plano de execução, confere os índices, lê os logs do horário e só então propõe a mudança. A conversa começa com evidência.
 
+Quando dá para investigar em paralelo, divido o trabalho. Enquanto um agente confere o que mudou na consulta, outro pode procurar nos logs quando a lentidão começou. Se ela apareceu antes do deploy, já tenho um bom motivo para rever a hipótese de que a última mudança causou o problema.
+
 ## Projetos que a IA tem dificuldade de quebrar
 
-A decisão que mais melhora o código gerado acontece antes do primeiro prompt: a escolha da stack.
+A decisão que mais melhora o código gerado acontece antes do primeiro prompt, quando escolho a stack.
 
 Adoro projetos tipados, e com agentes passei a gostar ainda mais. Na plataforma da SIP, o contrato da API é um pacote compartilhado entre frontend e backend. Se o agente muda um campo de um lado e esquece do outro, o compilador aponta o arquivo e a linha. Ele lê o erro e corrige antes de eu abrir o diff.
 
-As regras do repositório completam o trabalho. Cada área tem as suas, e uma delas vale para todas: o contrato é a fonte da verdade, e ninguém afrouxa a tipagem para fazer um check passar. Sem essa regra, um `any` resolve o erro e esconde o problema.
+As regras do repositório completam o trabalho. Cada área tem as suas, mas em todas elas o contrato é a fonte da verdade. Ninguém afrouxa a tipagem para fazer um check passar. Sem essa regra, um `any` resolve o erro e esconde o problema.
 
 Com tipos estritos e a regra escrita, erro de tipagem quase não chega até mim. Sobra atenção para o que o compilador não vê, como uma regra de negócio mal entendida.
+
+Quando o que se repete é uma sequência de passos, guardo o procedimento numa skill. Conferir um deploy, por exemplo, envolve identificar a revisão que entrou no ar, testar o fluxo que mudou e procurar erros nos logs daquela versão. Posso trocar de agente sem ter que ensinar a ele, toda vez, o que considero uma entrega verificada.
 
 ## Os gates vão sendo lapidados
 
@@ -53,7 +65,7 @@ Nenhum projeto começa com os gates certos. Eles aparecem conforme as coisas que
 
 O [timbr](/pt-BR/lab/timbr), meu app de áudio para macOS, tem o código aberto e dá para ver isso acontecendo. Em novembro, refiz a interface com agentes. O build passava na minha máquina e falhava no GitHub, porque o CI usava uma versão anterior do Swift, mais rígida com concorrência. Corrigi o código e escrevi a diferença nas [instruções dos agentes](https://github.com/v1nometrics/timbr/blob/main/AGENTS.md). Hoje qualquer modelo que abre o projeto já começa sabendo.
 
-Algumas regras deixaram de ser texto e viraram código no [script de verificação](https://github.com/v1nometrics/timbr/blob/main/scripts/ci_check.sh):
+Algumas regras deixaram de ser texto e viraram código no [script de verificação](https://github.com/v1nometrics/timbr/blob/main/scripts/ci_check.sh).
 
 | O que eu não queria de novo | O que barra hoje |
 |---|---|
@@ -65,20 +77,10 @@ A branch principal só aceita a mudança com esse check verde, inclusive quando 
 
 Uma instrução depende de o modelo lembrar dela. Um gate funciona com qualquer modelo, em qualquer sessão. Quando escrever a regra não basta, ela vira gate.
 
-É a parte que rende com o tempo. Cada erro deixa o projeto um pouco mais difícil de quebrar, e o próximo modelo, o próximo projeto e quem mais entrar no time já partem daí.
-
-## O mesmo desenho em machine learning
-
-Esse jeito de pensar não fica restrito ao meu ambiente de desenvolvimento. É o mesmo desenho que aplico nos sistemas de IA que vão para produção.
-
-No [classificador de comentários da SIP](/pt-BR/lab/sip-stance), que roda diariamente e já processou mais de 1,2 milhão de comentários, o roteamento segue a mesma lógica de alocação. Um modelo pequeno e especializado resolve quase todo o volume, com latência baixa e custo previsível. Só os casos genuinamente ambíguos sobem para uma LLM. Isso reduziu em 71% as chamadas de LLM na classificação de sentimento em relação à versão anterior, mantendo 89,7% de acurácia.
-
-O critério de promoção funciona como um gate de CI. Quando treinamos cinco modelos candidatos para substituir o que estava em produção, o melhor deles avançou nos comentários neutros, mas piorou nos positivos e nos negativos. Como a régua estava definida antes do treino, nenhum subiu. O sistema protegeu a própria qualidade do mesmo jeito que um check protege a branch principal.
-
 ## O que continua comigo
 
-Com esse pipeline no lugar, o meu trabalho não some; ele muda de camada. Em vez de corrigir os mesmos deslizes manualmente a cada conversa, concentro meu tempo no que não dá para delegar: definir o problema, escolher a arquitetura, decidir até onde vale pagar por mais raciocínio e responder pelo que vai para produção.
+Continuo responsável por definir o problema, escolher a arquitetura, decidir até onde vale pagar por mais raciocínio e responder pelo que vai para produção.
 
-A maior vantagem desse fluxo não é a velocidade de uma sessão isolada, mas o efeito composto de uma iteração sobre a seguinte. Cada entrega melhora duas coisas ao mesmo tempo: o produto que o usuário recebe e o ambiente de engenharia em que a próxima mudança será escrita, testada e validada.
+É aí que uma entrega começa a melhorar a próxima. Se a fila voltar a travar quando o revisor derrubar o primeiro worker, quero sair dali com um teste que falhe antes da correção e passe depois. Na próxima vez que alguém mexer na fila, o CI vai simular aquela queda, mesmo que ninguém se lembre da conversa.
 
-Por isso, quando me perguntam qual modelo eu uso, a resposta mais honesta continua sendo a do início. Os modelos vão trocar de liderança de novo nos próximos meses. O que sustenta o trabalho no longo prazo é o sistema ao redor deles: o contexto no repositório, os contratos tipados, o acesso à infraestrutura real e os gates que não deixam o mesmo erro passar duas vezes.
+Por isso, quando me perguntam qual modelo eu uso, a resposta pode mudar até o fim do dia. O próximo agente já encontra o contrato tipado, as instruções, o acesso à infraestrutura e, agora, um teste a mais para passar.

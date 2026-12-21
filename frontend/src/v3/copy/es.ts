@@ -162,14 +162,14 @@ const es: Copy = {
     readme: "quién soy y trayectoria",
   },
   reads: {
-    "ia-como-pipeline": "el clasificador que el texto usa como ejemplo.",
+    "ia-como-pipeline": "la aplicación de audio en la que uso el ci para preservar las decisiones de diseño.",
     "llms-nao-tornam-pipelines-obsoletos": "el sistema detrás del texto.",
     "econometria-modelo": "una investigación que empieza diciendo lo que su diseño no estima.",
     "pgvector-default": "la búsqueda vectorial que hice con postgres y pgvector.",
     "slo-busca": "una búsqueda en producción, con respuesta en menos de un segundo.",
   },
   bridges: {
-    "llms-nao-tornam-pipelines-obsoletos": "el texto anterior usa el clasificador de sip como ejemplo. aquí abro ese sistema y muestro cuándo merece la pena llamar a un modelo de lenguaje.",
+    "llms-nao-tornam-pipelines-obsoletos": "en el siguiente artículo explico cómo decido qué comentarios necesitan pasar por un modelo de lenguaje.",
     "econometria-modelo": "antes de elegir un algoritmo, escribo lo que quiero estimar. en la próxima nota lo hago con una ecuación.",
     "pgvector-default": "otra decisión que prefiero tomar pronto es dónde guardar los vectores de una búsqueda.",
     "slo-busca": "una vez elegido dónde buscar, ¿cómo saber si la respuesta llega a tiempo?",
