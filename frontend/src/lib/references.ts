@@ -110,9 +110,9 @@ export const references: Reference[] = [
     year: 2022,
     url: "https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/",
     description: {
-      "pt-BR": "Na classificação de comentários, o vocabulário de uma campanha muda em dias. O capítulo sobre mudanças na distribuição dos dados ajuda a decidir quando rever a amostra de validação.",
-      es: "El vocabulario de una campaña puede cambiar en días. Al leer sobre cambios en la distribución de los datos, me interesa cuánto tiempo sigue siendo representativa la muestra de validación.",
-      en: "Campaign vocabulary can change in days. The chapter on distribution shifts raises a practical question for a comment classifier. How long does the validation sample stay representative?",
+      "pt-BR": "Duas perguntas que levei deste livro para o trabalho. Antes de treinar um modelo, que decisão uma previsão melhoraria? Meses depois, a amostra que usei para validá-lo ainda representa o que ele recebe hoje?",
+      es: "Dos preguntas que incorporé a mi trabajo después de leer este libro. Antes de entrenar un modelo, ¿qué decisión mejoraría con una predicción? Meses después, ¿la muestra que usé para validarlo sigue siendo representativa de los datos que recibe hoy?",
+      en: "Two questions I took from this book. Before I train a model, what decision would a prediction improve? Months later, does my validation sample still represent the data the model sees today?",
     },
     tags: ["ml", "mlops", "systems", "production"],
   },

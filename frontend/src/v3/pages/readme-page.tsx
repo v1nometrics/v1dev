@@ -362,11 +362,7 @@ export function V3ReadmePage({
         </Section>
 
         <Section label={m.principles.title} id="metodo">
-          <div className="prose">
-            {c.profile.method.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
-          </div>
+          <div className="prose">{renderParagraphs(c.profile.method)}</div>
           <Link className="link" href={postHref(locale, "ia-como-pipeline")}>
             {m.principles.link} →
           </Link>
