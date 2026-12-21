@@ -1,5 +1,6 @@
 "use client";
 
+import { Translated } from "../components/translated";
 import { Fragment, useMemo, useState } from "react";
 import Link from "next/link";
 import { profiles } from "@/config/site";
@@ -133,11 +134,11 @@ export function V3ReadmePage({
             <p className="intro-me">
               {c.profile.intro.map((sentence) => (
                 <Fragment key={sentence}>
-                  <span className="line">{bind(sentence)}</span>{" "}
+                  <span className="line"><Translated text={bind(sentence)} /></span>{" "}
                 </Fragment>
               ))}
               <span className="line">
-                {c.profile.leading}
+                <Translated text={c.profile.leading} />
                 <Link href={areaHref(locale, "sip")}>{bind(c.profile.company)}</Link>.
               </span>
             </p>

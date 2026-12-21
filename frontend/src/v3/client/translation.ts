@@ -1,0 +1,63 @@
+import { scrambleFrame } from "@/lib/scramble";
+
+const key = "v1:translation";
+const fields = () => Array.from(document.querySelectorAll<HTMLElement>("[data-translation]"));
+
+// The locale layout can remount or reload, so React refs alone cannot carry the old copy.
+export function rememberTranslation(path: string) {
+  try {
+    sessionStorage.setItem(key, JSON.stringify({
+      path, time: Date.now(), texts: fields().map(el => el.textContent),
+    }));
+  } catch { /* Storage is optional. */ }
+}
+
+export function animateTranslation(path: string) {
+  let raw: string | null;
+  let previous: { path: string; time: number; texts: string[] };
+  try {
+    raw = sessionStorage.getItem(key);
+    if (!raw) return;
+    previous = JSON.parse(raw);
+  } catch { return; }
+  if (previous?.path !== path || Date.now() - previous.time > 15000 ||
+      !Array.isArray(previous.texts) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const items = fields().flatMap((el, i) => {
+    const to = el.textContent || "";
+    const from = previous.texts[i];
+    if (!from || from === to) return [];
+    const words = Array.from(el.querySelectorAll<HTMLElement>(".decode-word"));
+    const offsets = Array.from(to.matchAll(/\S+/g), m => m.index);
+    return [{ el, from, to, words, offsets }];
+  });
+  const start = performance.now();
+  let id: number;
+  function clear() {
+    cancelAnimationFrame(id);
+    for (const { el, words } of items) {
+      el.removeAttribute("data-decoding");
+      for (const word of words) word.lastElementChild?.removeAttribute("data-frame");
+    }
+  }
+  function draw(now: number) {
+    const t = Math.max(0, (now - start) / 900);
+    if (t >= 1) {
+      try {
+        if (sessionStorage.getItem(key) === raw) sessionStorage.removeItem(key);
+      } catch { /* Storage is optional. */ }
+      return clear();
+    }
+    for (const { el, from, to, words, offsets } of items) {
+      const frame = scrambleFrame(from, to, 1 - (1 - t) ** 3);
+      el.setAttribute("data-decoding", "");
+      words.forEach((word, i) => {
+        const pos = offsets[i];
+        word.lastElementChild?.setAttribute("data-frame", frame.slice(pos, pos + (word.textContent?.length ?? 0)));
+      });
+    }
+    id = requestAnimationFrame(draw);
+  }
+  if (items.length) draw(start);
+  return clear;
+}

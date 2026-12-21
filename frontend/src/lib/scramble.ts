@@ -5,7 +5,7 @@
 export const SCRAMBLE_CHARS =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*!?<>[]{}";
 
-const PRESERVE = /[\s.,;:!?()[\]{}<>\/\\-–—·│─┌┐└┘┬▼►←→]/;
+const PRESERVE = /[\s.,;:!?()[\]{}<>\/\\–—·│─┌┐└┘┬▼►←→-]/;
 
 /** One frame of left-to-right matrix morph (same easing curve as `<T>`). */
 export function scrambleFrame(

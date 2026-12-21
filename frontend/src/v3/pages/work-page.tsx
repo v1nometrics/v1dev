@@ -1,3 +1,4 @@
+import { Translated } from "../components/translated";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import type { Locale } from "@/i18n";
@@ -58,9 +59,9 @@ export function V3WorkPage({
                 <span className="word" style={{ ["--n" as string]: w.word.length }}>
                   {w.word}
                 </span>{" "}
-                <span className="full">{w.ask}</span>
+                <span className="full"><Translated text={w.ask} /></span>
               </h1>
-              <p className="lead">{project.summary}</p>
+              <p className="lead"><Translated text={project.summary} /></p>
             </div>
 
             <LivingPrint

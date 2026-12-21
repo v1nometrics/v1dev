@@ -11,6 +11,10 @@ describe("scrambleFrame", () => {
     assert.equal(scrambleFrame("abc", "olá mundo", 1, "X"), "olá mundo");
   });
 
+  test("decodes lowercase and accented letters while retaining punctuation", () => {
+    assert.equal(scrambleFrame("abc-def", "olá-sí!", 0.5, "X"), "XXX-XX!");
+  });
+
   test("mid progress mixes noise without throwing on length mismatch", () => {
     assert.ok(scrambleFrame("short", "a much longer portuguese line", 0.4, "X").length > 5);
   });

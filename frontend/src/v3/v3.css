@@ -853,3 +853,9 @@ body:has(dialog[open]){overflow:hidden}
 .path .org-link{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;font-size:var(--small);color:var(--mute);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 .path .org-link:hover{color:var(--ink);text-decoration-color:currentColor}
 .not-found{min-height:70svh;display:grid;align-content:center}
+
+/* Only the visual copy decodes. Links and line breaks stay in place. */
+[data-decoding] .decode-word{position:relative}
+[data-decoding] .decode-word>span:first-child{opacity:0}
+[data-decoding] [data-frame]{position:absolute;inset:0;white-space:pre;overflow:clip;pointer-events:none}
+[data-decoding] [data-frame]::after{content:attr(data-frame)}

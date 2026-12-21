@@ -1,3 +1,4 @@
+import { Translated } from "../components/translated";
 import Link from "next/link";
 import { profiles } from "@/config/site";
 import type { Locale } from "@/i18n";
@@ -50,7 +51,7 @@ export function V3HomePage({
       <section className="hero" data-tone="papel" data-stop={c.ui.home}>
         <div className="g band">
           <div className="hero-text">
-            <p>{m.home.greeting}</p>
+            <p><Translated text={m.home.greeting} /></p>
             <h1 aria-label={m.home.name}>
               {m.home.name.split(" ").map((w) => (
                 <span key={w} aria-hidden="true">
@@ -59,24 +60,24 @@ export function V3HomePage({
               ))}
             </h1>
             <p className="lead">
-              <span className="line">{m.home.bio}</span>{" "}
+              <span className="line"><Translated text={m.home.bio} /></span>{" "}
               <span className="line">
-                {m.home.move}
-                <Link href={pageHref(locale, "readme")}>{m.home.degree}</Link>
-                {m.home.abroad}
+                <Translated text={m.home.move} />
+                <Link href={pageHref(locale, "readme")}><Translated text={m.home.degree} /></Link>
+                <Translated text={m.home.abroad} />
               </span>{" "}
               <span className="line">
-                {m.home.leading}
+                <Translated text={m.home.leading} />
                 <Link href={areaHref(locale, "sip")}>{bind("santana inteligência política")}</Link>.
               </span>{" "}
-              <span className="line">{bind(m.home.team)}</span>
+              <span className="line"><Translated text={bind(m.home.team)} /></span>
             </p>
             <div className="links">
               <Link className="link" href={pageHref(locale, "lab")}>
-                {c.ui.projects}
+                <Translated text={c.ui.projects} />
               </Link>
               <Link className="link" href={pageHref(locale, "readme")}>
-                {c.ui.path}
+                <Translated text={c.ui.path} />
               </Link>
               <a className="link" href={email}>
                 email

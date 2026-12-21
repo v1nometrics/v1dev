@@ -1,3 +1,4 @@
+import { Translated } from "../components/translated";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import type { Locale } from "@/i18n";
@@ -70,9 +71,9 @@ export function PageHead({
 }) {
   return (
     <header className="head band g" data-tone={hue}>
-      <h1 className={long ? "long" : undefined}>{title}</h1>
+      <h1 className={long ? "long" : undefined}><Translated text={title} /></h1>
       <div className="rail">{rail}</div>
-      <p className="lead">{lead}</p>
+      <p className="lead"><Translated text={lead} /></p>
     </header>
   );
 }

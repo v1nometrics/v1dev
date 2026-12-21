@@ -1,6 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Translated } from "../components/translated";
+import { animateTranslation, rememberTranslation } from "../client/translation";
+import { useLayoutEffect, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { localPath, plainPath, profiles, rssPath } from "@/config/site";
@@ -508,12 +510,15 @@ export function V3Shell({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [openFinder, closeFinder]);
 
+  useLayoutEffect(() => animateTranslation(localPath(locale, plainPath(pathname))), [locale, pathname]);
+
   // Switch locale keeping current path & hash
   const switchLocale = useCallback(
     (target: Locale) => {
       if (target === locale) return;
       const nextUrl = localPath(target, plainPath(pathname)) + (typeof window !== "undefined" ? window.location.hash : "");
       closeFinder();
+      rememberTranslation(localPath(target, plainPath(pathname)));
       router.push(nextUrl);
     },
     [locale, pathname, router, closeFinder],
@@ -588,7 +593,7 @@ export function V3Shell({
                   }
                 }}
               >
-                {pageLabel(locale, k)}
+                <Translated text={pageLabel(locale, k)} />
               </Link>
             );
           })}
