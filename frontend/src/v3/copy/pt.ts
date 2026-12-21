@@ -56,8 +56,8 @@ const pt = {
     "sip-coleta": {
       word: "monitoramento",
       ask: "como acompanhar nove campanhas todos os dias e manter o custo previsível?",
-      rule: "antes de automatizar uma etapa, calculo quanto ela vai custar em um mês de operação e quanto tempo vai tomar na manhã de maior movimento.",
-      then: "o mesmo cálculo vale para os comentários. quando compensa chamar uma llm?",
+      rule: "quando alguém da campanha pergunta “vocês viram isso?”, quero que o nosso alerta já esteja na conversa, com a fonte e o contexto.",
+      then: "uma das perguntas que vêm depois do alerta é como as pessoas reagiram àquela fala.",
       near: ["a coleta pelo navegador", "como medir a confiabilidade da coleta", "o que chega às equipes de campanha"],
       caption: "na simulação, três fluxos retomam a coleta e preenchem as lacunas. os círculos vazios marcam o que ainda falta recuperar.",
       alt: "fluxos de dados formam uma grade. três linhas interrompidas se recuperam e uma coluna permanece vazia.",

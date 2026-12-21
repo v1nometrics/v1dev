@@ -7,7 +7,7 @@ status: "production"
 period: "2026 — hoje"
 order: 3
 stack: ["TypeScript", "NestJS", "Playwright", "PostgreSQL", "Meta Graph API", "Ad Library", "Native Messaging"]
-summary: "Na SIP, lidero a equipe que monitora a imprensa e quase dez redes sociais. De janeiro a outubro de 2026, fizemos 2,97 milhões de medições em 507 perfis. Construímos scrapers próprios para controlar o custo de cada atualização e entregar os dados a tempo da reunião da manhã."
+summary: "Na SIP, lidero a equipe que monitora a web aberta e quase dez redes sociais. Queremos ser os primeiros a avisar cada campanha quando surge algo relevante. Só nos 507 perfis acompanhados de janeiro a outubro de 2026, fizemos 2,97 milhões de medições."
 metrics:
   - value: "1.014.598"
     label: "registros de coleta no Instagram · mai–ago 2026"
@@ -17,6 +17,14 @@ metrics:
     label: "perfis acompanhados · jan–out 2026"
 ---
 
+## Onde a história começa
+
+Uma entrevista sai num blog do interior. Uma página de fofoca recorta quinze segundos. O trecho circula nas redes e, horas depois, o candidato publica o vídeo no próprio perfil. Se começássemos pelo perfil, a história começaria no fim.
+
+Na SIP, acompanhamos a evolução de cada conta. Em paralelo, buscamos menções em toda a **web aberta**, de jornais nacionais e portais de notícias a rádios locais, blogs independentes, colunas sociais e sites de entretenimento. Chamamos essa frente de **Mar Aberto**.
+
+No exemplo da entrevista, o alerta que eu gostaria de receber teria os quinze segundos que estão circulando, a resposta completa e o link para a gravação original. A diferença entre o corte e a fala inteira pode ser justamente o que a equipe precisa saber.
+
 ## Por que construímos nossos próprios scrapers
 
 O vídeo de uma entrevista pode ficar meses no ar. A audiência e as respostas mudam a cada hora. Se a cada atualização pagamos para extrair de novo o vídeo, a legenda e todos os comentários, a conta cresce até quando quase nada mudou.
@@ -25,12 +33,6 @@ O vídeo de uma entrevista pode ficar meses no ar. A audiência e as respostas m
 
 Manter esses coletores exige trabalho sempre que uma plataforma muda. Para decidir onde investir esse tempo, comparo o custo de manutenção com o de pagar por cada extração ao longo de meses. Para estimar o custo mensal, levo em conta o número de perfis, a frequência das consultas e as novas tentativas em dias de falha. Cada consulta redundante também reduz o tempo disponível antes do relatório da manhã.
 
-## Onde a história começa
-
-Uma entrevista sai num portal local. Outros veículos reproduzem a manchete. Um trecho circula nas redes e só mais tarde o candidato publica o vídeo no próprio perfil. Se começássemos pelo perfil, a história começaria no fim.
-
-Na SIP, minha equipe construiu duas formas de acompanhar esse percurso. Uma segue **perfis ao longo do tempo**. A outra, o **Mar Aberto**, procura menções públicas nas redes e na imprensa, inclusive onde a campanha nunca publicou.
-
 ## O que coletamos todos os dias
 
 Acompanhamos publicações, vídeos, interações e métricas de audiência em redes como Instagram, Facebook, TikTok, X, YouTube e Kwai. Cada plataforma expõe uma parte diferente dessa atividade. Construímos scrapers próprios para ler perfis, percorrer publicações e extrair respostas. Para os dados que exigem uma sessão autenticada, o [Trecho](/pt-BR/lab/trecho-coletor) permite coletar pelo navegador. A pessoa responsável resolve qualquer pedido de autenticação.
@@ -38,6 +40,8 @@ Acompanhamos publicações, vídeos, interações e métricas de audiência em r
 A mídia paga exige outra leitura. Nas contas da campanha, usamos a **Meta Graph API** para separar interações orgânicas e pagas. Para acompanhar anúncios de terceiros, consultamos a **Biblioteca de Anúncios da Meta**.
 
 ## Mar Aberto e clipping de imprensa
+
+Combinamos os feeds dos veículos com buscas no Google Notícias, no Bing Notícias e na web. Em uma revisão de cobertura, a busca encontrou uma pauta do PlatôBR que os feeds deixaram passar. Incluímos o portal na rotina.
 
 Nosso coletor de imprensa acompanha os veículos, abre as matérias e extrai o texto. Uma pessoa pode ser citada no décimo parágrafo sem aparecer no título. Por isso, guardamos o trecho que sustenta a menção e o link para a fonte.
 
@@ -66,3 +70,9 @@ No [classificador de comentários](/pt-BR/lab/sip-stance), um modelo especializa
 Só no Instagram, de 26 de maio a 10 de agosto de 2026, processamos **1.014.598 registros de coleta em 1.282 lotes**. Uma publicação pode aparecer em várias coletas à medida que a conversa evolui.
 
 De 8 de janeiro a 25 de outubro de 2026, registramos **2.973.367 medições de 507 perfis**. É essa sequência de observações que permite comparar o crescimento de uma conta antes e depois de uma entrevista.
+
+## Depois do alerta
+
+Voltemos aos quinze segundos da entrevista. Quem escolheu aquele trecho? Em que cidade ele ganhou força primeiro? O que mudou quando a fala saiu do blog local e chegou à imprensa nacional?
+
+Para avisar a equipe, importa o tempo entre a publicação e o alerta. Para responder a essas perguntas, importa ter guardado as versões, os horários, as fontes e a evolução da audiência. O que dá para reconstruir com esse histórico merece um artigo à parte.

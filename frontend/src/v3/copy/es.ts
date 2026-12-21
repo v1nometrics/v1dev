@@ -57,8 +57,8 @@ const es: Copy = {
     "sip-coleta": {
       word: "monitoreo",
       ask: "¿cómo mantener un coste previsible al seguir nueve campañas a diario?",
-      rule: "antes de automatizar una tarea, calculo cuánto costará durante un mes y cuánto tiempo llevará en la mañana de mayor actividad.",
-      then: "con los comentarios surge la misma pregunta. ¿cuándo merece la pena recurrir a un llm?",
+      rule: "cuando alguien del equipo pregunta «¿habéis visto esto?», quiero que nuestra alerta ya esté en el chat, con la fuente y el contexto.",
+      then: "después del aviso, una de las preguntas es cómo reaccionó la gente al vídeo.",
       near: ["la recogida de datos en el navegador", "cómo mido la fiabilidad del sistema", "qué reciben los equipos de campaña"],
       caption: "en la simulación, tres flujos se reanudan y completan los datos pendientes. los círculos vacíos indican lo que falta por recuperar.",
       alt: "los flujos de datos forman una cuadrícula. tres líneas interrumpidas se reanudan y una columna queda vacía.",

@@ -7,7 +7,7 @@ status: "production"
 period: "2026 — actualidad"
 order: 3
 stack: ["TypeScript", "NestJS", "Playwright", "PostgreSQL", "Meta Graph API", "Ad Library", "Native Messaging"]
-summary: "En SIP dirijo al equipo que sigue la prensa y casi diez redes sociales. De enero a octubre de 2026, registramos 2,97 millones de mediciones en 507 perfiles. Desarrollamos scrapers propios para controlar el coste de cada actualización y llegar a tiempo al informe de la mañana."
+summary: "En SIP dirijo al equipo que sigue la web abierta y casi diez redes sociales. Queremos ser los primeros en avisar a cada campaña cuando surge algo relevante. De enero a octubre de 2026, registramos 2,97 millones de mediciones en 507 perfiles."
 metrics:
   - value: "1.014.598"
     label: "registros de recogida en Instagram · may–ago 2026"
@@ -17,6 +17,14 @@ metrics:
     label: "perfiles monitorizados · ene–oct 2026"
 ---
 
+## Dónde empieza la historia
+
+Un blog local publica una entrevista. Una cuenta de prensa del corazón recorta quince segundos. El fragmento circula por las redes y, horas después, el candidato publica el vídeo en su perfil. Si empezáramos por su cuenta, llegaríamos al final de la historia.
+
+En SIP seguimos la evolución de cada perfil. En paralelo, buscamos menciones en la **web abierta**, desde diarios nacionales y portales de noticias hasta webs de radios locales, blogs independientes, columnas de sociedad y páginas de entretenimiento.
+
+El aviso que me gustaría recibir incluiría esos quince segundos, la respuesta completa y el enlace a la grabación original. Lo que se queda fuera del corte puede ser justo lo que el equipo necesita saber.
+
 ## Por qué desarrollamos nuestros propios scrapers
 
 El vídeo de una entrevista puede seguir publicado durante meses. La audiencia y las respuestas pueden cambiar cada hora. Si en cada actualización pagamos por extraer de nuevo el vídeo, la descripción y todos los comentarios, la factura crece incluso cuando apenas ha cambiado nada.
@@ -25,12 +33,6 @@ El vídeo de una entrevista puede seguir publicado durante meses. La audiencia y
 
 Mantener los scrapers exige trabajo cada vez que cambia una plataforma. Para decidir dónde invertir ese tiempo, comparo el coste de mantenimiento con el de pagar por cada extracción durante meses. Para estimar el coste mensual tengo en cuenta el número de perfiles, la frecuencia de las consultas y los reintentos previstos cuando falla una fuente. Cada consulta redundante deja menos tiempo para incorporar información nueva al informe de la mañana.
 
-## Dónde empieza la historia
-
-Un diario local publica una entrevista. Otros medios se hacen eco del titular. Un fragmento circula por las redes y, horas después, el candidato publica el vídeo en su perfil. Si empezáramos por su cuenta, llegaríamos al final de la historia.
-
-En SIP, mi equipo desarrolló dos formas de seguir ese recorrido. Una analiza la **evolución de cada perfil**. La otra busca menciones públicas en las redes y en la prensa, incluso allí donde la campaña nunca ha publicado.
-
 ## Qué recogemos a diario
 
 Seguimos publicaciones, vídeos, interacciones y métricas de audiencia en redes como Instagram, Facebook, TikTok, X, YouTube y Kwai. Cada plataforma permite ver una parte distinta de esa actividad. Desarrollamos scrapers propios para consultar perfiles, recorrer publicaciones y extraer respuestas. Cuando se necesita una sesión autenticada, [Trecho](/es/lab/trecho-coletor) permite recoger los datos desde el navegador. La persona responsable se encarga de volver a iniciar sesión cuando hace falta.
@@ -38,6 +40,8 @@ Seguimos publicaciones, vídeos, interacciones y métricas de audiencia en redes
 La publicidad requiere un análisis aparte. En las cuentas de la campaña usamos la **API Graph de Meta** para distinguir las interacciones orgánicas de las de pago. Para seguir los anuncios de terceros, consultamos la **Biblioteca de anuncios de Meta**.
 
 ## Cómo seguimos una noticia fuera de los canales de campaña
+
+Combinamos los canales de los medios con búsquedas en Google Noticias, Bing Noticias y la web. Al revisar la cobertura, una búsqueda encontró una noticia del portal brasileño PlatôBR que se nos había escapado. Incorporamos su canal a la revisión diaria.
 
 Nuestro scraper de prensa sigue a los medios, abre los artículos y extrae el texto. A veces el nombre de un candidato aparece por primera vez en el décimo párrafo. Guardamos el pasaje que lo menciona y el enlace a la fuente.
 
@@ -66,3 +70,9 @@ En el [clasificador de comentarios](/es/lab/sip-stance), un modelo especializado
 Solo en Instagram procesamos **1.014.598 registros en 1.282 lotes** entre el 26 de mayo y el 10 de agosto de 2026. Una publicación puede aparecer en varios lotes a medida que avanza la conversación.
 
 Del 8 de enero al 25 de octubre de 2026 registramos **2.973.367 mediciones de 507 perfiles**. Esas observaciones sucesivas permiten comparar el ritmo de crecimiento de una cuenta antes y después de una entrevista.
+
+## Después de la alerta
+
+Volvamos a los quince segundos de la entrevista. ¿Quién eligió ese fragmento? ¿En qué ciudad empezó a circular con fuerza? ¿Cómo cambió la historia al pasar de un blog local a la prensa nacional?
+
+Para dar el aviso, importa el tiempo que transcurre entre la publicación y la alerta. Para responder a esas preguntas, hace falta conservar las versiones, las horas de publicación, las fuentes y la evolución de la audiencia. Lo que podemos reconstruir con ese historial merece un artículo aparte.

@@ -57,8 +57,8 @@ const en: Copy = {
     "sip-coleta": {
       word: "monitoring",
       ask: "how do you keep daily monitoring costs predictable across nine campaigns?",
-      rule: "before i automate a step, i work out what it will cost over a month and how long it will take on our busiest morning.",
-      then: "the same question comes up with comments. when is an llm call worth the cost?",
+      rule: "by the time someone in the campaign chat asks “have you seen this?”, i want our alert to be there already, with the source and the context.",
+      then: "one question after the alert is how people reacted to the clip.",
       near: ["collecting data in the browser", "how i measure reliability", "what the campaign teams receive"],
       caption: "in this simulation, three streams resume and fill in the gaps. empty circles mark records still missing.",
       alt: "data streams form a grid. three interrupted lines resume and one column stays empty.",

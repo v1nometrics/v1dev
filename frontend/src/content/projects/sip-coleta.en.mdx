@@ -7,7 +7,7 @@ status: "production"
 period: "2026 — now"
 order: 3
 stack: ["TypeScript", "NestJS", "Playwright", "PostgreSQL", "Meta Graph API", "Ad Library", "Native Messaging"]
-summary: "At SIP, I lead the team that monitors the press and nearly ten social platforms. From January to October 2026, we recorded 2.97 million snapshots across 507 accounts. We built our own scrapers to control the cost of each refresh and meet the morning briefing deadline."
+summary: "At SIP, I lead the team monitoring the open web and nearly ten social platforms. Our goal is to be the first to alert each campaign when a story matters. From January to October 2026, we recorded 2.97 million snapshots across 507 accounts."
 metrics:
   - value: "1,014,598"
     label: "Instagram collection events · May–Aug 2026"
@@ -17,6 +17,14 @@ metrics:
     label: "profiles tracked · Jan–Oct 2026"
 ---
 
+## Where the story starts
+
+A small-town blog publishes an interview. A celebrity gossip account cuts out fifteen seconds. The clip spreads across social media. Hours later, the candidate posts the video. If we started with the candidate’s account, we’d catch the story at the end.
+
+At SIP, we track how individual accounts perform over time. In parallel, we search the **open web** for mentions across national newspapers, news sites, local radio websites, independent blogs, society columns and entertainment outlets.
+
+The alert I’d want to receive would put those fifteen seconds next to the full answer and link to the original recording. What the clip leaves out might be the very thing the team needs to know.
+
 ## Why we built our own scrapers
 
 An interview can stay online for months. Its audience and the replies can change by the hour. If we pay to extract the video, caption and entire comment history on every refresh, the bill keeps growing even when very little has changed.
@@ -25,12 +33,6 @@ An interview can stay online for months. Its audience and the replies can change
 
 We take on maintenance whenever a platform changes. To decide where that work pays off, I compare the engineering time with months of per-item fees. My monthly estimate accounts for the number of profiles, how often we check them and how many retries to expect when a source fails. Every redundant request leaves less room to get new information into the morning briefing.
 
-## Where the story starts
-
-A local paper publishes an interview. Other outlets pick up the headline. A clip circulates on social media. Hours later, the candidate posts the video. If we started with the candidate’s account, we’d catch the story at the end.
-
-My team built two ways to follow that story. We track **how individual accounts perform over time**. We also search for **mentions beyond the campaign’s own channels**, from local news articles to public posts by people we don’t already follow.
-
 ## What we collect every day
 
 We track posts, videos, interactions and audience metrics across platforms including Instagram, Facebook, TikTok, X, YouTube and Kwai. Each platform exposes a different slice of that activity. We built our own scrapers to read profiles, work through feeds and extract replies. When access requires a signed-in session, [Trecho](/lab/trecho-coletor) lets an operator collect data in the browser. The operator handles any request to sign in again.
@@ -38,6 +40,8 @@ We track posts, videos, interactions and audience metrics across platforms inclu
 Paid media raises a separate question. On campaign accounts, we use the **Meta Graph API** to distinguish organic from paid engagement. To track ads run by others, we use the **Meta Ad Library**.
 
 ## How we follow a story beyond campaign accounts
+
+We combine publisher feeds with searches on Google News, Bing News and the wider web. During one coverage review, a search turned up a story from the Brazilian news site PlatôBR that our feeds had missed. We added its feed to our daily checks.
 
 Our press scraper follows news outlets, opens articles and extracts the body text. A candidate might first appear ten paragraphs into a story. We keep the passage that mentions them and a link to the source.
 
@@ -66,3 +70,9 @@ In our [comment classifier](/lab/sip-stance), a specialised model makes the firs
 On Instagram alone, we processed **1,014,598 collection events in 1,282 batches** between 26 May and 10 August 2026. A post can appear in several batches as the conversation develops.
 
 From 8 January to 25 October 2026, we recorded **2,973,367 metric snapshots across 507 profiles**. Those repeated observations let us compare how fast an account grew before and after an interview.
+
+## After the alert
+
+Back to those fifteen seconds. Who picked that clip? Where did it first gain traction? How did the story change on its way from a local blog to the national press?
+
+For the alert, what matters is the time between publication and delivery. Answering those questions takes a history of edits, timestamps, sources and audience growth. What we can reconstruct from that history deserves an article of its own.
