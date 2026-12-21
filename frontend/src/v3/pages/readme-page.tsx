@@ -359,6 +359,10 @@ export function V3ReadmePage({
 
         <Section label={m.principles.title} id="metodo">
           <div className="prose">
+            <p>
+              {c.profile.recurringCost}{" "}
+              <Link href={workHref(locale, "sip-coleta")}>{c.profile.monitoringLink} →</Link>
+            </p>
             <p>{c.profile.method[0]}</p>
             <p>
               {c.profile.method[1]}{" "}

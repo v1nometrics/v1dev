@@ -7,7 +7,7 @@ status: "production"
 period: "2026 — now"
 order: 3
 stack: ["TypeScript", "NestJS", "Playwright", "PostgreSQL", "Meta Graph API", "Ad Library", "Native Messaging"]
-summary: "At SIP, I lead the team that monitors the press and nearly ten social platforms every day. From January to October 2026, we tracked 507 accounts and recorded 2.97 million snapshots of their performance."
+summary: "At SIP, I lead the team that monitors the press and nearly ten social platforms. From January to October 2026, we recorded 2.97 million snapshots across 507 accounts. We built our own scrapers to control the cost of each refresh and meet the morning briefing deadline."
 metrics:
   - value: "1,014,598"
     label: "Instagram collection events · May–Aug 2026"
@@ -16,6 +16,14 @@ metrics:
   - value: "507"
     label: "profiles tracked · Jan–Oct 2026"
 ---
+
+## Why we built our own scrapers
+
+An interview can stay online for months. Its audience and the replies can change by the hour. If we pay to extract the video, caption and entire comment history on every refresh, the bill keeps growing even when very little has changed.
+
+**What’s worth fetching again?** With our own scrapers, we can refresh the metrics on a known post, check for new replies and retry just the part that failed. We also decide what counts as a new post, how to handle duplicates and how to verify coverage for each source.
+
+We take on maintenance whenever a platform changes. To decide where that work pays off, I compare the engineering time with months of per-item fees. My monthly estimate accounts for the number of profiles, how often we check them and how many retries to expect when a source fails. Every redundant request leaves less room to get new information into the morning briefing.
 
 ## Where the story starts
 
@@ -46,6 +54,12 @@ If we have the video but some replies are missing, we keep the video and put the
 </Callout>
 
 We split queues by task, limit concurrency per platform and compare what arrived against any totals the source provides. A second pass checks for recent posts missing from the feed. We cap retries. By the time the briefing is due, analysts can tell a quiet night from a gap in coverage.
+
+## When an LLM call earns its keep
+
+Our collectors compare IDs, dates and counts in code. Sending every record to an LLM would add cost and latency on every refresh. Interpreting a sarcastic reply is a different problem. Context can change its meaning.
+
+In our [comment classifier](/lab/sip-stance), a specialised model makes the first pass in about **35 ms per comment**. From version 4 to version 5, we cut the share of comments sent to an LLM for sentiment analysis from **8.1% to 2.3%**. For every 10,000 comments, the LLM now sees 230 of them, down from 810.
 
 ## Two measures of scale
 

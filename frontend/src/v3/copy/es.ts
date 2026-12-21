@@ -56,9 +56,9 @@ const es: Copy = {
     },
     "sip-coleta": {
       word: "monitoreo",
-      ask: "¿cómo seguir día a día la repercusión de nueve campañas en las redes y en la prensa?",
-      rule: "si el volumen cae a la mitad, el equipo necesita saber si la conversación perdió fuerza o si una fuente dejó de responder.",
-      then: "una vez recogidos los comentarios, ¿cómo sabemos a quién apoya quien escribe?",
+      ask: "¿cómo mantener un coste previsible al seguir nueve campañas a diario?",
+      rule: "antes de automatizar una tarea, calculo cuánto costará durante un mes y cuánto tiempo llevará en la mañana de mayor actividad.",
+      then: "con los comentarios surge la misma pregunta. ¿cuándo merece la pena recurrir a un llm?",
       near: ["la recogida de datos en el navegador", "cómo mido la fiabilidad del sistema", "qué reciben los equipos de campaña"],
       caption: "en la simulación, tres flujos se reanudan y completan los datos pendientes. los círculos vacíos indican lo que falta por recuperar.",
       alt: "los flujos de datos forman una cuadrícula. tres líneas interrumpidas se reanudan y una columna queda vacía.",
@@ -287,6 +287,8 @@ const es: Copy = {
     ],
     edition: "ver la edición",
     pathRail: "formación y trabajo. en el cuadro se ve lo que ocurrió a la vez.",
+    recurringCost: "antes de automatizar una tarea diaria, calculo el coste de un mes entero. en sip, si solo cambia el número de reproducciones, actualizamos esa cifra sin volver a descargar el vídeo.",
+    monitoringLink: "por qué desarrollamos nuestros propios scrapers",
     method: [
       "la economía me enseñó a preguntar qué mide de verdad una comparación. en sip, entrenamos cinco modelos para sustituir al que estaba en producción y fijamos antes el listón: no empeorar respecto a él con los mismos comentarios clasificados por personas. el mejor de los cinco acertaba más en los neutros y menos en los positivos y negativos. no superó el listón, así que mantuvimos el que ya funcionaba.",
       "cuando la clasificación se volvió lenta bajo carga, mantuvimos el modelo y pasamos las llamadas al llm a una cola separada. la etapa principal quedó entre cuatro y cinco veces más rápida.",

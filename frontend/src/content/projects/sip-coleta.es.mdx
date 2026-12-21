@@ -7,7 +7,7 @@ status: "production"
 period: "2026 — actualidad"
 order: 3
 stack: ["TypeScript", "NestJS", "Playwright", "PostgreSQL", "Meta Graph API", "Ad Library", "Native Messaging"]
-summary: "En SIP dirijo al equipo que sigue a diario la prensa y casi diez redes sociales. De enero a octubre de 2026, registramos casi tres millones de mediciones de audiencia e interacción en 507 perfiles."
+summary: "En SIP dirijo al equipo que sigue la prensa y casi diez redes sociales. De enero a octubre de 2026, registramos 2,97 millones de mediciones en 507 perfiles. Desarrollamos scrapers propios para controlar el coste de cada actualización y llegar a tiempo al informe de la mañana."
 metrics:
   - value: "1.014.598"
     label: "registros de recogida en Instagram · may–ago 2026"
@@ -16,6 +16,14 @@ metrics:
   - value: "507"
     label: "perfiles monitorizados · ene–oct 2026"
 ---
+
+## Por qué desarrollamos nuestros propios scrapers
+
+El vídeo de una entrevista puede seguir publicado durante meses. La audiencia y las respuestas pueden cambiar cada hora. Si en cada actualización pagamos por extraer de nuevo el vídeo, la descripción y todos los comentarios, la factura crece incluso cuando apenas ha cambiado nada.
+
+**¿Qué merece la pena volver a consultar?** Con nuestros scrapers podemos actualizar las métricas de una publicación conocida, comprobar si hay respuestas nuevas y repetir solo la parte que falló. También definimos qué cuenta como publicación nueva, cómo tratar los duplicados y cómo verificar la cobertura de cada fuente.
+
+Mantener los scrapers exige trabajo cada vez que cambia una plataforma. Para decidir dónde invertir ese tiempo, comparo el coste de mantenimiento con el de pagar por cada extracción durante meses. Para estimar el coste mensual tengo en cuenta el número de perfiles, la frecuencia de las consultas y los reintentos previstos cuando falla una fuente. Cada consulta redundante deja menos tiempo para incorporar información nueva al informe de la mañana.
 
 ## Dónde empieza la historia
 
@@ -46,6 +54,12 @@ Si ya tenemos el vídeo y faltan respuestas, guardamos el vídeo y devolvemos la
 </Callout>
 
 Separamos las colas por tarea, limitamos la concurrencia por plataforma y comparamos los datos recibidos con los totales que ofrece cada fuente. En una segunda pasada comprobamos si falta alguna publicación reciente. Limitamos los reintentos. Cuando llega la hora del informe, el analista puede distinguir una noche tranquila de una laguna en la cobertura.
+
+## Cuándo merece la pena recurrir a un LLM
+
+Durante la recogida, el código compara identificadores, fechas y recuentos. Enviar cada registro a un LLM añadiría coste y latencia en cada actualización. En cambio, al interpretar una respuesta irónica, el contexto puede cambiar el sentido del mensaje.
+
+En el [clasificador de comentarios](/es/lab/sip-stance), un modelo especializado hace la primera lectura en unos **35 ms por comentario**. De la versión 4 a la 5, el porcentaje de comentarios que enviamos al LLM para analizar el sentimiento bajó **del 8,1 % al 2,3 %**. Por cada 10.000 comentarios, eso equivale a pasar de 810 a 230 envíos.
 
 ## Dos medidas de escala
 

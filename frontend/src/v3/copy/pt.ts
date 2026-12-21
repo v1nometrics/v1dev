@@ -55,9 +55,9 @@ const pt = {
     },
     "sip-coleta": {
       word: "monitoramento",
-      ask: "como acompanhar a repercussão de nove campanhas nas redes e na imprensa, dia após dia?",
-      rule: "se o volume cai pela metade, a equipe precisa saber se a conversa esfriou ou se uma fonte parou de responder.",
-      then: "quando a conversa chega aos comentários, como saber de que lado está quem escreveu?",
+      ask: "como acompanhar nove campanhas todos os dias e manter o custo previsível?",
+      rule: "antes de automatizar uma etapa, calculo quanto ela vai custar em um mês de operação e quanto tempo vai tomar na manhã de maior movimento.",
+      then: "o mesmo cálculo vale para os comentários. quando compensa chamar uma llm?",
       near: ["a coleta pelo navegador", "como medir a confiabilidade da coleta", "o que chega às equipes de campanha"],
       caption: "na simulação, três fluxos retomam a coleta e preenchem as lacunas. os círculos vazios marcam o que ainda falta recuperar.",
       alt: "fluxos de dados formam uma grade. três linhas interrompidas se recuperam e uma coluna permanece vazia.",
@@ -289,6 +289,8 @@ const pt = {
     ] as (string | { to: string; text: string })[][],
     edition: "ver a edição",
     pathRail: "formação e trabalho. no quadro dá para ver o que aconteceu junto.",
+    recurringCost: "antes de automatizar uma tarefa diária, faço a conta para um mês inteiro. na sip, se o vídeo continua igual e só a audiência mudou, atualizamos a medição sem baixar o vídeo de novo.",
+    monitoringLink: "por que construímos nossos scrapers",
     method: [
       "a economia me ensinou a perguntar o que uma comparação de fato mede. na sip, treinamos cinco modelos para substituir o que estava em produção e definimos a régua antes: não piorar em relação a ele nos mesmos comentários classificados por pessoas. o melhor dos cinco acertava mais nos neutros e menos nos positivos e nos negativos. não passou na régua, então mantivemos o que já rodava.",
       "quando a classificação ficou lenta sob carga, mantivemos o modelo e passamos as chamadas ao llm para uma fila separada. a etapa principal ficou de quatro a cinco vezes mais rápida.",

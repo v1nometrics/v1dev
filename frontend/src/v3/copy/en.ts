@@ -56,9 +56,9 @@ const en: Copy = {
     },
     "sip-coleta": {
       word: "monitoring",
-      ask: "how do you track the response to nine campaigns across social media and the press, day after day?",
-      rule: "when volume drops by half, the team needs to know whether the conversation went quiet or a source stopped responding.",
-      then: "once the comments are in, how do we tell whose side the writer is on?",
+      ask: "how do you keep daily monitoring costs predictable across nine campaigns?",
+      rule: "before i automate a step, i work out what it will cost over a month and how long it will take on our busiest morning.",
+      then: "the same question comes up with comments. when is an llm call worth the cost?",
       near: ["collecting data in the browser", "how i measure reliability", "what the campaign teams receive"],
       caption: "in this simulation, three streams resume and fill in the gaps. empty circles mark records still missing.",
       alt: "data streams form a grid. three interrupted lines resume and one column stays empty.",
@@ -287,6 +287,8 @@ const en: Copy = {
     ],
     edition: "see this edition",
     pathRail: "study and work. the chart shows what happened at the same time.",
+    recurringCost: "before i automate a daily task, i price out a month of runs. at sip, if only the view count changes, we update that number without downloading the video again.",
+    monitoringLink: "why we built our own scrapers",
     method: [
       "economics taught me to ask what a comparison actually measures. at sip, we trained five models to replace the one in production and set the bar first: get no worse than it on the same comments labelled by people. the best of the five did better on neutral ones and worse on positive and negative ones. it did not clear the bar, so we kept what was already running.",
       "when classification slowed down under load, we kept the model and moved the llm calls to a separate queue. the main step became four to five times faster.",

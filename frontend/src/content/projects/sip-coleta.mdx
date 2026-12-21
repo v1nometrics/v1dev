@@ -7,7 +7,7 @@ status: "production"
 period: "2026 — hoje"
 order: 3
 stack: ["TypeScript", "NestJS", "Playwright", "PostgreSQL", "Meta Graph API", "Ad Library", "Native Messaging"]
-summary: "Na SIP, lidero a equipe que monitora diariamente a imprensa e quase dez redes sociais. De janeiro a outubro de 2026, fizemos quase três milhões de medições de audiência e engajamento em 507 perfis."
+summary: "Na SIP, lidero a equipe que monitora a imprensa e quase dez redes sociais. De janeiro a outubro de 2026, fizemos 2,97 milhões de medições em 507 perfis. Construímos scrapers próprios para controlar o custo de cada atualização e entregar os dados a tempo da reunião da manhã."
 metrics:
   - value: "1.014.598"
     label: "registros de coleta no Instagram · mai–ago 2026"
@@ -16,6 +16,14 @@ metrics:
   - value: "507"
     label: "perfis acompanhados · jan–out 2026"
 ---
+
+## Por que construímos nossos próprios scrapers
+
+O vídeo de uma entrevista pode ficar meses no ar. A audiência e as respostas mudam a cada hora. Se a cada atualização pagamos para extrair de novo o vídeo, a legenda e todos os comentários, a conta cresce até quando quase nada mudou.
+
+**O que vale a pena buscar de novo?** Com os nossos scrapers, podemos atualizar as métricas de uma publicação já conhecida, conferir se surgiram respostas e recuperar só a parte que falhou. Também definimos o que conta como uma publicação nova, como tratar duplicatas e como verificar a cobertura de cada fonte.
+
+Manter esses coletores exige trabalho sempre que uma plataforma muda. Para decidir onde investir esse tempo, comparo o custo de manutenção com o de pagar por cada extração ao longo de meses. Para estimar o custo mensal, levo em conta o número de perfis, a frequência das consultas e as novas tentativas em dias de falha. Cada consulta redundante também reduz o tempo disponível antes do relatório da manhã.
 
 ## Onde a história começa
 
@@ -46,6 +54,12 @@ Se já temos o vídeo e faltam respostas, preservamos o vídeo e colocamos as re
 </Callout>
 
 Separamos as filas por tipo de trabalho, limitamos a concorrência por plataforma e comparamos o que chegou com os totais disponíveis na origem. Em uma segunda passagem, conferimos se uma publicação recente ficou fora do feed. As tentativas têm limite. Quando chega a hora do relatório, o analista consegue distinguir um período sem atividade de uma coleta parcial.
+
+## Quando vale chamar uma LLM
+
+Na coleta, o código compara identificadores, datas e contagens. Mandar cada registro para uma LLM acrescentaria custo e latência a cada atualização. Já para interpretar uma resposta irônica, o contexto pode mudar a leitura.
+
+No [classificador de comentários](/pt-BR/lab/sip-stance), um modelo especializado faz a primeira leitura em cerca de **35 ms por comentário**. Da versão 4 para a 5, a parcela encaminhada à LLM na análise de sentimento caiu de **8,1% para 2,3%**. A cada 10 mil comentários, isso equivale a passar de 810 para 230 encaminhamentos.
 
 ## A escala em dois recortes
 
