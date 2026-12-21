@@ -66,7 +66,7 @@ const es: Copy = {
     "sip-stance": {
       word: "comentarios",
       ask: "¿cómo clasificar más de un millón de comentarios de redes sociales sin enviarlos todos a un llm?",
-      rule: "un modelo nuevo solo entra si gana al actual según un criterio escrito antes del entrenamiento.",
+      rule: "incorporamos al entrenamiento del modelo más pequeño 413 clasificaciones que el llm revisó en producción. en el análisis de sentimiento, la nueva versión hizo un 71% menos de llamadas al llm por comentario.",
       then: "un comentario muestra reacción, no voto. el voto se sigue en las encuestas.",
       near: ["el razonamiento detrás de la cascada", "lo que un modelo nuevo tiene que superar"],
       caption: "23 de los mil puntos representan el 2,3% de los comentarios que pasan al modelo de lenguaje en el análisis de sentimiento. su posición es ilustrativa.",

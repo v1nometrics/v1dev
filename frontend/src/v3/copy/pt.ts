@@ -65,7 +65,7 @@ const pt = {
     "sip-stance": {
       word: "comentários",
       ask: "como classificar mais de um milhão de comentários de redes sociais sem mandar todos para uma llm?",
-      rule: "um modelo novo só entra se vencer o atual por um critério escrito antes do treino.",
+      rule: "incluímos no treino do modelo menor 413 classificações que a llm revisou em produção. na análise de sentimento, a nova versão fez 71% menos chamadas à llm por comentário.",
       then: "comentário mostra reação, não voto. o voto se acompanha nas pesquisas.",
       near: ["o raciocínio por trás da cascata", "os critérios que um modelo novo precisa passar"],
       caption: "23 dos mil pontos representam os 2,3% dos comentários encaminhados ao modelo de linguagem na análise de sentimento. a posição dos pontos é ilustrativa.",

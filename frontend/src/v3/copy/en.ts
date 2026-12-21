@@ -66,7 +66,7 @@ const en: Copy = {
     "sip-stance": {
       word: "comments",
       ask: "how do you classify over a million social media comments without sending every one to a language model?",
-      rule: "a new model only ships if it beats the current one on a criterion written before training.",
+      rule: "we added 413 labels reviewed by the llm in production to the smaller model’s training data. the new version made 71% fewer llm calls per comment for sentiment analysis.",
       then: "a comment shows a reaction, not a vote. votes are followed in the polls.",
       near: ["the reasoning behind the cascade", "the bar a new model has to clear"],
       caption: "23 of the thousand dots stand for the 2.3% of comments sent to the language model in sentiment analysis. their position is illustrative.",
