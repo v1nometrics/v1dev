@@ -1078,9 +1078,9 @@ function relatorios(c: CanvasRenderingContext2D, s: PrintState) {
   ground(c, "#171b24");
   const cols = 22;
   const w = 37;
-  const h = 34.6;
+  const h = 29;
   const x0 = 91;
-  const y0 = 64;
+  const y0 = 270;
   const done = s.p * 760;
   const wave = s.t * 0.5;
   const reduced = isReduced();
@@ -1105,7 +1105,7 @@ function relatorios(c: CanvasRenderingContext2D, s: PrintState) {
     const breath = reduced ? 0 : Math.max(0, Math.sin(col * 0.28 + row * 0.2 - wave * 2) - 0.82) * 3;
     const z = (1 + k * 1.15) * born;
     const sw = 19 * z;
-    const sh = 24.5 * z;
+    const sh = 22 * z;
     c.globalAlpha = born * Math.min(1, 0.5 + breath * 0.8 + k * 0.6);
     c.fillStyle = "#dfe5ef";
     c.fillRect(x - sw / 2, y - sh / 2, sw, sh);

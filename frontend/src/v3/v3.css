@@ -76,6 +76,12 @@ kbd{font:inherit;color:var(--mute);margin-left:6px}
 [data-flipped] .back{visibility:visible}
 .face>*{width:100%;height:100%}
 .face canvas{background:#f1f0e8}
+.face .report-key{position:absolute;inset:7% 11% auto;width:auto;height:auto;color:#e9edf5;pointer-events:none;container-type:inline-size}
+.report-key>div{display:flex;align-items:baseline;gap:3cqw;font:450 5.2cqw/1.1 var(--sans);letter-spacing:-.03em}
+.report-key b{font:490 13cqw/1 var(--sans);letter-spacing:-.065em}
+.report-key>div+div{align-items:center;margin-top:3cqw;font:400 4cqw/1.2 var(--mono);letter-spacing:-.02em}
+.report-key i{width:2.6cqw;height:3.2cqw;background:linear-gradient(#dfe5ef 22%,#171b24 22% 30%,#dfe5ef 30% 50%,#171b24 50% 58%,#dfe5ef 58%)}
+.print figcaption .report-period{white-space:normal;padding-block:10px}
 .face img{object-fit:cover;background:radial-gradient(120% 90% at 50% 22%,#f3f2ec,#cbc9c0)}
 .plate{display:grid;place-items:center;background:var(--plate,var(--ink));color:var(--plate-ink,var(--paper));--bg-primary:var(--plate,var(--ink));--fg-primary:var(--plate-ink,var(--paper))}
 .plate .project-mark{width:80%;stroke-width:.8}

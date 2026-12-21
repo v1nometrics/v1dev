@@ -82,12 +82,12 @@ const pt = {
     },
     "sip-relatorios": {
       word: "relatórios",
-      ask: "quando uma reclamação vira pauta?",
+      ask: "quais temas estão ganhando força no debate público e como as pessoas reagem a eles?",
       rule: "se eu escrevo que uma pauta ganhou força, a equipe deve conseguir voltar aos números, ler os comentários e abrir as fontes que sustentam essa leitura.",
       then: "antes da sip, na innovatis, eu precisava encontrar entre milhares de emendas as que podiam financiar um projeto.",
       near: ["como rastreamos a repercussão fora dos canais da campanha", "como o modelo identifica sentimento, temas e alvos"],
-      caption: "uma folha por entrega. são os 679 relatórios e rondas que chegaram a nove equipes de candidatos entre março e outubro de 2026.",
-      alt: "679 folhas, uma para cada relatório ou ronda entregue",
+      caption: "cada folha representa um relatório enviado. a série reúne 679 rondas e relatórios semanais de nove equipes, produzidos ao longo de 237 dias, de 3 de março a 25 de outubro de 2026.",
+      alt: "679 folhas, uma por relatório enviado. entregas diárias, sem pausa.",
     },
     timbr: {
       word: "timbr",

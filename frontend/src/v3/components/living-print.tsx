@@ -7,6 +7,12 @@ import { ProjectMark } from "@/components/identity/project-mark";
 import { copyFor } from "../copy";
 import { mountPrint, type ArtKind, type MountedPrint } from "../client/painters";
 
+const reportLegend = {
+  "pt-BR": ["relatórios enviados", "1 folha = 1 relatório", "todos os dias, sem pausa"],
+  en: ["reports sent", "1 sheet = 1 report", "every day, without a break"],
+  es: ["informes enviados", "1 hoja = 1 informe", "cada día, sin interrupción"],
+};
+
 type LivingPrintProps = {
   id?: string;
   art: ArtKind;
@@ -96,6 +102,12 @@ export function LivingPrint({
       onClick={flippable && !href ? toggleFlip : undefined}
     >
       <div className="face" aria-hidden={flipped ? "true" : "false"}>
+        {art === "relatorios" && (
+          <div className="report-key" aria-hidden="true">
+            <div><b>679</b> {reportLegend[locale][0]}</div>
+            <div><i />{reportLegend[locale][1]}</div>
+          </div>
+        )}
         <canvas ref={canvasRef} width={960} height={1200} data-art={art} role="img" aria-label={alt} />
       </div>
       {(backSlug || backPhoto) && (
@@ -130,7 +142,9 @@ export function LivingPrint({
       )}
       {flippable && !href && (
         <figcaption>
-          {clocks ? (
+          {art === "relatorios" ? (
+            <span className="report-period">{reportLegend[locale][2]}<br />237 {locale === "en" ? "days" : locale === "es" ? "días" : "dias"} · 03.03–25.10.2026</span>
+          ) : clocks ? (
             <span data-clocks="" />
           ) : captionRest !== undefined ? (
             <span data-note="" data-rest={captionRest}>

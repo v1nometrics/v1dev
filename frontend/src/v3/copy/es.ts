@@ -83,12 +83,12 @@ const es: Copy = {
     },
     "sip-relatorios": {
       word: "informes",
-      ask: "¿cuándo se convierte una queja en un tema de debate público?",
+      ask: "¿qué temas cobran fuerza en el debate público y cómo reacciona la gente?",
       rule: "si afirmo que un tema cobra fuerza, el equipo debe poder comprobar las cifras, leer los comentarios y consultar las fuentes que sustentan esa interpretación.",
       then: "antes de la sip, en innovatis, buscaba entre miles de enmiendas presupuestarias las que podían financiar un proyecto.",
       near: ["cómo seguimos la repercusión fuera de los canales de campaña", "cómo identificamos el sentimiento, los temas y a quién se dirige una crítica"],
-      caption: "una hoja por entrega. son los 679 informes y resúmenes que llegaron a nueve equipos de candidatos entre marzo y octubre de 2026.",
-      alt: "679 hojas, una por cada informe o resumen entregado",
+      caption: "cada hoja representa un informe enviado. los 679 resúmenes e informes semanales de nueve equipos abarcan 237 días, del 3 de marzo al 25 de octubre de 2026.",
+      alt: "679 hojas, una por informe enviado. entregas diarias sin interrupción.",
     },
     timbr: {
       word: "timbr",
