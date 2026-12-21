@@ -1,3 +1,4 @@
+import { copyOverlay, snapshotCopy } from "./visible-copy";
 import { scrambleFrame } from "@/lib/scramble";
 
 const key = "v1:translation";
@@ -20,14 +21,14 @@ export function rememberTranslation(path: string) {
   settleEntrance();
   try {
     sessionStorage.setItem(key, JSON.stringify({
-      path, time: Date.now(), texts: fields().map(el => el.textContent),
+      path, time: Date.now(), copy: snapshotCopy(), texts: fields().map(el => el.textContent),
     }));
   } catch { /* Storage is optional. */ }
 }
 
 export function animateTranslation(path: string) {
   let raw: string | null;
-  let previous: { path: string; time: number; texts: string[] };
+  let previous: { path: string; time: number; copy: Record<string, string>; texts: string[] };
   try {
     raw = sessionStorage.getItem(key);
     if (!raw) return;
@@ -45,10 +46,12 @@ export function animateTranslation(path: string) {
     const ranges = Array.from(to.matchAll(/\S+/g), m => [m.index, m.index + m[0].length]);
     return [{ el, from, to, words, ranges }];
   });
+  const overlay = copyOverlay(previous.copy ?? {});
   const start = performance.now();
   let id: number;
   function clear() {
     cancelAnimationFrame(id);
+    overlay?.clear();
     for (const { el, words } of items) {
       el.removeAttribute("data-decoding");
       for (const word of words) word.lastElementChild?.removeAttribute("data-frame");
@@ -73,8 +76,21 @@ export function animateTranslation(path: string) {
         else visual?.setAttribute("data-frame", part);
       });
     }
+    if (overlay) {
+      for (const { from, to, words } of overlay.items) {
+        const frame = scrambleFrame(from, to, 1 - (1 - t) ** 3);
+        for (const { start, end, visual, range } of words) {
+          if (!visual.isConnected) continue;
+          const part = frame.slice(start, end);
+          if (part === to.slice(start, end)) {
+            overlay.mask.delete(range);
+            visual.remove();
+          } else visual.textContent = part;
+        }
+      }
+    }
     id = requestAnimationFrame(draw);
   }
-  if (items.length) draw(start);
+  if (items.length || overlay) draw(start);
   return clear;
 }

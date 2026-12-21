@@ -174,14 +174,14 @@ export function V3ReadmePage({
         <nav className="profile-nav band" aria-label={c.profile.onPage}>
           {toc.map(([id, label]) => (
             <button key={id} type="button" onClick={() => jumpToId(id)}>
-              {label}
+              <Translated text={label} />
             </button>
           ))}
         </nav>
 
         <section className="sec g origin" id="sobre">
           <div className="body prose">
-            <h2>{c.profile.sections.about}</h2>
+            <h2><Translated text={c.profile.sections.about} /></h2>
             {c.profile.story.map((parts, idx) => (
               <p key={idx}>
                 {parts.map((part, j) =>
@@ -202,7 +202,7 @@ export function V3ReadmePage({
           </div>
 
           <aside className="rail current">
-            <h2>{c.ui.now}</h2>
+            <h2><Translated text={c.ui.now} /></h2>
             <p>{m.now.edition}</p>
             <ul>
               {nowItems[locale].map((t, i) => (

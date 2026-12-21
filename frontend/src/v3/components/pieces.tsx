@@ -48,7 +48,7 @@ export function Section({
   return (
     <section className={`sec g ${cls}`.trim()} id={id} data-tone={hue}>
       <div className="rail">
-        <h2>{label}</h2>
+        <h2><Translated text={label} /></h2>
         {rail}
       </div>
       <div className="body">{children}</div>
