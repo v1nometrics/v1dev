@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import data from "@/data/pim-dea.json";
 import observations from "@/data/pim-obs.json";
 import { ScrollArea } from "@/components/mdx/scroll-area";
@@ -650,17 +650,29 @@ function Sample({ g, r }: { g: number; r: number }) {
   return <circle r={r} className="fill-none stroke-fg-primary" />;
 }
 
+// Charts are drawn at the container's real width. Until it is measured the SVG stays hidden, and motion
+// only starts two frames later, so marks never glide in from the server's default width.
 function useWidth(initial = 600) {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(initial);
-  useEffect(() => {
+  const [measured, setMeasured] = useState(false);
+  const [settled, setSettled] = useState(false);
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
+    setWidth(Math.round(el.getBoundingClientRect().width));
+    setMeasured(true);
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setSettled(true));
+    });
     const ro = new ResizeObserver(([entry]) => setWidth(Math.round(entry.contentRect.width)));
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => {
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+    };
   }, []);
-  return [ref, width] as const;
+  return [ref, width, measured, settled] as const;
 }
 
 /** SVG mark per group: □ group 1, ● group 2, ○ group 3. Shape carries identity, never colour. */
@@ -805,7 +817,7 @@ function ClusterMap({
 }) {
   const t = clusterCopy[locale];
   const en = locale === "en";
-  const [ref, width] = useWidth();
+  const [ref, width, measured, settled] = useWidth();
   const [formed, setFormed] = useState(false);
   // Groups assemble the first time the map is on screen; the button takes them apart and back.
   useEffect(() => {
@@ -843,7 +855,7 @@ function ClusterMap({
     const home = { px: x(o.pc1), py: y(Math.min(o.pc2, 4.85)) };
     return { o, ...home, at: formed ? home : scatter(o.i) };
   });
-  const ease = (i: number) => ({
+  const ease = (i: number) => (!settled ? {} : {
     transition: `transform ${700 + noise(i, 3) * 600}ms cubic-bezier(.45,.05,.2,1) ${noise(i, 4) * 250}ms, opacity .25s`,
   });
   const hulls = [2, 3].map((g) => {
@@ -874,7 +886,7 @@ function ClusterMap({
           {locale === "es" ? "pequeño: un año · grande: media de seis años" : en ? "small: one year · large: six-year mean" : "pequeno: um ano · grande: média de seis anos"}
         </span>
       </div>
-      <svg width={width} height={height} role="img" aria-label={`${t.pc1} × ${t.pc2}`} className="block overflow-visible">
+      <svg width={width} height={height} role="img" aria-label={`${t.pc1} × ${t.pc2}`} className="block max-w-full overflow-visible" style={measured ? undefined : { visibility: "hidden" }}>
         {[-2, -1, 0, 1, 2, 3, 4].map((v) => (
           <g key={`x${v}`}>
             <line
@@ -1033,7 +1045,7 @@ function ClusterStrips({
 }) {
   const t = clusterCopy[locale];
   const en = locale === "en";
-  const [ref, width] = useWidth();
+  const [ref, width, measured] = useWidth();
   const m = { l: 8, r: 12 };
   const row = 22;
   const groups = [2, 3, 1];
@@ -1066,7 +1078,7 @@ function ClusterStrips({
         return (
           <div key={k}>
             <div className="mb-1 text-xs text-fg-muted">{titles[k]}</div>
-            <svg width={width} height={h} className="block overflow-visible" role="img" aria-label={titles[k]}>
+            <svg width={width} height={h} className="block max-w-full overflow-visible" role="img" aria-label={titles[k]} style={measured ? undefined : { visibility: "hidden" }}>
               {scales[k].ticks.map((v) => (
                 <g key={v}>
                   <line
