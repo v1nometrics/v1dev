@@ -7,7 +7,7 @@ status: "production"
 period: "2026 — actualidad"
 order: 3
 stack: ["TypeScript", "NestJS", "Playwright", "PostgreSQL", "Meta Graph API", "Ad Library", "Native Messaging"]
-summary: "En SIP dirijo al equipo que sigue a diario casi diez redes sociales. Solo en Instagram, nuestros scrapers generaron más de un millón de registros en menos de tres meses. En Mar Aberto cruzamos la escucha social con el seguimiento de prensa."
+summary: "En SIP dirijo al equipo que sigue a diario la prensa y casi diez redes sociales. De enero a octubre de 2026, registramos casi tres millones de mediciones de audiencia e interacción en 507 perfiles."
 metrics:
   - value: "1.014.598"
     label: "registros de recogida en Instagram · may–ago 2026"
@@ -21,7 +21,7 @@ metrics:
 
 Un diario local publica una entrevista. Otros medios se hacen eco del titular. Un fragmento circula por las redes y, horas después, el candidato publica el vídeo en su perfil. Si empezáramos por su cuenta, llegaríamos al final de la historia.
 
-En SIP, mi equipo desarrolló dos formas de seguir ese recorrido. Una analiza la **evolución de cada perfil**. La otra, **Mar Aberto**, busca menciones públicas en las redes y en la prensa, incluso allí donde la campaña nunca ha publicado.
+En SIP, mi equipo desarrolló dos formas de seguir ese recorrido. Una analiza la **evolución de cada perfil**. La otra busca menciones públicas en las redes y en la prensa, incluso allí donde la campaña nunca ha publicado.
 
 ## Qué recogemos a diario
 
@@ -29,13 +29,13 @@ Seguimos publicaciones, vídeos, interacciones y métricas de audiencia en redes
 
 La publicidad requiere un análisis aparte. En las cuentas de la campaña usamos la **API Graph de Meta** para distinguir las interacciones orgánicas de las de pago. Para seguir los anuncios de terceros, consultamos la **Biblioteca de anuncios de Meta**.
 
-## Mar Aberto y el seguimiento de prensa
+## Cómo seguimos una noticia fuera de los canales de campaña
 
 Nuestro scraper de prensa sigue a los medios, abre los artículos y extrae el texto. A veces el nombre de un candidato aparece por primera vez en el décimo párrafo. Guardamos el pasaje que lo menciona y el enlace a la fuente.
 
 En el resumen de prensa, **un mismo titular puede significar tres cosas distintas**. Si un medio repite la noticia, evitamos contarla dos veces. Si otro medio la publica, registramos su repercusión. Si el texto cambia bajo el mismo titular, señalamos la actualización.
 
-Mar Aberto cruza esas menciones con la escucha social. Comprobamos la relevancia por persona, estado y región antes de enviar la selección al Radar Político y a los [informes de cada campaña](/es/lab/sip-relatorios).
+Cruzamos las noticias con publicaciones en redes que mencionan a las mismas personas. Comprobamos qué menciones son relevantes en cada estado y región. Los analistas usan esa selección para estudiar relaciones políticas y preparar los [informes diarios de cada campaña](/es/lab/sip-relatorios).
 
 ## Cuando una fuente falla de madrugada
 

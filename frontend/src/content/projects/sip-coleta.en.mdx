@@ -7,7 +7,7 @@ status: "production"
 period: "2026 — now"
 order: 3
 stack: ["TypeScript", "NestJS", "Playwright", "PostgreSQL", "Meta Graph API", "Ad Library", "Native Messaging"]
-summary: "I lead the team at SIP that monitors nearly ten social platforms daily. Our scrapers logged over a million records on Instagram alone in under three months. Mar Aberto combines social listening with press monitoring."
+summary: "At SIP, I lead the team that monitors the press and nearly ten social platforms every day. From January to October 2026, we tracked 507 accounts and recorded 2.97 million snapshots of their performance."
 metrics:
   - value: "1,014,598"
     label: "Instagram collection events · May–Aug 2026"
@@ -21,7 +21,7 @@ metrics:
 
 A local paper publishes an interview. Other outlets pick up the headline. A clip circulates on social media. Hours later, the candidate posts the video. If we started with the candidate’s account, we’d catch the story at the end.
 
-At SIP, my team built two ways to follow that story. One tracks **individual accounts over time**. The other, **Mar Aberto**, looks for public mentions across social platforms and the press, including places where the campaign has never posted.
+My team built two ways to follow that story. We track **how individual accounts perform over time**. We also search for **mentions beyond the campaign’s own channels**, from local news articles to public posts by people we don’t already follow.
 
 ## What we collect every day
 
@@ -29,13 +29,13 @@ We track posts, videos, interactions and audience metrics across platforms inclu
 
 Paid media raises a separate question. On campaign accounts, we use the **Meta Graph API** to distinguish organic from paid engagement. To track ads run by others, we use the **Meta Ad Library**.
 
-## Mar Aberto and the press desk
+## How we follow a story beyond campaign accounts
 
 Our press scraper follows news outlets, opens articles and extracts the body text. A candidate might first appear ten paragraphs into a story. We keep the passage that mentions them and a link to the source.
 
 For the press desk, **the same headline can mean three different things**. When the same outlet repeats a story, we avoid counting it twice. When another outlet picks it up, we record how far the story has spread. When the article changes under the same headline, we flag an update.
 
-Mar Aberto brings those mentions together with social listening. We check relevance by person, state and region before passing the selection to Radar Político and the [reports each campaign receives](/lab/sip-relatorios).
+We match press coverage with public posts about the same people, then check which mentions matter in each state and region. Analysts use the results to trace political relationships and prepare [daily briefings for campaign teams](/lab/sip-relatorios).
 
 ## When a source fails overnight
 
