@@ -856,6 +856,6 @@ body:has(dialog[open]){overflow:hidden}
 
 /* Only the visual copy decodes. Links and line breaks stay in place. */
 [data-decoding] .decode-word{position:relative}
-[data-decoding] .decode-word>span:first-child{opacity:0}
+[data-decoding] .decode-word>span:first-child:has(+ [data-frame]){opacity:0}
 [data-decoding] [data-frame]{position:absolute;inset:0;white-space:pre;overflow:clip;pointer-events:none}
 [data-decoding] [data-frame]::after{content:attr(data-frame)}

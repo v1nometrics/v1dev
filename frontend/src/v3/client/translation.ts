@@ -3,8 +3,21 @@ import { scrambleFrame } from "@/lib/scramble";
 const key = "v1:translation";
 const fields = () => Array.from(document.querySelectorAll<HTMLElement>("[data-translation]"));
 
+// Finish the entrance on both sides of a language switch. Removing a temporary
+// animation:none rule after decoding would replay the entrance from opacity zero.
+function settleEntrance() {
+  for (const el of document.querySelectorAll(".hero-text > *")) {
+    for (const animation of el.getAnimations()) {
+      if (animation instanceof CSSAnimation && animation.animationName === "enter") {
+        animation.finish();
+      }
+    }
+  }
+}
+
 // The locale layout can remount or reload, so React refs alone cannot carry the old copy.
 export function rememberTranslation(path: string) {
+  settleEntrance();
   try {
     sessionStorage.setItem(key, JSON.stringify({
       path, time: Date.now(), texts: fields().map(el => el.textContent),
@@ -23,13 +36,14 @@ export function animateTranslation(path: string) {
   if (previous?.path !== path || Date.now() - previous.time > 15000 ||
       !Array.isArray(previous.texts) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+  settleEntrance();
   const items = fields().flatMap((el, i) => {
     const to = el.textContent || "";
     const from = previous.texts[i];
     if (!from || from === to) return [];
     const words = Array.from(el.querySelectorAll<HTMLElement>(".decode-word"));
-    const offsets = Array.from(to.matchAll(/\S+/g), m => m.index);
-    return [{ el, from, to, words, offsets }];
+    const ranges = Array.from(to.matchAll(/\S+/g), m => [m.index, m.index + m[0].length]);
+    return [{ el, from, to, words, ranges }];
   });
   const start = performance.now();
   let id: number;
@@ -48,12 +62,15 @@ export function animateTranslation(path: string) {
       } catch { /* Storage is optional. */ }
       return clear();
     }
-    for (const { el, from, to, words, offsets } of items) {
+    for (const { el, from, to, words, ranges } of items) {
       const frame = scrambleFrame(from, to, 1 - (1 - t) ** 3);
       el.setAttribute("data-decoding", "");
       words.forEach((word, i) => {
-        const pos = offsets[i];
-        word.lastElementChild?.setAttribute("data-frame", frame.slice(pos, pos + (word.textContent?.length ?? 0)));
+        const [start, end] = ranges[i];
+        const visual = word.lastElementChild;
+        const part = frame.slice(start, end);
+        if (part === to.slice(start, end)) visual?.removeAttribute("data-frame");
+        else visual?.setAttribute("data-frame", part);
       });
     }
     id = requestAnimationFrame(draw);
