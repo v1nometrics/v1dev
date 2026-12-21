@@ -25,7 +25,19 @@ Trabajo en T3 Code con GPT, Claude, Antigravity, Grok, Muse y OpenCode conectado
 
 Puedo empezar a investigar un fallo con Claude, pasarle la implementación a Codex y volver a Claude cuando falla una prueba. Si en cada cambio tuviera que explicar de nuevo el problema, qué he probado y por qué he descartado dos soluciones, probablemente cambiaría mucho menos de modelo.
 
-Ahí es donde T3 me ahorra trabajo. Cuando cambio de proveedor, [traslada parte del historial](https://t3.codes/docs/portable-handoffs) a la nueva sesión. En una conversación larga da prioridad a la petición original, los mensajes recientes y los resultados de los comandos. Si tomamos una decisión mucho antes, el agente puede recuperar el mensaje en el que la tomamos.
+Ahí es donde T3 me ahorra trabajo. En el cambio hace un [traspaso de contexto](https://t3.codes/docs/portable-handoffs): le entrega al siguiente modelo la petición original, los mensajes más recientes y el resultado de los comandos que se ejecutaron. Si la conversación no cabe entera, lo que queda fuera sigue guardado, y el nuevo agente puede abrir el mensaje exacto en el que tomamos una decisión.
+
+El razonamiento interno del modelo anterior no se traspasa. Pasa lo que quedó escrito en la conversación, y por eso dejar las decisiones por escrito ahí vale tanto como dejarlas en el repositorio.
+
+<Shot
+  src="/blog/t3-context-handoff.webp"
+  width={684}
+  height={42}
+  alt="Barra de T3 Code con el texto Context handoff, los modelos Opus 5.5, 6.3 Astra, Neon, Sonnet 5.5 y Grok 4.7 y una flecha hacia Opus 5.5"
+  caption="los modelos que ya pasaron por la conversación y, tras la flecha, el que toma el relevo"
+/>
+
+Así fue en la conversación en la que reescribí esta web. Pasó por cinco modelos y volvió a Opus. En el último cambio ya sumaba 109 rondas. Opus recibió 63 elementos completos, entre peticiones, respuestas y comandos, y la referencia a otros 1.712 que podía consultar si los necesitaba.
 
 Cada proveedor conserva su propia caché. El [ahorro que aparece en el panel](https://t3.codes/docs/usage) es una estimación del descuento sobre los tokens de entrada en caché según las tarifas de las API. El tiempo que tardaría en poner al día al siguiente agente queda fuera de esa cuenta.
 

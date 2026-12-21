@@ -25,7 +25,19 @@ Trabalho no T3 Code com GPT, Claude, Antigravity, Grok, Muse e OpenCode conectad
 
 Posso começar uma investigação com o Claude, passar a implementação para o Codex e voltar ao Claude quando um teste falha. Se eu tivesse que explicar de novo o problema, o que já testei e por que descartei duas soluções, provavelmente faria bem menos trocas.
 
-É aí que o T3 me poupa trabalho. Quando mudo de provedor, ele [leva parte do histórico](https://t3.codes/docs/portable-handoffs) para a nova sessão. Numa conversa longa, prioriza o pedido original, as mensagens recentes e resultados de comandos. Se uma decisão ficou lá atrás, o agente pode buscar a mensagem em que a tomamos.
+É aí que o T3 me poupa trabalho. Na troca, ele faz uma [passagem de contexto](https://t3.codes/docs/portable-handoffs): entrega ao modelo seguinte o pedido original, as mensagens mais recentes e o resultado dos comandos que rodaram. Se a conversa não cabe inteira, o que ficou de fora continua salvo, e o novo agente pode abrir a mensagem exata em que tomamos uma decisão.
+
+O raciocínio interno do modelo anterior não vai junto. Passa adiante o que ficou escrito na conversa, e por isso escrever as decisões nela vale tanto quanto escrever no repositório.
+
+<Shot
+  src="/blog/t3-context-handoff.webp"
+  width={684}
+  height={42}
+  alt="Barra do T3 Code com o texto Context handoff, os modelos Opus 5.5, 6.3 Astra, Neon, Sonnet 5.5 e Grok 4.7 e uma seta para Opus 5.5"
+  caption="os modelos que já passaram pela conversa e, depois da seta, o que assume agora"
+/>
+
+Foi assim na conversa em que reescrevi este site. Ela passou por cinco modelos e voltou ao Opus. Na última troca, já somava 109 rodadas. O Opus recebeu 63 itens na íntegra, entre pedidos, respostas e comandos, e a referência a outros 1.712 que podia consultar se precisasse.
 
 O cache fica com cada provedor. A [economia que aparece no painel](https://t3.codes/docs/usage) é uma estimativa do desconto sobre os tokens de entrada em cache, a preços de API. O tempo que eu levaria para colocar o próximo agente a par do problema fica fora dessa conta.
 

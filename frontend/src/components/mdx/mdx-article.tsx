@@ -10,7 +10,7 @@ import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import { Callout } from "@/components/mdx/callout";
-import { Compare, Delta, Diagram, Flow } from "@/components/mdx/diagrams";
+import { Compare, Delta, Diagram, Flow, Shot } from "@/components/mdx/diagrams";
 import { PimClusters, PimExplorer, PimMalmquist, PimSeries } from "@/components/lab/pim-charts";
 import type { Locale } from "@/i18n";
 import { ClusterStudy } from "@/components/lab/cluster-study";
@@ -76,6 +76,7 @@ export async function MdxArticle({
     Flow,
     Compare,
     Delta,
+    Shot,
     PimExplorer: () => <PimExplorer locale={locale} />,
     PimSeries: () => <PimSeries locale={locale} />,
     ClusterStudy: () => <ClusterStudy locale={locale} />,

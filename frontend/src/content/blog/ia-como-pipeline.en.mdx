@@ -25,7 +25,19 @@ I work in T3 Code with GPT, Claude, Antigravity, Grok, Muse and OpenCode connect
 
 I might start investigating a bug with Claude, hand the implementation to Codex and go back to Claude when a test fails. If I had to explain the problem, what I’d tried and why I’d ruled out two solutions each time, I’d probably switch a lot less often.
 
-This is where T3 saves me work. When I switch providers, it [carries part of the history](https://t3.codes/docs/portable-handoffs) into the new session. In a long conversation it prioritises the original request, recent messages and command results. If we made a decision much earlier, the agent can look up the message where we made it.
+This is where T3 saves me work. When I switch, it does a [context handoff](https://t3.codes/docs/portable-handoffs): the next model gets the original request, the most recent messages and the results of the commands that ran. If the conversation doesn’t fit, what’s left out stays saved, and the new agent can open the exact message where we made a decision.
+
+The previous model’s internal reasoning doesn’t come along. What carries over is what was written in the conversation, which is why writing decisions down there matters as much as writing them in the repository.
+
+<Shot
+  src="/blog/t3-context-handoff.webp"
+  width={684}
+  height={42}
+  alt="T3 Code bar reading Context handoff, listing Opus 5.5, 6.3 Astra, Neon, Sonnet 5.5 and Grok 4.7, with an arrow to Opus 5.5"
+  caption="the models that have worked in the conversation and, after the arrow, the one taking over"
+/>
+
+That’s how it went in the conversation where I rewrote this site. It went through five models and came back to Opus. By the last switch it had reached 109 rounds. Opus received 63 items in full, from requests and replies to commands, plus a pointer to 1,712 more it could look up if it needed them.
 
 Each provider keeps its own cache. The [savings on the dashboard](https://t3.codes/docs/usage) estimate the discount on cached input tokens at API rates. The time I’d spend bringing the next agent up to speed doesn’t figure in that calculation.
 

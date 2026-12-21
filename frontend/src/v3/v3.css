@@ -836,6 +836,8 @@ body:has(dialog[open]){overflow:hidden}
 .story [data-rehype-pretty-code-figure] ::selection{background:#eceae1;color:#181816}
 .story .mdx-diagram-frame{overflow-x:auto;overscroll-behavior-inline:contain}
 .story .mdx-diagram-pre{overflow:visible;width:max-content}
+.story .mdx-shot-frame{background:#000;padding:6px 8px}
+.story .mdx-shot{display:block;max-width:none;height:auto}
 .story .mdx-chart,.story .tn{font:var(--small)/1.55 var(--mono);letter-spacing:-.02em;color:var(--ink);overflow-wrap:normal}
 .story .mdx-chart ul{list-style:none;padding-left:0}
 .story .mdx-chart li{padding-left:0;margin-top:0}

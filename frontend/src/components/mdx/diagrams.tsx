@@ -185,3 +185,36 @@ export function Delta({
     </Reveal>
   );
 }
+
+/**
+ * A real screenshot at its native CSS size. Narrow screens scroll it
+ * sideways instead of shrinking UI text below legibility.
+ */
+export function Shot({
+  src,
+  alt,
+  width,
+  height,
+  caption,
+}: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+}) {
+  return (
+    <Reveal>
+      <ScrollArea className="mdx-diagram-frame mdx-shot-frame">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static file at a fixed size */}
+        <img className="mdx-shot" src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+      </ScrollArea>
+      {caption ? (
+        <figcaption className="mdx-diagram-caption">
+          <span className="mdx-diagram-caption-mark">›</span>
+          {caption}
+        </figcaption>
+      ) : null}
+    </Reveal>
+  );
+}
