@@ -147,6 +147,8 @@ export function V3Shell({
     const pinned = window.matchMedia("(min-height: 580px) and (prefers-reduced-motion: no-preference)");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+    const mobileChapter = window.matchMedia("(max-width: 820px)");
+
     // Ensure meta[name=theme-color] exists
     let themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (!themeMeta) {
@@ -250,14 +252,20 @@ export function V3Shell({
         view.querySelectorAll<HTMLElement>(".chapter").forEach((ch) => {
           const r = ch.getBoundingClientRect();
           if (r.bottom < -vh * 0.2 || r.top > vh * 1.2) return;
-          const travel = Math.max(1, r.height - 2 * vh);
-          const p = pinned.matches ? clamp((vh * 0.28 - r.top) / (travel + vh * 0.28)) : 1;
+          const pin = ch.querySelector<HTMLElement>(".pin");
+          if (!pin) return;
+          // Use the CSS frame, not innerHeight, which changes with mobile browser chrome.
+          const mobile = mobileChapter.matches;
+          const travel = Math.max(1, r.height - pin.offsetHeight * (mobile ? 1 : 2));
+          const approach = mobile ? travel * 1.2 : pin.offsetHeight * 0.28;
+          const p = pinned.matches ? clamp((approach - r.top) / (travel + approach)) : 1;
           const canvas = ch.querySelector<HTMLCanvasElement>("canvas[data-art]");
           if (canvas) findPrint(canvas)?.set(p);
-          const lit = [0.02, 0.36, 0.68].filter((k) => p >= k).length - 1;
+          // The reading clock starts only once the chapter has settled.
+          const reading = pinned.matches ? clamp(-r.top / travel) : 1;
+          const lit = reading >= 0.78 ? 2 : reading >= 0.44 ? 1 : 0;
           ch.querySelectorAll<HTMLElement>(".beats li").forEach((b, idx) => {
             b.toggleAttribute("data-on", idx <= lit);
-            b.toggleAttribute("data-now", idx === Math.max(0, lit));
           });
         });
 
@@ -362,7 +370,10 @@ export function V3Shell({
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       const stops = Array.from(view.querySelectorAll<HTMLElement>("[data-stop]")).map((el) => {
         const y = el.getBoundingClientRect().top + window.scrollY;
-        const rest = el.matches(".chapter") && pinned.matches ? y + el.offsetHeight - 2 * window.innerHeight : y;
+        const pin = el.matches(".chapter") && pinned.matches ? el.querySelector<HTMLElement>(".pin") : null;
+        const rest = pin && !window.matchMedia("(max-width: 820px)").matches
+          ? y + Math.max(0, el.offsetHeight - 2 * pin.offsetHeight)
+          : y;
         return { el, name: el.dataset.stop || "", y: Math.min(rest, maxScroll) };
       });
       const y = window.scrollY;

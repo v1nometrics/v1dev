@@ -16,6 +16,10 @@ A ordem editorial, os tons, as ligações laterais e os caminhos moram em `front
 | independente | timbr, leads, onboarding | a mesma regra, por conta própria e para um cliente nos EUA (anônimo) |
 | colaborações | trecho, rasc | ferramentas criadas por outras pessoas |
 
+## leitura dos capítulos da home
+
+Até 820 px de largura, pergunta, trabalho e critério ocupam linhas próprias e permanecem legíveis juntos. As setas pousam no começo do capítulo. Em telas maiores, o destaque do trabalho entra após 44% do percurso fixado e o critério após 78%. A arte começa a se formar durante a aproximação. Com movimento reduzido ou menos de 580 px de altura, a leitura segue o fluxo normal.
+
 ## os caminhos
 
 - **uma ordem só**: a fileira de miniaturas, os capítulos, o lab, o índice e as setas seguem o roteiro.
