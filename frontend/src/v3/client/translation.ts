@@ -1,6 +1,13 @@
 import { copyOverlay, snapshotCopy } from "./visible-copy";
 import { scrambleFrame } from "@/lib/scramble";
 
+// Only destination glyphs are drawn. A longer source ("trajetória" → "career")
+// must not use up the last part of the animation on invisible letters.
+function translationFrame(from: string, to: string, t: number) {
+  const power = to.length <= 18 ? 1.5 : 3;
+  return scrambleFrame(from.slice(0, to.length), to, 1 - (1 - t) ** power);
+}
+
 const key = "v1:translation";
 const fields = () => Array.from(document.querySelectorAll<HTMLElement>("[data-translation]"));
 
@@ -66,7 +73,7 @@ export function animateTranslation(path: string) {
       return clear();
     }
     for (const { el, from, to, words, ranges } of items) {
-      const frame = scrambleFrame(from, to, 1 - (1 - t) ** 3);
+      const frame = translationFrame(from, to, t);
       el.setAttribute("data-decoding", "");
       words.forEach((word, i) => {
         const [start, end] = ranges[i];
@@ -78,7 +85,7 @@ export function animateTranslation(path: string) {
     }
     if (overlay) {
       for (const { from, to, words } of overlay.items) {
-        const frame = scrambleFrame(from, to, 1 - (1 - t) ** 3);
+        const frame = translationFrame(from, to, t);
         for (const { start, end, visual, range } of words) {
           if (!visual.isConnected) continue;
           const part = frame.slice(start, end);
