@@ -1,5 +1,5 @@
 ---
-title: "Inteligência política com uma base histórica própria"
+title: "Escuta social e inteligência política com dados próprios"
 group: "sip"
 org: "SIP · Santana Inteligência Política"
 role: "produto e engenharia"
@@ -7,7 +7,7 @@ status: "production"
 period: "2026 — hoje"
 order: 4
 stack: ["React", "NestJS", "PostgreSQL", "LLM", "transcrição", "WhatsApp", "testes E2E"]
-summary: "Na SIP, liderei a equipe que construiu uma base histórica própria com 2,97 milhões de medições. Nove campanhas usam os relatórios para comparar seu desempenho com o de aliados e adversários e decidir o que investigar primeiro."
+summary: "Na SIP, liderei a equipe que cruzou o histórico de 507 perfis com a análise de sentimento e a repercussão na web aberta. Os relatórios mostram a nove campanhas quais pautas ganharam força, onde surgiram e como o público reagiu."
 metrics:
   - value: "679"
     label: "rondas e relatórios aprovados · mar–out 2026"
@@ -19,11 +19,38 @@ metrics:
     label: "perfis acompanhados · jan–out 2026"
 ---
 
+## O que o percentual geral esconde
+
+Imagine que uma prefeitura anuncia uma mudança nas linhas de ônibus. Na semana seguinte, a proporção de comentários negativos no Instagram da campanha cai de 20% para 15%. A primeira impressão é que a reação melhorou.
+
+Veja o que acontece quando abrimos os números por tema. **Este exemplo é simulado.**
+
+| Instagram da campanha | Antes | Depois |
+| --- | ---: | ---: |
+| Comentários analisados | 500 | 1.000 |
+| Negativos | 100 | 150 |
+| Parcela negativa | 20% | 15% |
+| Críticas à espera pelo ônibus | 20 | 90 |
+
+O volume de comentários dobrou. Antes, **um em cada cinco** comentários negativos mencionava a espera pelo ônibus. Agora são **três em cada cinco**. Agora, a pergunta para a reunião é outra. Essa queixa ficou concentrada no post do anúncio ou apareceu em outros lugares?
+
+## Como cruzamos os sinais
+
+**Nos canais da campanha**, calculamos volume, engajamento e sentimento por rede e período. Nosso [modelo de machine learning](/pt-BR/lab/sip-stance) classifica o sentimento dos comentários. Em seguida, agrupamos por tema as mensagens com sentido semelhante. O analista volta aos exemplos para conferir o alvo da crítica. Reclamar da demora do ônibus e criticar o candidato são coisas diferentes.
+
+**No Mar Aberto**, buscamos a mesma pauta na imprensa, em blogs e em publicações de terceiros. Na simulação, a rádio local entrevistou passageiros sobre atrasos e dois perfis de bairro publicaram relatos de espera. A equipe também confere o que aliados e adversários disseram sobre o assunto na mesma semana.
+
+<Callout type="note" title="Trecho de uma ronda simulada">
+As queixas sobre a espera pelo ônibus concentraram 60% dos comentários negativos no Instagram da campanha, ante 20% na semana anterior. A queixa também apareceu na rádio local e em dois perfis de bairro. Vale conferir se os relatos citam as mesmas linhas e horários.
+</Callout>
+
+Os 60% descrevem os comentários negativos daquele perfil. As fontes externas ajudam a entender por onde a pauta circulou e ficam fora desse cálculo. Essa distinção é o que permite usar o relatório como **termômetro da conversa monitorada** sem confundi-lo com uma pesquisa de opinião.
+
 ## O dado que só existia ontem
 
 Abra hoje um vídeo publicado há um mês. Dá para ver quantas visualizações ele acumulou. Quantas ele já tinha antes da entrevista de domingo? E quantas vieram depois que um adversário publicou um trecho?
 
-Para responder, precisávamos ter medido o vídeo antes. Essa é a parte mais valiosa do que construímos na SIP. **A publicação pode continuar no ar por anos. O contador de ontem já mudou.**
+Para responder, precisávamos ter medido o vídeo antes. **A publicação pode continuar no ar por anos. O contador de ontem já mudou.**
 
 Em cada snapshot, guardamos o valor observado, a métrica, o horário e o perfil ou a publicação a que ele pertence. A [coleta recorrente](/pt-BR/lab/sip-coleta) transforma essas observações em uma base histórica própria. De janeiro a outubro de 2026, registramos **2.973.367 medições em 507 perfis**.
 
@@ -49,6 +76,6 @@ Na segunda, o aliado ganhou 410 seguidores e o adversário, 10. No domingo, os n
 
 ## Da medição ao WhatsApp
 
-O sistema calcula os indicadores para o período do relatório. O modelo de linguagem recebe esses resultados e ajuda a resumir o material. O analista confere as fontes, escolhe os destaques, organiza os slides e aprova a versão que segue pelo WhatsApp.
+O sistema calcula os indicadores com todos os comentários coletados na janela de cada rede. O modelo de linguagem recebe os totais, os temas e uma seleção de comentários representativos. Assim, os exemplos ajudam a explicar os números sem determinar os percentuais. O analista confere as fontes, escolhe os destaques, organiza os slides e aprova a versão que segue pelo WhatsApp.
 
-De março a outubro de 2026, **nove equipes receberam 679 rondas e relatórios aprovados**. Quando uma delas volta à semana da entrevista, pode consultar os números que estavam disponíveis naquela ocasião, mesmo que o vídeo tenha continuado a ganhar audiência desde então.
+De março a outubro de 2026, **nove equipes receberam 679 rondas e relatórios aprovados**. O que eu quero que chegue à reunião é uma leitura que a equipe possa verificar. No exemplo do ônibus, ela sabe qual queixa cresceu, em que proporção e quais fontes abrir para investigar.

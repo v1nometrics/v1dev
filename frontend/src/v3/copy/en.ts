@@ -83,10 +83,10 @@ const en: Copy = {
     },
     "sip-relatorios": {
       word: "reports",
-      ask: "the candidate gained followers. did they gain ground?",
-      rule: "a number earns a place in the morning briefing when the team can see what changed, who to compare it with and where to check.",
+      ask: "when does a complaint become a wider issue?",
+      rule: "if i say an issue is gaining traction, the team should be able to check the numbers, read the comments and open the sources behind that conclusion.",
       then: "before sip, my job at innovatis was to search thousands of budget amendments for ones that could fund a project.",
-      near: ["how we built the historical record over time", "how we interpret audience reactions"],
+      near: ["how we track coverage beyond campaign accounts", "how we identify sentiment, topics and who a comment is about"],
       caption: "one sheet per delivery. these are the 679 reports and briefings that reached nine candidate teams between march and october 2026.",
       alt: "679 sheets, one for each report or briefing delivered",
     },

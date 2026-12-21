@@ -1,5 +1,5 @@
 ---
-title: "Campaign briefings built on proprietary historical data"
+title: "Social listening and political intelligence built on proprietary data"
 group: "sip"
 org: "SIP · Santana Inteligência Política"
 role: "product and engineering"
@@ -7,7 +7,7 @@ status: "production"
 period: "2026 — now"
 order: 4
 stack: ["React", "NestJS", "PostgreSQL", "LLM", "transcription", "WhatsApp", "E2E tests"]
-summary: "At SIP, I led the team that built a historical dataset from 2.97 million measurements. Nine campaigns use our briefings to compare their performance with allies and opponents and decide what to investigate first."
+summary: "At SIP, I led the team that combined historical data from 507 accounts with sentiment analysis and coverage across the open web. Our briefings help nine campaigns see which issues are gaining traction, where they surfaced and how people responded."
 metrics:
   - value: "679"
     label: "approved reports and briefings · Mar–Oct 2026"
@@ -19,11 +19,38 @@ metrics:
     label: "accounts tracked · Jan–Oct 2026"
 ---
 
+## What the headline number hides
+
+Imagine a city announces changes to its bus routes. The following week, the share of negative comments on a campaign’s Instagram account falls from 20% to 15%. At first glance, the reaction looks more favourable.
+
+Here’s what happens when we break the numbers down by topic. **This example uses simulated data.**
+
+| Campaign Instagram | Before | After |
+| --- | ---: | ---: |
+| Comments analysed | 500 | 1,000 |
+| Negative comments | 100 | 150 |
+| Negative share | 20% | 15% |
+| Complaints about bus wait times | 20 | 90 |
+
+Comment volume doubled. Among negative comments, complaints about waiting for a bus went from **one in five to three in five**. That changes the question for the morning meeting. Was the complaint confined to the post about the announcement, or did it surface elsewhere?
+
+## How we connect the evidence
+
+**On campaign accounts**, we measure volume, engagement and sentiment by platform and time period. Our [machine learning model](/lab/sip-stance) classifies the sentiment of each comment. We then cluster similar remarks by topic. An analyst checks the original wording to see who or what people are criticising. Someone frustrated with a late bus might have no opinion about the candidate.
+
+**Across the open web**, we look for the same issue in the press, on blogs and in posts by third parties. In this example, a local radio station interviewed passengers about delays and two neighbourhood accounts shared reports of long waits. The team also checks what allies and opponents said about the issue that week.
+
+<Callout type="note" title="Excerpt from a simulated briefing">
+Bus wait times accounted for 60% of negative comments on the campaign’s Instagram account, up from 20% the previous week. The same complaint surfaced on local radio and two neighbourhood accounts. Check whether the reports point to the same routes and times of day.
+</Callout>
+
+The 60% describes negative comments on one account. External sources help us trace how far the issue travelled and stay out of that calculation. The briefing measures **the conversation we observed**. Estimating what voters as a whole think takes a different kind of evidence.
+
 ## The number you could only see yesterday
 
 Open a month-old video today and you can see how many views it has. How many had it already received before Sunday’s interview? How many came after an opponent shared a clip?
 
-To answer that, we needed an earlier reading. That was the most valuable part of what we built at SIP. **The video can stay online for years. Yesterday’s view count is already gone.**
+To answer that, we needed an earlier reading. **The video can stay online for years. Yesterday’s view count is already gone.**
 
 Each snapshot records the metric, its value, the time we observed it and the account or post it belongs to. Through [repeated collection](/lab/sip-coleta), we built our own historical dataset. From January to October 2026, we recorded **2,973,367 snapshots across 507 accounts**.
 
@@ -49,6 +76,6 @@ On Monday, the ally gained 410 followers and the opponent gained 10. By Sunday t
 
 ## From measurement to WhatsApp
 
-Our software calculates the figures for the reporting period. A language model works from those results to help summarise the material. An analyst checks the sources, picks the highlights, orders the slides and approves the version sent via WhatsApp.
+Our software calculates the figures using every comment collected on each platform during the reporting period. A language model receives the totals, topic clusters and a selection of representative comments. Those examples help explain the percentages without determining them. An analyst checks the sources, picks the highlights, orders the slides and approves the version sent via WhatsApp.
 
-From March to October 2026, **nine campaign teams received 679 approved reports and briefings**. When a team revisits the week of the interview, it can still see the numbers available at the time, even if the video has kept gaining views ever since.
+From March to October 2026, **nine campaign teams received 679 approved reports and briefings**. I want the team to walk into the meeting with a finding they can verify. In the bus example, they know which complaint grew, by how much and which sources to check first.

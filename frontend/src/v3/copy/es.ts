@@ -83,10 +83,10 @@ const es: Copy = {
     },
     "sip-relatorios": {
       word: "informes",
-      ask: "el candidato ganó seguidores. ¿también ganó terreno?",
-      rule: "una cifra merece entrar en el informe cuando el equipo puede ver qué cambió, con quién se compara y dónde comprobarlo.",
+      ask: "¿cuándo se convierte una queja en un tema de debate público?",
+      rule: "si afirmo que un tema cobra fuerza, el equipo debe poder comprobar las cifras, leer los comentarios y consultar las fuentes que sustentan esa interpretación.",
       then: "antes de la sip, en innovatis, buscaba entre miles de enmiendas presupuestarias las que podían financiar un proyecto.",
-      near: ["cómo construimos el historial medición a medición", "cómo interpretamos las reacciones del público"],
+      near: ["cómo seguimos la repercusión fuera de los canales de campaña", "cómo identificamos el sentimiento, los temas y a quién se dirige una crítica"],
       caption: "una hoja por entrega. son los 679 informes y resúmenes que llegaron a nueve equipos de candidatos entre marzo y octubre de 2026.",
       alt: "679 hojas, una por cada informe o resumen entregado",
     },
