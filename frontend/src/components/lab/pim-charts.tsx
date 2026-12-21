@@ -194,7 +194,7 @@ export function PimExplorer({ locale = "pt-BR" }: { locale?: Locale }) {
         })}
       </ul>
 
-      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-fg-subtle">
+      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-fg-subtle">
         {[2, 3, 1].map((g) => (
           <span key={g}>
             {groupGlyph[g]} {groupName[locale][g]}
@@ -221,12 +221,12 @@ function SubsectorDetail({ s, locale }: { s: Subsector; locale: Locale }) {
   return (
     <div className="ml-6 mb-3 mt-1 grid gap-4 border-l border-dotted border-border-default pl-4 sm:grid-cols-[12rem_1fr]">
       <div>
-        <div className="text-[11px] text-fg-subtle mb-1">
+        <div className="text-[12px] text-fg-subtle mb-1">
           {locale === "es" ? "eficiencia vrs por año" : en ? "vrs efficiency by year" : "eficiência vrs por ano"}
         </div>
         <YearSpark values={s.yearly} locale={locale} />
       </div>
-      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-[11px]">
+      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-[12px]">
         {stats.map(([k, v]) => (
           <div key={k} className="flex justify-between gap-2 border-b border-dotted border-border-subtle">
             <dt className="text-fg-subtle">{k}</dt>
@@ -263,11 +263,11 @@ function YearSpark({ values, locale }: { values: (number | null)[]; locale: Loca
           <circle key={i} cx={px} cy={py} r={3} className="fill-fg-primary stroke-bg-primary" strokeWidth={2} />
         ))}
       </svg>
-      <div className="flex justify-between text-[10px] text-fg-subtle max-w-[12rem]">
+      <div className="flex justify-between text-[11px] text-fg-subtle max-w-[12rem]">
         <span>2018</span>
         <span>2023</span>
       </div>
-      <div className="mt-1 text-[10px] text-fg-subtle">
+      <div className="mt-1 text-[11px] text-fg-subtle">
         {locale === "es" ? "línea discontinua = frontera (1,0)" : locale === "en" ? "dashed = frontier (1.0)" : "tracejado = fronteira (1,0)"}
       </div>
       <p className="sr-only">
@@ -392,7 +392,7 @@ function SeriesPanel({ k, locale }: { k: SeriesKey; locale: Locale }) {
           }}
         />
       </div>
-      <div className="flex justify-between text-[10px] text-fg-subtle">
+      <div className="flex justify-between text-[11px] text-fg-subtle">
         <span>{data.years[0].year}</span>
         <span>
           {delta >= 0 ? "+" : ""}
@@ -450,7 +450,7 @@ export function PimMalmquist({ locale = "pt-BR" }: { locale?: Locale }) {
           : "Índice de Malmquist global (Pastor & Lovell, 2005), médias geométricas de 23 subsetores e 114 transições. Abaixo de 1 = perda."
       }
     >
-      <div className="mb-4 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-fg-muted">
+      <div className="mb-4 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-fg-muted">
         {keys.map((k) => (
           <span key={k}>
             {mqGlyph[k]} {mqCopy[locale][k]}
@@ -489,7 +489,7 @@ export function PimMalmquist({ locale = "pt-BR" }: { locale?: Locale }) {
           );
         })}
       </ul>
-      <div className="mt-1 grid grid-cols-[4rem_1fr_3rem] gap-2 text-[10px] text-fg-subtle">
+      <div className="mt-1 grid grid-cols-[4rem_1fr_3rem] gap-2 text-[11px] text-fg-subtle">
         <span />
         <span className="relative h-3">
           {[0.7, 1, 1.3].map((t) => (
@@ -747,7 +747,7 @@ export function PimClusters({ locale = "pt-BR" }: { locale?: Locale }) {
           onChange={setView}
           options={(Object.keys(t.views) as ClusterView[]).map((v) => ({ value: v, label: t.views[v] }))}
         />
-        <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-fg-muted">
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-fg-muted">
           {[2, 3, 1].map((g) => (
             <span key={g}>
               {groupGlyph[g]} {groupName[locale][g]}
@@ -866,11 +866,11 @@ function ClusterMap({
         <button
           type="button"
           onClick={() => setFormed((v) => !v)}
-          className="cursor-pointer border border-dotted border-border-strong px-3 py-1 text-[11px] text-fg-primary hover:border-solid"
+          className="min-h-9 cursor-pointer border border-dotted border-border-strong px-3 py-1 text-[12px] text-fg-primary hover:border-solid"
         >
           {formed ? (locale === "es" ? "dispersar puntos" : en ? "scatter the points" : "desfazer os clusters") : locale === "es" ? "formar clústeres" : en ? "form the clusters" : "formar os clusters"}
         </button>
-        <span className="text-[11px] text-fg-subtle">
+        <span className="text-[12px] text-fg-subtle">
           {locale === "es" ? "pequeño: un año · grande: media de seis años" : en ? "small: one year · large: six-year mean" : "pequeno: um ano · grande: média de seis anos"}
         </span>
       </div>
@@ -885,7 +885,7 @@ function ClusterMap({
               className={v === 0 ? "stroke-border-strong" : "stroke-border-subtle"}
               strokeDasharray={v === 0 ? "3 3" : undefined}
             />
-            <text x={x(v)} y={height - m.b + 13} textAnchor="middle" className="fill-fg-subtle text-[10px]">
+            <text x={x(v)} y={height - m.b + 13} textAnchor="middle" className="fill-fg-subtle text-[11px]">
               {v}
             </text>
           </g>
@@ -900,15 +900,15 @@ function ClusterMap({
               className={v === 0 ? "stroke-border-strong" : "stroke-border-subtle"}
               strokeDasharray={v === 0 ? "3 3" : undefined}
             />
-            <text x={m.l - 6} y={y(v) + 3} textAnchor="end" className="fill-fg-subtle text-[10px]">
+            <text x={m.l - 6} y={y(v) + 3} textAnchor="end" className="fill-fg-subtle text-[11px]">
               {v}
             </text>
           </g>
         ))}
-        <text x={width - m.r} y={height - 6} textAnchor="end" className="fill-fg-muted text-[10px]">
+        <text x={width - m.r} y={height - 6} textAnchor="end" className="fill-fg-muted text-[11px]">
           {t.pc1} → ({e[0]})
         </text>
-        <text x={m.l + 4} y={m.t + 4} className="fill-fg-muted text-[10px]" dominantBaseline="hanging">
+        <text x={m.l + 4} y={m.t + 4} className="fill-fg-muted text-[11px]" dominantBaseline="hanging">
           ↑ {t.pc2} ({e[1]})
         </text>
 
@@ -923,10 +923,10 @@ function ClusterMap({
           />
         ))}
         <g style={{ opacity: formed ? 1 : 0, transition: `opacity .4s ${formed ? "1.1s" : "0s"}` }}>
-        <text x={x(-1.75)} y={y(1.45)} className="fill-fg-muted text-[10px]">
+        <text x={x(-1.75)} y={y(1.45)} className="fill-fg-muted text-[11px]">
           ● {en ? "cluster 2" : "cluster 2"}
         </text>
-        <text x={x(2.4)} y={y(0.95)} textAnchor="middle" className="fill-fg-muted text-[10px]">
+        <text x={x(2.4)} y={y(0.95)} textAnchor="middle" className="fill-fg-muted text-[11px]">
           ○ {en ? "cluster 3" : "cluster 3"}
         </text>
 
@@ -950,7 +950,7 @@ function ClusterMap({
                     : "start"
               }
               dx={s.name === "Têxtil" ? -18 : 0}
-              className="fill-fg-secondary text-[10px]"
+              className="fill-fg-secondary text-[11px]"
             >
               {short(s)}
               {s.group === 1 ? ` · ${en ? "cluster 1" : "cluster 1"}` : ""}
@@ -1010,7 +1010,7 @@ function ClusterMap({
           }}
         />
       </svg>
-      <p className="mt-3 text-[11px] leading-relaxed text-fg-subtle">
+      <p className="mt-3 text-[12px] leading-relaxed text-fg-subtle">
         {t.mapNote(e[0], e[1])}{" "}
         {locale === "es" ? "Los puntos anuales siguen la misma estandarización que las medias. Tres superan el límite superior y aparecen en el borde." : en
           ? "Yearly points use the same standardisation as the means; three of them lie above the frame and sit on its top edge."
@@ -1076,7 +1076,7 @@ function ClusterStrips({
                     y2={groups.length * row}
                     className="stroke-border-subtle"
                   />
-                  <text x={px(k, v)} y={groups.length * row + 14} textAnchor="middle" className="fill-fg-subtle text-[10px]">
+                  <text x={px(k, v)} y={groups.length * row + 14} textAnchor="middle" className="fill-fg-subtle text-[11px]">
                     {scales[k].tick(v)}
                   </text>
                 </g>
@@ -1134,7 +1134,7 @@ function ClusterStrips({
           </div>
         );
       })}
-      <p className="text-[11px] text-fg-subtle">
+      <p className="text-[12px] text-fg-subtle">
         {locale === "es" ? "Cada fila representa un clúster. Los puntos pequeños indican años, los grandes son medias por subsector y la barra vertical marca la media del clúster." : en ? "Each row is a cluster; small points are single years, large ones subsector means, and the vertical bar is the group mean." : "Cada linha é um cluster; pontos pequenos são anos, grandes são médias por subsetor, e a barra vertical é a média do cluster."}
       </p>
     </div>
@@ -1175,7 +1175,7 @@ function ClusterChoice({ locale }: { locale: Locale }) {
   return (
     <div>
       <ScrollArea className="overflow-x-auto">
-        <div className="min-w-[19.5rem] text-[11px]">
+        <div className="min-w-[19.5rem] text-[12px]">
           <div className="grid items-end gap-x-0.5 pb-1 text-fg-subtle" style={{ gridTemplateColumns: cols }}>
             <span>{t.criteria}</span>
             {ks.map((k) => (
@@ -1192,7 +1192,7 @@ function ClusterChoice({ locale }: { locale: Locale }) {
             >
               <span className="leading-tight">
                 <span className="text-fg-secondary">{t.rows[key][0]}</span>
-                <span className="block text-[10px] text-fg-subtle">{t.rows[key][1]}</span>
+                <span className="block text-[11px] text-fg-subtle">{t.rows[key][1]}</span>
               </span>
               {v.map((r) => {
                 const chosen = picks[key] === r.k;

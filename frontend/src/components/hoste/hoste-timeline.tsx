@@ -46,7 +46,7 @@ export function DeliveryTimeline() {
   return (
     <figure className="mt-4">
       <div className="border border-border-default">
-        <div className="grid grid-cols-6 border-b border-dotted border-border-default text-[11px] text-fg-subtle">
+        <div className="grid grid-cols-6 border-b border-dotted border-border-default text-[12px] text-fg-subtle">
           {WEEKS.map((week) => (
             <div
               key={week}

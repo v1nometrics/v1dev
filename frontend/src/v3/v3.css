@@ -110,6 +110,7 @@ kbd{font:inherit;color:var(--mute);margin-left:6px}
 .track{display:flex}
 .group{flex:var(--c) 1 0%;min-width:calc(var(--ch)*1ch + 42px);display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));border-left:1px dotted var(--line)}
 .group:first-child{border-left:0}
+.stamp::after{content:"";position:absolute;inset:-8px 0}
 .area{grid-column:1/-1;justify-self:start;display:flex;align-items:center;gap:8px;min-height:34px;padding:8px 12px 0;font-size:var(--small);white-space:nowrap;color:var(--mute)}
 .area::before{content:"";flex:none;width:9px;height:9px;background:var(--tone);box-shadow:0 0 0 1px var(--line)}
 .area:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
@@ -660,7 +661,9 @@ body:has(dialog[open]){overflow:hidden}
  .credential img{width:60px;height:auto}
 }
 .profile .portrait img{height:auto}
-.path h3 a{text-wrap:pretty}
+.path h3 a{text-wrap:pretty;position:relative}
+/* a heading link is one line of text; give the finger a taller target without moving the layout */
+.path h3 a::after{content:"";position:absolute;inset:-10px -4px}
 .highlights{grid-column:4/12;margin-top:48px}
 .highlights h3{margin-bottom:18px;font:inherit;color:var(--mute)}
 .highlights a{display:grid;grid-template-columns:78px 1fr 24px;align-items:center;gap:22px;border-top:1px dotted var(--line);padding:14px 0}
@@ -734,7 +737,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 .lane[data-soft=right] b{-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent);mask-image:linear-gradient(90deg,#000 40%,transparent)}
 .lane[data-soft=left] b{-webkit-mask-image:linear-gradient(270deg,#000 70%,transparent);mask-image:linear-gradient(270deg,#000 70%,transparent)}
-@media(max-width:350px){.ticks{font-size:10px}.ticks em{padding-left:2px}}
+@media(max-width:350px){.ticks{font-size:11px}.ticks em{padding-left:2px}}
 /* agora */
 .task .rail{position:sticky;top:84px;align-self:start}
 .doing{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gut)}

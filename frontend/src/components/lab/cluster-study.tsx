@@ -194,7 +194,7 @@ export function ClusterStudy({ locale = "pt-BR" }: { locale?: Locale }) {
             touched.current = true;
             set(!formed);
           }}
-          className="mb-2 cursor-pointer border border-dotted border-border-strong px-3 py-1 text-[11px] text-fg-primary hover:border-solid"
+          className="mb-2 min-h-9 cursor-pointer border border-dotted border-border-strong px-3 py-1 text-[12px] text-fg-primary hover:border-solid"
         >
           {formed ? t.scatter : t.form}
         </button>

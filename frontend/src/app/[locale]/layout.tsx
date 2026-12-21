@@ -7,6 +7,7 @@ import { locales, type Locale } from "@/i18n";
 import { LocaleProvider } from "@/components/providers/locale-provider";
 import { getAllNotes, getAllPosts, getAllProjects } from "@/lib/content";
 import { V3Shell } from "@/v3/components/v3-shell";
+import { SiteAnalytics } from "@/components/site-analytics";
 
 import "../marks.css";
 import "../notch.css";
@@ -62,6 +63,7 @@ export default async function LocaleLayout({
             </V3Shell>
           </LocaleProvider>
         </NextIntlClientProvider>
+        <SiteAnalytics />
       </body>
     </html>
   );
