@@ -1151,6 +1151,7 @@ body:has(dialog[open]){overflow:hidden}
 .study #conclusoes .st-side:last-child h3:first-child{margin-top:0}
 .study #conclusoes .st-side:last-child h3+p{margin-top:10px}
 @media(min-width:821px) and (max-height:820px){
+  .cover[data-work=tcc-pim] .print{min-width:min(100%,320px)}
   .cover[data-work=tcc-pim] h1{margin-block:14px}
   .cover[data-work=tcc-pim] .ch-index{margin-top:15px}
   .cover[data-work=tcc-pim] .ch-index a{min-height:38px}

@@ -186,7 +186,9 @@ A miniatura mostra o ícone em repouso e, no hover, foco ou toque, abre como o a
 
 ### Comparação e auditoria de Manaus
 
-A capa do estudo acompanha a eficiência de escala do Eletroeletrônico e do Têxtil ano a ano. A lista dos 23 subsetores permanece na abertura do painel. A capa interativa usa os valores de `pim-scores.json` e deixa a linha interrompida onde falta o escore. O comparador usa as cores da gravura de Manaus. Letras e marcadores distinguem as séries mesmo sem cor. Os exemplos permitem explorar escala, hiato tecnológico e o grupo unitário de Brinquedos. Os nomes do painel em português são as chaves dos dados nos três idiomas.
+A capa do estudo acompanha a eficiência de escala do Eletroeletrônico e do Têxtil ano a ano. A lista dos 23 subsetores permanece na abertura do painel. A capa interativa usa os valores de `pim-scores.json` e deixa a linha interrompida onde falta o escore. O comparador usa as cores da gravura de Manaus. Letras e marcadores distinguem as séries mesmo sem cor. Os exemplos permitem explorar escala, hiato tecnológico e o cluster de Brinquedos, com um único subsetor. Os nomes do painel em português são as chaves dos dados nos três idiomas.
+
+Ao alterar a capa, confira os três idiomas em 320 × 568 e 844 × 390. Em paisagem, a gravura precisa de 320 px ou da largura da coluna inteira se ela for menor. Os seis anos devem ficar separados e as duas porcentagens devem aparecer por inteiro. Selecione 2020 por toque e pelas setas do teclado. O Eletroeletrônico deve mostrar um traço, o Têxtil deve manter o valor e a página deve permanecer no estudo.
 
 Para atualizar os escores, execute `node scripts/pim-scores.mjs caminho/para/docs/painel.json` em `frontend`, depois `bun test`. A fonte inicial é [o painel na revisão 3a9fbed](https://github.com/v1nometrics/tcc-pim-resultados/blob/3a9fbed4869b816ed3aece2da73d8eb1837ba3cc/docs/painel.json). As médias excluem ausências por indicador. A tabela original não tem CRS nem escala do Eletroeletrônico em 2020. A reestimativa de seis anos fica no texto, separada do comparador.
 
