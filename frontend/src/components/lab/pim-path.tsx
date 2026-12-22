@@ -5,48 +5,72 @@ const destinations = ["eficiencia", "produtividade", "revisoes", "extensao"];
 const copy = {
   "pt-BR": {
     heading: "Como a pesquisa avançou",
-    edition: "Citar a edição 2026.1",
+    edition: "Citar a edição 2026.2",
     steps: [
       ["TCC · UFPB · 2026", "Escala", "No TCC, comparei 23 subsetores entre 2018 e 2023. Por que a eficiência de escala variava tanto entre subsetores na fronteira técnica?"],
       ["Artigo · 2026", "Produtividade", "Para acompanhar a mudança de um ano para outro, usei a mesma referência nos seis anos. Assim pude comparar 114 transições."],
       ["Nota · dez. 2026", "Revisões", "Ao consultar 33 cadernos da SUFRAMA, vi o escore de Couros mudar sem que mudasse um único dado do próprio subsetor."],
-      ["Extensão · dez. 2026", "Novos anos", "Com 2024 e 2025 completos, investiguei quem puxou a aceleração da produtividade e quanto a resposta depende da medida de emprego."],
+      ["Extensão · dez. 2026", "Novos anos", "Com 2024 e 2025 completos, refiz as perguntas do TCC. Também investiguei quem puxou a aceleração da produtividade e quanto a resposta depende da medida de emprego."],
     ],
     title: "Quem puxou a média?",
     legend: "Ganho médio de produtividade por transição anual",
     groups: ["23 subsetores", "Sem Brinquedos e Couros na média"],
     caption: "Mantive os 23 subsetores como referência. Cada biênio tem 46 transições na primeira comparação e 42 na segunda.",
     data: "Baixar os cinco anos em CSV",
+    parts: {
+      title: "De onde vem a distância?",
+      legend: "Parcela média da distância até a fronteira CRS",
+      keys: ["dentro do grupo", "entre grupos", "escala"],
+      rows: ["TCC · 2018–2023", "Caderno de out. 2026 · 2021–2023", "Caderno de out. 2026 · 2024–2025", "2024–2025 sem Brinquedos e Couros"],
+      caption: "Em cada subsetor e ano, o escore CRS é o produto das três parcelas. Em logaritmos, elas somam a distância total. Cada subsetor tem o mesmo peso.",
+      data: "Abrir as parcelas em CSV",
+    },
   },
   en: {
     heading: "How the research evolved",
-    edition: "Cite edition 2026.1 (PT)",
+    edition: "Cite edition 2026.2 (PT)",
     steps: [
       ["Thesis · UFPB · 2026", "Scale", "I compared 23 subsectors from 2018 to 2023. Electronics and Textiles reached the frontier every year. Why did their scale efficiency differ so much?"],
       ["Paper · 2026", "Productivity", "I used one benchmark for all six years to track changes from one year to the next. That gave me 114 annual transitions to compare."],
       ["Note · Dec 2026", "Revisions", "Across 33 editions of SUFRAMA’s statistics, the score for Leather Goods changed even though its own figures stayed the same."],
-      ["Extension · Dec 2026", "Two more years", "With full data for 2024 and 2025, I asked which subsectors drove faster growth and how the definition of employment affected the answer."],
+      ["Extension · Dec 2026", "Two more years", "With full data for 2024 and 2025, I asked the thesis questions again. I also looked at which subsectors drove faster growth and how the definition of employment affected the answer."],
     ],
     title: "What drove the average?",
     legend: "Average productivity gain per annual transition",
     groups: ["All 23 subsectors", "Excluding Toys and Leather Goods from the mean"],
     caption: "All 23 subsectors remain in the benchmark. Each two-year period covers 46 transitions in the first comparison and 42 in the second.",
     data: "Download five years of data (CSV, PT)",
+    parts: {
+      title: "Where does the distance come from?",
+      legend: "Average share of the distance to the CRS frontier",
+      keys: ["within the group", "between groups", "scale"],
+      rows: ["Thesis · 2018–2023", "Oct 2026 edition · 2021–2023", "Oct 2026 edition · 2024–2025", "2024–2025 without Toys and Leather Goods"],
+      caption: "For each subsector and year, the CRS score is the product of the three components. In logarithms, they add up to the total distance. Each subsector has equal weight.",
+      data: "Open the shares (CSV, PT)",
+    },
   },
   es: {
     heading: "Cómo avanzó la investigación",
-    edition: "Citar la edición 2026.1 (PT)",
+    edition: "Citar la edición 2026.2 (PT)",
     steps: [
       ["Tesis · UFPB · 2026", "Escala", "Comparé 23 subsectores de 2018 a 2023. Electrónica y Textil alcanzaron la frontera cada año. ¿Por qué era tan distinta su eficiencia de escala?"],
       ["Artículo · 2026", "Productividad", "Para seguir los cambios de un año a otro, usé la misma referencia durante los seis años. Así pude comparar 114 transiciones."],
       ["Nota · dic. 2026", "Revisiones", "Al consultar 33 ediciones de las estadísticas de la SUFRAMA, vi cambiar la eficiencia de Artículos de cuero sin que cambiaran sus propios datos."],
-      ["Extensión · dic. 2026", "Dos años más", "Con los datos completos de 2024 y 2025, estudié qué subsectores impulsaron la aceleración y cómo influye la definición de empleo."],
+      ["Extensión · dic. 2026", "Dos años más", "Con los datos completos de 2024 y 2025, volví a plantear las preguntas de la tesis. También estudié qué subsectores impulsaron la aceleración y cómo influye la definición de empleo."],
     ],
     title: "¿Qué impulsó la media?",
     legend: "Aumento medio de la productividad por transición anual",
     groups: ["Los 23 subsectores", "Sin Juguetes ni Artículos de cuero en la media"],
     caption: "Los 23 subsectores siguen como referencia. Cada bienio incluye 46 transiciones en la primera comparación y 42 en la segunda.",
     data: "Descargar cinco años en CSV (PT)",
+    parts: {
+      title: "¿De dónde viene la distancia?",
+      legend: "Parte media de la distancia hasta la frontera CRS",
+      keys: ["dentro del grupo", "entre grupos", "escala"],
+      rows: ["Tesis · 2018–2023", "Edición de oct. 2026 · 2021–2023", "Edición de oct. 2026 · 2024–2025", "2024–2025 sin Juguetes ni Artículos de cuero"],
+      caption: "En cada subsector y año, la puntuación CRS es el producto de los tres componentes. En logaritmos, suman la distancia total. Cada subsector tiene el mismo peso.",
+      data: "Abrir los componentes en CSV (PT)",
+    },
   },
 };
 
@@ -56,7 +80,7 @@ export function PimPath({ locale }: { locale: Locale }) {
     <nav id="trajetoria" className="sec pim-path" aria-labelledby="path-title">
       <div className="path-head">
         <h2 id="path-title">{c.heading}</h2>
-        <a className="link" href={researchUrl(PANEL + "edicao-2026-1.html#citar", locale)}>{c.edition} ↗</a>
+        <a className="link" href={researchUrl(PANEL + "edicao-2026-2.html#citar", locale)}>{c.edition} ↗</a>
       </div>
       <ol>
         {c.steps.map(([stage, topic, text], i) => (
@@ -73,7 +97,7 @@ export function PimPath({ locale }: { locale: Locale }) {
   );
 }
 
-// 2026.1 · geometric means of annual changes in global CRS scores, October 2026.
+// 2026.2 · geometric means of annual changes in global CRS scores, October 2026.
 // Both rows use the same frontier. Only the observations entering the mean change.
 const gains = [[0.032614848307, 0.104524016077], [0.057346577314, 0.029428712012]];
 export function PimRhythm({ locale }: { locale: Locale }) {
@@ -96,7 +120,44 @@ export function PimRhythm({ locale }: { locale: Locale }) {
         </div>
       ))}
       <figcaption>{c.caption}</figcaption>
-      <a className="link" href="https://github.com/v1nometrics/tcc-pim-resultados/releases/download/v2026.1/painel-2021-2025.csv">{c.data} ↓</a>
+      <a className="link" href="https://github.com/v1nometrics/tcc-pim-resultados/releases/download/v2026.2/painel-2021-2025.csv">{c.data} ↓</a>
+    </figure>
+  );
+}
+
+// 2026.2 · perguntas_resumo.csv, polo, equal weight per subsector. Shares of −ln CRS:
+// within the group (interno), between groups (TGR) and scale. Each row sums to 1.
+const parts = [
+  [0.104256931513, 0.085723109834, 0.810019958653],
+  [0.096217187311, 0.097028657314, 0.806754155375],
+  [0.078407293708, 0.058414185057, 0.863178521235],
+  [0.125672915648, 0.086475136754, 0.787851947598],
+];
+const tones = ["part-grupo", "part-entre", "part-escala"];
+export function PimQuestions({ locale }: { locale: Locale }) {
+  const c = copy[locale].parts;
+  const format = new Intl.NumberFormat(locale, { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  return (
+    <figure className="pim-rhythm pim-parts" aria-labelledby="parts-title">
+      <h3 id="parts-title">{c.title}</h3>
+      <p>{c.legend}</p>
+      <ul className="parts-key">
+        {c.keys.map((key, i) => <li key={key}><i className={tones[i]} aria-hidden="true" />{key}</li>)}
+      </ul>
+      {parts.map((row, i) => {
+        const text = row.map((share, j) => `${c.keys[j]} ${format.format(share)}`).join(" · ");
+        return (
+          <div key={i}>
+            <strong>{c.rows[i]}</strong>
+            <div className="parts-bar" aria-hidden="true">
+              {row.map((share, j) => <i key={j} className={tones[j]} style={{ flexGrow: share }} title={`${c.keys[j]} ${format.format(share)}`} />)}
+            </div>
+            <span className="parts-values">{text}</span>
+          </div>
+        );
+      })}
+      <figcaption>{c.caption}</figcaption>
+      <a className="link" href="https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.2/pos_artigo/resultados/perguntas_resumo.csv">{c.data} ↗</a>
     </figure>
   );
 }

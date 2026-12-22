@@ -81,9 +81,34 @@ Con los datos de la edición de diciembre de 2023, Artículos de cuero obtuvo 0,
 </Visual>
 </Split>
 
+<div id="anos-novos" className="pim-extension">
+<Split>
+<Side>
+
+### ¿Y con 2024 y 2025?
+
+Repetí las dos comparaciones con los años nuevos de la edición de octubre de 2026 y mantuve los grupos de la tesis. Electrónica, Textil y Dos ruedas siguieron en la frontera técnica. La eficiencia media fue **0,838** en ambos años, frente a 0,840 en 2021–2023 en la misma edición.
+
+La escala sigue explicando la mayor parte de la distancia: **86%**, frente al 81% de la tesis. La eficiencia de escala media bajó de 0,475 en 2021–2023 a 0,382. Antes de leerlo como un deterioro, busqué quién servía de referencia. Con 49 empleados y una devolución de ICMS casi nula en 2024, Juguetes pasó a ser la referencia de escala de 18 de los otros 22 subsectores. Sin Juguetes ni Artículos de cuero, la escala media de los demás deja de caer y la parte de la escala baja al 79%.
+
+<Note>
+
+Diversos, que estuvo en la frontera los seis años de la tesis, ya quedaba por debajo de 1 en 2021 y 2023 en la edición revisada. Madera y Artículos de cuero no recibieron devolución de ICMS en los años nuevos, así que solo pueden compararse entre sí. [Leer las respuestas y los límites (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/perguntas.md)
+
+</Note>
+
+</Side>
+<Visual>
+
+<PimQuestions />
+
+</Visual>
+</Split>
+</div>
+
 <Sources>
 
-Trabajo · pp. 34 y 43–45 · tabla 7 &nbsp;/&nbsp; Artículo · tabla 3 y anexo B &nbsp;/&nbsp; [Puntuaciones anuales ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/resultados/auditoria.csv)
+Trabajo · pp. 34 y 43–45 · tabla 7 &nbsp;/&nbsp; Artículo · tabla 3 y anexo B &nbsp;/&nbsp; [Puntuaciones anuales ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/resultados/auditoria.csv) &nbsp;/&nbsp; [2024 y 2025 ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/resultados/perguntas_resumo.csv)
 
 </Sources>
 
@@ -94,7 +119,7 @@ Trabajo · pp. 34 y 43–45 · tabla 7 &nbsp;/&nbsp; Artículo · tabla 3 y anex
 <Split>
 <Side>
 
-Dieciséis subsectores forman el clúster diversificado y seis son intensivos en capital. Juguetes quedó solo. En 2021 y 2022 recibió más en devoluciones de ICMS de lo que declaró en facturación.
+Dieciséis subsectores forman el clúster diversificado y seis son intensivos en capital. Juguetes quedó solo. En 2021 y 2022 recibió más en devoluciones de ICMS de lo que declaró en facturación. En 2024, la devolución cayó al 0,05% de la facturación y ese perfil desapareció.
 
 Utilicé **clusterización con k-means**, una técnica de aprendizaje automático no supervisado, para identificar perfiles a partir de tres indicadores estructurales. Los criterios de selección discreparon. La silueta media, que mide la separación entre clústeres, alcanzó su máximo con tres (0,5012).
 
@@ -122,6 +147,8 @@ El agrupamiento utiliza inversión y salarios por trabajador e ICMS devuelto por
 Óptica alcanzó la frontera del grupo intensivo en capital durante los seis años. Frente al conjunto del polo, su eficiencia media bajó a 0,383. Quise averiguar cuánto pesaba la elección de los otros cinco subsectores.
 
 Dividí la eficiencia de cada subsector frente al polo por su eficiencia dentro del grupo. Esta razón de brecha tecnológica (TGR) vale 1 cuando ambas coinciden. Mantuve a Óptica en el grupo y probé todas las formas de elegir a cinco de los otros 20 candidatos. El grupo del estudio fue **uno de los 534 que dieron el mínimo**. En Química, el grupo original quedó cerca de la media de las alternativas.
+
+Con 2024 y 2025, el TGR medio del grupo intensivo en capital fue 0,789, frente a 0,719 en la tesis. Óptica y Minerales no metálicos siguen en la frontera de su propio grupo y con las mayores brechas frente al polo.
 
 </Side>
 <Visual>
@@ -232,7 +259,7 @@ Los seis años del artículo y los cinco de la extensión tienen tres años en c
 
 Con dos años completos más, comparé 2021–2023 con 2023–2025. Usé una sola frontera para los cinco años de la edición de octubre de 2026. La productividad creció un **6,8 % por transición** en promedio. El ritmo medio aumentó en el segundo bienio, pero solo 11 de los 23 subsectores aceleraron.
 
-Al excluir Juguetes y Artículos de cuero de la media, el ritmo bajó. Fue la única de las [253 parejas posibles (PT)](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao) que invirtió la comparación con la frontera fija. Hubo crecimiento en ambos bienios.
+Al excluir Juguetes y Artículos de cuero de la media, el ritmo bajó. Fue la única de las [253 parejas posibles (PT)](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao) que invirtió la comparación con la frontera fija. Hubo crecimiento en ambos bienios. En esos mismos años, Juguetes pasó a ser la referencia de escala de la mayoría de los subsectores ([capítulo 01](#anos-novos)).
 
 Con los 23, el crecimiento medio se acelera tanto si cuento al personal temporal y subcontratado todos los años como si lo excluyo siempre. En la simulación en la que [lo incluí solo en 2023 (PT)](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html?ocupacao=RRARR#emprego), el crecimiento se ralentiza. Ese año cierra el primer bienio y abre el segundo.
 
@@ -301,7 +328,7 @@ El primer paso es preguntar qué pares sirven de referencia. Electrónica y Text
 
 Antes de pedir a un subsector que explique una caída, comprobaría la edición de los datos. En 3.193 comparaciones sin cambios en el propio subsector, [pude descartar variaciones superiores a un punto porcentual en 2.979 casos (PT)](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#triagem). De los 214 restantes, 34 superaron ese límite.
 
-Seguiría la media del polo junto con el número de subsectores que aceleraron. Después de 2023, el ritmo medio aumentó y solo 11 de los 23 crecieron más deprisa. Con otro año completo de datos podremos comprobar si la aceleración se extiende a más subsectores.
+Seguiría la media del polo junto con el número de subsectores que aceleraron. Después de 2023, el ritmo medio aumentó y solo 11 de los 23 crecieron más deprisa. Con otro año completo de datos podremos comprobar si la aceleración se extiende a más subsectores. También comprobaría quién sirve de referencia antes de leer la escala. En 2024 y 2025, Juguetes ocupó ese lugar para la mayoría de los subsectores.
 
 <Note>
 
@@ -341,7 +368,7 @@ Trabajo · conclusión, pp. 59–61 &nbsp;/&nbsp; Artículo · discusión y reco
 
 Defendí esta tesis de Economía en la UFPB bajo la dirección del Prof. Dr. Aléssio Tony Cavalcanti de Almeida. El tribunal calificó el trabajo con un **10/10**, sin solicitar correcciones.
 
-La edición 2026.1 reúne el panel de la tesis, el análisis de productividad del artículo y las pruebas con datos hasta 2025. Los dos años nuevos entran en la extensión de productividad. Los resultados de 2018 a 2023 conservan la identificación del cálculo.
+La edición 2026.2 reúne el panel de la tesis, el análisis de productividad del artículo y las pruebas con datos hasta 2025. Los dos años nuevos entran en la extensión de productividad y en las dos primeras preguntas de la tesis. Los resultados de 2018 a 2023 conservan la identificación del cálculo.
 
 </Lede>
 
@@ -350,6 +377,8 @@ La edición 2026.1 reúne el panel de la tesis, el análisis de productividad de
 La pregunta central es cuánta facturación y empleo logró cada subsector con la inversión y el incentivo estatal disponibles.
 
 Planteé tres preguntas. ¿Qué subsectores se acercan a la frontera de producción? ¿Cuánto de la distancia observada se explica por la tecnología disponible en cada clúster? ¿Qué parte del cambio de productividad se debe a la eficiencia, a la escala o al desplazamiento de la frontera?
+
+Con 2024 y 2025, las tres preguntas tienen respuesta en los años nuevos. Las dos primeras usan fronteras anuales y los grupos formados entre 2018 y 2023.
 
 </Method>
 
@@ -438,7 +467,7 @@ Con el mismo peso para cada subsector, obtuve **0,817** con rendimientos variabl
 | 2 | 0,866 | 0,457 | 0,538 | 0,990 |
 | 3 | 0,660 | 0,111 | 0,197 | 0,719 |
 
-- **Cinco subsectores alcanzaron la frontera los seis años.** Diversos, Electrónica, Madera, Textil y Dos ruedas. En 2023, Juguetes obtuvo 1 en su grupo de un solo integrante y 0,863 frente a todo el polo. [Comprobar el cálculo con Textil y Naval (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#prova-brinquedos)
+- **Cinco subsectores alcanzaron la frontera los seis años.** Diversos, Electrónica, Madera, Textil y Dos ruedas. En 2024 y 2025, Electrónica, Textil y Dos ruedas siguieron ahí, y Madera también, pero sin devolución de ICMS. Diversos salió. En 2023, Juguetes obtuvo 1 en su grupo de un solo integrante y 0,863 frente a todo el polo. [Comprobar el cálculo con Textil y Naval (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#prova-brinquedos)
 
 </Method>
 
@@ -498,7 +527,7 @@ En el artículo preferí limitar las conclusiones a la comparación de eficienci
 
 <Method title="Limitaciones">
 
-Seis años dejan poco margen para contrastes temporales y el periodo 2020–2021 fue excepcional. Solo 11 de los 23 subsectores disponían de datos de valor añadido, por lo que usé la facturación. La comparación describe eficiencia relativa y no identifica el efecto causal de los incentivos. La inversión productiva media mensual es una aproximación imperfecta al stock de capital.
+Seis años dejan poco margen para contrastes temporales y el periodo 2020–2021 fue excepcional. Solo 11 de los 23 subsectores disponían de datos de valor añadido, por lo que usé la facturación. La comparación describe eficiencia relativa y no identifica el efecto causal de los incentivos. La inversión productiva media mensual es una aproximación imperfecta al stock de capital. Los años nuevos usan los grupos formados con las medias de 2018 a 2023.
 
 </Method>
 
@@ -516,7 +545,7 @@ Seis años dejan poco margen para contrastes temporales y el periodo 2020–2021
 
 <Method title="Cómo citar y referencias principales">
 
-Para citar los datos y cálculos de esta edición, consulte la [ficha de la edición 2026.1 (PT)](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-1.html#citar).
+Para citar los datos y cálculos de esta edición, consulte la [ficha de la edición 2026.2 (PT)](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-2.html#citar).
 
 GOMES, Vinícius Torres Nóbrega. *Eficiência de conversão de incentivos fiscais no Polo Industrial de Manaus (2018–2023): evidências setoriais.* Trabalho de Conclusão de Curso (Ciências Econômicas), Universidade Federal da Paraíba, João Pessoa, 2026.
 

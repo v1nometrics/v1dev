@@ -1269,6 +1269,15 @@ body:has(dialog[open]){overflow:hidden}
 .rhythm-bar b{text-align:right;font-weight:550}
 .pim-rhythm figcaption{color:inherit;border-top:1px dotted #6c7d8b;padding-top:16px}
 .pim-rhythm .link{margin-top:8px;text-decoration-color:currentColor}
+.study .pim-parts .parts-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 18px;padding:0;list-style:none;font:var(--small)/1.4 var(--mono)}
+.study .pim-parts .parts-key li{display:flex;align-items:center;gap:8px;margin:0;padding:0}
+.parts-key i{display:block;width:12px;height:12px}
+.parts-bar{display:flex;gap:2px;height:14px}
+.parts-bar i{display:block;flex:0 1 0;min-width:2px}
+.parts-values{display:block;margin-top:8px;font:var(--small)/1.5 var(--mono)}
+.part-grupo{background:#496274}
+.part-entre{background:#f1efe9;box-shadow:inset 0 0 0 1px #6c7d8b}
+.part-escala{background:currentColor}
 @media(max-width:1050px){
   .pim-path ol{display:block}
   .pim-path li{border:0;border-left:1px solid var(--line);padding:0 0 30px 24px;margin-left:5px}

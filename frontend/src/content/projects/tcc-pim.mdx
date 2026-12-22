@@ -81,9 +81,34 @@ O Ótico passou de 0,371 a 1. Toda a distância aparece ao ampliar a comparaçã
 </Visual>
 </Split>
 
+<div id="anos-novos" className="pim-extension">
+<Split>
+<Side>
+
+### E com 2024 e 2025?
+
+Refiz as duas comparações com os anos novos do caderno de outubro de 2026, mantendo os grupos do TCC. Eletroeletrônico, Têxtil e Duas Rodas continuaram na fronteira técnica. A eficiência média ficou em **0,838** nos dois anos, contra 0,840 em 2021–2023 na mesma edição.
+
+A escala ainda responde pela maior parte da distância: **86%**, contra 81% no TCC. A eficiência de escala média caiu de 0,475 em 2021–2023 para 0,382. Antes de ler isso como piora, procurei quem passou a servir de referência. Com 49 empregados e restituição quase nula em 2024, Brinquedos passou a ser a referência de escala de 18 dos outros 22 subsetores. Sem Brinquedos e Couros, a escala média dos demais deixa de cair, e a parcela da escala fica em 79%.
+
+<Note>
+
+Diversos, que esteve na fronteira nos seis anos do TCC, já ficava abaixo de 1 em 2021 e 2023 na edição revisada. Madeireiro e Couros não tiveram restituição nos anos novos e só podem ser comparados entre si. [Ler as respostas e os limites ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/perguntas.md)
+
+</Note>
+
+</Side>
+<Visual>
+
+<PimQuestions />
+
+</Visual>
+</Split>
+</div>
+
 <Sources>
 
-TCC · pp. 34 e 43–45 · tabela 7 &nbsp;/&nbsp; Artigo · tabela 3 e anexo B &nbsp;/&nbsp; [Escores anuais ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/resultados/auditoria.csv)
+TCC · pp. 34 e 43–45 · tabela 7 &nbsp;/&nbsp; Artigo · tabela 3 e anexo B &nbsp;/&nbsp; [Escores anuais ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/resultados/auditoria.csv) &nbsp;/&nbsp; [2024 e 2025 ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/resultados/perguntas_resumo.csv)
 
 </Sources>
 
@@ -94,7 +119,7 @@ TCC · pp. 34 e 43–45 · tabela 7 &nbsp;/&nbsp; Artigo · tabela 3 e anexo B &
 <Split>
 <Side>
 
-Dezesseis subsetores formam o cluster diversificado e seis são intensivos em capital. Brinquedos ficou sozinho. Em 2021 e 2022, recebeu mais ICMS restituído do que declarou em faturamento.
+Dezesseis subsetores formam o cluster diversificado e seis são intensivos em capital. Brinquedos ficou sozinho. Em 2021 e 2022, recebeu mais ICMS restituído do que declarou em faturamento. Em 2024, a restituição caiu para 0,05% do faturamento, e esse perfil desapareceu.
 
 Usei **clusterização por k-means**, uma técnica de aprendizado de máquina não supervisionado. Os cinco critérios de escolha divergiram. A silhueta média, que mede a separação entre os clusters, atingiu seu maior valor com três clusters (0,5012).
 
@@ -122,6 +147,8 @@ O k-means usa investimento e salários por trabalhador e ICMS restituído por re
 O Ótico alcançou a fronteira do cluster intensivo em capital nos seis anos. Diante do polo, sua eficiência média caiu para 0,383. Quis saber quanto disso dependia dos cinco subsetores que lhe faziam companhia.
 
 Dividi o escore de cada subsetor diante do polo pelo escore dentro do cluster. Essa razão de hiato tecnológico (TGR) vale 1 quando os dois coincidem. Mantive o Ótico e testei todos os quintetos possíveis entre os outros 20 candidatos. O quinteto do estudo ficou entre os **534 que deram o menor resultado**. No Químico, o cluster real ficou perto da média das alternativas.
+
+Com 2024 e 2025, o TGR médio do grupo intensivo em capital foi 0,789, contra 0,719 no TCC. Ótico e Mineral Não Metálico continuam na fronteira do próprio grupo e com os maiores hiatos diante do polo.
 
 </Side>
 <Visual>
@@ -232,7 +259,7 @@ Os seis anos do artigo e os cinco da extensão têm três anos em comum. Além d
 
 Com os dois novos anos completos, comparei 2021–2023 a 2023–2025. Mantive a mesma fronteira para os cinco anos do caderno de outubro de 2026. A produtividade cresceu em média **6,8% por transição**. O ritmo médio aumentou no segundo biênio, mas só 11 dos 23 subsetores aceleraram.
 
-Quando tirei Brinquedos e Couros da média, o ritmo caiu. Foi a única das [253 duplas possíveis](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao) que inverteu a comparação com a fronteira fixa. Houve crescimento nos dois biênios.
+Quando tirei Brinquedos e Couros da média, o ritmo caiu. Foi a única das [253 duplas possíveis](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao) que inverteu a comparação com a fronteira fixa. Houve crescimento nos dois biênios. Nos mesmos anos, Brinquedos passou a ser a referência de escala da maioria dos subsetores ([capítulo 01](#anos-novos)).
 
 Com os 23, a média acelera tanto incluindo quanto excluindo temporários e terceirizados em toda a série. Na simulação em que [incluí esses trabalhadores só em 2023](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html?ocupacao=RRARR#emprego), a média desacelera. O ano fecha o primeiro biênio e abre o segundo.
 
@@ -301,7 +328,7 @@ Um bom ponto de partida é perguntar quem serve de referência para cada subseto
 
 Antes de chamar um subsetor para explicar uma queda, eu verificaria a edição da fonte. Em 3.193 comparações nas quais o próprio subsetor não mudou, [consegui descartar variações acima de um ponto percentual em 2.979](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#triagem). Das 214 restantes, 34 passaram desse limite.
 
-Eu acompanharia a média do polo junto com o número de subsetores que aceleraram. Depois de 2023, o ritmo médio aumentou e só 11 dos 23 ganharam velocidade. A próxima pergunta é se esse avanço se espalha quando entra mais um ano completo de dados.
+Eu acompanharia a média do polo junto com o número de subsetores que aceleraram. Depois de 2023, o ritmo médio aumentou e só 11 dos 23 ganharam velocidade. A próxima pergunta é se esse avanço se espalha quando entra mais um ano completo de dados. Também conferiria quem serve de referência antes de ler a escala. Em 2024 e 2025, Brinquedos ocupou esse lugar para a maioria dos subsetores.
 
 <Note>
 
@@ -341,7 +368,7 @@ TCC · conclusão, pp. 59–61 &nbsp;/&nbsp; Artigo · discussão e recomendaç�
 
 Defendi o TCC em Ciências Econômicas na UFPB, sob orientação do Prof. Dr. Aléssio Tony Cavalcanti de Almeida. A banca atribuiu **nota 10/10**, sem pedidos de correção.
 
-A edição 2026.1 reúne o painel do TCC, a análise de produtividade do artigo e os testes com dados até 2025. Os dois anos novos entram na extensão de produtividade. Os resultados de 2018 a 2023 continuam identificados pela versão do cálculo.
+A edição 2026.2 reúne o painel do TCC, a análise de produtividade do artigo e os testes com dados até 2025. Os dois anos novos entram na extensão de produtividade e nas duas primeiras perguntas do TCC. Os resultados de 2018 a 2023 continuam identificados pela versão do cálculo.
 
 </Lede>
 
@@ -354,6 +381,8 @@ A pergunta central é quanto faturamento e emprego cada subsetor alcançou com o
 1. Em que medida os subsetores diferem na eficiência relativa de conversão?
 2. As diferenças são distância à melhor prática do próprio perfil, hiato entre fronteiras de clusters, ou inadequação de escala?
 3. Como a produtividade evoluiu entre 2018 e 2023, e qual componente explica a variação: eficiência pura, escala ou deslocamento da melhor prática?
+
+Com 2024 e 2025, as três perguntas têm resposta nos anos novos. As duas primeiras usam fronteiras anuais e os grupos formados entre 2018 e 2023.
 
 </Method>
 
@@ -455,7 +484,7 @@ No recálculo, dando o mesmo peso a cada subsetor, as médias são **0,817** com
 | Ótico | 0,383 | 0,092 | 0,236 | 0,383 |
 | Mineral não metálico | 0,341 | 0,125 | 0,399 | 0,341 |
 
-- **Cinco subsetores atingiram a fronteira nos seis anos.** Diversos, Eletroeletrônico, Madeireiro, Têxtil e Duas Rodas. Em 2023, Brinquedos marcou 1 dentro de seu cluster de um único integrante e 0,863 diante do polo. [Confira a conta com Têxtil e Naval ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#prova-brinquedos)
+- **Cinco subsetores atingiram a fronteira nos seis anos.** Diversos, Eletroeletrônico, Madeireiro, Têxtil e Duas Rodas. Em 2024 e 2025, Eletroeletrônico, Têxtil e Duas Rodas continuaram lá, e Madeireiro também, mas sem restituição. Diversos saiu. Em 2023, Brinquedos marcou 1 dentro de seu cluster de um único integrante e 0,863 diante do polo. [Confira a conta com Têxtil e Naval ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#prova-brinquedos)
 - **O cluster 2 está praticamente alinhado à melhor prática do polo** (TGR 0,990).
 - **No cluster 3**, Químico, Ótico e Mineral Não Metálico apresentam os maiores hiatos em relação ao polo.
 
@@ -524,6 +553,7 @@ O TCC tinha uma regressão de Simar e Wilson (2007) explicando os escores por va
 - **Capital.** O investimento produtivo médio mensal é uma aproximação imperfeita do estoque de capital. É nesse sentido restrito que uso o termo “intensivo em capital”.
 - **Insumo fiscal parcial.** A fronteira capta o ICMS restituído, não toda a renúncia vinculada ao regime.
 - **Faturamento, não valor adicionado.** O valor adicionado seria conceitualmente preferível, mas só cobre 11 dos 23 subsetores.
+- **Grupos fixos.** Os anos novos usam os grupos formados com as médias de 2018 a 2023. Refazer o k-means exigiria a série de massa salarial do TCC.
 - **Poucas DMUs por cluster.** As fronteiras de cluster, estimadas ano a ano, têm poucas unidades.
 - **Determinístico.** A DEA não separa ruído de ineficiência.
 
@@ -551,7 +581,7 @@ O TCC tinha uma regressão de Simar e Wilson (2007) explicando os escores por va
 
 <Method title="Como citar e referências">
 
-Para citar os dados e cálculos desta edição, consulte a [ficha da edição 2026.1](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-1.html#citar).
+Para citar os dados e cálculos desta edição, consulte a [ficha da edição 2026.2](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-2.html#citar).
 
 GOMES, Vinícius Torres Nóbrega. *Eficiência de conversão de incentivos fiscais no Polo Industrial de Manaus (2018–2023): evidências setoriais.* Trabalho de Conclusão de Curso (Ciências Econômicas), Universidade Federal da Paraíba, João Pessoa, 2026.
 

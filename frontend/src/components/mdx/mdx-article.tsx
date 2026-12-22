@@ -12,7 +12,7 @@ import remarkGfm from "remark-gfm";
 import { Callout } from "@/components/mdx/callout";
 import { Compare, Delta, Diagram, Flow, Shot } from "@/components/mdx/diagrams";
 import { researchUrl } from "@/components/lab/pim-scores";
-import { PimPath, PimRhythm } from "@/components/lab/pim-path";
+import { PimPath, PimQuestions, PimRhythm } from "@/components/lab/pim-path";
 import { PimRevision } from "@/components/lab/pim-revision";
 import { PimComparison } from "@/components/lab/pim-comparison";
 import { PimAudit } from "@/components/lab/pim-audit";
@@ -87,6 +87,7 @@ export async function MdxArticle({
     Shot,
     PimPath: () => <PimPath locale={locale} />,
     PimRhythm: () => <PimRhythm locale={locale} />,
+    PimQuestions: () => <PimQuestions locale={locale} />,
     PimRevision: () => <PimRevision locale={locale} />,
     PimComparison: () => <PimComparison locale={locale} />,
     PimAudit: () => <PimAudit locale={locale} />,
