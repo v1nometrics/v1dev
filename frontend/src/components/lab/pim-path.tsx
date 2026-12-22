@@ -1,4 +1,6 @@
 import type { Locale } from "@/i18n";
+import data from "@/data/pim-dea.json";
+import { contributions, contributionScale, contributionSummary } from "./pim-contribution";
 import { PANEL, researchUrl } from "./pim-scores";
 
 const destinations = ["eficiencia", "produtividade", "revisoes", "extensao"];
@@ -12,7 +14,7 @@ const copy = {
       ["Nota · dez. 2026", "Revisões", "Comparei 33 cadernos da SUFRAMA para medir quanto os resultados do TCC dependem da edição dos dados."],
       ["Extensão · dez. 2026", "Novos anos", "Com 2024 e 2025 completos, refiz as perguntas do TCC. Também investiguei quem puxou a aceleração da produtividade e quanto a resposta depende da medida de emprego."],
     ],
-    title: "Quem puxou a média?",
+    title: "Ganho médio por biênio",
     legend: "Ganho médio de produtividade por transição anual",
     groups: ["23 subsetores", "Sem Brinquedos e Couros na média"],
     caption: "Mantive os 23 subsetores como referência. Cada biênio tem 46 transições na primeira comparação e 42 na segunda.",
@@ -24,6 +26,14 @@ const copy = {
       rows: ["TCC · 2018–2023", "Caderno de out. 2026 · 2021–2023", "Caderno de out. 2026 · 2024–2025", "2024–2025 sem Brinquedos e Couros"],
       caption: "Em cada subsetor e ano, o escore CRS é o produto das três parcelas. Em logaritmos, elas somam a distância total. Cada subsetor tem o mesmo peso.",
       data: "Abrir as parcelas em CSV",
+    },
+    pull: {
+      title: "Índice global por transição",
+      legend: "Em 2021–23 e 2023–25, em ordem de contribuição à mudança",
+      head: ["Subsetor", "2021–23", "2023–25", "Contribuição"],
+      caption: (pair: string, rest: string) => `Índice acima de 1 indica crescimento. A contribuição é 100 × ln(índice final ÷ inicial) ÷ 23. Em pontos de log, Brinquedos e Couros somam ${pair} e os demais, ${rest}.`,
+      data: "Abrir os índices em CSV",
+      row: (name: string, a: string, b: string, c: string) => `${name}: índice ${a} em 2021–23 e ${b} em 2023–25, contribuição ${c}`,
     },
     levels: {
       title: "Dentro do cluster, diante do polo e escala",
@@ -46,7 +56,7 @@ const copy = {
       ["Note · Dec 2026", "Revisions", "I compared 33 editions of SUFRAMA’s statistics to measure how much the thesis results depend on the data edition."],
       ["Extension · Dec 2026", "Two more years", "With full data for 2024 and 2025, I asked the thesis questions again. I also looked at which subsectors drove faster growth and how the definition of employment affected the answer."],
     ],
-    title: "What drove the average?",
+    title: "Average gain per two-year period",
     legend: "Average productivity gain per annual transition",
     groups: ["All 23 subsectors", "Excluding Toys and Leather Goods from the mean"],
     caption: "All 23 subsectors remain in the benchmark. Each two-year period covers 46 transitions in the first comparison and 42 in the second.",
@@ -58,6 +68,14 @@ const copy = {
       rows: ["Thesis · 2018–2023", "Oct 2026 edition · 2021–2023", "Oct 2026 edition · 2024–2025", "2024–2025 without Toys and Leather Goods"],
       caption: "For each subsector and year, the CRS score is the product of the three components. In logarithms, they add up to the total distance. Each subsector has equal weight.",
       data: "Open the shares (CSV, PT)",
+    },
+    pull: {
+      title: "Global index per transition",
+      legend: "In 2021–23 and 2023–25, ranked by contribution to the change",
+      head: ["Subsector", "2021–23", "2023–25", "Contribution"],
+      caption: (pair: string, rest: string) => `An index above 1 means growth. The contribution is 100 × ln(final index ÷ initial index) ÷ 23. In log points, Toys and Leather goods add up to ${pair} and the rest to ${rest}.`,
+      data: "Open the indices (CSV, PT)",
+      row: (name: string, a: string, b: string, c: string) => `${name}: index ${a} in 2021–23 and ${b} in 2023–25, contribution ${c}`,
     },
     levels: {
       title: "Within the cluster, against the pole and scale",
@@ -80,7 +98,7 @@ const copy = {
       ["Nota · dic. 2026", "Revisiones", "Comparé 33 ediciones de las estadísticas de la SUFRAMA para medir cuánto dependen los resultados de la tesis de la edición de los datos."],
       ["Extensión · dic. 2026", "Dos años más", "Con los datos completos de 2024 y 2025, volví a plantear las preguntas de la tesis. También estudié qué subsectores impulsaron la aceleración y cómo influye la definición de empleo."],
     ],
-    title: "¿Qué impulsó la media?",
+    title: "Aumento medio por bienio",
     legend: "Aumento medio de la productividad por transición anual",
     groups: ["Los 23 subsectores", "Sin Juguetes ni Artículos de cuero en la media"],
     caption: "Los 23 subsectores siguen como referencia. Cada bienio incluye 46 transiciones en la primera comparación y 42 en la segunda.",
@@ -92,6 +110,14 @@ const copy = {
       rows: ["Tesis · 2018–2023", "Edición de oct. 2026 · 2021–2023", "Edición de oct. 2026 · 2024–2025", "2024–2025 sin Juguetes ni Artículos de cuero"],
       caption: "En cada subsector y año, la puntuación CRS es el producto de los tres componentes. En logaritmos, suman la distancia total. Cada subsector tiene el mismo peso.",
       data: "Abrir los componentes en CSV (PT)",
+    },
+    pull: {
+      title: "Índice global por transición",
+      legend: "En 2021–23 y 2023–25, en orden de contribución al cambio",
+      head: ["Subsector", "2021–23", "2023–25", "Contribución"],
+      caption: (pair: string, rest: string) => `Un índice superior a 1 indica crecimiento. La contribución es 100 × ln(índice final ÷ inicial) ÷ 23. En puntos logarítmicos, Juguetes y Artículos de cuero suman ${pair} y los demás, ${rest}.`,
+      data: "Abrir los índices en CSV (PT)",
+      row: (name: string, a: string, b: string, c: string) => `${name}: índice ${a} en 2021–23 y ${b} en 2023–25, contribución ${c}`,
     },
     levels: {
       title: "Dentro del clúster, frente al polo y escala",
@@ -247,3 +273,43 @@ export function PimClusterLevels({ locale }: { locale: Locale }) {
     </figure>
   );
 }
+
+const sectorNames = new Map(data.subsectors.map(s => [s.name, { "pt-BR": s.name, en: s.nameEn, es: s.nameEs }]));
+export function PimContributions({ locale }: { locale: Locale }) {
+  const c = copy[locale].pull;
+  const index = new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  const points = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "always" });
+  const signed = (value: number) => points.format(value).replace("-", "−");
+  const { pair, rest } = contributionSummary();
+  const { low, high, axis } = contributionScale();
+  const firstNegative = contributions.findIndex(row => row[3] < 0);
+  return (
+    <figure className="pim-rhythm pim-pull" aria-labelledby="pull-title">
+      <h3 id="pull-title">{c.title}</h3>
+      <p>{c.legend}</p>
+      <div className="pull-head" aria-hidden="true">
+        <span>{c.head[0]}</span><span>{c.head[1]}</span><span>{c.head[2]}</span><span /><span>{c.head[3]}</span>
+      </div>
+      <ol className="pull-list">
+        {contributions.map(([name, before, after, value], i) => {
+          const label = sectorNames.get(name)?.[locale] ?? name;
+          const share = `${(100 * Math.abs(value)) / (high - low)}%`;
+          return (
+            <li key={name} className={i === firstNegative ? "pull-turn" : undefined} aria-label={c.row(label, index.format(before), index.format(after), signed(value))}>
+              <span className="pull-name" aria-hidden="true">{label}</span>
+              <span className="pull-before" aria-hidden="true">{index.format(before)}</span>
+              <span className="pull-after" aria-hidden="true">{index.format(after)}</span>
+              <span className="pull-bar" aria-hidden="true" style={{ "--axis": `${100 * axis}%` } as React.CSSProperties}>
+                <i className={value >= 0 ? "pull-up" : "pull-down"} style={value >= 0 ? { left: `${100 * axis}%`, width: share } : { right: `${100 - 100 * axis}%`, width: share }} />
+              </span>
+              <b className={value >= 0 ? "pull-up" : "pull-down"} aria-hidden="true">{signed(value)}</b>
+            </li>
+          );
+        })}
+      </ol>
+      <figcaption>{c.caption(signed(pair), signed(rest))}</figcaption>
+      <a className="link" href="https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.3/pos_artigo/resultados/ritmo.csv">{c.data} ↗</a>
+    </figure>
+  );
+}
+
