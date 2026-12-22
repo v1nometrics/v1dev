@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Locale } from "@/i18n";
-import { PANEL, panelUrl, researchUrl } from "./pim-scores";
+import { PANEL, panelUrl, researchUrl, verifiedRows, peerGroups, fiscal2023 } from "./pim-scores";
 import rows from "@/data/pim-scores.json";
 import data from "@/data/pim-dea.json";
 
@@ -91,7 +91,7 @@ const versionCopy = {
     old: "Trabajo · cálculo original",
     now: "Artículo · frontera global",
     of: "de 114 transiciones",
-    oldNote: "En 23 pares de años el cálculo original quedó sin índice. Varios, Madera y Textil quedaron fuera de la media en todos los intervalos.",
+    oldNote: "En 23 pares de años el cálculo original quedó sin índice. Diversos, Madera y Textil quedaron fuera de la media en todos los intervalos.",
     nowNote: "La frontera global reúne las 137 observaciones. Así cada subsector se compara con la misma referencia durante los seis años.",
     caption: "Cada marca es una transición anual. Las marcas vacías indican índices ausentes. Las tasas son medias geométricas por transición, calculadas primero por subsector. No equivalen a la variación acumulada en los seis años.",
   },
@@ -148,33 +148,61 @@ export function PimVersions({ locale }: { locale: Locale }) {
 }
 
 const gapCopy = {
-  "pt-BR": { title: "Capital intensivo · TGR médio de 2018 a 2023", caption: "1 indica que a fronteira do cluster coincide com a do polo." },
-  en: { title: "Capital-intensive · mean TGR, 2018–2023", caption: "1 means the cluster frontier coincides with the frontier of the whole pole." },
-  es: { title: "Intensivo en capital · TGR medio de 2018 a 2023", caption: "1 indica que la frontera del clúster coincide con la del polo." },
+  "pt-BR": {
+    title: "Cluster intensivo em capital · TGR médio de 2018 a 2023",
+    study: "Estudo", mean: "Média", sector: "Subsetor",
+    caption: "O ponto mostra o TGR no cluster do estudo. O traço marca a média de todas as 15.504 maneiras de escolher cinco pares para o mesmo subsetor. A escala vai de 0 a 1.",
+  },
+  en: {
+    title: "Capital-intensive group · mean TGR, 2018–2023",
+    study: "Study", mean: "Mean", sector: "Subsector",
+    caption: "The dot shows the study group. The tick marks the average across all 15,504 ways to choose five peers for the same subsector. The scale runs from 0 to 1.",
+  },
+  es: {
+    title: "Grupo intensivo en capital · TGR medio de 2018 a 2023",
+    study: "Estudio", mean: "Media", sector: "Subsector",
+    caption: "El punto indica el grupo del estudio. La línea vertical marca el promedio de las 15.504 formas de elegir a cinco pares para el mismo subsector. La escala va de 0 a 1.",
+  },
 };
 
 export function PimGap({ locale }: { locale: Locale }) {
   const c = gapCopy[locale];
-  const sectors = data.subsectors.filter((s) => s.group === 3).sort((a, b) => b.tgr - a.tgr);
+  const format = (n: number) => n.toFixed(3).replace(".", locale === "en" ? "." : ",");
   return (
     <figure className="pim-gap">
-      <p className="pim-version-label">{c.title}</p>
-      <ul>
-        {sectors.map((s) => (
-          <li key={s.name}>
-            <span>{locale === "es" ? s.nameEs : locale === "en" ? s.nameEn : s.name}</span>
-            <i aria-hidden="true">
-              <i style={{ width: s.tgr * 100 + "%" }} />
-            </i>
-            <span>{s.tgr.toFixed(3).replace(".", locale === "en" ? "." : ",")}</span>
-          </li>
-        ))}
-      </ul>
+      <table>
+        <caption>{c.title}</caption>
+        <thead>
+          <tr>
+            <th scope="col" colSpan={2}>{c.sector}</th>
+            <th scope="col"><i aria-hidden="true" className="pim-dot" />{c.study}</th>
+            <th scope="col"><i aria-hidden="true" className="pim-tick" />{c.mean}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {peerGroups.map(({ name, observed, average }) => {
+            const sector = data.subsectors.find(s => s.name === name)!;
+            return (
+              <tr key={name}>
+                <th scope="row">{locale === "es" ? sector.nameEs : locale === "en" ? sector.nameEn : name}</th>
+                <td aria-hidden="true">
+                  <div className="pim-gap-axis">
+                    <span style={{ left: Math.min(observed, average) * 100 + "%", width: Math.abs(average - observed) * 100 + "%" }} />
+                    <i className="pim-tick" style={{ left: average * 100 + "%" }} />
+                    <i className="pim-dot" style={{ left: observed * 100 + "%" }} />
+                  </div>
+                </td>
+                <td>{format(observed)}</td>
+                <td>{format(average)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
       <figcaption>{c.caption}</figcaption>
     </figure>
   );
 }
-
 
 // The study explains; the panel is where the numbers are queried. Each link opens the panel on the matching selection.
 const panelCopy = {
@@ -264,7 +292,7 @@ const peerCopy = {
 export function PimPeers({ locale }: { locale: Locale }) {
   const [title, overall, group, tip] = peerCopy[locale];
   const format = new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
-  const sectors = rows.filter(r => r.year === 2023).sort((a, b) => a.dea - b.dea).slice(0, 3);
+  const sectors = verifiedRows.filter(r => r.year === 2023).sort((a, b) => a.dea - b.dea).slice(0, 3);
 
   return (
     <figure className="pim-peers">
@@ -298,7 +326,7 @@ const fiscalCopy = {
 
 export function PimFiscal({ locale }: { locale: Locale }) {
   const [title, unit, federal, state] = fiscalCopy[locale];
-  const amounts = [20.66, 13.62]; // Paper, Table 1, in R$ billions.
+  const amounts = [fiscal2023.federal, fiscal2023.refund].map(value => value / 1e9);
   const floor = amounts[0] + amounts[1];
   const format = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return (

@@ -8,13 +8,13 @@ period: "2025 — 2026"
 order: 1
 layout: "study"
 stack: ["DEA (BCC/CCR)", "metafronteira", "Malmquist global", "k-means", "Python", "HiGHS"]
-summary: "No TCC, comparei 23 subsetores do Polo Industrial de Manaus de 2018 a 2023. Seis atingiram a fronteira técnica todos os anos. Entre eles, a eficiência média de escala foi de 13,8% no Eletroeletrônico e 95,9% no Têxtil."
+summary: "Refiz as contas do meu TCC. De 2018 a 2023, cinco dos 23 subsetores do Polo Industrial de Manaus atingiram a fronteira técnica todos os anos. A eficiência média de escala foi de 14,5% no Eletroeletrônico e 95,9% no Têxtil."
 metrics:
   - value: "23"
     label: "subsetores industriais"
   - value: "137"
     label: "observações no painel"
-  - value: "81,8%"
+  - value: "81,7%"
     label: "média dos 23 subsetores (VRS)"
   - value: "114/114"
     label: "transições de Malmquist computadas"
@@ -29,6 +29,8 @@ links:
     href: "https://github.com/v1nometrics/tcc-pim-resultados"
 ---
 
+<PimRevision />
+
 <Chapter id="eficiencia" n="01" label="Eficiência e escala" title="Na fronteira, mas em que escala?">
 
 <Split>
@@ -40,7 +42,7 @@ O Eletroeletrônico respondeu por 47,9% do faturamento do polo. Ele e o Têxtil 
 
 </Lede>
 
-A análise envoltória de dados (DEA) compara o faturamento e o emprego de cada subsetor com dois insumos, o investimento e o ICMS restituído. Em 68 das 137 observações, o subsetor atingiu a melhor combinação observada para os recursos disponíveis.
+A análise envoltória de dados (DEA) compara faturamento e emprego com o investimento e o ICMS restituído. Em **67 das 137 observações**, nenhuma combinação dos pares conseguia ampliar os dois resultados na mesma proporção com esses recursos.
 
 Com retornos variáveis (VRS), a comparação admite diferenças de porte. Com retornos constantes (CRS), ela pergunta o que seria possível se a produção pudesse variar na mesma proporção que os insumos.
 
@@ -48,7 +50,7 @@ Com retornos variáveis (VRS), a comparação admite diferenças de porte. Com r
 
 A eficiência de escala é a razão entre os dois escores, CRS ÷ VRS, calculada ano a ano. Quanto mais perto de 1, menor a perda de eficiência associada à escala. O índice sozinho não indica se convém crescer ou encolher.
 
-A tabela 7 do TCC e o anexo B do artigo registram **13,8%** para o Eletroeletrônico. Faltou o escore CRS de 2020. Na reprodução posterior, refiz a estimação em milhares de reais e recuperei esse ano. A média dos seis anos ficou em **14,5%**. O gráfico e o comparador preservam a série publicada.
+A tabela 7 do TCC e o anexo B do artigo registram **13,8%** para o Eletroeletrônico. A média cobria cinco anos. Recuperei o escore CRS de 2020 (17,64%) e a média dos seis anos passou a **14,5%**. No comparador você pode voltar aos valores do TCC.
 
 </Note>
 
@@ -65,7 +67,7 @@ A tabela 7 do TCC e o anexo B do artigo registram **13,8%** para o Eletroeletrô
 
 ### E se mudarmos os pares de comparação?
 
-Em 2023, Couros e Similares marcou 0,224 tanto diante do polo quanto diante de subsetores com perfil semelhante. Dentro do próprio cluster já havia exemplos de desempenho melhor.
+Com os dados do caderno de dezembro de 2023, Couros e Similares marcou 0,224 tanto diante do polo quanto dentro do próprio cluster naquele ano. Havia pares com resultados melhores mesmo entre os de perfil semelhante.
 
 O Ótico passou de 0,371 a 1. Toda a distância aparece ao ampliar a comparação para o polo. No Químico, mudar a referência explica parte da diferença.
 
@@ -81,7 +83,7 @@ O Ótico passou de 0,371 a 1. Toda a distância aparece ao ampliar a comparaçã
 
 <Sources>
 
-TCC · pp. 34 e 43–45 · tabela 7 &nbsp;/&nbsp; Artigo · tabela 3 e anexo B &nbsp;/&nbsp; [Escores anuais ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/data/processed/dea_scores.csv)
+TCC · pp. 34 e 43–45 · tabela 7 &nbsp;/&nbsp; Artigo · tabela 3 e anexo B &nbsp;/&nbsp; [Escores anuais ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/resultados/auditoria.csv)
 
 </Sources>
 
@@ -115,11 +117,11 @@ O k-means usa investimento e salários por trabalhador e ICMS restituído por re
 <Split>
 <Side>
 
-### O que a média do cluster esconde
+### Quem eu escolho para comparar com o Ótico?
 
-Ótico e Mineral Não Metálico atingiram a fronteira do próprio cluster em todos os anos. Quando a referência inclui o polo inteiro, a distância aumenta.
+O Ótico alcançou a fronteira do cluster intensivo em capital nos seis anos. Diante do polo, sua eficiência média caiu para 0,383. Quis saber quanto disso dependia dos cinco subsetores que lhe faziam companhia.
 
-A razão de hiato tecnológico (TGR) compara a eficiência diante do polo com a eficiência dentro do cluster. Quanto mais perto de 1, mais próximas estão as duas fronteiras. Os dados mostram quanto a escolha dos pares pesa no resultado, mas não permitem atribuir essa distância à gestão das empresas.
+Dividi o escore de cada subsetor diante do polo pelo escore dentro do cluster. Essa razão de hiato tecnológico (TGR) vale 1 quando os dois coincidem. Mantive o Ótico e testei todos os quintetos possíveis entre os outros 20 candidatos. O quinteto do estudo ficou entre os **534 que deram o menor resultado**. No Químico, o cluster real ficou perto da média das alternativas.
 
 </Side>
 <Visual>
@@ -128,7 +130,7 @@ A razão de hiato tecnológico (TGR) compara a eficiência diante do polo com a 
 
 <Note>
 
-O artigo informa TGR médio de 0,990 no cluster diversificado e 0,720 no intensivo em capital. Com apenas seis subsetores, a fronteira anual deste último é sensível ao recorte. Ao reunir os anos, o artigo encontra 0,784.
+Preservei os tamanhos dos clusters, Brinquedos isolado e a ausência de Couros em 2018. Em **786 das 54.264 divisões**, a diferença de TGR médio entre o cluster de 16 e o de seis foi igual ou maior que a observada. É uma posição descritiva. [Escolha outros seis e veja o que muda ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#grupos)
 
 </Note>
 
@@ -181,7 +183,7 @@ Na média, a eficiência pura quase não mudou. A escala explica a maior parte d
 
 <Note>
 
-O ganho de 1,6% por transição se refere ao painel completo do artigo. Não mede crescimento acumulado nem efeito causal do incentivo.
+Refiz as 114 contas com frações exatas. O índice passou de 1,016209 a 1,016234. A conclusão do artigo se mantém em **+1,6% por transição**. Essa média geométrica não mede ganho acumulado nem efeito causal do incentivo.
 
 </Note>
 
@@ -191,6 +193,31 @@ O ganho de 1,6% por transição se refere ao painel completo do artigo. Não med
 <PimMalmquist />
 
 </Visual>
+</Split>
+
+<Split>
+<Side>
+
+### Mesmos anos, outro sinal
+
+Tomei os mesmos 92 pares de 2019 a 2023. Estimando uma fronteira para cada edição, encontrei queda de **0,93%** no caderno de dezembro de 2023 e avanço de **1,94%** no de dezembro de 2024.
+
+Na simulação, atualizar só as linhas de Diversos de 2022 e 2023 já inverteu o sinal. Quando reuni as duas edições numa única fronteira, ambas indicaram queda.
+
+[Testar as duas linhas ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html?cenario=000011#produtividade)
+
+</Side>
+<Side>
+
+### E o que aconteceu depois?
+
+De 2021 a 2025, o ganho médio foi de **6,8% por transição**. Fixei a mesma fronteira para os cinco anos do caderno de outubro de 2026. A média passou de 3,26% para 10,45% entre os dois biênios. Só 11 dos 23 subsetores melhoraram o próprio ritmo.
+
+Das 253 duplas possíveis, só uma inverteu a comparação ao sair da média. Sem Brinquedos e Couros, o ganho caiu de 5,73% para 2,94%.
+
+[Retirar um ou dois subsetores ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao)
+
+</Side>
 </Split>
 
 <Sources>
@@ -208,13 +235,15 @@ TCC · pp. 47–50 · tabelas 8 e 9 &nbsp;/&nbsp; Artigo · seção 5.4 · tabel
 
 <PimFiscal />
 
-O piso de R$ 34,28 bilhões equivale a cerca de **0,31% do PIB brasileiro** em 2023. A parcela federal cobre a Zona Franca de Manaus e a estadual cobre as indústrias do polo. Desses benefícios, só o ICMS restituído tem uma série pública por subsetor.
+Em 2023, identifiquei R$ 34,28 bilhões em benefícios fiscais, cerca de **0,31% do PIB brasileiro**. A parcela federal cobre a Zona Franca de Manaus. O ICMS restituído cobre as indústrias do polo e é a única dessas parcelas que consigo acompanhar por subsetor.
 
-A Suframa revisou o total de ICMS de 2023 para R$ 13,62 bilhões. A estimação preserva a série anterior, de **R$ 13,24 bilhões**, que você encontra no painel.
+O artigo usa os R$ 13,62 bilhões de ICMS da revisão de agosto de 2026 para dimensionar o regime. Na estimação, mantive os **R$ 13,24 bilhões** do caderno de dezembro de 2023, descontada a linha de Limpeza.
 
 <Note>
 
-O painel reúne 137 observações a preços de dezembro de 2023. Em 2018 há 22 subsetores. Couros e Similares entra em 2019, completando os 23.
+O painel reúne 137 observações a preços médios de 2023. Em 2018 há 22 subsetores. Couros e Similares entra em 2019, completando os 23.
+
+E se eu repartisse a parcela federal pelo faturamento? A regra já empurra os escores em uma direção. [Mantive a produção e mudei só a divisão de uma verba hipotética ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#rateio)
 
 </Note>
 
@@ -228,7 +257,7 @@ O painel reúne 137 observações a preços de dezembro de 2023. Em 2018 há 22 
 
 <Sources>
 
-Artigo · tabela 1 e seções 4.1 e 5.1 &nbsp;/&nbsp; Suframa · série de estimação e revisão de agosto de 2026
+Artigo · tabela 1 e seções 4.1 e 5.1 &nbsp;/&nbsp; [Rubricas federais · PDF pp. 9, 11 e 12](https://www.gov.br/cgu/pt-br/assuntos/auditoria-e-fiscalizacao/avaliacao-da-gestao-dos-administradores/prestacao-de-contas-do-presidente-da-republica/2025/PCPR2025InformaesAdicionais.pdf#page=9) &nbsp;/&nbsp; [ICMS original](https://www.gov.br/suframa/pt-br/centrais-de-conteudo/indicadores/2023/CADERNO_INDICADORES_JANEIRO_DEZEMBRO_2023__Gerado_em_20.02.2024_.pdf#page=107) · [revisão](https://www.gov.br/suframa/pt-br/centrais-de-conteudo/indicadores/2026/caderno_indicadores_janeiro_agosto_2026___07-10-2026.pdf#page=104) · [PIB de 2023 · tabela 6 do IBGE (ODS)](https://ftp.ibge.gov.br/Contas_Nacionais/Sistema_de_Contas_Nacionais/2023/tabelas_ods/sinoticas/tab06.ods)
 
 </Sources>
 
@@ -245,7 +274,7 @@ A mesma meta pode cobrar de um subsetor o que depende do acesso a tecnologia e d
 
 </Lede>
 
-O artigo propõe acompanhar os resultados por perfil produtivo. Com os dados que a Suframa já publica, é possível repetir a avaliação todos os anos.
+Antes de chamar um subsetor para explicar uma queda, eu verificaria a edição da fonte. Em 3.193 comparações nas quais o próprio subsetor não mudou, [consegui descartar variações acima de um ponto percentual em 2.979](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#triagem). Das 214 restantes, 34 passaram desse limite.
 
 <Note>
 
@@ -256,9 +285,9 @@ Sem um cenário comparável sem incentivo, o estudo não mede quantos empregos a
 </Side>
 <Side>
 
-### Processos
+### Escolha dos pares
 
-Em Couros e Similares, vale investigar o que os pares mais eficientes fazem com recursos parecidos.
+Em Couros, eu começaria pelos registros de Diversos e Mecânico. O que mudou na classificação ou na declaração dessas empresas? A tabela agregada não responde.
 
 ### Escala
 
@@ -306,15 +335,15 @@ A pergunta central é quanto faturamento e emprego cada subsetor alcançou com o
 | Variável | Papel | Fonte |
 |---|---|---|
 | ICMS restituído | insumo | Suframa |
-| Investimento em capital fixo | insumo | Suframa (US$ → R$) |
+| Investimento produtivo médio mensal | insumo | Suframa (US$ → R$) |
 | Faturamento | resultado | Suframa |
 | Emprego médio mensal | resultado | Suframa |
 | Investimento/trabalhador, salário médio, incentivo/faturamento | razões estruturais (clusterização) | derivadas |
 
 - **Câmbio:** o investimento é divulgado em dólares e foi convertido pela média anual das cotações diárias de compra e venda do Banco Central.
-- **Deflação:** todas as variáveis monetárias estão a preços de dezembro de 2023, pelo IPCA (SIDRA/IBGE).
-- **Painel:** 137 observações de 23 subsetores, levemente desbalanceado porque Couros não registrou operação em 2018. Em 2023, o ICMS observado do Madeireiro foi zero. Só no modelo entrou R$ 1 para manter o insumo positivo. O CSV diferencia os dois valores.
-- **Valores extremos.** O TCC descreve winsorização nos percentis 1 e 99 (seção 4.3). No artigo, o teste mudou escores em até 0,14 e os extremos foram mantidos (seção 4.1). A etapa 09 do código usa a base sem aparar as caudas.
+- **Deflação.** Dividi a média mensal do índice de preços em 2023 pela média do ano de cada observação e apliquei o fator aos valores monetários (IPCA, SIDRA/IBGE).
+- **Painel.** São 137 observações. Em 2018 não encontrei ICMS identificado para Couros. Em 2023, o valor observado no Madeireiro foi zero. Reproduzi a convenção original de usar R$ 1 nesse caso. Nas comparações entre edições, preservei os zeros.
+- **Valores extremos.** O TCC descreve winsorização nos percentis 1 e 99 (seção 4.3). A etapa 09 preserva os extremos. O artigo relata uma variação de até 0,14 (seção 4.1). Repeti o teste nas quatro variáveis. A maior mudança absoluta no escore VRS foi de 0,0211 com os percentis do painel e de 0,0302 com os de cada ano. Nenhuma das duas regras reproduziu os 0,14.
 - **Só o ICMS entra na fronteira.** As rubricas federais da ZFM não têm série pública desagregada por subsetor, e algumas são publicadas junto com outros regimes regionais. A parcela federal só dimensiona a materialidade fiscal.
 
 O painel é muito concentrado. O Eletroeletrônico responde por 47,9% do faturamento, 38,6% do emprego e 53,8% do ICMS restituído, e os seis maiores subsetores somam cerca de 93% do faturamento. A razão incentivo/faturamento tem média de 0,09 e mediana de 0,04. Em Brinquedos, ela passou de 1,0 em alguns anos: o imposto restituído superou o faturamento declarado.
@@ -366,14 +395,14 @@ O texto do TCC (seção 4.4) e o do artigo (seção 4.2) descrevem a padronizaç
 <Callout type="warning" title="Uma ressalva da própria clusterização">
 Brinquedos é o único integrante do primeiro cluster. Seu escore interno é 1 por convenção.
 
-As razões usadas na clusterização compartilham componentes com as variáveis da fronteira. Parte da separação entre clusters incorpora, por construção, diferenças de produtividade parcial. Retirar a dependência fiscal do conjunto produz uma partição só moderadamente concordante.
+As razões usadas na clusterização compartilham componentes com as variáveis da fronteira. Parte da separação entre clusters incorpora, por construção, diferenças de produtividade parcial. Retirei a razão entre ICMS e faturamento e mantive três clusters. A concordância entre as duas classificações, medida pelo ARI, foi de 0,343.
 </Callout>
 
 </Method>
 
 <Method title="Metafronteira e hiato tecnológico">
 
-Cada cluster tem a sua fronteira, e a **metafronteira** envolve as tecnologias de todos (Battese, Rao e O'Donnell, 2004; O'Donnell, Rao e Battese, 2008). A **razão de hiato tecnológico** separa duas distâncias que pedem remédios diferentes:
+Cada cluster tem a sua fronteira, e a **metafronteira** envolve as tecnologias de todos (Battese, Rao e O'Donnell, 2004; O'Donnell, Rao e Battese, 2008). A **razão de hiato tecnológico** compara as duas referências para cada unidade.
 
 ```text
 TGR = θ_meta / θ_cluster
@@ -381,22 +410,24 @@ TGR = θ_meta / θ_cluster
 
 O Ótico e o Mineral Não Metálico chegaram à fronteira do próprio cluster todos os anos. Quando a referência passa a ser o polo inteiro, os escores médios são **0,383 e 0,341**. Essa distância mostra quanto a escolha dos pares de comparação pesa no resultado. Os dados não permitem atribuí-la à gestão das empresas.
 
+Com as duas fronteiras estimadas ano a ano, o TGR médio do cluster intensivo em capital é 0,7194. O artigo registra 0,720. Ao reunir os anos dos dois lados, obtive **0,7437**. Os 0,784 citados no artigo reaparecem se comparo o polo de cada ano com o cluster de seis anos e limito a 1 os 16 quocientes que excedem a unidade. A coincidência não comprova a origem do cálculo. [Conferir as quatro especificações ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/grupos.md)
+
 </Method>
 
 <Method title="Resultados por subsetor">
 
-Com o mesmo peso para cada subsetor, as médias são **0,818** com retornos variáveis e **0,362** com retornos constantes. Por observação anual, são 0,821 e 0,364. Há 137 escores VRS e 136 CRS disponíveis. Com retornos variáveis, 68 das 137 observações (49,6%) estão na fronteira. A proporção reflete também a dimensão da análise, com dois insumos e dois resultados para 22 ou 23 unidades por ano.
+No recálculo, dando o mesmo peso a cada subsetor, as médias são **0,817** com retornos variáveis e **0,362** com retornos constantes. Por observação anual, são 0,820 e 0,362. Em 67 de 137 casos o escore VRS é 1. Com dois insumos e dois resultados para apenas 22 ou 23 unidades por ano, a fronteira discrimina pouco. O [arquivo do TCC](https://v1nometrics.github.io/tcc-pim-resultados/?base=arquivo#dados) mantém a lacuna de 2020.
 
 | Cluster / subsetor | θ VRS | θ CRS | Escala | TGR |
 |---|---|---|---|---|
-| Cluster 1 (n = 1) | 1,000 | 0,348 | 0,348 | 1,000 |
+| Cluster 1 (n = 1) | 0,977 | 0,348 | 0,353 | 0,977 |
 | Cluster 2 (n = 16) | 0,866 | 0,457 | 0,538 | 0,990 |
-| Cluster 3 (n = 6) | 0,660 | 0,112 | 0,199 | 0,720 |
+| Cluster 3 (n = 6) | 0,660 | 0,111 | 0,197 | 0,719 |
 | Químico | 0,547 | 0,078 | 0,141 | 0,664 |
 | Ótico | 0,383 | 0,092 | 0,236 | 0,383 |
 | Mineral não metálico | 0,341 | 0,125 | 0,399 | 0,341 |
 
-- **Seis subsetores ficam na fronteira em todos os anos:** Brinquedos, Diversos, Eletroeletrônico, Madeireiro, Têxtil e Duas Rodas.
+- **Cinco subsetores atingiram a fronteira nos seis anos.** Diversos, Eletroeletrônico, Madeireiro, Têxtil e Duas Rodas. Em 2023, Brinquedos marcou 1 dentro de seu cluster de um único integrante e 0,863 diante do polo. [Confira a conta com Têxtil e Naval ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#prova-brinquedos)
 - **O cluster 2 está praticamente alinhado à melhor prática do polo** (TGR 0,990).
 - **No cluster 3**, Químico, Ótico e Mineral Não Metálico apresentam os maiores hiatos em relação ao polo.
 
@@ -420,33 +451,38 @@ SC   efeito de escala
 BPC  aproximação da melhor prática contemporânea à fronteira global
 ```
 
-O índice global e a tecnologia de referência são estimados sob retornos constantes. As fronteiras VRS servem só para separar a mudança de eficiência em eficiência pura e escala. A identidade da decomposição foi verificada numericamente, com resíduo da ordem de 10⁻¹⁶.
+O índice e a fronteira global usam retornos constantes. Estimei as fronteiras VRS para separar eficiência pura e escala. A tabela mostra as médias geométricas recalculadas. No [confronto com a tabela 4](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/resultados/tabela4.csv), cada linha traz as duas versões.
 
 | Cluster | PEC | SC | EC | BPC | M_G |
 |---|---|---|---|---|---|
-| 1 · dependência fiscal atípica | 1,000 | 0,918 | 0,918 | 1,013 | 0,930 |
+| 1 · dependência fiscal atípica | 0,971 | 0,945 | 0,918 | 1,013 | 0,930 |
 | 2 · diversificado | 0,994 | 0,919 | 0,913 | 1,134 | 1,035 |
 | 3 · capital-intensivo | 1,005 | 0,775 | 0,778 | 1,261 | 0,981 |
-| **Total** | **0,997** | **0,879** | **0,876** | **1,160** | **1,016** |
+| **Total** | **0,996** | **0,880** | **0,876** | **1,160** | **1,016** |
 
-A melhor prática de cada ano se aproximou da fronteira global (BPC 1,160), enquanto os subsetores, em média, se afastaram da fronteira do próprio ano (EC 0,876). A eficiência pura ficou quase estável (PEC 0,997). A maior perda veio da escala (SC 0,879), sobretudo entre 2021 e 2022 (SC 0,667).
+A melhor prática de cada ano se aproximou da fronteira global (BPC 1,160), enquanto os subsetores, em média, se afastaram da fronteira do próprio ano (EC 0,876). A eficiência pura ficou quase estável (PEC 0,996). A maior perda veio da escala (SC 0,880), sobretudo entre 2021 e 2022 (SC 0,656).
+
+**Depois de 2023.** Comparar os 6,8% de 2021 a 2025 com os 1,6% do artigo mistura anos, edições e referências. Dentro da extensão, comparei 46 transições de 2021 a 2023 com 46 de 2023 a 2025. Escolhi investigar Brinquedos e Couros depois de observar os saltos. Excluir a dupla só da média inverte a comparação nas nove edições completas. Ao reestimar também a fronteira, isso ocorre em quatro. Na edição de outubro de 2026, cinco duplas invertem a comparação com a fronteira refeita. [Conferir as retiradas e os zeros de ICMS ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/ritmo.md)
 
 </Method>
 
 <Method title="Robustez e replicabilidade">
 
-**Sensibilidade do insumo fiscal.** Numa especificação ampliada, os benefícios federais (disponíveis só agregados) foram rateados pelo faturamento e somados ao ICMS. É um teste operacional, não uma estimativa do custo por subsetor:
+**O rateio muda a comparação.** No artigo, o teste que soma ao ICMS uma parcela proporcional ao faturamento registra queda de 0,821 para 0,820. Voltei à equação. A combinação de pares precisa faturar pelo menos tanto quanto o subsetor avaliado. Ao repartir o custo pela receita, essa combinação recebe um custo adicional maior ou igual. Se só essa regra muda, o escore VRS anual pode subir ou ficar igual. **A queda requer outra explicação.**
 
-| Teste | Resultado |
-|---|---|
-| Correlação de Pearson dos escores | 0,999 |
-| Correlação de postos dos escores | 0,985 |
-| Correlação de postos do ordenamento por subsetor | 0,982 |
-| Média de θ VRS | 0,821 → 0,820 |
-| Observações que mudam de status de fronteira | 1 de 137 |
-| Maior mudança no escore médio de um subsetor | 0,023 |
+No recálculo da própria base, corrigir Brinquedos já produz a mesma diferença arredondada. Não recuperei a execução exata do teste fiscal. Até lá, deixo em aberto a robustez a essa escolha.
 
-A [etapa 12](https://github.com/v1nometrics/tcc-pim-resultados/blob/3a9fbed4869b816ed3aece2da73d8eb1837ba3cc/scripts/12_malmquist_global.py) reestima as fronteiras em Python com HiGHS. Os 45 valores da tabela 4 do artigo coincidem a três casas decimais. Os [114 pares anuais em CSV](https://v1nometrics.github.io/tcc-pim-resultados/malmquist-global.csv) incluem os componentes do índice. Na regressão do TCC, a nova execução preservou sinais e significância, mas os coeficientes e intervalos mudaram.
+**Simulação posterior.** Em cada ano, acrescentei uma verba hipotética igual ao ICMS da amostra e dividi o mesmo total de quatro formas. Cada uma das 137 observações tem o mesmo peso.
+
+| Regra de divisão | Média VRS | Na fronteira |
+|---|---|---|
+| Investimento | 75,79% | 54 |
+| Partes iguais ou ICMS | 81,98% | 67 |
+| Faturamento | 91,31% | 82 |
+
+[Explorar nove valores e 23 subsetores ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#rateio) · [Conferir a prova com três unidades ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/rateio.md)
+
+**Reprodução histórica.** A [etapa 12](https://github.com/v1nometrics/tcc-pim-resultados/blob/3a9fbed4869b816ed3aece2da73d8eb1837ba3cc/scripts/12_malmquist_global.py) reestima as fronteiras em Python com HiGHS. Os 45 valores da tabela 4 do artigo coincidem a três casas decimais. Os [114 pares anuais em CSV](https://v1nometrics.github.io/tcc-pim-resultados/malmquist-global.csv) incluem os componentes do índice. Na regressão do TCC, a nova execução preservou sinais e significância, mas os coeficientes e intervalos mudaram. O recálculo com frações exatas revê parte da tabela. Não refiz a regressão com os escores novos.
 
 <Callout type="decision" title="Por que não há segundo estágio">
 O TCC tinha uma regressão de Simar e Wilson (2007) explicando os escores por variáveis estruturais. No artigo, retirei essa regressão. O procedimento permite inferência em DEA de dois estágios sob a **hipótese de separabilidade**, mas as três variáveis estruturais disponíveis compartilham componentes com os insumos e resultados da própria fronteira. Um coeficiente "significativo" ali seria parcialmente mecânico.
@@ -457,7 +493,7 @@ O TCC tinha uma regressão de Simar e Wilson (2007) explicando os escores por va
 <Method title="Limitações">
 
 - **Painel curto.** Seis anos reduzem o poder dos testes intertemporais, e 2020–2021 é atípico.
-- **Fluxo, não estoque.** O investimento anual aproxima mal o estoque de capital; "capital-intensivo" deve ser lido nesse sentido restrito.
+- **Capital.** O investimento produtivo médio mensal é uma aproximação imperfeita do estoque de capital. É nesse sentido restrito que uso o termo “intensivo em capital”.
 - **Insumo fiscal parcial.** A fronteira capta o ICMS restituído, não toda a renúncia vinculada ao regime.
 - **Faturamento, não valor adicionado.** O valor adicionado seria conceitualmente preferível, mas só cobre 11 dos 23 subsetores.
 - **Poucas DMUs por cluster.** As fronteiras de cluster, estimadas ano a ano, têm poucas unidades.

@@ -8,13 +8,13 @@ period: "2025 — 2026"
 order: 1
 layout: "study"
 stack: ["DEA (BCC/CCR)", "metafrontier", "global Malmquist", "k-means", "Python", "HiGHS"]
-summary: "En mi trabajo de fin de grado comparé 23 subsectores del Polo Industrial de Manaus entre 2018 y 2023. Seis alcanzaron la frontera técnica cada año. Entre ellos, la eficiencia media de escala fue del 13,8 % en electrónica y del 95,9 % en el textil."
+summary: "Volví a calcular los resultados de mi tesis sobre el Polo Industrial de Manaus. Cinco de los 23 subsectores alcanzaron la frontera técnica cada año de 2018 a 2023. La eficiencia media de escala fue del 14,5 % en electrónica y del 95,9 % en el textil."
 metrics:
   - value: "23"
     label: "subsectores industriales"
   - value: "137"
     label: "observaciones de subsector y año"
-  - value: "81,8%"
+  - value: "81,7%"
     label: "media de los subsectores (VRS)"
   - value: "114/114"
     label: "transiciones de Malmquist calculadas"
@@ -29,6 +29,8 @@ links:
     href: "https://github.com/v1nometrics/tcc-pim-resultados"
 ---
 
+<PimRevision />
+
 <Chapter id="eficiencia" n="01" label="Eficiencia y escala" title="En la frontera, pero ¿a qué escala?">
 
 <Split>
@@ -40,7 +42,7 @@ Electrónica concentró el 47,9 % de la facturación del polo. Tanto Electrónic
 
 </Lede>
 
-El análisis envolvente de datos (DEA) compara la facturación y el empleo de cada subsector con dos insumos, la inversión y las devoluciones del ICMS, un impuesto estatal brasileño sobre bienes y servicios. En 68 de las 137 observaciones, el subsector alcanzó la mejor combinación observada para los recursos disponibles.
+El análisis envolvente de datos (DEA) compara facturación y empleo con la inversión y las devoluciones del ICMS, un impuesto estatal brasileño. En **67 de las 137 observaciones**, ninguna combinación de pares permitía aumentar ambos resultados en la misma proporción con esos recursos.
 
 Con rendimientos variables (VRS), la comparación admite diferencias de tamaño. Con rendimientos constantes (CRS), pregunta qué sería posible si la producción pudiera variar en la misma proporción que los insumos.
 
@@ -48,7 +50,7 @@ Con rendimientos variables (VRS), la comparación admite diferencias de tamaño.
 
 La eficiencia de escala es el cociente entre las dos puntuaciones, CRS ÷ VRS, calculado año a año. Cuanto más se acerca el cociente a 1, menor es la pérdida de eficiencia por la escala. El índice por sí solo no permite decidir si conviene crecer o reducirse.
 
-La tabla 7 de la tesis y el anexo B del artículo indican un **13,8 %** para Electrónica. Faltaba la puntuación CRS de 2020. Al reproducir el cálculo en miles de reales recuperé ese año. La media de los seis años fue del **14,5 %**. El gráfico y el comparador conservan la serie original.
+La tabla 7 de la tesis y el anexo B del artículo indican un **13,8 %** para Electrónica. La media cubría cinco años. Recuperé la puntuación CRS de 2020 (17,64 %) y la media de los seis años pasó al **14,5 %**. El comparador permite volver a los valores originales.
 
 </Note>
 
@@ -65,7 +67,7 @@ La tabla 7 de la tesis y el anexo B del artículo indican un **13,8 %** para Ele
 
 ### ¿Qué cambia al elegir otros pares?
 
-En 2023, Artículos de cuero obtuvo 0,224 tanto frente al polo como frente a subsectores de perfil similar. Dentro de su propio clúster ya había ejemplos de mejor desempeño.
+Con los datos de la edición de diciembre de 2023, Artículos de cuero obtuvo 0,224 ese año tanto frente al polo como dentro de su propio grupo. Incluso entre sus pares de perfil similar había mejores resultados.
 
 Óptica pasó de 0,371 a 1. La brecha solo aparece al ampliar la comparación al polo entero. En Química, el cambio de referencia explica parte de la diferencia.
 
@@ -81,7 +83,7 @@ En 2023, Artículos de cuero obtuvo 0,224 tanto frente al polo como frente a sub
 
 <Sources>
 
-Trabajo · pp. 34 y 43–45 · tabla 7 &nbsp;/&nbsp; Artículo · tabla 3 y anexo B &nbsp;/&nbsp; [Puntuaciones anuales ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/data/processed/dea_scores.csv)
+Trabajo · pp. 34 y 43–45 · tabla 7 &nbsp;/&nbsp; Artículo · tabla 3 y anexo B &nbsp;/&nbsp; [Puntuaciones anuales ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/resultados/auditoria.csv)
 
 </Sources>
 
@@ -115,11 +117,11 @@ El agrupamiento utiliza inversión y salarios por trabajador e ICMS devuelto por
 <Split>
 <Side>
 
-### Lo que oculta la media del clúster
+### ¿Con quién comparar el subsector de Óptica?
 
-Óptica y Minerales no metálicos alcanzaron la frontera de su propio clúster todos los años. Cuando la referencia incluye todo el polo, la distancia aumenta.
+Óptica alcanzó la frontera del grupo intensivo en capital durante los seis años. Frente al conjunto del polo, su eficiencia media bajó a 0,383. Quise averiguar cuánto pesaba la elección de los otros cinco subsectores.
 
-La brecha tecnológica (TGR) compara la eficiencia frente al polo con la eficiencia dentro del clúster. Cuanto más cerca de 1, más próximas están las dos fronteras. Los datos muestran cuánto pesa la elección de los pares en el resultado, pero no permiten atribuir esa distancia a la gestión de las empresas.
+Dividí la eficiencia de cada subsector frente al polo por su eficiencia dentro del grupo. Esta razón de brecha tecnológica (TGR) vale 1 cuando ambas coinciden. Mantuve a Óptica en el grupo y probé todas las formas de elegir a cinco de los otros 20 candidatos. El grupo del estudio fue **uno de los 534 que dieron el mínimo**. En Química, el grupo original quedó cerca de la media de las alternativas.
 
 </Side>
 <Visual>
@@ -128,7 +130,7 @@ La brecha tecnológica (TGR) compara la eficiencia frente al polo con la eficien
 
 <Note>
 
-El artículo informa un TGR medio de 0,990 en el clúster diversificado y de 0,720 en el intensivo en capital. Con solo seis subsectores, la frontera anual de este último es sensible a la muestra. Al reunir los años, el artículo obtiene 0,784.
+Conservé el tamaño de los grupos, Juguetes por separado y la ausencia de Artículos de cuero en 2018. En **786 de las 54.264 divisiones**, la diferencia de TGR medio entre los grupos de 16 y de seis igualó o superó la observada. Es una posición descriptiva. [Prueba con otros seis subsectores (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#grupos)
 
 </Note>
 
@@ -181,7 +183,7 @@ En promedio, la eficiencia pura casi no cambió. La escala explica la mayor part
 
 <Note>
 
-La ganancia del 1,6% por transición se refiere al panel completo del artículo. No mide crecimiento acumulado ni efecto causal del incentivo.
+Recalculé las 114 transiciones con fracciones exactas. El índice pasó de 1,016209 a 1,016234. Se mantiene la conclusión del artículo, **un avance del 1,6 % por transición**. Esta media geométrica no mide crecimiento acumulado ni efectos causales del incentivo.
 
 </Note>
 
@@ -191,6 +193,31 @@ La ganancia del 1,6% por transición se refiere al panel completo del artículo.
 <PimMalmquist />
 
 </Visual>
+</Split>
+
+<Split>
+<Side>
+
+### Los mismos años, otro signo
+
+Tomé los mismos 92 pares de 2019 a 2023. Al estimar una frontera para cada edición, obtuve una **caída del 0,93 %** con el cuaderno de diciembre de 2023 y un **avance del 1,94 %** con el de diciembre de 2024.
+
+En la simulación bastó con actualizar las filas de Diversos de 2022 y 2023 para invertir el signo. Al estimar una sola frontera con ambas ediciones, las dos indicaron una caída.
+
+[Probar las dos filas (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html?cenario=000011#produtividade)
+
+</Side>
+<Side>
+
+### ¿Qué ocurrió después?
+
+De 2021 a 2025, el avance medio fue del **6,8 % por transición**. Fijé una sola frontera para los cinco años del cuaderno de octubre de 2026. El avance pasó del 3,26 % al 10,45 % entre los dos bienios. Solo 11 de los 23 subsectores mejoraron su propio ritmo.
+
+De las 253 parejas posibles, solo una invirtió la comparación al salir de la media. Sin Juguetes y Artículos de cuero, el avance bajó del 5,73 % al 2,94 %.
+
+[Excluir uno o dos subsectores (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao)
+
+</Side>
 </Split>
 
 <Sources>
@@ -208,13 +235,15 @@ Trabajo · pp. 47–50 · tablas 8 y 9 &nbsp;/&nbsp; Artículo · sección 5.4 �
 
 <PimFiscal />
 
-El mínimo de 34,28 mil millones de reales equivale a cerca del **0,31 % del PIB brasileño** de 2023. La parte federal abarca la Zona Franca de Manaus y la estatal cubre las industrias del polo. Solo el ICMS devuelto tiene una serie pública por subsector.
+En 2023 identifiqué 34,28 mil millones de reales en beneficios fiscales, cerca del **0,31 % del PIB brasileño**. Las partidas federales cubren la Zona Franca de Manaus. El ICMS devuelto cubre las industrias del polo y es la única partida que puedo seguir por subsector.
 
-Suframa revisó el total de ICMS de 2023 a 13,62 mil millones de reales. La estimación conserva la serie anterior de **13,24 mil millones de reales**, disponible en el panel.
+Para dimensionar el régimen, el artículo usa los 13,62 mil millones de reales de ICMS de la revisión de agosto de 2026. Para las estimaciones conservé los **13,24 mil millones de reales** de la edición de diciembre de 2023 tras excluir la partida de productos de limpieza.
 
 <Note>
 
-El panel reúne 137 observaciones a precios de diciembre de 2023. En 2018 hay 22 subsectores. Artículos de cuero se incorpora en 2019 y completa los 23.
+El panel reúne 137 observaciones a precios medios de 2023. En 2018 hay 22 subsectores. Artículos de cuero se incorpora en 2019 y completa los 23.
+
+¿Y si repartiera los beneficios federales según la facturación? La regla ya empuja las puntuaciones en una dirección. [Mantener la producción y cambiar cómo se reparte un importe hipotético (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#rateio)
 
 </Note>
 
@@ -228,7 +257,7 @@ El panel reúne 137 observaciones a precios de diciembre de 2023. En 2018 hay 22
 
 <Sources>
 
-Artículo · tabla 1 y secciones 4.1 y 5.1 &nbsp;/&nbsp; Suframa · serie de estimación y revisión de agosto de 2026
+Artículo · tabla 1 y secciones 4.1 y 5.1 &nbsp;/&nbsp; [Partidas federales · PDF pp. 9, 11 y 12](https://www.gov.br/cgu/pt-br/assuntos/auditoria-e-fiscalizacao/avaliacao-da-gestao-dos-administradores/prestacao-de-contas-do-presidente-da-republica/2025/PCPR2025InformaesAdicionais.pdf#page=9) &nbsp;/&nbsp; [ICMS original](https://www.gov.br/suframa/pt-br/centrais-de-conteudo/indicadores/2023/CADERNO_INDICADORES_JANEIRO_DEZEMBRO_2023__Gerado_em_20.02.2024_.pdf#page=107) · [Revisión](https://www.gov.br/suframa/pt-br/centrais-de-conteudo/indicadores/2026/caderno_indicadores_janeiro_agosto_2026___07-10-2026.pdf#page=104) · [PIB de 2023 · tabla 6 del IBGE (ODS)](https://ftp.ibge.gov.br/Contas_Nacionais/Sistema_de_Contas_Nacionais/2023/tabelas_ods/sinoticas/tab06.ods)
 
 </Sources>
 
@@ -245,7 +274,7 @@ Una meta única puede ignorar lo que algunos pares ya consiguen y exigir a otros
 
 </Lede>
 
-El artículo propone seguir los resultados por perfil productivo. Los datos que Suframa ya publica permiten repetir la evaluación cada año.
+Antes de pedir a un subsector que explique una caída, comprobaría la edición de los datos. En 3.193 comparaciones sin cambios en el propio subsector, [pude descartar variaciones superiores a un punto porcentual en 2.979 casos (PT)](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#triagem). De los 214 restantes, 34 superaron ese límite.
 
 <Note>
 
@@ -256,9 +285,9 @@ Sin un escenario comparable sin incentivos, el estudio no estima cuántos empleo
 </Side>
 <Side>
 
-### Procesos
+### Elección de los pares
 
-En Artículos de cuero, conviene investigar qué hacen los pares más eficientes con recursos similares.
+En el caso de Cuero, empezaría por los registros de Diversos y Mecánica. ¿Cambió la clasificación o la declaración de esas empresas? La tabla agregada no permite saberlo.
 
 ### Escala
 
@@ -299,19 +328,19 @@ Planteé tres preguntas. ¿Qué subsectores se acercan a la frontera de producci
 
 <Method title="Datos y panel">
 
-El panel reúne 137 observaciones. De los 23 subsectores, solo el de artículos de cuero no registró actividad en 2018. Expresé las variables monetarias en reales de diciembre de 2023 mediante el IPCA del IBGE.
+El panel tiene 137 observaciones. En 2018 no identifiqué el ICMS de Artículos de cuero. Convertí la inversión con la media anual del tipo de cambio del Banco Central y expresé los importes a precios medios de 2023 con el IPCA del IBGE.
 
 | Variable | Función |
 |---|---|
-| ICMS devuelto e inversión | Recursos utilizados |
+| ICMS devuelto e inversión productiva media mensual | Recursos utilizados |
 | Facturación y empleo | Resultados |
 | Inversión por trabajador, salario medio e incentivos sobre facturación | Perfil productivo |
 
 La electrónica concentra el 47,9 % de la facturación, el 38,6 % del empleo y el 53,8 % del ICMS devuelto. Los seis mayores subsectores representan cerca del 93 % de la facturación.
 
-El ICMS observado del sector maderero fue cero en 2023. Solo el modelo utilizó un real para mantener el insumo positivo. El CSV distingue ambos valores.
+La edición de diciembre de 2023 registra cero ICMS para el sector maderero ese año. Reproduje la convención del trabajo original de sustituirlo por un real. En los ejercicios que comparan ediciones conservé los ceros.
 
-La tesis describe la winsorización en los percentiles 1 y 99 (sección 4.3). En el artículo, la prueba alteró las puntuaciones hasta en 0,14 y se conservaron los extremos (sección 4.1). La etapa 09 emplea la base sin recortes.
+La tesis describe la winsorización en los percentiles 1 y 99 (sección 4.3). La etapa 09 conserva los extremos. El artículo indica una variación de hasta 0,14 (sección 4.1). Al limitar las cuatro variables, el mayor cambio absoluto en la puntuación VRS fue de 0,0211 con percentiles del panel y de 0,0302 con percentiles anuales. Ninguna regla reprodujo el 0,14.
 
 </Method>
 
@@ -352,7 +381,7 @@ La tesis (sección 4.4) y el artículo (sección 4.2) describen la estandarizaci
 El primer clúster contiene un único subsector. Su eficiencia dentro del clúster es mecánica y exige cautela al compararla con la de los demás.
 </Callout>
 
-Algunos cocientes que definen los clústeres comparten componentes con las variables de la frontera. Parte de la separación refleja, por construcción, diferencias de productividad parcial. Al excluir la dependencia fiscal, la concordancia entre las dos clusterizaciones es moderada.
+Algunos cocientes que definen los clústeres comparten componentes con las variables de la frontera. Parte de la separación refleja, por construcción, diferencias de productividad parcial. Reproduje la silueta original de 0,5012. Luego excluí el cociente entre ICMS y facturación y mantuve tres clústeres. El índice de Rand ajustado entre ambas clasificaciones fue de 0,343.
 
 </Method>
 
@@ -366,17 +395,21 @@ TGR = θ_meta / θ_group
 
 Óptica y minerales no metálicos alcanzaron la frontera de su clúster todos los años. Al compararlos con todo el polo, sus puntuaciones medias bajan a **0,383 y 0,341**. Los datos no permiten atribuir esa diferencia a la gestión de las empresas.
 
+Al estimar ambas fronteras año a año, el TGR medio del grupo intensivo en capital es de 0,7194. El artículo indica 0,720. Al reunir los años en ambas fronteras, obtuve **0,7437**. El 0,784 del artículo aparece si comparo el polo de cada año con el grupo de los seis años y limito a 1 los 16 cocientes que superan la unidad. La coincidencia no demuestra cómo se obtuvo la cifra inicial. [Consultar las cuatro especificaciones (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/grupos.md)
+
 </Method>
 
 <Method title="Resultados por subsector">
 
-Con el mismo peso para cada subsector, las medias son **0,818** con rendimientos variables y **0,362** con rendimientos constantes. Por observación anual son 0,821 y 0,364. Hay 137 puntuaciones VRS y 136 CRS. Con rendimientos variables, 68 de las 137 observaciones (49,6 %) están en la frontera.
+Con el mismo peso para cada subsector, obtuve **0,817** con rendimientos variables y **0,362** con rendimientos constantes. Por observación anual, las medias son 0,820 y 0,362. En 67 de 137 casos la puntuación VRS es 1. Con dos insumos y dos resultados para apenas 22 o 23 unidades al año, el modelo discrimina poco. El [archivo de la tesis (PT)](https://v1nometrics.github.io/tcc-pim-resultados/?base=arquivo#dados) conserva el dato ausente de 2020.
 
 | Clúster | VRS | CRS | Escala | TGR |
 |---|---|---|---|---|
-| 1 | 1,000 | 0,348 | 0,348 | 1,000 |
+| 1 | 0,977 | 0,348 | 0,353 | 0,977 |
 | 2 | 0,866 | 0,457 | 0,538 | 0,990 |
-| 3 | 0,660 | 0,112 | 0,199 | 0,720 |
+| 3 | 0,660 | 0,111 | 0,197 | 0,719 |
+
+- **Cinco subsectores alcanzaron la frontera los seis años.** Diversos, Electrónica, Madera, Textil y Dos ruedas. En 2023, Juguetes obtuvo 1 en su grupo de un solo integrante y 0,863 frente a todo el polo. [Comprobar el cálculo con Textil y Naval (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#prova-brinquedos)
 
 </Method>
 
@@ -393,24 +426,38 @@ SC   efecto de escala
 BPC  variación de la brecha entre la frontera del periodo y la global
 ```
 
-La variación de la eficiencia (EC) se descompone en eficiencia pura (PEC) y escala (SC). El índice global combina EC con el cambio en las mejores prácticas (BPC).
+El índice y la frontera global suponen rendimientos constantes. Estimé las fronteras VRS para separar eficiencia pura y escala. La tabla muestra las medias geométricas recalculadas. [Comparar cada fila con la tabla 4 del artículo](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/resultados/tabela4.csv).
 
 | Clúster | PEC | SC | EC | BPC | Índice global |
 |---|---|---|---|---|---|
-| 1 | 1,000 | 0,918 | 0,918 | 1,013 | 0,930 |
+| 1 | 0,971 | 0,945 | 0,918 | 1,013 | 0,930 |
 | 2 | 0,994 | 0,919 | 0,913 | 1,134 | 1,035 |
 | 3 | 1,005 | 0,775 | 0,778 | 1,261 | 0,981 |
-| Total | 0,997 | 0,879 | 0,876 | 1,160 | 1,016 |
+| Total | 0,996 | 0,880 | 0,876 | 1,160 | 1,016 |
 
-La productividad aumentó un 1,6 % por transición. El avance de las mejores prácticas compensó la pérdida de eficiencia relativa. El mayor deterioro se concentró entre 2021 y 2022, con un componente de escala de 0,667 y una eficiencia pura superior a 1.
+La productividad aumentó un 1,6 % por transición. El avance de las mejores prácticas compensó la pérdida de eficiencia relativa. El mayor deterioro se concentró entre 2021 y 2022, con un índice de cambio de escala de 0,656 y una mejora del 6,7 % en la eficiencia pura (PEC = 1,067).
+
+**Después de 2023.** Comparar el 6,8 % de 2021 a 2025 con el 1,6 % del artículo mezcla años, ediciones y referencias. Dentro de la ampliación comparé 46 transiciones de 2021 a 2023 con 46 de 2023 a 2025. Elegí Juguetes y Artículos de cuero al ver los saltos. Excluirlos solo de la media invierte la comparación en las nueve ediciones completas. Al excluirlos también de la frontera, ocurre en cuatro. En la edición de octubre de 2026, cinco parejas invierten la comparación al reconstruir la frontera. [Consultar las exclusiones y los ceros de ICMS (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/ritmo.md)
 
 </Method>
 
 <Method title="Robustez y reproducibilidad">
 
-En la [etapa 12](https://github.com/v1nometrics/tcc-pim-resultados/blob/3a9fbed4869b816ed3aece2da73d8eb1837ba3cc/scripts/12_malmquist_global.py) volví a estimar las fronteras en Python con HiGHS. Los 45 valores de la tabla 4 del artículo coinciden a tres decimales. Los [114 pares anuales en CSV](https://v1nometrics.github.io/tcc-pim-resultados/malmquist-global.csv) incluyen los componentes del índice. Al repetir la regresión del trabajo original se mantuvieron los signos y la significación, pero cambiaron los coeficientes y los intervalos.
+**Reproducción histórica.** En la [etapa 12](https://github.com/v1nometrics/tcc-pim-resultados/blob/3a9fbed4869b816ed3aece2da73d8eb1837ba3cc/scripts/12_malmquist_global.py) volví a estimar las fronteras en Python con HiGHS. Los 45 valores de la tabla 4 del artículo coinciden a tres decimales. Los [114 pares anuales en CSV](https://v1nometrics.github.io/tcc-pim-resultados/malmquist-global.csv) incluyen los componentes del índice. Al repetir la regresión del trabajo original se mantuvieron los signos y la significación, pero cambiaron los coeficientes y los intervalos. El recálculo con fracciones exactas modifica parte de la tabla. No he repetido la regresión con las nuevas puntuaciones.
 
-Al incluir una estimación de los incentivos federales, la correlación de Pearson entre puntuaciones fue de 0,999 y la correlación de rangos de 0,985. Solo una de las 137 observaciones cambió su condición de pertenencia a la frontera.
+**El reparto cambia la comparación.** El artículo recoge una caída de 0,821 a 0,820 al sumar al ICMS una parte proporcional a la facturación. Volví a la ecuación. La combinación ponderada de los subsectores de referencia debe facturar al menos tanto como el subsector evaluado. Al repartir el coste por facturación, esa combinación asume un coste adicional igual o mayor. Si solo cambia esa regla, la puntuación VRS anual puede subir o mantenerse. **La caída requiere otra explicación.**
+
+Corregir Juguetes en la base original ya produce la misma diferencia redondeada. No he recuperado la ejecución exacta de la prueba fiscal. Su robustez sigue siendo una pregunta abierta.
+
+**Simulación posterior.** Cada año añadí un importe hipotético igual al ICMS devuelto en la muestra y repartí ese mismo total de cuatro formas. Las 137 observaciones tienen el mismo peso.
+
+| Regla de reparto | Media VRS | En la frontera |
+|---|---|---|
+| Inversión | 75,79 % | 54 |
+| Partes iguales o ICMS | 81,98 % | 67 |
+| Facturación | 91,31 % | 82 |
+
+[Explorar nueve importes y 23 subsectores (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#rateio) · [Ver la prueba con tres unidades (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/rateio.md)
 
 <Callout type="decision" title="Por qué eliminé la segunda etapa">
 El trabajo original incluía una regresión de Simar y Wilson (2007) para explicar las puntuaciones a partir de variables estructurales. La inferencia en dos etapas exige que se cumpla el supuesto de separabilidad. Las tres variables estructurales disponibles compartían componentes con los recursos y los resultados del propio modelo, de modo que un coeficiente significativo podía reflejar esa relación mecánica.
@@ -422,7 +469,7 @@ En el artículo preferí limitar las conclusiones a la comparación de eficienci
 
 <Method title="Limitaciones">
 
-Seis años dejan poco margen para contrastes temporales y el periodo 2020–2021 fue excepcional. Solo 11 de los 23 subsectores disponían de datos de valor añadido, por lo que usé la facturación. La comparación describe eficiencia relativa y no identifica el efecto causal de los incentivos.
+Seis años dejan poco margen para contrastes temporales y el periodo 2020–2021 fue excepcional. Solo 11 de los 23 subsectores disponían de datos de valor añadido, por lo que usé la facturación. La comparación describe eficiencia relativa y no identifica el efecto causal de los incentivos. La inversión productiva media mensual es una aproximación imperfecta al stock de capital.
 
 </Method>
 

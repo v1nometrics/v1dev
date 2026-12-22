@@ -1,0 +1,8 @@
+[
+  {"name":"Duas Rodas","observed":1,"average":1,"pooled":0.9984634417079826},
+  {"name":"Termoplástico","observed":0.9670496777037123,"average":0.7886229157064313,"pooled":0.9940573291620678},
+  {"name":"Isqueiros, Canetas e Barbeadores","observed":0.9615887731851182,"average":0.9674232897151162,"pooled":0.9880765760125153},
+  {"name":"Químico","observed":0.6641539874797203,"average":0.6556183282506838,"pooled":0.8211128572535117},
+  {"name":"Ótico","observed":0.38311014845445995,"average":0.6556163984108974,"pooled":0.33014964371610567},
+  {"name":"Mineral Não Metálico","observed":0.34062048776730447,"average":0.6444318040271252,"pooled":0.33049308848906717}
+]

@@ -13,22 +13,22 @@ const series = ["Eletroeletrônico", "Têxtil"].map(name => ({
 const copy = {
   "pt-BR": {
     heading: "Eficiência de escala", mean: "média", labels: ["Eletroeletrônico", "Têxtil"],
-    note: "Sem escore em 2020 para o Eletroeletrônico. Sua média cobre cinco anos.",
+    note: "Recálculo com os seis anos. A média original do Eletroeletrônico excluía 2020.",
     missing: "sem escore",
   },
   en: {
     heading: "Scale efficiency", mean: "mean", labels: ["Electronics", "Textiles"],
-    note: "Electronics has no score for 2020. Its mean covers five years.",
+    note: "Recalculated over all six years. The original Electronics mean excluded 2020.",
     missing: "no score",
   },
   es: {
     heading: "Eficiencia de escala", mean: "media", labels: ["Electrónica", "Textil"],
-    note: "Falta el valor de 2020 para Electrónica. Su media abarca cinco años.",
+    note: "Recálculo de los seis años. La media original de Electrónica excluía 2020.",
     missing: "sin dato",
   },
 };
 
-// The archived series has a real gap. Leave the line open on both sides of it.
+// Do not draw through a missing observation.
 function points(values: (number | null)[]) {
   return values.map((value, i) => value === null ? "" :
     (values[i - 1] == null ? "M" : "L") + (30 + i * 60) + " " + (172 - value * 160)).join(" ");

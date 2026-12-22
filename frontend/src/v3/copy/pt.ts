@@ -14,8 +14,8 @@ const pt = {
       rule: "cinco métodos em sequência: fronteiras dea, clusterização por k-means (um modelo de aprendizado de máquina não supervisionado), uma metafronteira, o índice de malmquist global e sua decomposição. cada etapa responde o que a anterior não conseguia.",
       then: "no mac, eu queria baixar o volume de uma chamada sem mexer na música. foi assim que comecei o timbr.",
       near: ["a nota sobre escrever a equação antes do código"],
-      caption: "cada linha é um dos 23 subsetores. o ponto mostra o quanto ele chegou perto da melhor prática, na média de 2018 a 2023. seis estão na fronteira, a linha cheia, e a linha tracejada marca a média de 81,8%. passe o ponteiro para ler um deles.",
-      alt: "23 subsetores ordenados por eficiência técnica, média de 2018 a 2023. seis estão na fronteira, em 100%; a linha tracejada marca a média, 81,8%.",
+      caption: "cada linha é um dos 23 subsetores. o ponto mostra o quanto ele chegou perto da melhor prática, na média de 2018 a 2023. cinco estão na fronteira, a linha cheia, e a linha tracejada marca a média de 81,7%. passe o ponteiro para ler um deles.",
+      alt: "23 subsetores ordenados por eficiência técnica, média de 2018 a 2023. cinco estão na fronteira, em 100%. a linha tracejada marca a média, 81,7%.",
     },
     saep: {
       word: "emendas",
@@ -137,7 +137,7 @@ const pt = {
   },
   // The middle sentence of each home chapter.
   chapters: {
-    "tcc-pim": "dos 23 subsetores que comparei de 2018 a 2023, seis atingiram a fronteira técnica todos os anos. entre eles, a eficiência de escala foi de 13,8% no eletroeletrônico e 95,9% no têxtil.",
+    "tcc-pim": "dos 23 subsetores que comparei de 2018 a 2023, cinco atingiram a fronteira técnica todos os anos. entre eles, a eficiência de escala foi de 14,5% no eletroeletrônico e 95,9% no têxtil.",
     saep: "todo dia, o sistema lê mais de 35 mil registros públicos e aproxima textos que dizem a mesma coisa com outras palavras.",
     "sip-stance": "de jan. a out. de 2026, classificamos 1.210.360 comentários. hoje, só 2,3% passam pelo llm na análise de sentimento.",
     timbr: "o timbr mora no notch: um mixer, um equalizador e o registro do caminho do som.",

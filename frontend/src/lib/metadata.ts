@@ -37,7 +37,7 @@ export function publicMetadata({
   const cover = section === "blog" && slug === "selic" ? "selic" : trail.find((item) => item.slug === work)?.slug ?? "index";
   const localized = cover === "tcc-pim" || cover === "selic";
   const file = localized ? cover + "-" + locale : cover;
-  const version = file === "selic-en" ? "20261222-en2" : localized ? "20261222" : SHARE_VERSION;
+  const version = cover === "tcc-pim" ? "20261222-r2" : file === "selic-en" ? "20261222-en2" : localized ? "20261222" : SHARE_VERSION;
   const images = [
     {
       url: getAbsoluteUrl(`/share/v3/${file}.png?v=${version}`),

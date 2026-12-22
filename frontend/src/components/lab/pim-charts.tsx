@@ -113,9 +113,9 @@ export function PimMalmquist({ locale = "pt-BR" }: { locale?: Locale }) {
   const [metric, setMetric] = useState<MqKey>("m");
   const t = mqCopy[locale];
   const [caption, average, label, breakdown] = {
-    "pt-BR": ["Média geométrica por subsetor, com peso igual para os 23 subsetores. A linha central marca o índice 1, sem variação.", "por transição", "Componente", "Tabela completa da decomposição"],
-    en: ["Geometric means by subsector, giving each of the 23 subsectors equal weight. The central line marks an index of 1, or no change.", "per transition", "Component", "Full decomposition table"],
-    es: ["Medias geométricas por subsector, con el mismo peso para los 23 subsectores. La línea central marca el índice 1, sin variación.", "por transición", "Componente", "Tabla de descomposición completa"],
+    "pt-BR": ["Recálculo da tabela 4 do artigo. Os 23 subsetores têm o mesmo peso na média geométrica. A linha central marca o índice 1, sem variação.", "por transição", "Componente", "Tabela completa da decomposição"],
+    en: ["Recalculation of Table 4 in the paper. All 23 subsectors have equal weight in the geometric mean. The central line marks an index of 1, or no change.", "per transition", "Component", "Full decomposition table"],
+    es: ["Nuevo cálculo de la tabla 4 del artículo. Los 23 subsectores tienen el mismo peso en la media geométrica. La línea central marca el índice 1, sin variación.", "por transición", "Componente", "Tabla de descomposición completa"],
   }[locale];
   const rows = data.malmquistGlobal;
   const total = rows.find(row => row.p === "total")!;
@@ -124,6 +124,7 @@ export function PimMalmquist({ locale = "pt-BR" }: { locale?: Locale }) {
   return (
     <Figure caption={caption}>
       <div className="pim-dynamics">
+        <p className="pim-static">{t[metric]} ({metric.toUpperCase()})</p>
         <label>{label}
           <select value={metric} onChange={event => setMetric(event.target.value as MqKey)}>
             {keys.map(k => <option key={k} value={k}>{t[k]} ({k.toUpperCase()})</option>)}
@@ -134,7 +135,7 @@ export function PimMalmquist({ locale = "pt-BR" }: { locale?: Locale }) {
           <span>{metric.toUpperCase()} = {fmt(locale, total[metric])}<br />{average}</span>
         </div>
         <div className="dynamic-axis" aria-hidden="true">
-          <span>−40%</span><span>0</span><span>+40%</span>
+          <span>−50%</span><span>0</span><span>+50%</span>
         </div>
         <ul>
           {rows.filter(r => r.p !== "total").map(row => {
@@ -143,7 +144,7 @@ export function PimMalmquist({ locale = "pt-BR" }: { locale?: Locale }) {
               <li key={row.p}>
                 <span>{row.p}</span>
                 <span className="dynamic-track" data-loss={change < 0} aria-hidden="true">
-                  <i style={{ width: Math.abs(change) * 125 + "%", left: (50 + Math.min(change, 0) * 125) + "%" }} />
+                  <i style={{ width: Math.abs(change) * 100 + "%", left: (50 + Math.min(change, 0) * 100) + "%" }} />
                 </span>
                 <span>{delta(row[metric])}</span>
               </li>
@@ -417,6 +418,9 @@ export function PimClusters({ locale = "pt-BR" }: { locale?: Locale }) {
 
       {view !== "k" ? (
         <div className="profile-summary">
+          <p className="pim-static">
+            {groupGlyph[sector.group]} {locale === "es" ? sector.nameEs : en ? sector.nameEn : sector.name}
+          </p>
           <div className="profile-pickers">
             <select
               aria-label={t.hint}
@@ -473,7 +477,7 @@ function ClusterMap({
   select: (name: string, year: number | null) => void;
 }) {
   const t = clusterCopy[locale];
-  const [ref, width, measured, settled] = useWidth();
+  const [ref, width, measured, settled] = useWidth(380);
   const annual = year !== null;
   const height = width < 440 ? 346 : 412;
   const m = { l: 23, r: 12, t: 30, b: 48 };
@@ -506,7 +510,7 @@ function ClusterMap({
         <button type="button" aria-pressed={annual} onClick={() => select(active, year ?? 2023)}>{yearLabel}</button>
       </div>
       <svg width={width} height={height} role="img" aria-label={(annual ? yearLabel : meansLabel) + " · " + t.pc1 + " × " + t.pc2}
-        style={measured ? undefined : { visibility: "hidden" }}>
+        data-measured={measured} viewBox={`0 0 ${width} ${height}`}>
         {[-2, -1, 0, 1, 2, 3, 4].map(v => (
           <g key={"x"+v}>
             <line x1={x(v)} x2={x(v)} y1={m.t} y2={height - m.b} className={v ? "grid-line" : "zero-line"} />

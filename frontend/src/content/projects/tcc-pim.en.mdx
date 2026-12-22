@@ -8,13 +8,13 @@ period: "2025 — 2026"
 order: 1
 layout: "study"
 stack: ["DEA (BCC/CCR)", "metafrontier", "global Malmquist", "k-means", "Python", "HiGHS"]
-summary: "For my thesis, I compared 23 subsectors of the Manaus Industrial Pole from 2018 to 2023. Six reached the technical frontier every year. Among them, scale efficiency averaged 13.8% in electronics and 95.9% in textiles."
+summary: "I revisited my thesis on the Manaus Industrial Pole. Five of its 23 subsectors reached the technical frontier every year from 2018 to 2023. Scale efficiency averaged 14.5% in electronics and 95.9% in textiles."
 metrics:
   - value: "23"
     label: "industrial subsectors"
   - value: "137"
     label: "subsector-year observations"
-  - value: "81.8%"
+  - value: "81.7%"
     label: "mean across subsectors (VRS)"
   - value: "114/114"
     label: "Malmquist transitions computed"
@@ -29,6 +29,8 @@ links:
     href: "https://github.com/v1nometrics/tcc-pim-resultados"
 ---
 
+<PimRevision />
+
 <Chapter id="eficiencia" n="01" label="Efficiency and scale" title="On the frontier, but at what scale?">
 
 <Split>
@@ -40,7 +42,7 @@ Electronics accounted for 47.9% of the pole’s revenue. Both Electronics and Te
 
 </Lede>
 
-Data envelopment analysis (DEA) compares each subsector's revenue and employment with two inputs, investment and refunds of ICMS, a Brazilian state tax on goods and services. In 68 of the 137 observations, the subsector reached the best combination observed for the resources it had.
+Data envelopment analysis (DEA) compares revenue and jobs against investment and ICMS rebates. ICMS is a Brazilian state tax on goods and services. In **67 of 137 observations**, no mix of peers could increase both outputs proportionally with those resources.
 
 With variable returns (VRS), the comparison allows for differences in size. With constant returns (CRS), it asks what would be possible if output could change in the same proportion as inputs.
 
@@ -48,7 +50,7 @@ With variable returns (VRS), the comparison allows for differences in size. With
 
 Scale efficiency is the ratio between the two scores, CRS ÷ VRS, computed year by year. The closer the ratio is to 1, the less efficiency is lost to scale. The score alone cannot tell us whether a subsector should expand or contract.
 
-Table 7 of the thesis and Annex B of the paper both report **13.8%** for Electronics. The 2020 CRS score was missing. A later run in thousands of reais recovered it, bringing the six-year mean to **14.5%**. The chart and comparison use the original series.
+Table 7 of the thesis and Annex B of the paper report **13.8%** for Electronics. That mean covered five years. I recovered the missing 2020 CRS score (17.64%), bringing the six-year mean to **14.5%**. You can switch back to the original values in the comparison.
 
 </Note>
 
@@ -65,7 +67,7 @@ Table 7 of the thesis and Annex B of the paper both report **13.8%** for Electro
 
 ### What changes when we change the peers?
 
-In 2023, Leather goods scored 0.224 both against the pole and against subsectors with a similar profile. Better performers were already present within its own cluster.
+Using the December 2023 edition, Leather Goods scored 0.224 for that year both against the entire industrial pole and within its own cluster. Even peers with similar profiles achieved better results.
 
 Optical went from 0.371 to 1. The gap appeared only when the comparison included the entire pole. In Chemicals, the choice of peers explains only part of the gap.
 
@@ -81,7 +83,7 @@ Optical went from 0.371 to 1. The gap appeared only when the comparison included
 
 <Sources>
 
-Thesis · pp. 34 and 43–45 · table 7 &nbsp;/&nbsp; Paper · table 3 and annex B &nbsp;/&nbsp; [Annual scores ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/data/processed/dea_scores.csv)
+Thesis · pp. 34 and 43–45 · table 7 &nbsp;/&nbsp; Paper · table 3 and annex B &nbsp;/&nbsp; [Annual scores ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/resultados/auditoria.csv)
 
 </Sources>
 
@@ -115,11 +117,11 @@ The three ratios are investment and payroll per worker, and refunded ICMS per re
 <Split>
 <Side>
 
-### What the cluster average hides
+### Who should I compare Optical with?
 
-Optical and Non-metallic minerals reached their own cluster's frontier every year. When the reference includes the whole pole, the distance grows.
+Optical reached the frontier of its capital-intensive group in all six years. Its mean efficiency fell to 0.383 when I compared it with the entire industrial pole. How much did the choice of five peers matter?
 
-The technology gap ratio (TGR) compares efficiency against the pole with efficiency within the cluster. The closer to 1, the closer the two frontiers. The data show how much the choice of peers weighs on the result, but they do not allow that distance to be attributed to how firms are managed.
+I divided each subsector’s efficiency against the whole pole by its efficiency within its group. This technology gap ratio (TGR) equals 1 when the scores coincide. I kept Optical in place and tried every way to choose five of the other 20 candidates. The study group was **one of 534 that gave the lowest ratio**. For Chemicals, the original peers gave a ratio close to the average across all choices.
 
 </Side>
 <Visual>
@@ -128,7 +130,7 @@ The technology gap ratio (TGR) compares efficiency against the pole with efficie
 
 <Note>
 
-The paper reports a mean TGR of 0.990 for the diversified cluster and 0.720 for the capital-intensive one. With only six subsectors, the latter's annual frontier is sensitive to the sample. Pooling the years, the paper finds 0.784.
+I kept the group sizes, Toys on its own and the 2018 gap for Leather goods. In **786 of the 54,264 partitions**, the difference in mean TGR between the larger and smaller groups matched or exceeded the study result. This is a descriptive ranking. [Pick a different set of six (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#grupos)
 
 </Note>
 
@@ -181,7 +183,7 @@ On average, pure efficiency barely changed. Scale explains most of the loss in r
 
 <Note>
 
-The 1.6% gain per transition refers to the paper's full panel. It does not measure cumulative growth or a causal effect of the incentive.
+I recomputed all 114 transitions with exact fractions. The index moved from 1.016209 to 1.016234. The paper’s **1.6% gain per transition** holds. This geometric mean measures neither cumulative growth nor the causal effect of the incentive.
 
 </Note>
 
@@ -191,6 +193,31 @@ The 1.6% gain per transition refers to the paper's full panel. It does not measu
 <PimMalmquist />
 
 </Visual>
+</Split>
+
+<Split>
+<Side>
+
+### Same years, opposite signs
+
+I took the same 92 pairs from 2019 to 2023. Fitting a frontier to each edition gives a **0.93% decline** in the December 2023 data and a **1.94% gain** in the December 2024 data.
+
+In a simulation, updating just the Miscellaneous rows for 2022 and 2023 reversed the sign. When I pooled both editions to build a single frontier, both showed a decline.
+
+[Try those two rows (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html?cenario=000011#produtividade)
+
+</Side>
+<Side>
+
+### What happened next?
+
+From 2021 to 2025, the average gain was **6.8% per transition**. I used one frontier for all five years in the October 2026 edition. The gain rose from 3.26% in the first two years to 10.45% in the next two. Only 11 of the 23 subsectors improved their own pace.
+
+Of 253 possible pairs, only one reversed the comparison when left out of the average. Without Toys and Leather goods, the gain fell from 5.73% to 2.94%.
+
+[Leave out one or two subsectors (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao)
+
+</Side>
 </Split>
 
 <Sources>
@@ -208,13 +235,15 @@ Thesis · pp. 47–50 · tables 8 and 9 &nbsp;/&nbsp; Paper · section 5.4 · ta
 
 <PimFiscal />
 
-The lower bound of R$34.28 billion amounts to about **0.31% of Brazil’s GDP** in 2023. The federal component covers the Manaus Free Trade Zone and the state component covers the industrial pole. Only refunded ICMS has a public series by subsector.
+I identified R$34.28 billion in tax benefits for 2023, about **0.31% of Brazil’s GDP**. The federal items cover the Manaus Free Trade Zone. The state ICMS refunds cover the industrial pole. Only the latter can be tracked by subsector.
 
-Suframa revised the 2023 ICMS total to R$13.62 billion. The estimates use the earlier series of **R$13.24 billion**, available in the data panel.
+The paper uses R$13.62 billion in ICMS refunds from the August 2026 revision to describe the scale of the programme. To reproduce the estimates I kept the **R$13.24 billion** from the December 2023 edition after excluding the cleaning products line.
 
 <Note>
 
-The panel contains 137 observations at December 2023 prices. It covers 22 subsectors in 2018. Leather goods joins in 2019, bringing the total to 23.
+The panel contains 137 observations at average 2023 prices. It covers 22 subsectors in 2018. Leather goods joins in 2019, bringing the total to 23.
+
+What if I allocated federal benefits by revenue? The formula itself pushes scores in one direction. [Hold output fixed and change how a hypothetical budget is split (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#rateio)
 
 </Note>
 
@@ -228,7 +257,7 @@ The panel contains 137 observations at December 2023 prices. It covers 22 subsec
 
 <Sources>
 
-Paper · table 1 and sections 4.1 and 5.1 &nbsp;/&nbsp; Suframa · estimation series and August 2026 revision
+Paper · Table 1 and sections 4.1 and 5.1 &nbsp;/&nbsp; [Federal items · PDF pp. 9, 11 and 12](https://www.gov.br/cgu/pt-br/assuntos/auditoria-e-fiscalizacao/avaliacao-da-gestao-dos-administradores/prestacao-de-contas-do-presidente-da-republica/2025/PCPR2025InformaesAdicionais.pdf#page=9) &nbsp;/&nbsp; [Original ICMS](https://www.gov.br/suframa/pt-br/centrais-de-conteudo/indicadores/2023/CADERNO_INDICADORES_JANEIRO_DEZEMBRO_2023__Gerado_em_20.02.2024_.pdf#page=107) · [Revision](https://www.gov.br/suframa/pt-br/centrais-de-conteudo/indicadores/2026/caderno_indicadores_janeiro_agosto_2026___07-10-2026.pdf#page=104) · [2023 GDP · IBGE Table 6 (ODS)](https://ftp.ibge.gov.br/Contas_Nacionais/Sistema_de_Contas_Nacionais/2023/tabelas_ods/sinoticas/tab06.ods)
 
 </Sources>
 
@@ -245,7 +274,7 @@ A single target can overlook what some peers already achieve while asking others
 
 </Lede>
 
-The paper proposes tracking outcomes by production profile. The data Suframa already publishes make it possible to repeat the assessment each year.
+Before asking a subsector to explain a decline, I would check the data edition. Across 3,193 comparisons in which the subsector’s own figures stayed the same, [I could rule out changes above one percentage point in 2,979 cases (PT)](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#triagem). Of the remaining 214, only 34 crossed that threshold.
 
 <Note>
 
@@ -256,9 +285,9 @@ Without a comparable scenario free of incentives, this study cannot estimate how
 </Side>
 <Side>
 
-### Processes
+### Choosing peers
 
-For Leather goods, investigate what more efficient peers do with similar resources.
+For Leather Goods, I would start with the records for Miscellaneous and Machinery. Did firms change their classification or their filings? The aggregate table cannot tell us.
 
 ### Scale
 
@@ -306,15 +335,15 @@ It is an **ex post** evaluation combining efficiency analysis, outcome evaluatio
 | Variable | Role | Source |
 |---|---|---|
 | Refunded ICMS | input | Suframa |
-| Fixed-capital investment | input | Suframa (US$ → R$) |
+| Average monthly productive investment | input | Suframa (US$ → R$) |
 | Revenue | output | Suframa |
 | Average monthly employment | output | Suframa |
 | Investment/worker, average wage, incentive/revenue | structural ratios (clustering) | derived |
 
 - **Exchange rate:** investment is published in dollars and was converted at the annual mean of the central bank's daily buy and sell rates.
-- **Deflation:** all monetary variables are at December 2023 prices, using the IPCA (SIDRA/IBGE).
-- **Panel:** 137 observations of 23 subsectors, slightly unbalanced because Leather goods recorded no activity in 2018. In 2023 the wood industry recorded zero ICMS. The model alone used R$1 to keep the input positive. The CSV distinguishes the two values.
-- **Extreme values.** The thesis describes winsorisation at the 1st and 99th percentiles (section 4.3). In the paper, the test changed individual scores by up to 0.14, so the extremes were retained (section 4.1). Step 09 uses the uncapped data.
+- **Deflation.** I multiplied each monetary value by the ratio of the average price index in 2023 to the average in its own year (IPCA, SIDRA/IBGE).
+- **Panel.** There are 137 observations. I could not identify an ICMS figure for Leather Goods in 2018. Timber recorded zero in 2023. I used R$1 there to reproduce the original estimates and kept zeros in comparisons across editions.
+- **Extreme values.** The thesis describes winsorisation at the 1st and 99th percentiles (section 4.3). Step 09 leaves the extremes in place. The paper reports a change of up to 0.14 (section 4.1). I capped all four variables. The largest absolute change in a VRS score was 0.0211 using panel percentiles and 0.0302 using annual percentiles. Neither rule reproduced 0.14.
 - **Only ICMS enters the frontier.** Federal Free Trade Zone items have no public series broken down by subsector, and some are published together with other regional regimes. The federal share only sizes the fiscal materiality.
 
 The panel is highly concentrated. Electronics accounts for 47.9% of revenue, 38.6% of employment and 53.8% of refunded ICMS, and the six largest subsectors make up about 93% of revenue. The incentive/revenue ratio has a mean of 0.09 and a median of 0.04. In Toys it exceeded 1.0 in some years: the refunded tax was larger than declared revenue.
@@ -366,7 +395,7 @@ The thesis (section 4.4) and the paper (section 4.2) describe standardising a po
 <Callout type="warning" title="A caveat from the clustering itself">
 Toys is the only member of the first cluster. Its within-cluster score is 1 by convention.
 
-The ratios used for clustering share components with the frontier variables. Part of the separation between clusters therefore embeds, by construction, differences in partial productivity. Removing fiscal dependence from the set yields a partition that only moderately agrees.
+The ratios used for clustering share components with the frontier variables. Part of the separation between clusters therefore embeds, by construction, differences in partial productivity. I reproduced the original silhouette score of 0.5012. I then removed the ratio of ICMS to revenue, keeping three clusters. The adjusted Rand index comparing the two partitions was 0.343.
 </Callout>
 
 </Method>
@@ -381,22 +410,24 @@ TGR = θ_meta / θ_group
 
 Optical products and non-metallic minerals reached their own cluster frontier every year. Against the full industrial pole their mean scores were **0.383 and 0.341**. The gap shows how much the benchmark matters. These data cannot isolate the role of management.
 
+Estimating both frontiers year by year gives a mean TGR of 0.7194 for the capital-intensive group. The paper reports 0.720. Pooling all six years for both frontiers gives **0.7437**. I can reproduce the paper’s 0.784 by comparing each annual frontier for the pole with a pooled group frontier and capping 16 ratios above 1. This numerical match does not establish how the original result was obtained. [Check all four specifications (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/grupos.md)
+
 </Method>
 
 <Method title="Results by subsector">
 
-Giving each subsector equal weight yields a mean score of **0.818** under variable returns and **0.362** under constant returns. Averaging the annual observations gives 0.821 and 0.364. There are 137 VRS and 136 CRS scores. Under variable returns, 68 of the 137 observations (49.6%) reached the frontier. This share also reflects the use of two inputs and two outputs for just 22 or 23 units per year.
+Giving each subsector equal weight, I obtained **0.817** under variable returns and **0.362** under constant returns. The annual observations average 0.820 and 0.362. In 67 of 137 cases the VRS score is 1. With two inputs and two outputs for just 22 or 23 units per year, the model has limited power to distinguish peers. The [thesis archive (PT)](https://v1nometrics.github.io/tcc-pim-resultados/?base=arquivo#dados) preserves the 2020 gap.
 
 | Cluster / subsector | θ VRS | θ CRS | Scale | TGR |
 |---|---|---|---|---|
-| Cluster 1 (n = 1) | 1.000 | 0.348 | 0.348 | 1.000 |
+| Cluster 1 (n = 1) | 0.977 | 0.348 | 0.353 | 0.977 |
 | Cluster 2 (n = 16) | 0.866 | 0.457 | 0.538 | 0.990 |
-| Cluster 3 (n = 6) | 0.660 | 0.112 | 0.199 | 0.720 |
+| Cluster 3 (n = 6) | 0.660 | 0.111 | 0.197 | 0.719 |
 | Chemicals | 0.547 | 0.078 | 0.141 | 0.664 |
 | Optical | 0.383 | 0.092 | 0.236 | 0.383 |
 | Non-metallic minerals | 0.341 | 0.125 | 0.399 | 0.341 |
 
-- **Six subsectors stay on the frontier every year:** Toys, Miscellaneous, Electronics, Timber, Textiles and Two-wheelers.
+- **Five subsectors reached the frontier in all six years.** Miscellaneous, Electronics, Timber, Textiles and Two-wheelers. In 2023, Toys scored 1 in its one-member cluster and 0.863 against the whole pole. [Check the calculation using Textiles and Shipbuilding (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#prova-brinquedos)
 - **Cluster 2 is practically aligned with the pole's best practice** (TGR 0.990).
 - **In cluster 3**, chemicals, optical products and non-metallic minerals show the widest gaps relative to the pole.
 
@@ -420,33 +451,38 @@ SC   scale effect
 BPC  best-practice gap change: contemporaneous vs global frontier
 ```
 
-The global index and reference technology are estimated under constant returns. VRS frontiers are only used to split efficiency change into pure efficiency and scale. The decomposition identity was checked numerically, with a residual on the order of 10⁻¹⁶.
+The index and the global frontier assume constant returns. I estimated VRS frontiers to separate pure efficiency change from scale change. The geometric means below are recalculated. [Compare each row with Table 4 of the paper](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/resultados/tabela4.csv).
 
 | Cluster | PEC | SC | EC | BPC | M_G |
 |---|---|---|---|---|---|
-| 1 · atypical fiscal dependence | 1.000 | 0.918 | 0.918 | 1.013 | 0.930 |
+| 1 · atypical fiscal dependence | 0.971 | 0.945 | 0.918 | 1.013 | 0.930 |
 | 2 · diversified | 0.994 | 0.919 | 0.913 | 1.134 | 1.035 |
 | 3 · capital-intensive | 1.005 | 0.775 | 0.778 | 1.261 | 0.981 |
-| **Total** | **0.997** | **0.879** | **0.876** | **1.160** | **1.016** |
+| **Total** | **0.996** | **0.880** | **0.876** | **1.160** | **1.016** |
 
-Each year’s best practice moved closer to the global frontier (BPC 1.160), while subsectors on average moved away from their own year’s frontier (EC 0.876). Pure efficiency barely changed (PEC 0.997). Scale accounted for most of the decline in relative efficiency (SC 0.879), especially in 2021–2022 (SC 0.667).
+Each year’s best practice moved closer to the global frontier (BPC 1.160), while subsectors on average moved away from their own year’s frontier (EC 0.876). Pure efficiency barely changed (PEC 0.996). Scale accounted for most of the decline in relative efficiency (SC 0.880), especially in 2021–2022 (SC 0.656).
+
+**After 2023.** Comparing the 6.8% for 2021–2025 with the paper’s 1.6% mixes years, editions and benchmarks. Within the new period I compared 46 transitions in 2021–2023 with 46 in 2023–2025. I picked Toys and Leather goods after seeing the jumps. Excluding them only from the mean reversed the comparison in all nine complete editions. Removing them from the frontier as well reversed it in four. In the October 2026 edition, five pairs reversed the comparison when I rebuilt the frontier. [Check exclusions and zero ICMS refunds (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/ritmo.md)
 
 </Method>
 
 <Method title="Robustness and reproducibility">
 
-**Fiscal input sensitivity.** In an extended specification, federal benefits (only available in aggregate) were allocated by revenue and added to ICMS. It is an operational test, not an estimate of cost per subsector:
+**Allocation changes the comparison.** The paper reports a decline from 0.821 to 0.820 after adding a share of federal benefits proportional to revenue. I went back to the model. The weighted combination of peers must generate at least as much revenue as the subsector under review. Allocating costs by revenue assigns that combination at least as much additional cost. With everything else fixed, the annual VRS score can only rise or stay the same. **The decline needs another explanation.**
 
-| Test | Result |
-|---|---|
-| Pearson correlation of scores | 0.999 |
-| Rank correlation of scores | 0.985 |
-| Rank correlation of subsector ordering | 0.982 |
-| Mean θ VRS | 0.821 → 0.820 |
-| Observations changing frontier status | 1 of 137 |
-| Largest change in a subsector's mean score | 0.023 |
+Correcting Toys in the baseline already produces the same rounded difference. I could not recover the exact run behind the fiscal test. Its robustness remains an open question.
 
-In [step 12](https://github.com/v1nometrics/tcc-pim-resultados/blob/3a9fbed4869b816ed3aece2da73d8eb1837ba3cc/scripts/12_malmquist_global.py) I re-estimated the frontiers in Python with HiGHS. All 45 entries in Table 4 of the paper match to three decimal places. The [114 annual pairs in CSV](https://v1nometrics.github.io/tcc-pim-resultados/malmquist-global.csv) include the index components. Rerunning the thesis regression preserved signs and significance levels, but the coefficients and intervals changed.
+**Subsequent simulation.** In each year I added a hypothetical amount equal to the sample’s ICMS rebates. I split the same budget four ways and gave each of the 137 observations equal weight.
+
+| Allocation rule | Mean VRS | On the frontier |
+|---|---|---|
+| Investment | 75.79% | 54 |
+| Equal shares or ICMS | 81.98% | 67 |
+| Revenue | 91.31% | 82 |
+
+[Explore nine budgets and 23 subsectors (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#rateio) · [Verify the proof with three units (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/rateio.md)
+
+**Historical replication.** In [step 12](https://github.com/v1nometrics/tcc-pim-resultados/blob/3a9fbed4869b816ed3aece2da73d8eb1837ba3cc/scripts/12_malmquist_global.py) I re-estimated the frontiers in Python with HiGHS. All 45 entries in Table 4 of the paper match to three decimal places. The [114 annual pairs in CSV](https://v1nometrics.github.io/tcc-pim-resultados/malmquist-global.csv) include the index components. Rerunning the thesis regression preserved signs and significance levels, but the coefficients and intervals changed. Recalculation with exact fractions changes some entries in that table. I have not rerun the regression with the new scores.
 
 <Callout type="decision" title="Why there is no second stage">
 The thesis had a Simar and Wilson (2007) regression explaining the scores with structural variables. The paper dropped it. The procedure allows inference in two-stage DEA under the **separability assumption**, but the three available structural variables share components with the frontier's own inputs and outputs. A "significant" coefficient there would be partly mechanical.
@@ -457,7 +493,7 @@ The thesis had a Simar and Wilson (2007) regression explaining the scores with s
 <Method title="Limitations">
 
 - **Short panel.** Six years reduce the power of intertemporal tests, and 2020–2021 is atypical.
-- **Flow, not stock.** Annual investment is a poor proxy for the capital stock; "capital-intensive" should be read in that narrow sense.
+- **Capital.** Average monthly productive investment is an imperfect proxy for the capital stock. This limits what the term “capital-intensive” can mean here.
 - **Partial fiscal input.** The frontier captures refunded ICMS, not every tax expenditure tied to the regime.
 - **Revenue, not value added.** Value added would be conceptually better, but it only covers 11 of the 23 subsectors.
 - **Few DMUs per cluster.** Cluster frontiers, estimated year by year, have few units.
