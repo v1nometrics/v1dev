@@ -83,17 +83,7 @@
 
 ---
 
-## Projeto 5 — Automação (URA WABA + ManyChat + DocuSign)
-**Pitch:** “Automação ponta-a-ponta com integrações e governança.”
-
-### O que mostrar
-- Fluxo de eventos, idempotência, logs
-- Armazenamento em S3
-- Evitar vazamento de dados e segredos
-
----
-
-## Projeto 6 — “Explorable post” (1 showcase)
+## Projeto 5 — “Explorable post” (1 showcase)
 Um post/projeto híbrido com visualização:
 - “HNSW explicado” ou “cosine similarity e geometria”
 - “Cache hierárquico + SWR” com diagrama e simulação
