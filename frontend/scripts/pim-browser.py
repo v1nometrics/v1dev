@@ -56,7 +56,7 @@ def check(browser, base, locale, width):
         assert parse_qs(edition.query) == ({} if locale == "pt-BR" else {"lang": [locale]})
         expect(page.locator("#extensao .rhythm-bar")).to_have_count(4)
         expect(page.locator(".pim-rhythm a")).to_have_attribute(
-            "href", "https://v1nometrics.github.io/tcc-pim-resultados/painel-2021-2025.csv"
+            "href", "https://github.com/v1nometrics/tcc-pim-resultados/releases/download/v2026.1/painel-2021-2025.csv"
         )
 
         note = page.locator('#produtividade a[href$="#emprego"]')

@@ -96,7 +96,7 @@ export function PimRhythm({ locale }: { locale: Locale }) {
         </div>
       ))}
       <figcaption>{c.caption}</figcaption>
-      <a className="link" href={PANEL + "painel-2021-2025.csv"}>{c.data} ↓</a>
+      <a className="link" href="https://github.com/v1nometrics/tcc-pim-resultados/releases/download/v2026.1/painel-2021-2025.csv">{c.data} ↓</a>
     </figure>
   );
 }
