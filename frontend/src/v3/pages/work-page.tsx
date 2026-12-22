@@ -65,7 +65,9 @@ export function V3WorkPage({
                     // eslint-disable-next-line @next/next/no-img-element
                     <img className="org" src={`/marks/${groupCopy[locale][project.group].mark}.png`} alt="" width={18} height={18} />
                   )}
-                  <Link href={areaHref(locale, project.group)}>{areaInfo.name}</Link>
+                  <Link href={areaHref(locale, project.group)} prefetch={study ? false : undefined}>
+                    {areaInfo.name}
+                  </Link>
                 </span>
                 <span>{plain(project.org) === plain(areaInfo.name) ? project.role : project.org}</span>
               </p>

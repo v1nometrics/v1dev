@@ -65,6 +65,9 @@ export function V3Shell({
   const c = copyFor(locale);
   const info = useMemo(() => routeMeta(pathname), [pathname]);
   const projects = useMemo(() => orderedProjects(data.projects), [data.projects]);
+  // Leave the connection free for the study's charts and data until a reader navigates.
+  const navPrefetch = info.isWork && projects.some(p => p.slug === info.slug && p.layout === "study")
+    ? false : undefined;
   const baseItinerary = useMemo(
     () => computeItinerary(pathname, locale, data.writing),
     [pathname, locale, data.writing],
@@ -587,6 +590,7 @@ export function V3Shell({
       <header ref={topRef} id="top" data-tone={info.topTone}>
         <Link
           className="logo"
+          prefetch={navPrefetch}
           href={pageHref(locale, "inicio")}
           aria-label={c.ui.brand}
           onClick={(e) => {
@@ -606,6 +610,7 @@ export function V3Shell({
             return (
               <Link
                 key={k}
+                prefetch={navPrefetch}
                 href={pageHref(locale, k)}
                 aria-current={ariaCurrent}
                 onClick={(e) => {
@@ -627,6 +632,7 @@ export function V3Shell({
               {trip.prev ? (
                 <Link
                   id="prev"
+                  prefetch={navPrefetch}
                   href={trip.prev.href}
                   data-way="prev"
                   data-name={trip.prev.name}
@@ -651,6 +657,7 @@ export function V3Shell({
               {trip.next ? (
                 <Link
                   id="next"
+                  prefetch={navPrefetch}
                   href={trip.next.href}
                   data-way="next"
                   data-name={trip.next.name}

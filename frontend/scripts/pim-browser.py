@@ -1,0 +1,90 @@
+"""Check the study cover, the link to the employment experiment and the Lab return.
+
+Run against a production build, e.g. python scripts/pim-browser.py http://localhost:3000
+Use the same Playwright environment as the PIM repository's browser tests.
+The experiment URL is checked locally. No GitHub Pages server is required.
+"""
+
+import argparse
+from urllib.parse import parse_qs, urljoin, urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+
+def check(browser, base, locale, width):
+    prefix = "" if locale == "en" else f"/{locale}"
+    context = browser.new_context(
+        viewport={"width": width, "height": 900}, locale=locale, reduced_motion="reduce"
+    )
+    try:
+        # Keep the first-visit country redirect out of the three locale checks.
+        context.add_cookies([{"name": "v1-lang", "value": locale, "url": base}])
+        page = context.new_page()
+        page.add_init_script("localStorage.setItem('v1:owner', '1')")
+        errors, speculative = [], []
+        page.on("pageerror", lambda exc: errors.append(str(exc)))
+        page.on("request", lambda r: speculative.append(r.url) if "_rsc=" in r.url else None)
+        page.goto(f"{base}{prefix}/lab/tcc-pim", wait_until="networkidle")
+        page.evaluate("document.fonts.ready")
+        expect(page.locator(".pim-projection svg")).to_have_attribute("data-measured", "true")
+
+        if locale == "es":
+            lead = page.locator(".cover-text .lead").text_content() or ""
+            if lead.count("\u00a0%") != 2:
+                raise AssertionError("Keep both percentages together in the Spanish summary")
+
+        area = page.locator(".cover-text .who-mark a")
+        expect(area).to_be_visible()
+        # The oversized title's glyph box can intercept the link even when it is visible.
+        if not area.evaluate("""a => {
+            const r = a.getBoundingClientRect()
+            return [.1,.5,.9].every(y => [.1,.5,.9].every(x =>
+              a.contains(document.elementFromPoint(r.left+x*r.width,r.top+y*r.height))))
+        }"""):
+            raise AssertionError(f"Academic area link is covered at {locale}, {width}px")
+        if speculative:
+            raise AssertionError(f"Study cover prefetched {len(speculative)} route requests")
+
+        note = page.locator('#produtividade a[href$="#emprego"]')
+        expect(note).to_be_visible()
+        url = urlsplit(note.get_attribute("href") or "")
+        query = {"ocupacao": ["RRARR"]}
+        if locale != "pt-BR":
+            query["lang"] = [locale]
+        if (
+            url.scheme != "https"
+            or url.netloc != "v1nometrics.github.io"
+            or url.path != "/tcc-pim-resultados/revisoes.html"
+            or parse_qs(url.query) != query
+        ):
+            raise AssertionError(f"Unexpected employment experiment link in {locale}")
+
+        target = f"{prefix}/lab#g-academico"
+        expect(area).to_have_attribute("href", target)
+        area.click()
+        expect(page).to_have_url(urljoin(base, target))
+        expect(page.locator("#g-academico")).to_be_in_viewport()
+        if errors:
+            raise AssertionError(errors)
+        print(browser.browser_type.name, locale, width, "OK")
+    finally:
+        context.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("site", help="Origin of a running portfolio production build.")
+    engines = parser.add_mutually_exclusive_group()
+    engines.add_argument("--webkit", action="store_true")
+    engines.add_argument("--chrome", action="store_true")
+    args = parser.parse_args()
+    with sync_playwright() as pw:
+        browser = (
+            pw.webkit.launch()
+            if args.webkit
+            else pw.chromium.launch(channel="chrome" if args.chrome else None)
+        )
+        for locale in ("pt-BR", "en", "es"):
+            for width in (1360, 390):
+                check(browser, args.site.rstrip("/"), locale, width)
+        browser.close()

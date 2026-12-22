@@ -213,9 +213,9 @@ Na simulação, atualizar só as linhas de Diversos de 2022 e 2023 já inverteu 
 
 De 2021 a 2025, o ganho médio foi de **6,8% por transição**. Fixei a mesma fronteira para os cinco anos do caderno de outubro de 2026. A média passou de 3,26% para 10,45% entre os dois biênios. Só 11 dos 23 subsetores melhoraram o próprio ritmo.
 
-Das 253 duplas possíveis, só uma inverteu a comparação ao sair da média. Sem Brinquedos e Couros, o ganho caiu de 5,73% para 2,94%.
+Das [253 duplas possíveis](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao), só uma inverteu a comparação ao sair da média. Sem Brinquedos e Couros, o ganho caiu de 5,73% para 2,94%.
 
-[Retirar um ou dois subsetores ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao)
+Com os 23, a média acelera tanto incluindo quanto excluindo temporários e terceirizados em toda a série. Na simulação em que [incluí esses trabalhadores só em 2023](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html?ocupacao=RRARR#emprego), a média desacelera. O ano fecha o primeiro biênio e abre o segundo.
 
 </Side>
 </Split>
@@ -278,7 +278,7 @@ Antes de chamar um subsetor para explicar uma queda, eu verificaria a edição d
 
 <Note>
 
-Sem um cenário comparável sem incentivo, o estudo não mede quantos empregos a política criou ou quanto se arrecadaria com sua retirada.
+Para estimar quantos empregos a política criou ou quanto se arrecadaria com sua retirada, eu precisaria saber o que teria ocorrido sem os incentivos.
 
 </Note>
 
@@ -340,7 +340,8 @@ A pergunta central é quanto faturamento e emprego cada subsetor alcançou com o
 | Emprego médio mensal | resultado | Suframa |
 | Investimento/trabalhador, salário médio, incentivo/faturamento | razões estruturais (clusterização) | derivadas |
 
-- **Câmbio:** o investimento é divulgado em dólares e foi convertido pela média anual das cotações diárias de compra e venda do Banco Central.
+- **Emprego.** Usei a média mensal de pessoal efetivo, temporário e terceirizado da página 98 dos cadernos. A tabela de salários exclui os dois últimos grupos.
+- **Câmbio.** Converti o investimento em dólares pela média anual das cotações diárias de compra e venda do Banco Central.
 - **Deflação.** Dividi a média mensal do índice de preços em 2023 pela média do ano de cada observação e apliquei o fator aos valores monetários (IPCA, SIDRA/IBGE).
 - **Painel.** São 137 observações. Em 2018 não encontrei ICMS identificado para Couros. Em 2023, o valor observado no Madeireiro foi zero. Reproduzi a convenção original de usar R$ 1 nesse caso. Nas comparações entre edições, preservei os zeros.
 - **Valores extremos.** O TCC descreve winsorização nos percentis 1 e 99 (seção 4.3). A etapa 09 preserva os extremos. O artigo relata uma variação de até 0,14 (seção 4.1). Repeti o teste nas quatro variáveis. A maior mudança absoluta no escore VRS foi de 0,0211 com os percentis do painel e de 0,0302 com os de cada ano. Nenhuma das duas regras reproduziu os 0,14.

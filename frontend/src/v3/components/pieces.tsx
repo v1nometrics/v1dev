@@ -90,6 +90,7 @@ export function WorkStrip({
   const c = copyFor(locale);
   const list = orderedProjects(projects);
   const current = currentSlug ? list.find((p) => p.slug === currentSlug) : undefined;
+  const prefetch = current?.layout === "study" ? false : undefined;
 
   return (
     <nav className="strip" aria-label={c.ui.strip}>
@@ -104,7 +105,7 @@ export function WorkStrip({
               data-hue={a.tone}
               data-here={current?.group === a.key ? "" : undefined}
             >
-              <Link className="area" href={areaHref(locale, a.key)}>
+              <Link className="area" href={areaHref(locale, a.key)} prefetch={prefetch}>
                 {c.areas[a.key].name}
               </Link>
               {own.map((p) => {
@@ -113,6 +114,7 @@ export function WorkStrip({
                   <Link
                     key={p.slug}
                     className="stamp"
+                    prefetch={prefetch}
                     href={workHref(locale, p.slug)}
                     aria-label={w}
                     aria-current={p.slug === currentSlug ? "page" : undefined}

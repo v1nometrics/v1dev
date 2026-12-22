@@ -213,9 +213,9 @@ In a simulation, updating just the Miscellaneous rows for 2022 and 2023 reversed
 
 From 2021 to 2025, the average gain was **6.8% per transition**. I used one frontier for all five years in the October 2026 edition. The gain rose from 3.26% in the first two years to 10.45% in the next two. Only 11 of the 23 subsectors improved their own pace.
 
-Of 253 possible pairs, only one reversed the comparison when left out of the average. Without Toys and Leather goods, the gain fell from 5.73% to 2.94%.
+Of [253 possible pairs (PT)](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao), only one reversed the comparison when left out of the average. Without Toys and Leather goods, the gain fell from 5.73% to 2.94%.
 
-[Leave out one or two subsectors (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao)
+Across all 23, average growth picks up whether I count temporary and outsourced workers every year or leave them out throughout. In a simulation where I [count them only in 2023 (PT)](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html?ocupacao=RRARR#emprego), growth slows. That year ends the first period and starts the second.
 
 </Side>
 </Split>
@@ -340,7 +340,8 @@ It is an **ex post** evaluation combining efficiency analysis, outcome evaluatio
 | Average monthly employment | output | Suframa |
 | Investment/worker, average wage, incentive/revenue | structural ratios (clustering) | derived |
 
-- **Exchange rate:** investment is published in dollars and was converted at the annual mean of the central bank's daily buy and sell rates.
+- **Employment.** I used the average monthly count of permanent, temporary and outsourced workers on page 98 of the bulletins. The wage table excludes the last two groups.
+- **Exchange rate.** I converted dollar investment figures at the annual mean of the central bank’s daily buying and selling rates.
 - **Deflation.** I multiplied each monetary value by the ratio of the average price index in 2023 to the average in its own year (IPCA, SIDRA/IBGE).
 - **Panel.** There are 137 observations. I could not identify an ICMS figure for Leather Goods in 2018. Timber recorded zero in 2023. I used R$1 there to reproduce the original estimates and kept zeros in comparisons across editions.
 - **Extreme values.** The thesis describes winsorisation at the 1st and 99th percentiles (section 4.3). Step 09 leaves the extremes in place. The paper reports a change of up to 0.14 (section 4.1). I capped all four variables. The largest absolute change in a VRS score was 0.0211 using panel percentiles and 0.0302 using annual percentiles. Neither rule reproduced 0.14.

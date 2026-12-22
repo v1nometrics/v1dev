@@ -1016,6 +1016,9 @@ body:has(dialog[open]){overflow:hidden}
 .study-credit p:first-child{font:460 clamp(18px,1.5vw,25px)/1.22 var(--sans);letter-spacing:-.03em;max-width:36em;text-wrap:pretty}
 .study-credit p+p{color:var(--mute);margin-top:8px}
 .study-credit .links{gap:0 clamp(14px,1.25vw,24px)}
+/* A área de clique precisa ficar acima da caixa de texto do título grande. */
+.cover[data-work=tcc-pim] .kicker .who-mark a{position:relative;z-index:1}
+.cover[data-work=tcc-pim] .lead{text-wrap:balance}
 .cover[data-work=tcc-pim] .face{container-type:inline-size}
 .cover[data-work=tcc-pim] .area{min-height:36px}
 .pim-cover{background:#101820;color:#fbfaf2;padding:5.75cqw;display:flex;flex-direction:column;justify-content:space-between;font:clamp(11px,3.2cqw,17px)/1.36 var(--mono);letter-spacing:-.025em;font-variant-numeric:tabular-nums}

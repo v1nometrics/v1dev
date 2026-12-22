@@ -30,7 +30,13 @@ test("missing records and missing scores stay distinct from zero", () => {
 
 test("links preserve the reading language on all three pages but keep downloads stable", () => {
   for (const locale of ["pt-BR", "es", "en"] as const) {
-    for (const target of [PANEL + "#fontes", PANEL + "apresentacao.html#5", PANEL + "revisoes.html?de=2024-10&ate=2024-11#edicoes", panelUrl("Têxtil", 2020, "escala")]) {
+    for (const target of [
+      PANEL + "#fontes",
+      PANEL + "apresentacao.html#5",
+      PANEL + "revisoes.html?de=2024-10&ate=2024-11#edicoes",
+      PANEL + "revisoes.html?ocupacao=RRARR#emprego",
+      panelUrl("Têxtil", 2020, "escala"),
+    ]) {
       const initial = new URL(target);
       const url = new URL(researchUrl(target, locale));
       assert.equal(url.searchParams.get("lang"), locale === "pt-BR" ? null : locale);

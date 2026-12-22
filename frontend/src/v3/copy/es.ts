@@ -137,7 +137,7 @@ const es: Copy = {
     },
   },
   chapters: {
-    "tcc-pim": "cinco de los 23 subsectores que estudié alcanzaron la frontera técnica cada año entre 2018 y 2023. entre ellos, la eficiencia de escala fue del 14,5 % en electrónica y del 95,9 % en el textil.",
+    "tcc-pim": "cinco de los 23 subsectores que estudié alcanzaron la frontera técnica cada año entre 2018 y 2023. entre ellos, la eficiencia de escala fue del 14,5\u00a0% en electrónica y del 95,9\u00a0% en el textil.",
     saep: "cada día, el sistema lee más de 35.000 registros públicos y acerca textos que dicen lo mismo con otras palabras.",
     "sip-stance": "de enero a octubre de 2026 clasificamos 1.210.360 comentarios. hoy, solo el 2,3% pasa por el llm en el análisis de sentimiento.",
     timbr: "timbr vive en el notch: un mezclador, un ecualizador y el registro del camino del sonido.",
