@@ -45,13 +45,17 @@ Primero usé el último tipo y su variación más reciente. Después añadí la 
 
 Elegí el periodo y los modelos después de conocer la serie. Introduje retardos para tener en cuenta los plazos de publicación, pero el IBC-Br incluye revisiones posteriores. Esta prueba retrospectiva mide errores de predicción. No permite determinar cuál debería haber sido el tipo de interés.
 
-## Lo que escribiría hoy
+## Lo que explica el calendario
 
-En 2024 me preocupaba la caída del R². Hoy, de todas las anotaciones de aquel script, la que más me interesa es la de la línea 341.
+En 2024 ya había dejado anotada en la línea 341 la idea de probar el modelo fuera de la muestra. Eso fue lo que me llevó a retomar el código dos años después.
 
-Al repetir el ejercicio, vi que el R² bajaba y los errores seguían siendo los mismos. Cuando pasé a evaluar las previsiones, bastó con dar más peso a los errores grandes o cambiar los meses de la comparación para que otro modelo quedara en primer lugar.
+Al repetir el ejercicio, vi que el R² podía caer sin que cambiaran los errores de ajuste. Al evaluar las previsiones, quise entender por qué costaba tanto superar una estrategia tan sencilla como repetir el tipo del mes anterior.
 
-Si volviera a aquella clase de Econometría, empezaría por una pregunta que entonces dejé para el final. ¿Para qué quiero usar exactamente este modelo?
+En 40 de los 120 meses no entró en vigor ninguna decisión del Copom. Repetir el tipo fue un acierto en todos ellos. Para quien necesita prever el tipo de interés al cierre de cada mes, esa regularidad tiene valor.
+
+¿Y cuando aún quedaba por anunciar una decisión que entraría en vigor ese mismo mes? En esos meses, el modelo que combinaba el historial del tipo con las expectativas de inflación de la encuesta Focus tuvo un error absoluto medio **cerca de un 20 % menor** que el de repetir el tipo anterior.
+
+Volví al código por una duda sobre el ajuste de una regresión. Me quedé con una pregunta que hoy me interesa más. ¿Cuánto de lo que hace previsible una variable económica se debe a las reglas de la institución que la determina?
 
 [código, datos y método en GitHub ↗](https://github.com/v1nometrics/selic-em-tempo) · [descargar el estudio en R, los datos y las pruebas (ZIP) ↓](/blog/selic/selic.zip)
 

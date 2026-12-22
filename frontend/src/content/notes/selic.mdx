@@ -47,13 +47,17 @@ Primeiro usei a última taxa e sua variação mais recente. Depois incluí a dis
 
 Escolhi o período e os modelos depois de conhecer a série. Usei defasagens para respeitar os prazos de divulgação, mas o IBC-Br incorpora revisões posteriores. O teste é retrospectivo e mede o erro de previsão. A taxa ideal de juros é outra pergunta.
 
-## O que eu escreveria hoje
+## O que o calendário explica
 
-Em 2024, o que me incomodava era o R² ter caído. Hoje, a anotação que mais me interessa naquele script é a da linha 341.
+Quando escrevi aquele script em 2024, já tinha deixado na linha 341 a ideia de testar o modelo fora da amostra. Foi o que me trouxe de volta a ele dois anos depois.
 
-Refiz a conta e vi o R² cair sem que os erros mudassem. Quando passei a testar as previsões, bastou mudar o peso dos erros grandes ou os meses que entravam na comparação para mudar qual modelo se saía melhor.
+Refiz a conta e vi que o R² podia cair sem que os erros de ajuste mudassem. Ao testar as previsões, quis entender por que era tão difícil superar uma estratégia tão simples quanto repetir a Selic do mês anterior.
 
-Se eu voltasse àquela aula de Econometria, começaria por uma pergunta que na época deixei para o fim. Para que, exatamente, eu quero usar esse modelo?
+Em 40 dos 120 meses, nenhuma decisão do Copom entrou em vigor. Em todos eles, quem repetiu a taxa acertou. Para quem precisa projetar a Selic no fechamento de cada mês, essa regularidade tem valor.
+
+Quando o Copom anunciou a decisão e ela entrou em vigor no mesmo mês, o resultado mudou. Nesses 73 meses, o modelo com o histórico da Selic e as expectativas de inflação do Focus teve um erro absoluto médio **cerca de 20% menor** que o de repetir a taxa.
+
+Voltei ao código por causa de uma dúvida sobre o ajuste de uma regressão. Saí dele com uma pergunta que hoje me interessa mais. Quanto da previsibilidade de uma variável econômica vem das regras da instituição que a determina?
 
 [código, dados e método no GitHub ↗](https://github.com/v1nometrics/selic-em-tempo) · [baixar o estudo em R, os dados e os testes (ZIP) ↓](/blog/selic/selic.zip)
 

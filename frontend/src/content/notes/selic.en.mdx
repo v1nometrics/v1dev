@@ -7,7 +7,7 @@ summary: "I tried to forecast Brazil’s benchmark interest rate a month ahead. 
 
 In October 2021, Brazil’s central bank raised its benchmark interest rate from 6.25% to 7.75%. When I ran my model on historical data, it predicted another hike in November, to 8.41%.
 
-The bank’s rate-setting committee didn’t even meet that month.
+The rate stayed at 7.75%. The bank’s rate-setting committee met again in December.
 
 In Brazil, that benchmark is known as the **Selic**. The [central bank](https://www.bcb.gov.br/en/monetarypolicy) sets a target for the rate banks charge each other on overnight loans backed by government bonds. It uses that target to influence borrowing costs across the economy and keep inflation in check.
 
@@ -47,7 +47,7 @@ Switch to **root mean squared error** to give more weight to large misses like O
 
 ## What if I count only decision months?
 
-Brazil’s rate-setting committee, known as Copom, normally [meets eight times a year](https://www.bcb.gov.br/en/monetarypolicy/Inflationtargeting). I’d been scoring twelve forecasts a year.
+Brazil’s rate-setting committee, known as Copom, normally [meets eight times a year](https://www.bcb.gov.br/en/monetarypolicy/Inflationtargeting). A monthly forecast also has to cover the gaps between meetings.
 
 I checked the dates of all 80 decisions that took effect over the decade. Seven were already public when the forecast was due. For example, the committee announced a rate change on January 31, 2024, that took effect on February 1.
 
@@ -55,13 +55,17 @@ Select **decision months** to keep the 73 months when a decision was both announ
 
 I used the calendar to sort the forecasts after I made them. I also chose the models and dates after seeing the series. I allowed for publication delays, but the central bank’s economic activity index includes later revisions. I can’t fully reconstruct what a forecaster knew at the time.
 
-## What I’d write today
+## What the calendar explains
 
-In 2024, I was worried about the drop in R². Today, the note I keep coming back to is the one on line 341.
+On line 341 of that script, I’d already laid out the next step in 2024. I wanted to see how the model would fare on data it hadn’t seen. Two years later, that’s what brought me back to the code.
 
-When I reran the exercise, R² fell and the errors stayed exactly the same. Once I started testing forecasts, I could change which model came out ahead just by giving more weight to large misses or by choosing which months to count.
+I’d seen how R² could fall while the errors stayed the same. Testing the forecasts raised another question. Why was it so hard to beat “no change”?
 
-If I could go back to that econometrics class, I’d start with a question I left until the end. What exactly do I want to use this model for?
+In 40 of the 120 months, no interest rate decision took effect. The previous month’s rate was exactly right every time. For anyone trying to forecast the benchmark rate at month-end, that regularity is useful.
+
+What if the committee still had a decision to announce that would take effect that month? In those months, the model using rate history and inflation expectations had a mean absolute error **about 20% lower** than the no-change forecast.
+
+I went back to the code to check how well a regression fit the data. I came away wondering how much of what makes an interest rate predictable comes from the rules of the institution that sets it.
 
 [code, data and methods on GitHub ↗](https://github.com/v1nometrics/selic-em-tempo) · [download the R study, data and tests (ZIP) ↓](/blog/selic/selic.zip)
 
