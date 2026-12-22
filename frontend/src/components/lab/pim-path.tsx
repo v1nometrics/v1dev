@@ -5,7 +5,7 @@ const destinations = ["eficiencia", "produtividade", "revisoes", "extensao"];
 const copy = {
   "pt-BR": {
     heading: "Como a pesquisa avançou",
-    edition: "Citar a edição 2026.2",
+    edition: "Citar a edição 2026.3",
     steps: [
       ["TCC · UFPB · 2026", "Escala", "No TCC, comparei 23 subsetores entre 2018 e 2023. Por que a eficiência de escala variava tanto entre subsetores na fronteira técnica?"],
       ["Artigo · 2026", "Produtividade", "Para acompanhar a mudança de um ano para outro, usei a mesma referência nos seis anos. Assim pude comparar 114 transições."],
@@ -25,10 +25,21 @@ const copy = {
       caption: "Em cada subsetor e ano, o escore CRS é o produto das três parcelas. Em logaritmos, elas somam a distância total. Cada subsetor tem o mesmo peso.",
       data: "Abrir as parcelas em CSV",
     },
+    levels: {
+      title: "Dentro do cluster, diante do polo e escala",
+      legend: "Média por subsetor. 1 é a fronteira.",
+      keys: ["TCC · 2018–2023", "Caderno de out. 2026 · 2021–2023", "Caderno de out. 2026 · 2024–2025"],
+      short: ["TCC", "2021–23", "2024–25"],
+      clusters: ["Diversificado · 16 subsetores", "Intensivo em capital · 6 subsetores"],
+      measures: ["dentro do cluster", "cluster diante do polo (TGR)", "escala"],
+      vrs: "eficiência técnica",
+      caption: "Em cada observação, o escore VRS diante do polo é o produto dos dois primeiros fatores. Sem Brinquedos e Couros entre as referências, a escala de 2024–2025 fica em 0,562 no diversificado e em 0,357 no intensivo em capital.",
+      data: "Abrir os níveis em CSV",
+    },
   },
   en: {
     heading: "How the research evolved",
-    edition: "Cite edition 2026.2 (PT)",
+    edition: "Cite edition 2026.3 (PT)",
     steps: [
       ["Thesis · UFPB · 2026", "Scale", "I compared 23 subsectors from 2018 to 2023. Electronics and Textiles reached the frontier every year. Why did their scale efficiency differ so much?"],
       ["Paper · 2026", "Productivity", "I used one benchmark for all six years to track changes from one year to the next. That gave me 114 annual transitions to compare."],
@@ -48,10 +59,21 @@ const copy = {
       caption: "For each subsector and year, the CRS score is the product of the three components. In logarithms, they add up to the total distance. Each subsector has equal weight.",
       data: "Open the shares (CSV, PT)",
     },
+    levels: {
+      title: "Within the cluster, against the pole and scale",
+      legend: "Mean per subsector. 1 is the frontier.",
+      keys: ["Thesis · 2018–2023", "Oct 2026 edition · 2021–2023", "Oct 2026 edition · 2024–2025"],
+      short: ["thesis", "2021–23", "2024–25"],
+      clusters: ["Diversified · 16 subsectors", "Capital-intensive · 6 subsectors"],
+      measures: ["within the cluster", "cluster against the pole (TGR)", "scale"],
+      vrs: "technical efficiency",
+      caption: "For each observation, the VRS score against the pole is the product of the first two factors. Without Toys and Leather goods among the benchmarks, 2024–2025 scale is 0.562 in the diversified cluster and 0.357 in the capital-intensive one.",
+      data: "Open the levels (CSV, PT)",
+    },
   },
   es: {
     heading: "Cómo avanzó la investigación",
-    edition: "Citar la edición 2026.2 (PT)",
+    edition: "Citar la edición 2026.3 (PT)",
     steps: [
       ["Tesis · UFPB · 2026", "Escala", "Comparé 23 subsectores de 2018 a 2023. Electrónica y Textil alcanzaron la frontera cada año. ¿Por qué era tan distinta su eficiencia de escala?"],
       ["Artículo · 2026", "Productividad", "Para seguir los cambios de un año a otro, usé la misma referencia durante los seis años. Así pude comparar 114 transiciones."],
@@ -71,6 +93,17 @@ const copy = {
       caption: "En cada subsector y año, la puntuación CRS es el producto de los tres componentes. En logaritmos, suman la distancia total. Cada subsector tiene el mismo peso.",
       data: "Abrir los componentes en CSV (PT)",
     },
+    levels: {
+      title: "Dentro del clúster, frente al polo y escala",
+      legend: "Media por subsector. 1 es la frontera.",
+      keys: ["Tesis · 2018–2023", "Edición de oct. 2026 · 2021–2023", "Edición de oct. 2026 · 2024–2025"],
+      short: ["tesis", "2021–23", "2024–25"],
+      clusters: ["Diversificado · 16 subsectores", "Intensivo en capital · 6 subsectores"],
+      measures: ["dentro del clúster", "clúster frente al polo (TGR)", "escala"],
+      vrs: "eficiencia técnica",
+      caption: "En cada observación, la puntuación VRS frente al polo es el producto de los dos primeros factores. Sin Juguetes ni Artículos de cuero entre las referencias, la escala de 2024–2025 queda en 0,562 en el diversificado y en 0,357 en el intensivo en capital.",
+      data: "Abrir los niveles en CSV (PT)",
+    },
   },
 };
 
@@ -80,7 +113,7 @@ export function PimPath({ locale }: { locale: Locale }) {
     <nav id="trajetoria" className="sec pim-path" aria-labelledby="path-title">
       <div className="path-head">
         <h2 id="path-title">{c.heading}</h2>
-        <a className="link" href={researchUrl(PANEL + "edicao-2026-2.html#citar", locale)}>{c.edition} ↗</a>
+        <a className="link" href={researchUrl(PANEL + "edicao-2026-3.html#citar", locale)}>{c.edition} ↗</a>
       </div>
       <ol>
         {c.steps.map(([stage, topic, text], i) => (
@@ -120,7 +153,7 @@ export function PimRhythm({ locale }: { locale: Locale }) {
         </div>
       ))}
       <figcaption>{c.caption}</figcaption>
-      <a className="link" href="https://github.com/v1nometrics/tcc-pim-resultados/releases/download/v2026.2/painel-2021-2025.csv">{c.data} ↓</a>
+      <a className="link" href="https://github.com/v1nometrics/tcc-pim-resultados/releases/download/v2026.3/painel-2021-2025.csv">{c.data} ↓</a>
     </figure>
   );
 }
@@ -157,7 +190,60 @@ export function PimQuestions({ locale }: { locale: Locale }) {
         );
       })}
       <figcaption>{c.caption}</figcaption>
-      <a className="link" href="https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.2/pos_artigo/resultados/perguntas_resumo.csv">{c.data} ↗</a>
+      <a className="link" href="https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.3/pos_artigo/resultados/perguntas_resumo.csv">{c.data} ↗</a>
+    </figure>
+  );
+}
+
+// 2026.3 · perguntas_resumo.csv, clusters 2 and 3, equal weight per subsector. Columns:
+// cut A (thesis, Dec 2023 edition, R$ 1 convention), B (Oct 2026, 2021–2023), C (Oct 2026, 2024–2025).
+const levels = [
+  {
+    vrs: [0.866201718596, 0.896822506552, 0.886647802836],
+    rows: [
+      [0.875121900347, 0.904881571216, 0.899929820750],
+      [0.989819795035, 0.991283258970, 0.984856003393],
+      [0.538325090339, 0.530565858719, 0.446108090461],
+    ],
+  },
+  {
+    vrs: [0.659682688838, 0.670860857003, 0.680915265639],
+    rows: [
+      [0.932908531902, 0.916527134189, 0.884999470006],
+      [0.719420512432, 0.744440800932, 0.789451631826],
+      [0.197428905977, 0.327027391735, 0.109473015388],
+    ],
+  },
+];
+const marks = ["lv lv-tcc", "lv lv-antes", "lv lv-novos"];
+export function PimClusterLevels({ locale }: { locale: Locale }) {
+  const c = copy[locale].levels;
+  const format = new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  const values = (row: number[]) => row.map((v, k) => `${c.short[k]} ${format.format(v)}`).join(" · ");
+  return (
+    <figure className="pim-rhythm pim-parts pim-levels" aria-labelledby="levels-title">
+      <h3 id="levels-title">{c.title}</h3>
+      <p>{c.legend}</p>
+      <ul className="parts-key">
+        {c.keys.map((key, i) => <li key={key}><i className={marks[i]} aria-hidden="true" />{key}</li>)}
+      </ul>
+      {levels.map((cluster, i) => (
+        <div key={i}>
+          <strong>{c.clusters[i]}</strong>
+          <span className="parts-values levels-vrs">{c.vrs}: {values(cluster.vrs)}</span>
+          {cluster.rows.map((row, j) => (
+            <div className="level-row" key={j}>
+              <span className="level-name">{c.measures[j]}</span>
+              <span className="level-track" aria-hidden="true">
+                {row.map((v, k) => <i key={k} className={marks[k]} style={{ left: `${100 * v}%` }} title={`${c.keys[k]} ${format.format(v)}`} />)}
+              </span>
+              <span className="parts-values">{values(row)}</span>
+            </div>
+          ))}
+        </div>
+      ))}
+      <figcaption>{c.caption}</figcaption>
+      <a className="link" href="https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.3/pos_artigo/resultados/perguntas_resumo.csv">{c.data} ↗</a>
     </figure>
   );
 }

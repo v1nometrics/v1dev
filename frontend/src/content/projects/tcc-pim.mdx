@@ -119,7 +119,7 @@ TCC · pp. 34 e 43–45 · tabela 7 &nbsp;/&nbsp; Artigo · tabela 3 e anexo B &
 <Split>
 <Side>
 
-Dezesseis subsetores formam o cluster diversificado e seis são intensivos em capital. Brinquedos ficou sozinho. Em 2021 e 2022, recebeu mais ICMS restituído do que declarou em faturamento. Em 2024, a restituição caiu para 0,05% do faturamento, e esse perfil desapareceu.
+Dezesseis subsetores formam o cluster diversificado e seis são intensivos em capital. Brinquedos ficou sozinho. Em 2021 e 2022, recebeu mais ICMS restituído do que declarou em faturamento.
 
 Usei **clusterização por k-means**, uma técnica de aprendizado de máquina não supervisionado. Os cinco critérios de escolha divergiram. A silhueta média, que mede a separação entre os clusters, atingiu seu maior valor com três clusters (0,5012).
 
@@ -148,8 +148,6 @@ O Ótico alcançou a fronteira do cluster intensivo em capital nos seis anos. Di
 
 Dividi o escore de cada subsetor diante do polo pelo escore dentro do cluster. Essa razão de hiato tecnológico (TGR) vale 1 quando os dois coincidem. Mantive o Ótico e testei todos os quintetos possíveis entre os outros 20 candidatos. O quinteto do estudo ficou entre os **534 que deram o menor resultado**. No Químico, o cluster real ficou perto da média das alternativas.
 
-Com 2024 e 2025, o TGR médio do grupo intensivo em capital foi 0,789, contra 0,719 no TCC. Ótico e Mineral Não Metálico continuam na fronteira do próprio grupo e com os maiores hiatos diante do polo.
-
 </Side>
 <Visual>
 
@@ -164,9 +162,65 @@ Preservei os tamanhos dos clusters, Brinquedos isolado e a ausência de Couros e
 </Visual>
 </Split>
 
+<Split>
+<Side>
+
+### Onde cada cluster perde?
+
+A eficiência técnica média do cluster diversificado ficou cerca de 0,2 acima da do intensivo em capital no TCC, em 2021–2023 e em 2024–2025. As duas distâncias têm origens diferentes.
+
+No diversificado, a fronteira do polo quase coincide com a do próprio cluster. O TGR ficou entre 0,985 e 0,991. O que separa esses subsetores da fronteira são os pares do mesmo cluster e, sobretudo, a escala.
+
+No intensivo em capital, os subsetores chegam perto da fronteira do próprio cluster e ficam longe da do polo. O TGR foi 0,719 no TCC e passou de 0,744 em 2021–2023 para 0,789 em 2024–2025, no mesmo caderno. Ótico e Mineral Não Metálico seguem na fronteira do cluster e com os maiores hiatos. O escore dentro do cluster caiu de 0,917 para 0,885, puxado pelo Químico.
+
+<Note>
+
+Comparo níveis, e não parcelas da distância. Com Brinquedos como referência de escala, a escala do intensivo em capital fica em 0,109 em 2024–2025, e a parcela entre clusters cai para 11%. Sem Brinquedos e Couros entre as referências, a escala fica em 0,357, e a parcela, em 19%, contra 23% em 2021–2023.
+
+</Note>
+
+</Side>
+<Visual>
+
+<PimClusterLevels />
+
+</Visual>
+</Split>
+
+<Split>
+<Side>
+
+### Os perfis ainda valem?
+
+Mantive os clusters do TCC nos anos novos. Para saber se ainda descrevem os subsetores, refiz duas das três razões do k-means com o caderno de outubro de 2026. Com os dados do TCC, a conta reproduz a tabela de perfis do trabalho.
+
+O investimento por trabalhador ainda separa o cluster intensivo em capital. A média do cluster ficou entre 3,9 e 4,6 vezes a do diversificado. Em 2024–2025, cinco dos seis membros seguem nas cinco primeiras posições. Duas Rodas passou do 6º para o 9º lugar.
+
+O ICMS restituído de Brinquedos equivalia a 84% do faturamento em 2021–2023 e a 0,03% em 2024–2025. O traço que justificava um cluster só para ele desapareceu.
+
+<Note>
+
+Não refiz o k-means. O salário médio, a terceira razão, depende da massa salarial, e a do painel do TCC não coincide com a tabela de salários dos cadernos. Com duas razões, a classificação não seria comparável.
+
+</Note>
+
+</Side>
+<Side>
+
+| Cluster | Investimento por trabalhador (R$ mil) | ICMS restituído / faturamento |
+|---|---|---|
+| Brinquedos | 49 → 50 | 0,631 → 0,0003 |
+| Diversificado | 225 → 192 | 0,057 → 0,046 |
+| Intensivo em capital | 867 → 807 | 0,071 → 0,060 |
+
+Médias por subsetor no TCC (2018–2023) e em 2024–2025, em reais de 2023. [Abrir as razões por subsetor em CSV ↗](https://github.com/v1nometrics/tcc-pim-resultados/releases/download/v2026.3/perfis-grupos-2018-2025.csv)
+
+</Side>
+</Split>
+
 <Sources>
 
-TCC · pp. 40–43 e 51 · figura 16 &nbsp;/&nbsp; Artigo · seções 5.2, 5.3 e 6 &nbsp;/&nbsp; [TGR por subsetor e ano no painel ↗](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=tgr&ano=2023#dados)
+TCC · pp. 40–43 e 51 · figura 16 &nbsp;/&nbsp; Artigo · seções 5.2, 5.3 e 6 &nbsp;/&nbsp; [TGR por subsetor e ano no painel ↗](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=tgr&ano=2023#dados) &nbsp;/&nbsp; [Clusters com 2024 e 2025 ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.3/pos_artigo/perguntas.md#os-grupos-com-2024-e-2025)
 
 </Sources>
 
@@ -356,7 +410,7 @@ Eletroeletrônico e Duas Rodas seguem na fronteira técnica e longe da escala ó
 
 <Sources>
 
-TCC · conclusão, pp. 59–61 &nbsp;/&nbsp; Artigo · discussão e recomendações, seções 6 e 7 &nbsp;/&nbsp; [2024 e 2025 por subsetor ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.2/pos_artigo/resultados/perguntas_subsetores.csv)
+TCC · conclusão, pp. 59–61 &nbsp;/&nbsp; Artigo · discussão e recomendações, seções 6 e 7 &nbsp;/&nbsp; [2024 e 2025 por subsetor ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.3/pos_artigo/resultados/perguntas_subsetores.csv)
 
 </Sources>
 
@@ -368,7 +422,7 @@ TCC · conclusão, pp. 59–61 &nbsp;/&nbsp; Artigo · discussão e recomendaç�
 
 Defendi o TCC em Ciências Econômicas na UFPB, sob orientação do Prof. Dr. Aléssio Tony Cavalcanti de Almeida. A banca atribuiu **nota 10/10**, sem pedidos de correção.
 
-A edição 2026.2 reúne o painel do TCC, a análise de produtividade do artigo e os testes com dados até 2025. Os dois anos novos entram na extensão de produtividade e nas duas primeiras perguntas do TCC. Os resultados de 2018 a 2023 continuam identificados pela versão do cálculo.
+A edição 2026.3 reúne o painel do TCC, a análise de produtividade do artigo e os testes com dados até 2025. Os dois anos novos entram na extensão de produtividade, nas duas primeiras perguntas do TCC e na comparação entre os clusters. Os resultados de 2018 a 2023 continuam identificados pela versão do cálculo.
 
 </Lede>
 
@@ -555,7 +609,7 @@ O TCC tinha uma regressão de Simar e Wilson (2007) explicando os escores por va
 - **Capital.** O investimento produtivo médio mensal é uma aproximação imperfeita do estoque de capital. É nesse sentido restrito que uso o termo “intensivo em capital”.
 - **Insumo fiscal parcial.** A fronteira capta o ICMS restituído, não toda a renúncia vinculada ao regime.
 - **Faturamento, não valor adicionado.** O valor adicionado seria conceitualmente preferível, mas só cobre 11 dos 23 subsetores.
-- **Grupos fixos.** Os anos novos usam os grupos formados com as médias de 2018 a 2023. Refazer o k-means exigiria a série de massa salarial do TCC.
+- **Clusters fixos.** Os anos novos usam os clusters formados com as médias de 2018 a 2023. Refazer o k-means exigiria a série de massa salarial do TCC. As duas razões disponíveis sustentam o cluster intensivo em capital, mas não o de Brinquedos.
 - **Poucas DMUs por cluster.** As fronteiras de cluster, estimadas ano a ano, têm poucas unidades.
 - **Determinístico.** A DEA não separa ruído de ineficiência.
 
@@ -583,7 +637,7 @@ O TCC tinha uma regressão de Simar e Wilson (2007) explicando os escores por va
 
 <Method title="Como citar e referências">
 
-Para citar os dados e cálculos desta edição, consulte a [ficha da edição 2026.2](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-2.html#citar).
+Para citar os dados e cálculos desta edição, consulte a [ficha da edição 2026.3](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-3.html#citar).
 
 GOMES, Vinícius Torres Nóbrega. *Eficiência de conversão de incentivos fiscais no Polo Industrial de Manaus (2018–2023): evidências setoriais.* Trabalho de Conclusão de Curso (Ciências Econômicas), Universidade Federal da Paraíba, João Pessoa, 2026.
 

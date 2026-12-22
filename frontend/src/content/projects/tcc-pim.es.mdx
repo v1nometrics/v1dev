@@ -119,7 +119,7 @@ Trabajo · pp. 34 y 43–45 · tabla 7 &nbsp;/&nbsp; Artículo · tabla 3 y anex
 <Split>
 <Side>
 
-Dieciséis subsectores forman el clúster diversificado y seis son intensivos en capital. Juguetes quedó solo. En 2021 y 2022 recibió más en devoluciones de ICMS de lo que declaró en facturación. En 2024, la devolución cayó al 0,05% de la facturación y ese perfil desapareció.
+Dieciséis subsectores forman el clúster diversificado y seis son intensivos en capital. Juguetes quedó solo. En 2021 y 2022 recibió más en devoluciones de ICMS de lo que declaró en facturación.
 
 Utilicé **clusterización con k-means**, una técnica de aprendizaje automático no supervisado, para identificar perfiles a partir de tres indicadores estructurales. Los criterios de selección discreparon. La silueta media, que mide la separación entre clústeres, alcanzó su máximo con tres (0,5012).
 
@@ -148,8 +148,6 @@ El agrupamiento utiliza inversión y salarios por trabajador e ICMS devuelto por
 
 Dividí la eficiencia de cada subsector frente al polo por su eficiencia dentro del grupo. Esta razón de brecha tecnológica (TGR) vale 1 cuando ambas coinciden. Mantuve a Óptica en el grupo y probé todas las formas de elegir a cinco de los otros 20 candidatos. El grupo del estudio fue **uno de los 534 que dieron el mínimo**. En Química, el grupo original quedó cerca de la media de las alternativas.
 
-Con 2024 y 2025, el TGR medio del grupo intensivo en capital fue 0,789, frente a 0,719 en la tesis. Óptica y Minerales no metálicos siguen en la frontera de su propio grupo y con las mayores brechas frente al polo.
-
 </Side>
 <Visual>
 
@@ -164,9 +162,65 @@ Conservé el tamaño de los grupos, Juguetes por separado y la ausencia de Artí
 </Visual>
 </Split>
 
+<Split>
+<Side>
+
+### ¿Dónde pierde cada clúster?
+
+La eficiencia técnica media del clúster diversificado quedó unos 0,2 por encima de la del intensivo en capital en la tesis, en 2021–2023 y en 2024–2025. Las dos distancias tienen orígenes distintos.
+
+En el diversificado, la frontera del polo casi coincide con la del propio clúster. El TGR quedó entre 0,985 y 0,991. Lo que separa a estos subsectores de la frontera son los pares del mismo clúster y, sobre todo, la escala.
+
+En el intensivo en capital, los subsectores se acercan a la frontera de su clúster y quedan lejos de la del polo. El TGR fue 0,719 en la tesis y pasó de 0,744 en 2021–2023 a 0,789 en 2024–2025, en la misma edición. Óptica y Minerales no metálicos siguen en la frontera del clúster y con las mayores brechas. La puntuación dentro del clúster bajó de 0,917 a 0,885, arrastrada por Química.
+
+<Note>
+
+Comparo niveles y no partes de la distancia. Con Juguetes como referencia de escala, la escala del intensivo en capital queda en 0,109 en 2024–2025 y la parte entre clústeres baja al 11%. Sin Juguetes ni Artículos de cuero entre las referencias, la escala queda en 0,357 y la parte, en el 19%, frente al 23% de 2021–2023.
+
+</Note>
+
+</Side>
+<Visual>
+
+<PimClusterLevels />
+
+</Visual>
+</Split>
+
+<Split>
+<Side>
+
+### ¿Siguen valiendo los perfiles?
+
+Mantuve los clústeres de la tesis en los años nuevos. Para saber si aún describen a los subsectores, recalculé dos de los tres indicadores del k-means con la edición de octubre de 2026. Con los datos de la tesis, el cálculo reproduce la tabla de perfiles del trabajo.
+
+La inversión por trabajador sigue separando al clúster intensivo en capital. Su media quedó entre 3,9 y 4,6 veces la del diversificado. En 2024–2025, cinco de sus seis miembros siguen en los cinco primeros puestos. Vehículos de dos ruedas bajó del 6.º al 9.º lugar.
+
+La devolución de ICMS de Juguetes equivalía al 84% de la facturación en 2021–2023 y al 0,03% en 2024–2025. El rasgo que justificaba un clúster solo para él desapareció.
+
+<Note>
+
+No volví a ejecutar el k-means. El tercer indicador, el salario medio, depende de la masa salarial, y la del panel de la tesis no coincide con la tabla de salarios de las ediciones de la SUFRAMA. Con dos indicadores, la clasificación no sería comparable.
+
+</Note>
+
+</Side>
+<Side>
+
+| Clúster | Inversión por trabajador (miles de R$) | ICMS devuelto / facturación |
+|---|---|---|
+| Juguetes | 49 → 50 | 0,631 → 0,0003 |
+| Diversificado | 225 → 192 | 0,057 → 0,046 |
+| Intensivo en capital | 867 → 807 | 0,071 → 0,060 |
+
+Medias por subsector en la tesis (2018–2023) y en 2024–2025, en reales de 2023. [Abrir los indicadores por subsector en CSV (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/releases/download/v2026.3/perfis-grupos-2018-2025.csv)
+
+</Side>
+</Split>
+
 <Sources>
 
-Trabajo · pp. 40–43 y 51 · figura 16 &nbsp;/&nbsp; Artículo · secciones 5.2, 5.3 y 6 &nbsp;/&nbsp; [TGR por subsector y año en el panel (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=tgr&ano=2023#dados)
+Trabajo · pp. 40–43 y 51 · figura 16 &nbsp;/&nbsp; Artículo · secciones 5.2, 5.3 y 6 &nbsp;/&nbsp; [TGR por subsector y año en el panel (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=tgr&ano=2023#dados) &nbsp;/&nbsp; [Clústeres con 2024 y 2025 (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.3/pos_artigo/perguntas.md#os-grupos-com-2024-e-2025)
 
 </Sources>
 
@@ -356,7 +410,7 @@ Electrónica y Dos ruedas siguen en la frontera técnica y lejos de la escala ó
 
 <Sources>
 
-Trabajo · conclusión, pp. 59–61 &nbsp;/&nbsp; Artículo · discusión y recomendaciones, secciones 6 y 7 &nbsp;/&nbsp; [2024 y 2025 por subsector (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.2/pos_artigo/resultados/perguntas_subsetores.csv)
+Trabajo · conclusión, pp. 59–61 &nbsp;/&nbsp; Artículo · discusión y recomendaciones, secciones 6 y 7 &nbsp;/&nbsp; [2024 y 2025 por subsector (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.3/pos_artigo/resultados/perguntas_subsetores.csv)
 
 </Sources>
 
@@ -368,7 +422,7 @@ Trabajo · conclusión, pp. 59–61 &nbsp;/&nbsp; Artículo · discusión y reco
 
 Defendí esta tesis de Economía en la UFPB bajo la dirección del Prof. Dr. Aléssio Tony Cavalcanti de Almeida. El tribunal calificó el trabajo con un **10/10**, sin solicitar correcciones.
 
-La edición 2026.2 reúne el panel de la tesis, el análisis de productividad del artículo y las pruebas con datos hasta 2025. Los dos años nuevos entran en la extensión de productividad y en las dos primeras preguntas de la tesis. Los resultados de 2018 a 2023 conservan la identificación del cálculo.
+La edición 2026.3 reúne el panel de la tesis, el análisis de productividad del artículo y las pruebas con datos hasta 2025. Los dos años nuevos entran en la extensión de productividad, en las dos primeras preguntas de la tesis y en la comparación entre clústeres. Los resultados de 2018 a 2023 conservan la identificación del cálculo.
 
 </Lede>
 
@@ -529,7 +583,7 @@ En el artículo preferí limitar las conclusiones a la comparación de eficienci
 
 <Method title="Limitaciones">
 
-Seis años dejan poco margen para contrastes temporales y el periodo 2020–2021 fue excepcional. Solo 11 de los 23 subsectores disponían de datos de valor añadido, por lo que usé la facturación. La comparación describe eficiencia relativa y no identifica el efecto causal de los incentivos. La inversión productiva media mensual es una aproximación imperfecta al stock de capital. Los años nuevos usan los grupos formados con las medias de 2018 a 2023.
+Seis años dejan poco margen para contrastes temporales y el periodo 2020–2021 fue excepcional. Solo 11 de los 23 subsectores disponían de datos de valor añadido, por lo que usé la facturación. La comparación describe eficiencia relativa y no identifica el efecto causal de los incentivos. La inversión productiva media mensual es una aproximación imperfecta al stock de capital. Los años nuevos usan los clústeres formados con las medias de 2018 a 2023. Volver a ejecutar el k-means exigiría la serie de masa salarial de la tesis. Los dos indicadores disponibles sostienen el clúster intensivo en capital, pero no el de Juguetes.
 
 </Method>
 
@@ -547,7 +601,7 @@ Seis años dejan poco margen para contrastes temporales y el periodo 2020–2021
 
 <Method title="Cómo citar y referencias principales">
 
-Para citar los datos y cálculos de esta edición, consulte la [ficha de la edición 2026.2 (PT)](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-2.html#citar).
+Para citar los datos y cálculos de esta edición, consulte la [ficha de la edición 2026.3 (PT)](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-3.html#citar).
 
 GOMES, Vinícius Torres Nóbrega. *Eficiência de conversão de incentivos fiscais no Polo Industrial de Manaus (2018–2023): evidências setoriais.* Trabalho de Conclusão de Curso (Ciências Econômicas), Universidade Federal da Paraíba, João Pessoa, 2026.
 

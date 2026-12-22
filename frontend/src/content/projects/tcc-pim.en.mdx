@@ -119,7 +119,7 @@ Thesis · pp. 34 and 43–45 · table 7 &nbsp;/&nbsp; Paper · table 3 and annex
 <Split>
 <Side>
 
-Sixteen subsectors form the diversified cluster and six are capital-intensive. Toys stands alone. In 2021 and 2022 its ICMS refunds exceeded reported revenue. In 2024 its refunds fell to 0.05% of revenue, and that profile disappeared.
+Sixteen subsectors form the diversified cluster and six are capital-intensive. Toys stands alone. In 2021 and 2022 its ICMS refunds exceeded reported revenue.
 
 I used **k-means clustering**, an unsupervised machine learning method, to identify production profiles from three structural ratios. The selection criteria disagreed. The mean silhouette score, a measure of how well the clusters separate, peaked at three clusters (0.5012).
 
@@ -148,8 +148,6 @@ Optical reached the frontier of its capital-intensive group in all six years. It
 
 I divided each subsector’s efficiency against the whole pole by its efficiency within its group. This technology gap ratio (TGR) equals 1 when the scores coincide. I kept Optical in place and tried every way to choose five of the other 20 candidates. The study group was **one of 534 that gave the lowest ratio**. For Chemicals, the original peers gave a ratio close to the average across all choices.
 
-With 2024 and 2025, the mean TGR of the capital-intensive cluster was 0.789, against 0.719 in the thesis. Optical and Non-metallic minerals remain on their own cluster frontier and show the widest gaps against the pole.
-
 </Side>
 <Visual>
 
@@ -164,9 +162,65 @@ I kept the group sizes, Toys on its own and the 2018 gap for Leather goods. In *
 </Visual>
 </Split>
 
+<Split>
+<Side>
+
+### Where does each cluster fall short?
+
+Mean technical efficiency in the diversified cluster stayed about 0.2 above the capital-intensive cluster in the thesis, in 2021–2023 and in 2024–2025. The two gaps have different sources.
+
+In the diversified cluster, the pole’s frontier almost coincides with the cluster’s own. The TGR stayed between 0.985 and 0.991. What separates these subsectors from the frontier is their peers in the same cluster and, above all, scale.
+
+Capital-intensive subsectors come close to their own cluster’s frontier but remain far from the pole’s. The TGR was 0.719 in the thesis and rose from 0.744 in 2021–2023 to 0.789 in 2024–2025 within the same edition. Optical and Non-metallic minerals remain on the cluster frontier with the widest gaps. The within-cluster score fell from 0.917 to 0.885, driven by Chemicals.
+
+<Note>
+
+I compare levels rather than shares of the distance. With Toys as a scale benchmark, scale efficiency in the capital-intensive cluster is 0.109 in 2024–2025, and the between-cluster share falls to 11%. Without Toys and Leather goods among the benchmarks, scale is 0.357 and the share is 19%, against 23% in 2021–2023.
+
+</Note>
+
+</Side>
+<Visual>
+
+<PimClusterLevels />
+
+</Visual>
+</Split>
+
+<Split>
+<Side>
+
+### Do the profiles still hold?
+
+I kept the thesis clusters for the new years. To check whether they still describe the subsectors, I recomputed two of the three k-means ratios with the October 2026 edition. With the thesis data, the calculation reproduces the thesis profile table.
+
+Investment per worker still sets the capital-intensive cluster apart. Its mean was between 3.9 and 4.6 times that of the diversified cluster. In 2024–2025, five of its six members still hold the top five positions. Two-wheelers fell from 6th to 9th.
+
+Refunded ICMS for Toys equalled 84% of revenue in 2021–2023 and 0.03% in 2024–2025. The trait that justified a cluster of its own has disappeared.
+
+<Note>
+
+I did not rerun k-means. The third ratio, the average wage, depends on payroll, and the thesis panel’s payroll does not match the wage table in the SUFRAMA editions. With two ratios, the classification would not be comparable.
+
+</Note>
+
+</Side>
+<Side>
+
+| Cluster | Investment per worker (R$ thousand) | Refunded ICMS / revenue |
+|---|---|---|
+| Toys | 49 → 50 | 0.631 → 0.0003 |
+| Diversified | 225 → 192 | 0.057 → 0.046 |
+| Capital-intensive | 867 → 807 | 0.071 → 0.060 |
+
+Subsector means in the thesis (2018–2023) and in 2024–2025, in 2023 reais. [Open the ratios by subsector (CSV, PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/releases/download/v2026.3/perfis-grupos-2018-2025.csv)
+
+</Side>
+</Split>
+
 <Sources>
 
-Thesis · pp. 40–43 and 51 · figure 16 &nbsp;/&nbsp; Paper · sections 5.2, 5.3 and 6 &nbsp;/&nbsp; [TGR by subsector and year on the panel (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=tgr&ano=2023#dados)
+Thesis · pp. 40–43 and 51 · figure 16 &nbsp;/&nbsp; Paper · sections 5.2, 5.3 and 6 &nbsp;/&nbsp; [TGR by subsector and year on the panel (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=tgr&ano=2023#dados) &nbsp;/&nbsp; [Clusters with 2024 and 2025 (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.3/pos_artigo/perguntas.md#os-grupos-com-2024-e-2025)
 
 </Sources>
 
@@ -356,7 +410,7 @@ Optical and Non-metallic minerals reached their own cluster’s frontier in both
 
 <Sources>
 
-Thesis · conclusion, pp. 59–61 &nbsp;/&nbsp; Paper · discussion and recommendations, sections 6 and 7 &nbsp;/&nbsp; [2024 and 2025 by subsector (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.2/pos_artigo/resultados/perguntas_subsetores.csv)
+Thesis · conclusion, pp. 59–61 &nbsp;/&nbsp; Paper · discussion and recommendations, sections 6 and 7 &nbsp;/&nbsp; [2024 and 2025 by subsector (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.3/pos_artigo/resultados/perguntas_subsetores.csv)
 
 </Sources>
 
@@ -368,7 +422,7 @@ Thesis · conclusion, pp. 59–61 &nbsp;/&nbsp; Paper · discussion and recommen
 
 I completed this economics thesis at UFPB under the supervision of Prof. Dr. Aléssio Tony Cavalcanti de Almeida. The committee awarded the thesis **10/10** and requested no corrections.
 
-Edition 2026.2 brings together the thesis panel, the paper’s productivity analysis and tests through 2025. The two additional years enter the productivity extension and the first two thesis questions. The 2018–2023 results retain their calculation labels.
+Edition 2026.3 brings together the thesis panel, the paper’s productivity analysis and tests through 2025. The two additional years enter the productivity extension, the first two thesis questions and the comparison between clusters. The 2018–2023 results retain their calculation labels.
 
 </Lede>
 
@@ -555,7 +609,7 @@ The thesis had a Simar and Wilson (2007) regression explaining the scores with s
 - **Capital.** Average monthly productive investment is an imperfect proxy for the capital stock. This limits what the term “capital-intensive” can mean here.
 - **Partial fiscal input.** The frontier captures refunded ICMS, not every tax expenditure tied to the regime.
 - **Revenue, not value added.** Value added would be conceptually better, but it only covers 11 of the 23 subsectors.
-- **Fixed clusters.** The new years use the clusters formed from 2018–2023 averages. Rerunning k-means would require the thesis payroll series.
+- **Fixed clusters.** The new years use the clusters formed from 2018–2023 averages. Rerunning k-means would require the thesis payroll series. The two ratios available still support the capital-intensive cluster, but not the Toys cluster.
 - **Few DMUs per cluster.** Cluster frontiers, estimated year by year, have few units.
 - **Deterministic.** DEA does not separate noise from inefficiency.
 
@@ -583,7 +637,7 @@ The thesis had a Simar and Wilson (2007) regression explaining the scores with s
 
 <Method title="How to cite and main references">
 
-To cite the data and calculations in this edition, see the [record for edition 2026.2 (PT)](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-2.html#citar).
+To cite the data and calculations in this edition, see the [record for edition 2026.3 (PT)](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-3.html#citar).
 
 GOMES, Vinícius Torres Nóbrega. *Eficiência de conversão de incentivos fiscais no Polo Industrial de Manaus (2018–2023): evidências setoriais.* Trabalho de Conclusão de Curso (Ciências Econômicas), Universidade Federal da Paraíba, João Pessoa, 2026.
 

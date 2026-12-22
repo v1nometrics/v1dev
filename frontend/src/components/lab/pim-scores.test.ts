@@ -34,6 +34,7 @@ test("links preserve the reading language across research pages but keep downloa
       PANEL + "#fontes",
       PANEL + "edicao-2026-1.html#citar",
       PANEL + "edicao-2026-2.html#citar",
+      PANEL + "edicao-2026-3.html#citar",
       PANEL + "apresentacao.html#5",
       PANEL + "revisoes.html?de=2024-10&ate=2024-11#edicoes",
       PANEL + "revisoes.html?ocupacao=RRARR#emprego",
