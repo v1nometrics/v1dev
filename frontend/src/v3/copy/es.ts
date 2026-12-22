@@ -12,7 +12,7 @@ const es: Copy = {
     "tcc-pim": {
       word: "manaus",
       ask: "¿qué subsectores convierten con mayor eficiencia los incentivos fiscales y la inversión en facturación y empleo?",
-      rule: "comparé 23 subsectores, seguí la productividad hasta 2025 e investigué por qué una puntuación puede cambiar cuando solo cambian los datos de sus pares.",
+      rule: "comparé 23 subsectores con la mejor práctica observada entre ellos, medí cuánto de la distancia viene de la escala y seguí la productividad hasta 2025.",
       then: "en mi mac quería bajar el volumen de una llamada sin tocar la música. así nació timbr.",
       near: ["la nota sobre escribir la ecuación antes del código"],
       caption: "cada línea es uno de los 23 subsectores. el punto muestra cuánto se acercó a la mejor práctica, en promedio de 2018 a 2023. cinco están en la frontera, la línea continua, y la línea discontinua marca la media de 81,7%. pasa el puntero para leer uno.",

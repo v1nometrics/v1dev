@@ -12,7 +12,7 @@ const en: Copy = {
     "tcc-pim": {
       word: "manaus",
       ask: "which subsectors turn tax incentives and investment into revenue and jobs most efficiently?",
-      rule: "i compared 23 subsectors, tracked productivity through 2025 and asked why a score can change when only the figures for its peers change.",
+      rule: "i compared 23 subsectors with the best practice observed among them, measured how much of the gap comes from scale and tracked productivity through 2025.",
       then: "on my mac, i wanted to turn down a call without touching the music. that’s how timbr started.",
       near: ["the note on writing the equation before the code"],
       caption: "each line is one of the 23 subsectors. the dot shows how close it came to the best practice, 2018 to 2023 on average. five sit on the frontier, the solid line, and the dashed line marks the mean of 81.7%. move the pointer to read one.",

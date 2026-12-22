@@ -322,13 +322,13 @@ Artigo · tabela 1 e seções 4.1 e 5.1 &nbsp;/&nbsp; [Rubricas federais · PDF 
 
 <Lede>
 
-Um bom ponto de partida é perguntar quem serve de referência para cada subsetor. O Eletroeletrônico e o Têxtil atingiram a mesma fronteira técnica, mas têm eficiências de escala muito diferentes. Em Couros, bastou uma revisão nos dados dos pares para mudar o diagnóstico.
+A mesma meta pode cobrar de um subsetor o que depende do acesso a tecnologia e deixar de cobrar de outro o que seus pares já conseguem fazer. Os dados de 2024 e 2025 mantêm essa leitura.
 
 </Lede>
 
-Antes de chamar um subsetor para explicar uma queda, eu verificaria a edição da fonte. Em 3.193 comparações nas quais o próprio subsetor não mudou, [consegui descartar variações acima de um ponto percentual em 2.979](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#triagem). Das 214 restantes, 34 passaram desse limite.
+O artigo propõe acompanhar os resultados por perfil produtivo, com os dados que a SUFRAMA já publica. Repeti a avaliação com os dois anos novos, mantendo os clusters do TCC. A escala continua sendo a maior parte da distância. Abaixo da fronteira, alguns subsetores ficam atrás dos pares do próprio cluster. Outros alcançam a fronteira do cluster, mas não a do polo.
 
-Eu acompanharia a média do polo junto com o número de subsetores que aceleraram. Depois de 2023, o ritmo médio aumentou e só 11 dos 23 ganharam velocidade. A próxima pergunta é se esse avanço se espalha quando entra mais um ano completo de dados. Também conferiria quem serve de referência antes de ler a escala. Em 2024 e 2025, Brinquedos ocupou esse lugar para a maioria dos subsetores.
+Eu acompanharia a média do polo junto com o número de subsetores que aceleraram. Depois de 2023, o ritmo médio aumentou e só 11 dos 23 ganharam velocidade. A próxima pergunta é se esse avanço se espalha quando entra mais um ano completo de dados.
 
 <Note>
 
@@ -339,24 +339,24 @@ Para estimar quantos empregos a política criou ou quanto se arrecadaria com sua
 </Side>
 <Side>
 
-### Escolha dos pares
+### Processos
 
-Em Couros, eu começaria pelos registros de Diversos e Mecânico. O que mudou na classificação ou na declaração dessas empresas? A tabela agregada não responde.
+Editorial e Gráfico, Mobiliário e Beneficiamento de Borracha ficaram atrás dos pares do próprio cluster em 2024 e 2025, com escores entre 0,53 e 0,61. Vale investigar o que os pares mais eficientes do cluster fazem com recursos parecidos. Couros, o exemplo do TCC, não teve restituição nesses anos e só pode ser comparado com quem também não teve.
 
 ### Escala
 
-No Eletroeletrônico e em Duas Rodas, o primeiro passo é identificar restrições de porte e gargalos na rede de fornecedores.
+Eletroeletrônico e Duas Rodas seguem na fronteira técnica e longe da escala ótima: 8% e 13% de eficiência de escala em 2024 e 2025, ou 20% e 36% sem Brinquedos e Couros entre as referências. O primeiro passo continua sendo identificar restrições de porte e gargalos na rede de fornecedores.
 
 ### Tecnologia
 
-Em Ótico, Químico e Mineral Não Metálico, o hiato sugere investigar acesso a tecnologia. A composição do cluster é sensível ao recorte. Cada caso pede confirmação.
+Ótico e Mineral Não Metálico alcançaram a fronteira do próprio cluster nos dois anos, mas marcaram 0,34 e 0,50 diante do polo. O hiato sugere investigar acesso a tecnologia. No Químico, a distância passou a vir mais de dentro do cluster. A composição do cluster é sensível ao recorte. Cada caso pede confirmação.
 
 </Side>
 </Split>
 
 <Sources>
 
-TCC · conclusão, pp. 59–61 &nbsp;/&nbsp; Artigo · discussão e recomendações, seções 6 e 7
+TCC · conclusão, pp. 59–61 &nbsp;/&nbsp; Artigo · discussão e recomendações, seções 6 e 7 &nbsp;/&nbsp; [2024 e 2025 por subsetor ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.2/pos_artigo/resultados/perguntas_subsetores.csv)
 
 </Sources>
 
@@ -540,6 +540,8 @@ No recálculo da própria base, corrigir Brinquedos já produz a mesma diferenç
 [Explorar nove valores e 23 subsetores ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#rateio) · [Conferir a prova com três unidades ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/rateio.md)
 
 **Reprodução histórica.** A [etapa 12](https://github.com/v1nometrics/tcc-pim-resultados/blob/3a9fbed4869b816ed3aece2da73d8eb1837ba3cc/scripts/12_malmquist_global.py) reestima as fronteiras em Python com HiGHS. Os 45 valores da tabela 4 do artigo coincidem a três casas decimais. Os [114 pares anuais em CSV](https://v1nometrics.github.io/tcc-pim-resultados/malmquist-global.csv) incluem os componentes do índice. Na regressão do TCC, a nova execução preservou sinais e significância, mas os coeficientes e intervalos mudaram. O recálculo com frações exatas revê parte da tabela. Não refiz a regressão com os escores novos.
+
+**Edições da fonte.** Antes de atribuir uma queda a um subsetor, eu verificaria a edição do caderno. Em 3.193 comparações nas quais o próprio subsetor não mudou, [consegui descartar variações acima de um ponto percentual em 2.979](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#triagem). Das 214 restantes, 34 passaram desse limite.
 
 <Callout type="decision" title="Por que não há segundo estágio">
 O TCC tinha uma regressão de Simar e Wilson (2007) explicando os escores por variáveis estruturais. No artigo, retirei essa regressão. O procedimento permite inferência em DEA de dois estágios sob a **hipótese de separabilidade**, mas as três variáveis estruturais disponíveis compartilham componentes com os insumos e resultados da própria fronteira. Um coeficiente "significativo" ali seria parcialmente mecânico.

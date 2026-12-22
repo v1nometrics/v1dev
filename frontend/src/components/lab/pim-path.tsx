@@ -9,7 +9,7 @@ const copy = {
     steps: [
       ["TCC · UFPB · 2026", "Escala", "No TCC, comparei 23 subsetores entre 2018 e 2023. Por que a eficiência de escala variava tanto entre subsetores na fronteira técnica?"],
       ["Artigo · 2026", "Produtividade", "Para acompanhar a mudança de um ano para outro, usei a mesma referência nos seis anos. Assim pude comparar 114 transições."],
-      ["Nota · dez. 2026", "Revisões", "Ao consultar 33 cadernos da SUFRAMA, vi o escore de Couros mudar sem que mudasse um único dado do próprio subsetor."],
+      ["Nota · dez. 2026", "Revisões", "Comparei 33 cadernos da SUFRAMA para medir quanto os resultados do TCC dependem da edição dos dados."],
       ["Extensão · dez. 2026", "Novos anos", "Com 2024 e 2025 completos, refiz as perguntas do TCC. Também investiguei quem puxou a aceleração da produtividade e quanto a resposta depende da medida de emprego."],
     ],
     title: "Quem puxou a média?",
@@ -32,7 +32,7 @@ const copy = {
     steps: [
       ["Thesis · UFPB · 2026", "Scale", "I compared 23 subsectors from 2018 to 2023. Electronics and Textiles reached the frontier every year. Why did their scale efficiency differ so much?"],
       ["Paper · 2026", "Productivity", "I used one benchmark for all six years to track changes from one year to the next. That gave me 114 annual transitions to compare."],
-      ["Note · Dec 2026", "Revisions", "Across 33 editions of SUFRAMA’s statistics, the score for Leather Goods changed even though its own figures stayed the same."],
+      ["Note · Dec 2026", "Revisions", "I compared 33 editions of SUFRAMA’s statistics to measure how much the thesis results depend on the data edition."],
       ["Extension · Dec 2026", "Two more years", "With full data for 2024 and 2025, I asked the thesis questions again. I also looked at which subsectors drove faster growth and how the definition of employment affected the answer."],
     ],
     title: "What drove the average?",
@@ -55,7 +55,7 @@ const copy = {
     steps: [
       ["Tesis · UFPB · 2026", "Escala", "Comparé 23 subsectores de 2018 a 2023. Electrónica y Textil alcanzaron la frontera cada año. ¿Por qué era tan distinta su eficiencia de escala?"],
       ["Artículo · 2026", "Productividad", "Para seguir los cambios de un año a otro, usé la misma referencia durante los seis años. Así pude comparar 114 transiciones."],
-      ["Nota · dic. 2026", "Revisiones", "Al consultar 33 ediciones de las estadísticas de la SUFRAMA, vi cambiar la eficiencia de Artículos de cuero sin que cambiaran sus propios datos."],
+      ["Nota · dic. 2026", "Revisiones", "Comparé 33 ediciones de las estadísticas de la SUFRAMA para medir cuánto dependen los resultados de la tesis de la edición de los datos."],
       ["Extensión · dic. 2026", "Dos años más", "Con los datos completos de 2024 y 2025, volví a plantear las preguntas de la tesis. También estudié qué subsectores impulsaron la aceleración y cómo influye la definición de empleo."],
     ],
     title: "¿Qué impulsó la media?",

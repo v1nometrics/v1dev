@@ -322,13 +322,13 @@ Paper · Table 1 and sections 4.1 and 5.1 &nbsp;/&nbsp; [Federal items · PDF pp
 
 <Lede>
 
-Start by asking which peers set the benchmark. Electronics and Textiles reached the same technical frontier at very different levels of scale efficiency. For Leather Goods, a revision to the figures for its peers changed the assessment.
+A single target can overlook what some peers already achieve while asking others to overcome barriers to technology. The 2024 and 2025 data support that reading.
 
 </Lede>
 
-Before asking a subsector to explain a decline, I would check the data edition. Across 3,193 comparisons in which the subsector’s own figures stayed the same, [I could rule out changes above one percentage point in 2,979 cases (PT)](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#triagem). Of the remaining 214, only 34 crossed that threshold.
+The paper proposes tracking outcomes by production profile, using the data SUFRAMA already publishes. I repeated the assessment with the two new years, keeping the thesis clusters. Scale is still the largest part of the distance. Below the frontier, some subsectors trail the peers in their own cluster. Others reach their cluster’s frontier but not the pole’s.
 
-I would track the average alongside the number of subsectors where growth accelerated. After 2023, average growth picked up while only 11 of 23 subsectors gained speed. The next full year of data will let us test whether that acceleration spreads. I would also check who sets the benchmark before reading scale. In 2024 and 2025, Toys did so for most subsectors.
+I would track the average alongside the number of subsectors where growth accelerated. After 2023, average growth picked up while only 11 of 23 subsectors gained speed. The next full year of data will let us test whether that acceleration spreads.
 
 <Note>
 
@@ -339,24 +339,24 @@ Without a comparable scenario free of incentives, this study cannot estimate how
 </Side>
 <Side>
 
-### Choosing peers
+### Processes
 
-For Leather Goods, I would start with the records for Miscellaneous and Machinery. Did firms change their classification or their filings? The aggregate table cannot tell us.
+Publishing & printing, Furniture and Rubber processing trailed the peers in their own cluster in 2024 and 2025, with scores between 0.53 and 0.61. It is worth investigating what the most efficient peers in the cluster do with similar resources. Leather goods, the thesis example, received no refunds in those years and can only be compared with units that also received none.
 
 ### Scale
 
-For Electronics and Two-wheelers, look first at constraints on operating size and bottlenecks in the supply chain.
+Electronics and Two-wheelers remain on the technical frontier and far from optimal scale: 8% and 13% scale efficiency in 2024 and 2025, or 20% and 36% without Toys and Leather goods among the benchmarks. Look first at constraints on operating size and bottlenecks in the supply chain.
 
 ### Technology
 
-For Optical, Chemicals and Non-metallic minerals, investigate access to technology. The cluster depends on the variables used, so each diagnosis needs to be checked.
+Optical and Non-metallic minerals reached their own cluster’s frontier in both years but scored 0.34 and 0.50 against the whole pole. That gap points to access to technology. In Chemicals, more of the distance now comes from within the cluster. The cluster depends on the variables used, so each diagnosis needs to be checked.
 
 </Side>
 </Split>
 
 <Sources>
 
-Thesis · conclusion, pp. 59–61 &nbsp;/&nbsp; Paper · discussion and recommendations, sections 6 and 7
+Thesis · conclusion, pp. 59–61 &nbsp;/&nbsp; Paper · discussion and recommendations, sections 6 and 7 &nbsp;/&nbsp; [2024 and 2025 by subsector (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.2/pos_artigo/resultados/perguntas_subsetores.csv)
 
 </Sources>
 
@@ -540,6 +540,8 @@ Correcting Toys in the baseline already produces the same rounded difference. I 
 [Explore nine budgets and 23 subsectors (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#rateio) · [Verify the proof with three units (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/rateio.md)
 
 **Historical replication.** In [step 12](https://github.com/v1nometrics/tcc-pim-resultados/blob/3a9fbed4869b816ed3aece2da73d8eb1837ba3cc/scripts/12_malmquist_global.py) I re-estimated the frontiers in Python with HiGHS. All 45 entries in Table 4 of the paper match to three decimal places. The [114 annual pairs in CSV](https://v1nometrics.github.io/tcc-pim-resultados/malmquist-global.csv) include the index components. Rerunning the thesis regression preserved signs and significance levels, but the coefficients and intervals changed. Recalculation with exact fractions changes some entries in that table. I have not rerun the regression with the new scores.
+
+**Data editions.** Before attributing a decline to a subsector, I would check the data edition. Across 3,193 comparisons in which the subsector’s own figures stayed the same, [I could rule out changes above one percentage point in 2,979 cases (PT)](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#triagem). Of the remaining 214, only 34 crossed that threshold.
 
 <Callout type="decision" title="Why there is no second stage">
 The thesis had a Simar and Wilson (2007) regression explaining the scores with structural variables. The paper dropped it. The procedure allows inference in two-stage DEA under the **separability assumption**, but the three available structural variables share components with the frontier's own inputs and outputs. A "significant" coefficient there would be partly mechanical.
