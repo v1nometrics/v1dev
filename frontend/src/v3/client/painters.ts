@@ -424,6 +424,13 @@ function manaus(c: CanvasRenderingContext2D, s: PrintState) {
   c.lineTo(mx, ROW0 + PITCH * subsectors.length - 12);
   c.stroke();
   c.setLineDash([]);
+  // Name the dashed line, otherwise it reads as a second frontier.
+  c.font = `28px ${mono}`;
+  c.fillStyle = "#b7c8d6";
+  c.textAlign = "center";
+  const meanText = (meanVrs * 100).toFixed(1);
+  c.fillText(`${meanLabel} ${lang === "en" ? meanText : meanText.replace(".", ",")}%`, mx, ROW0 + PITCH * subsectors.length + 32);
+  c.textAlign = "left";
   c.globalAlpha = 1;
   return false;
 }
