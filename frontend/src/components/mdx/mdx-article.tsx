@@ -13,8 +13,8 @@ import { Callout } from "@/components/mdx/callout";
 import { Compare, Delta, Diagram, Flow, Shot } from "@/components/mdx/diagrams";
 import { PimComparison } from "@/components/lab/pim-comparison";
 import { PimAudit } from "@/components/lab/pim-audit";
-import { Chapter, Finding, Lede, Method, Note, PimGap, PimVersions, Side, Sources, Split, Visual } from "@/components/lab/pim-study";
-import { PimClusters, PimExplorer, PimMalmquist, PimSeries } from "@/components/lab/pim-charts";
+import { Chapter, Finding, Lede, Method, Note, PimGap, PimPanel, PimVersions, Side, Sources, Split, Visual } from "@/components/lab/pim-study";
+import { PimClusters, PimMalmquist } from "@/components/lab/pim-charts";
 import type { Locale } from "@/i18n";
 import { ClusterStudy } from "@/components/lab/cluster-study";
 import { ReportSnapshots } from "@/components/lab/report-snapshots";
@@ -84,6 +84,7 @@ export async function MdxArticle({
     PimAudit: () => <PimAudit locale={locale} />,
     PimVersions: () => <PimVersions locale={locale} />,
     PimGap: () => <PimGap locale={locale} />,
+    PimPanel: () => <PimPanel locale={locale} />,
     Chapter,
     Split,
     Side,
@@ -93,8 +94,6 @@ export async function MdxArticle({
     Finding,
     Sources,
     Method,
-    PimExplorer: () => <PimExplorer locale={locale} />,
-    PimSeries: () => <PimSeries locale={locale} />,
     ClusterStudy: () => <ClusterStudy locale={locale} />,
     PimClusters: () => <PimClusters locale={locale} />,
     PimMalmquist: () => <PimMalmquist locale={locale} />,

@@ -179,3 +179,84 @@ export function PimGap({ locale }: { locale: Locale }) {
     </figure>
   );
 }
+
+const PANEL = "https://v1nometrics.github.io/tcc-pim-resultados/";
+
+// The study explains; the panel is where the numbers are queried. Each link opens the panel on the matching selection.
+const panelCopy = {
+  "pt-BR": {
+    label: "Painel de dados",
+    title: "Consulte qualquer subsetor, ano e indicador",
+    rows: [
+      ["Faturamento, emprego, ICMS e investimento", "Série de 2018 a 2023, do polo ou de um subsetor"],
+      ["Eficiência técnica em 2023", "Os 23 escores do ano, em ordem"],
+      ["Hiato tecnológico (TGR)", "Distância entre a fronteira do cluster e a do polo"],
+      ["Malmquist global", "Índice por transição anual, com o cálculo original ao lado"],
+      ["Fontes e reprodução", "Valor do incentivo, CSV das 114 transições e citação"],
+    ],
+    more: ["Apresentação", "Síntese em PDF", "Código e dados"],
+  },
+  en: {
+    label: "Data panel · in Portuguese",
+    title: "Query any subsector, year and indicator",
+    rows: [
+      ["Revenue, employment, ICMS and investment", "2018–2023 series for the pole or a single subsector"],
+      ["Technical efficiency in 2023", "All 23 scores for the year, ranked"],
+      ["Technology gap (TGR)", "Distance between the cluster frontier and the pole's"],
+      ["Global Malmquist", "Index per annual transition, beside the original calculation"],
+      ["Sources and reproduction", "Incentive value, CSV of the 114 transitions and citation"],
+    ],
+    more: ["Presentation", "Summary PDF", "Code and data"],
+  },
+  es: {
+    label: "Panel de datos · en portugués",
+    title: "Consulta cualquier subsector, año e indicador",
+    rows: [
+      ["Facturación, empleo, ICMS e inversión", "Serie de 2018 a 2023, del polo o de un subsector"],
+      ["Eficiencia técnica en 2023", "Las 23 puntuaciones del año, ordenadas"],
+      ["Brecha tecnológica (TGR)", "Distancia entre la frontera del clúster y la del polo"],
+      ["Malmquist global", "Índice por transición anual, junto al cálculo original"],
+      ["Fuentes y reproducción", "Valor del incentivo, CSV de las 114 transiciones y cita"],
+    ],
+    more: ["Presentación", "Síntesis en PDF", "Código y datos"],
+  },
+};
+
+const panelLinks = [
+  "?indicador=faturamento&ano=2023#dados",
+  "?indicador=dea&ano=2023#dados",
+  "?indicador=tgr&ano=2023#dados",
+  "?indicador=malmquist_global&ano=2023#dados",
+  "#fontes",
+];
+
+export function PimPanel({ locale }: { locale: Locale }) {
+  const c = panelCopy[locale];
+  const more = [PANEL + "apresentacao.html", PANEL + "pesquisa-pim.pdf", "https://github.com/v1nometrics/tcc-pim-resultados"];
+  return (
+    <nav className="pim-panel" aria-label={c.label}>
+      <p className="pim-version-label">{c.label}</p>
+      <p className="pim-panel-title">{c.title}</p>
+      <ul>
+        {c.rows.map(([title, sub], i) => (
+          <li key={title}>
+            <a href={PANEL + panelLinks[i]} target="_blank" rel="noopener noreferrer">
+              <span>
+                <strong>{title}</strong>
+                <span>{sub}</span>
+              </span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="pim-panel-more">
+        {c.more.map((label, i) => (
+          <a key={label} href={more[i]} target="_blank" rel="noopener noreferrer">
+            {label} ↗
+          </a>
+        ))}
+      </p>
+    </nav>
+  );
+}

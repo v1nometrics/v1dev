@@ -19,7 +19,7 @@ metrics:
   - value: "114/114"
     label: "transições de Malmquist computadas"
 links:
-  - label: "explorar painel"
+  - label: "painel de dados"
     href: "https://v1nometrics.github.io/tcc-pim-resultados/"
   - label: "apresentação"
     href: "https://v1nometrics.github.io/tcc-pim-resultados/apresentacao.html"
@@ -128,7 +128,7 @@ O artigo informa TGR médio de 0,990 no cluster diversificado e 0,720 no intensi
 
 <Sources>
 
-TCC · pp. 40–43 e 51 · figura 16 &nbsp;/&nbsp; Artigo · seções 5.2, 5.3 e 6
+TCC · pp. 40–43 e 51 · figura 16 &nbsp;/&nbsp; Artigo · seções 5.2, 5.3 e 6 &nbsp;/&nbsp; [TGR por subsetor e ano no painel ↗](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=tgr&ano=2023#dados)
 
 </Sources>
 
@@ -186,7 +186,7 @@ O ganho de 1,6% por transição se refere ao painel completo do artigo. Não med
 
 <Sources>
 
-TCC · pp. 47–50 · tabelas 8 e 9 &nbsp;/&nbsp; Artigo · seção 5.4 · tabela 4 &nbsp;/&nbsp; Reprodução · etapas 10 e 12
+TCC · pp. 47–50 · tabelas 8 e 9 &nbsp;/&nbsp; Artigo · seção 5.4 · tabela 4 &nbsp;/&nbsp; Reprodução · etapas 10 e 12 &nbsp;/&nbsp; [Malmquist por subsetor no painel ↗](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=malmquist_global&ano=2023#dados)
 
 </Sources>
 
@@ -207,6 +207,8 @@ Os seis maiores subsetores somam cerca de 93% do faturamento. A razão entre inc
 
 Os dados vêm da Suframa, com valores a preços de dezembro de 2023 pelo IPCA. Couros e Similares só aparece a partir de 2019.
 
+Este estudo explica os resultados. Os números ficam no painel de dados: lá, cada indicador pode ser consultado por subsetor e ano, a base sai em CSV e cada cálculo tem a sua fonte. Cada indicador do painel traz um link de volta para o capítulo que o interpreta.
+
 <Note>
 
 Cada subsetor tem o mesmo peso na média da capa (81,8%). Quando cada observação anual recebe o mesmo peso, a média é 82,1%.
@@ -216,26 +218,7 @@ Cada subsetor tem o mesmo peso na média da capa (81,8%). Quando cada observaç�
 </Side>
 <Visual>
 
-<PimSeries />
-
-</Visual>
-</Split>
-
-<Split>
-<Side>
-
-### Os 23 subsetores
-
-Seis subsetores ficaram na fronteira em todos os anos: Brinquedos, Diversos, Eletroeletrônico, Madeireiro, Têxtil e Duas Rodas. Sob retornos constantes, a média cai de 0,818 para 0,364.
-
-Selecione uma linha para ver a trajetória anual. No painel completo, é possível filtrar por indicador e ano e baixar os dados em CSV.
-
-[Abrir o painel com os dados ↗](https://v1nometrics.github.io/tcc-pim-resultados/#dados)
-
-</Side>
-<Visual>
-
-<PimExplorer />
+<PimPanel />
 
 </Visual>
 </Split>

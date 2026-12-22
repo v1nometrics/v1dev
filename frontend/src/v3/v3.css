@@ -982,3 +982,18 @@ body:has(dialog[open]){overflow:hidden}
 }
 .st-split>.st-side+.st-side{grid-column:6/13;padding-right:0}
 .pim-row:hover>span{color:var(--ink)}
+.pim-panel{background:#101820;color:#fbfaf2;padding:clamp(22px,3vw,40px)}
+.pim-panel .pim-version-label{color:#96d3ff}
+.pim-panel-title{font:470 clamp(22px,2vw,32px)/1.12 var(--sans);letter-spacing:-.04em;margin:12px 0 22px;max-width:18em;text-wrap:balance}
+.study .pim-panel ul{list-style:none;padding:0;margin:0}
+.study .pim-panel li{padding:0;margin:0;border-top:1px dotted #536473}
+.study .pim-panel li a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;padding:14px 0;text-decoration:none}
+.pim-panel li a>span:first-child{display:grid;gap:3px}
+.pim-panel li strong{font:500 clamp(16px,1.15vw,19px)/1.25 var(--sans);letter-spacing:-.02em}
+.pim-panel li a>span:first-child>span{font:var(--small)/1.45 var(--mono);letter-spacing:-.02em;color:#bdcad5}
+.pim-panel li a>span:last-child{color:#96d3ff;flex:none}
+.pim-panel li a:hover strong{color:#96d3ff}
+.pim-panel :focus-visible{outline:2px solid #96d3ff;outline-offset:3px}
+.pim-panel-more{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:10px;padding-top:12px;border-top:1px dotted #536473;font:var(--small)/1.5 var(--mono);letter-spacing:-.02em}
+.study .pim-panel-more a{display:inline-flex;align-items:center;min-height:44px;color:#96d3ff;text-decoration:none}
+.pim-panel-more a:hover{text-decoration:underline;text-underline-offset:4px}

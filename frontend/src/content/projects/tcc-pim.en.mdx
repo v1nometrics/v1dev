@@ -19,7 +19,7 @@ metrics:
   - value: "114/114"
     label: "Malmquist transitions computed"
 links:
-  - label: "explore data (PT)"
+  - label: "data panel (PT)"
     href: "https://v1nometrics.github.io/tcc-pim-resultados/"
   - label: "slides (PT)"
     href: "https://v1nometrics.github.io/tcc-pim-resultados/apresentacao.html"
@@ -128,7 +128,7 @@ The paper reports a mean TGR of 0.990 for the diversified cluster and 0.720 for 
 
 <Sources>
 
-Thesis · pp. 40–43 and 51 · figure 16 &nbsp;/&nbsp; Paper · sections 5.2, 5.3 and 6
+Thesis · pp. 40–43 and 51 · figure 16 &nbsp;/&nbsp; Paper · sections 5.2, 5.3 and 6 &nbsp;/&nbsp; [TGR by subsector and year on the panel (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=tgr&ano=2023#dados)
 
 </Sources>
 
@@ -186,7 +186,7 @@ The 1.6% gain per transition refers to the paper's full panel. It does not measu
 
 <Sources>
 
-Thesis · pp. 47–50 · tables 8 and 9 &nbsp;/&nbsp; Paper · section 5.4 · table 4 &nbsp;/&nbsp; Reproduction · steps 10 and 12
+Thesis · pp. 47–50 · tables 8 and 9 &nbsp;/&nbsp; Paper · section 5.4 · table 4 &nbsp;/&nbsp; Reproduction · steps 10 and 12 &nbsp;/&nbsp; [Malmquist by subsector on the panel (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=malmquist_global&ano=2023#dados)
 
 </Sources>
 
@@ -207,6 +207,8 @@ The six largest subsectors add up to about 93% of revenue. The ratio of incentiv
 
 The data come from Suframa, at December 2023 prices deflated by the IPCA. Leather goods only appears from 2019.
 
+This study explains the results. The numbers live in the data panel, in Portuguese: there, each indicator can be queried by subsector and year, the dataset downloads as CSV and every calculation cites its source. Each indicator on the panel links back to the chapter that interprets it.
+
 <Note>
 
 Each subsector has equal weight in the cover's mean (81.8%). When each annual observation gets equal weight, the mean is 82.1%.
@@ -216,26 +218,7 @@ Each subsector has equal weight in the cover's mean (81.8%). When each annual ob
 </Side>
 <Visual>
 
-<PimSeries />
-
-</Visual>
-</Split>
-
-<Split>
-<Side>
-
-### The 23 subsectors
-
-Six subsectors stayed on the frontier every year: Toys, Miscellaneous, Electronics, Timber, Textiles and Two-wheelers. Under constant returns, the mean drops from 0.818 to 0.364.
-
-Select a row to see its yearly path. The full panel filters by indicator and year and downloads the data as CSV.
-
-[Open the panel with the data (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/#dados)
-
-</Side>
-<Visual>
-
-<PimExplorer />
+<PimPanel />
 
 </Visual>
 </Split>
