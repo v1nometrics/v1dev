@@ -164,6 +164,7 @@ const projectFrontmatterSchema = z.object({
   links: z
     .array(z.object({ label: z.string().min(1), href: z.string().min(1) }))
     .default([]),
+  layout: z.enum(["article", "study"]).default("article"),
   draft: z.boolean().optional().default(false),
 });
 

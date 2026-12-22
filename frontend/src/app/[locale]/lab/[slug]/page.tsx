@@ -61,7 +61,7 @@ export default async function LabProjectPage({
       readingMinutes={readingMinutes}
       allProjects={allProjects}
       allWriting={allWriting}
-      body={<MdxArticle source={project.content} locale={loc} kind="work" />}
+      body={<MdxArticle source={project.content} locale={loc} kind={project.layout === "study" ? "study" : "work"} />}
     />
   );
 }

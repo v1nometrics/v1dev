@@ -168,13 +168,13 @@ export function PimExplorer({ locale = "pt-BR" }: { locale?: Locale }) {
                 type="button"
                 onClick={() => setOpen(isOpen ? null : s.name)}
                 aria-expanded={isOpen}
-                className="group w-full border-none grid grid-cols-[1rem_minmax(0,8.5rem)_1fr_3rem] sm:grid-cols-[1rem_minmax(0,14rem)_1fr_3.5rem] items-center gap-2 py-1 text-left text-xs hover:bg-bg-secondary"
+                className="pim-row w-full border-none grid grid-cols-[1rem_minmax(0,8.5rem)_1fr_3rem] sm:grid-cols-[1rem_minmax(0,14rem)_1fr_3.5rem] items-center gap-2 py-1 text-left text-xs hover:bg-bg-secondary"
               >
                 <span className="text-fg-subtle" title={groupName[locale][s.group]}>
                   {groupGlyph[s.group]}
                   <span className="sr-only">{groupName[locale][s.group]}</span>
                 </span>
-                <span className="truncate text-fg-secondary group-hover:text-fg-primary">
+                <span className="truncate text-fg-secondary">
                   {locale === "es" ? s.nameEs : en ? s.nameEn : s.name}
                 </span>
                 <span className="relative h-3" aria-hidden>

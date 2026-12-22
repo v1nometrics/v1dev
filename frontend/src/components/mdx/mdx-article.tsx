@@ -13,6 +13,7 @@ import { Callout } from "@/components/mdx/callout";
 import { Compare, Delta, Diagram, Flow, Shot } from "@/components/mdx/diagrams";
 import { PimComparison } from "@/components/lab/pim-comparison";
 import { PimAudit } from "@/components/lab/pim-audit";
+import { Chapter, Finding, Lede, Method, Note, PimGap, PimVersions, Side, Sources, Split, Visual } from "@/components/lab/pim-study";
 import { PimClusters, PimExplorer, PimMalmquist, PimSeries } from "@/components/lab/pim-charts";
 import type { Locale } from "@/i18n";
 import { ClusterStudy } from "@/components/lab/cluster-study";
@@ -70,7 +71,7 @@ export async function MdxArticle({
 }: {
   source: string;
   locale?: Locale;
-  kind?: "work" | "post";
+  kind?: "work" | "post" | "study";
 }) {
   const mdxComponents = {
     Callout: (props: ComponentProps<typeof Callout>) => <Callout {...props} locale={locale} />,
@@ -81,6 +82,17 @@ export async function MdxArticle({
     Shot,
     PimComparison: () => <PimComparison locale={locale} />,
     PimAudit: () => <PimAudit locale={locale} />,
+    PimVersions: () => <PimVersions locale={locale} />,
+    PimGap: () => <PimGap locale={locale} />,
+    Chapter,
+    Split,
+    Side,
+    Visual,
+    Lede,
+    Note,
+    Finding,
+    Sources,
+    Method,
     PimExplorer: () => <PimExplorer locale={locale} />,
     PimSeries: () => <PimSeries locale={locale} />,
     ClusterStudy: () => <ClusterStudy locale={locale} />,
@@ -103,6 +115,9 @@ export async function MdxArticle({
     components: mdxComponents,
     options: optionsFor(headings),
   });
+
+  // A study carries its own chapter headings, so it skips the reading rail.
+  if (kind === "study") return <div className="study">{content}</div>;
 
   return (
     <ReadingSection locale={locale} kind={kind} headings={headings}>

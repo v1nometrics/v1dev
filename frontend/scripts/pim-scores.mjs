@@ -21,8 +21,16 @@ const rows = panel.map(row => {
     }
     result[key] = value;
   }
+  // Productivity indices per transition: the original thesis series leaves 23 gaps, the global one none.
+  for (const key of ["malmquist", "malmquist_global"]) {
+    const value = row[key];
+    assert.ok(value === null || (Number.isFinite(value) && value > 0));
+    result[key] = value;
+  }
   return result;
 });
+assert.equal(rows.filter(r => r.malmquist_global !== null).length, 114);
+assert.equal(rows.filter(r => r.malmquist !== null).length, 91);
 assert.equal(new Set(rows.map(r => r.name + r.year)).size, rows.length);
 const output = "[\n" + rows.map(row => "  " + JSON.stringify(row)).join(",\n") + "\n]\n";
 writeFileSync("src/data/pim-scores.json", output);

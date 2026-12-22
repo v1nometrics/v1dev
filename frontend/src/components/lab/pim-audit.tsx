@@ -43,7 +43,7 @@ export function PimAudit({ locale }: { locale: Locale }) {
               <i style={{ left: (Math.min(index, 1) - 0.8) * 400 + "%", width: Math.abs(index - 1) * 400 + "%" }} />
             </span>
             <div>
-              <strong>{delta.format(index - 1)}</strong>
+              <strong>{delta.format(index - 1).replace("-", "−").replace(/\s/g, "")}</strong>
               <div>M = {index.toFixed(3).replace(".", locale === "en" ? "." : ",")}</div>
             </div>
           </div>
