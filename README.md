@@ -1,123 +1,33 @@
-# v1torres.dev
+# [v1torres.dev](https://v1torres.dev)
 
-Site pessoal e blog de Vinícius Torres, engenheiro de IA e economista. Projetos e textos sobre econometria, aprendizado de máquina e infraestrutura de produção.
+I’m Vinícius Torres, an AI engineer and economist. This is where I write about the systems I build, the decisions behind them and what I could measure.
 
-O desenho editorial (história, ordem dos trabalhos, cores e imagens) está em [docs/v3-design.md](./docs/v3-design.md). As regras de identidade, movimento e manutenção estão em [frontend/DESIGN_SYSTEM.md](./frontend/DESIGN_SYSTEM.md).
+[Projects](https://v1torres.dev/lab) · [Writing](https://v1torres.dev/blog) · [Português](https://v1torres.dev/pt-BR) · [Español](https://v1torres.dev/es)
 
-## Stack
+[![The v1torres.dev homepage, with a dotted globe tracing the route from João Pessoa to Alicante and a strip of project illustrations](docs/home.png)](https://v1torres.dev)
 
-- **Framework:** Next.js 16 (App Router), React 19
-- **Runtime:** Bun
-- **Estilo:** CSS próprio. A v3 vive em `src/v3/v3.css`; `marks.css` e `notch.css` cuidam das miniaturas e do estudo do timbr
-- **Conteúdo:** MDX + frontmatter validado com Zod
-- **i18n:** next-intl. Inglês na raiz, português em `/pt-BR`, espanhol da Espanha em `/es`
-- **Cor:** sem tema claro ou escuro. A direção de arte fixa a cor de cada tela (`color-scheme: only light`)
-- **Fontes:** Geist para ler, Geist Mono para informar
-- **Código:** Shiki via `rehype-pretty-code`
-- **Medição:** Vercel Web Analytics e Speed Insights, sem cookies de rastreamento
-- **Hospedagem:** Vercel, publicando a cada push em `main`
+## From the page to the code
 
-## Estrutura
+| On the site | In this repository |
+| --- | --- |
+| [Which comments need a language model?](https://v1torres.dev/lab/sip-stance) | The [case study in MDX](frontend/src/content/projects/sip-stance.en.mdx) walks through a production classifier, its escalation rules and its cost limits. |
+| [Compare 23 industrial subsectors in Manaus](https://v1torres.dev/lab/tcc-pim) | The [comparison tool](frontend/src/components/lab/pim-comparison.tsx) lets you put electronics next to textiles. Its [tests](frontend/src/components/lab/pim-scores.test.ts) distinguish a missing score from a zero. |
+| [Try the timbr notch](https://v1torres.dev/lab/timbr) | A [browser model](frontend/src/components/lab/timbr-notch.tsx) shows how the macOS mixer changes state. The [native app](https://github.com/v1nometrics/timbr) handles audio. |
 
-```
-frontend/src/
-├── proxy.ts                     # Idioma da primeira visita pelo país e roteamento do next-intl
-├── app/
-│   ├── [locale]/                # Home, blog, lab, refs, readme, now
-│   ├── rss.xml/route.ts         # Feed em inglês. `?lang=es` ou `?lang=pt-BR` para os outros idiomas
-│   ├── sitemap.ts, robots.ts
-│   ├── marks.css, notch.css
-│   └── globals.css
-├── v3/
-│   ├── story.ts                 # Ordem dos 14 trabalhos, áreas, cores, ligações
-│   ├── copy/{pt,en,es}.ts       # Textos editoriais nos três idiomas
-│   ├── pages/                   # Uma página por rota
-│   ├── components/              # Casca, navegação, imagens vivas, leitura
-│   ├── client/                  # painters.ts (imagens em canvas), marks.ts (mola das miniaturas)
-│   └── v3.css
-├── components/
-│   ├── site-analytics.tsx       # Visitas, leituras e exclusão do dono
-│   ├── identity/                # Miniaturas dos projetos
-│   ├── lab/                     # Gráficos interativos dos projetos
-│   └── mdx/                     # Callout, Diagram, Flow, Compare, Delta
-├── content/
-│   ├── blog/                    # slug.mdx (pt-BR) + slug.en.mdx + slug.es.mdx
-│   ├── notes/                   # Mesmo padrão
-│   └── projects/                # Um MDX por trabalho, nos três idiomas
-├── data/                        # Dados reais usados nos gráficos (TCC, GitHub)
-├── lib/                         # profile.ts, dates.ts, content.ts, metadata.ts, search
-└── locales/{pt-BR,en,es}.json
-```
+The [project sequence](frontend/src/v3/story.ts) gives each piece a place, a colour and a next step. The [canvas drawings](frontend/src/v3/client/painters.ts) and [design system](frontend/DESIGN_SYSTEM.md) give each one its own cover.
 
-## Rotas
+Press **⌘K** or **Ctrl+K** on the site to search. Try `econometria` in Portuguese or a book author’s name. The [search tests](frontend/src/lib/search.test.ts) cover accents, translations and unpublished drafts.
 
-| Rota | Descrição |
-|------|-----------|
-| `/` | Home em inglês |
-| `/pt-BR`, `/es` | A mesma home em português e em espanhol |
-| `/blog`, `/lab`, `/refs`, `/readme`, `/now` | Índices e leitura em inglês; os mesmos caminhos existem sob `/pt-BR` e `/es` |
-| `/lab/<slug>`, `/blog/<slug>` | Um trabalho ou um texto |
-| `/en/...` | Redireciona para a rota inglesa sem prefixo |
-| `/agora`, `/ahora` | Redirecionam para `/now` |
-| `/rss.xml` | Feed em inglês. `?lang=es` ou `?lang=pt-BR` para os outros idiomas |
+## Run locally
 
-## Idioma
+The Next.js app lives in `frontend/`. Use Node.js 22 and Bun 1.2.22, the versions used in [CI](.github/workflows/verify.yml).
 
-- **A URL decide o idioma.** Inglês na raiz, português em `/pt-BR`, espanhol em `/es`.
-- **Primeira visita pelo país** (`src/proxy.ts`). Quem abre um endereço sem prefixo pela primeira vez vai para o idioma do país informado pela Vercel (`x-vercel-ip-country`):
-  - Brasil, Portugal, Angola, Moçambique, Cabo Verde, Guiné-Bissau, São Tomé e Príncipe e Timor-Leste → `/pt-BR`
-  - Espanha e América Latina hispânica → `/es`
-  - Qualquer outro país → inglês
-- **Decidido uma vez por navegador.** O cookie `v1-lang` guarda a escolha. Depois disso, o seletor de idioma e os links mandam, sem novo redirecionamento.
-- **Nunca redireciona** robôs, prévias de link (WhatsApp, LinkedIn, Slack…), a navegação interna do Next.js nem endereços que já trazem `/pt-BR` ou `/es`. A página, a consulta e o caminho são preservados.
-- A troca de idioma embaralha o texto anterior até o novo, em 900 ms.
-
-## Medição de acessos
-
-`src/components/site-analytics.tsx`, carregado no layout.
-
-- **Visitas por página, país, origem, aparelho e navegador:** Vercel Web Analytics. Precisa estar ligado no painel do projeto (`v1dev` → Analytics); sem isso o script responde 404 e nada é contado.
-- **Leituras:** quem chega ao fim de um texto ou trabalho depois de 30 s na página gera uma segunda visita em `<caminho>/read`. No painel, `/blog/x` são aberturas e `/blog/x/read` são leituras até o fim.
-- **Desempenho real:** Speed Insights.
-- **Sem contar o dono:** abrir qualquer página com `?owner=on` marca aquele navegador, e as visitas dele deixam de ser enviadas. `?owner=off` desfaz. Repetir em cada navegador e aparelho.
-- Visitas anteriores à ativação não se recuperam.
-
-## Prévias de link
-
-Cada página aponta para uma imagem em `public/share/v3/` (o TCC tem uma por idioma). WhatsApp e outros guardam a prévia pelo endereço da imagem. Ao trocar uma imagem, aumentar `SHARE_VERSION` em `src/lib/metadata.ts`.
-
-## Conteúdo (MDX)
-
-- Arquivos em `frontend/src/content/{blog,notes,projects}/`
-- **pt-BR:** `slug.mdx` (arquivo base; se faltar tradução, o site usa este)
-- **EN:** `slug.en.mdx`. **ES:** `slug.es.mdx` (espanhol da Espanha)
-- Preservar a ordem das seções entre idiomas. Links internos ficam no idioma do arquivo: `/lab/x` no inglês, `/pt-BR/lab/x` no português, `/es/lab/x` no espanhol. Nunca `/en/...`
-- Frontmatter validado com Zod. `draft: true` oculta de listagens, home, busca, RSS, sitemap e da própria rota
-- Componentes: `Callout`, `Diagram`, `Flow`, `Compare`, `Delta`, além dos gráficos de `components/lab`
-
-### Publicado
-
-- Artigos: `ia-como-pipeline`, `llms-nao-tornam-pipelines-obsoletos`
-- Notas: `econometria-modelo`, `pgvector-default`, `slo-busca`
-- Trabalhos: os 14 listados em `src/v3/story.ts`
-
-## Desenvolvimento
-
-```bash
+```sh
 cd frontend
-bun install
+bun install --frozen-lockfile
 bun run dev
 ```
 
-Antes de publicar:
+Open [localhost:3000](http://localhost:3000). English uses the root path, Portuguese uses `/pt-BR` and Spanish uses `/es`. On the first visit, [the proxy](frontend/src/proxy.ts) can redirect to a language based on the visitor’s country.
 
-```bash
-bun run lint
-bun test
-./node_modules/.bin/tsc --noEmit
-bun run build
-```
-
-Depois de publicar, repetir no domínio público os fluxos tocados, nos três idiomas e em tela estreita (320 e 390 px), em Chromium e WebKit.
-
-App em `frontend/` (não na raiz do repositório).
+[Guia de desenvolvimento](docs/desenvolvimento.md) · [Arquitetura editorial](docs/v3-design.md) · [Sistema de design](frontend/DESIGN_SYSTEM.md)

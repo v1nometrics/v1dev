@@ -30,7 +30,7 @@ Até 820 px de largura, pergunta, trabalho e critério ocupam linhas próprias e
 
 ## trajetória e conteúdo
 
-- **readme**: a linha do tempo completa, com logo, papel e descrição de cada lugar; no alto dela há um quadro horizontal em oito faixas, um lugar por linha, mostrando o que rodou em paralelo. Também estão aqui os quatro parágrafos de apresentação, contato com whatsapp, stack ligada aos trabalhos, github, idiomas e certificado Cambridge B2.
+- **readme**: a linha do tempo completa, com logo, papel e descrição de cada lugar; no alto dela há um quadro horizontal em oito faixas, um lugar por linha, mostrando o que rodou em paralelo. Também estão aqui os quatro parágrafos de apresentação, contato com whatsapp, stack agrupada por categoria, github, idiomas e certificado Cambridge B2.
 - **datas exatas**: definidas em `frontend/src/lib/dates.ts` e compartilhadas por `profile.ts`, `lab-shared.ts` e o quadro horizontal do readme (UFPB mar 2021 – mar 2026; Infocus 2021 – out 2021; Nacional Media out 2021 – fev 2023; Independente fev 2023 – hoje; Cinep fev 2024 – fev 2025; Innovatis fev 2025 – jan 2026; SIP jan 2026 – hoje; Universidad de Alicante set 2026 – set 2027).
 - **lab**: resumo, número principal, situação, período e stack de cada trabalho; logo e história de cada lugar.
 - **cabeçalhos**: na capa de cada trabalho e em cada capítulo da home, a marca da organização (18 px) vem antes do nome da área. Nos tons escuros, inverte para branco.
