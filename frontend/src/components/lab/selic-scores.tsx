@@ -9,7 +9,7 @@ const copy = {
   "pt-BR": {
     metric: "medida de erro", sample: "amostra", mae: "erro absoluto médio", rmse: "raiz do erro quadrático médio",
     changed: "com mudança", unchanged: "sem mudança", months: "meses",
-    models: ["repetir a taxa", "histórico da Selic", "histórico + Focus", "histórico + Focus + atividade"],
+    models: ["repetir a taxa", "histórico da Selic", "histórico + Focus", "histórico + Focus + atividade", "histórico + Focus + calendário"],
     units: "pontos-base", best: "menor erro", note: "Só sabemos se houve mudança depois de fechar o mês.",
     decision: "decisão no mês", timing: "O Copom anunciou a decisão e ela entrou em vigor no mês previsto.",
     csv: "previsões mensais",
@@ -17,7 +17,7 @@ const copy = {
   en: {
     metric: "error measure", sample: "sample", mae: "mean absolute error", rmse: "root mean squared error",
     changed: "rate changed", unchanged: "rate held", months: "months",
-    models: ["no change", "rate history", "history + inflation outlook", "history + outlook + activity"],
+    models: ["no change", "rate history", "history + inflation outlook", "history + outlook + activity", "history + outlook + calendar"],
     units: "basis points", best: "lowest error", note: "We only know whether the rate changed after the month ends.",
     decision: "decision months", timing: "The decision was announced and took effect within the forecast month.",
     csv: "monthly forecasts",
@@ -25,7 +25,7 @@ const copy = {
   es: {
     metric: "medida de error", sample: "muestra", mae: "error absoluto medio", rmse: "raíz del error cuadrático medio",
     changed: "con cambio", unchanged: "sin cambio", months: "meses",
-    models: ["repetir el tipo", "historial de la Selic", "historial + Focus", "historial + Focus + actividad"],
+    models: ["repetir el tipo", "historial de la Selic", "historial + Focus", "historial + Focus + actividad", "historial + Focus + calendario"],
     units: "puntos básicos", best: "menor error", note: "Solo sabemos si hubo un cambio una vez cerrado el mes.",
     decision: "decisión del mes", timing: "La decisión se anunció y entró en vigor en el mes previsto.",
     csv: "previsiones mensuales",

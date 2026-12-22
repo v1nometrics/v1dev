@@ -45,7 +45,7 @@
   margin: 28px 0 8px;
 }
 .row {
-  grid-template-columns: 13em minmax(0,1fr) 6ch;
+  grid-template-columns: 15em minmax(0,1fr) 6ch;
   font: 400 16px/1.35 var(--sans);
   letter-spacing: -.02em;
   padding-block: 16px;

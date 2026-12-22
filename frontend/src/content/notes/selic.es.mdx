@@ -2,60 +2,56 @@
 title: "El R² cayó. ¿Y los errores?"
 date: "2026-12-22"
 tags: ["econometría", "Selic", "R"]
-summary: "Volví a un ejercicio de la universidad. El R² cayó del 98,84% al 29,52% y los errores siguieron siendo idénticos mes a mes."
+summary: "Volví a un script de la universidad que trataba la Selic como si pudiera cambiar todos los meses. El R² cayó del 98,84% al 29,52% con los mismos residuos, e incorporar el calendario del Copom redujo el error de previsión a menos de la mitad."
 ---
 
-En la línea 216 de un script de R de 2024 encontré un comentario que, traducido del portugués, decía «El R² ha caído muchísimo, del 80% al 9%».
+En la línea 216 de un script de R de 2024 encontré un comentario que, traducido del portugués, decía:
 
-Era un ejercicio sobre la regla de Taylor de la clase de Econometría del profesor Sinézio en la [Universidad Federal de Paraíba (UFPB)](/es/readme#trajetoria). Fue uno de los mejores profesores que tuve durante mi formación como economista.
+> El R² ha caído muchísimo, del 80% al 9%.
 
-Intentaba resolver un problema de autocorrelación. En la línea 341 había apuntado en mayúsculas que tenía que probar el modelo en un periodo que hubiese quedado fuera de la estimación.
+Era un ejercicio sobre la regla de Taylor de la clase de Econometría del profesor Sinézio en la [Universidad Federal de Paraíba (UFPB)](/es/readme#trajetoria), uno de los mejores profesores que tuve en mi formación como economista. En la línea 341 había anotado en mayúsculas que tenía que probar el modelo fuera del periodo de estimación.
+
+Al releer aquel código dos años después, sin embargo, salta a la vista un descuido anterior a cualquier discusión econométrica. En aquel momento, todavía en la carrera, miré solo la hoja de cálculo y traté la meta de la Selic —el tipo de interés de referencia de Brasil— como una serie mensual cualquiera, como si el banco central pudiera moverla cada cierre de mes. Desde 2006, el Comité de Política Monetaria (**Copom**) celebra ocho reuniones ordinarias al año: cuatro meses de cada año terminan sin ninguna decisión nueva en vigor.
+
+Volví al script para separar ambas cuestiones: qué había pasado realmente con el R² y cuánto error de predicción se debía a ignorar el calendario de reuniones en lugar de incorporarlo desde el principio.
 
 ## ¿Por qué cayó el R²?
 
-En el ejercicio original había cambiado varias cosas a la vez, incluidas las variables explicativas. El 80% y el 9% proceden de aquel comentario. Para aislar uno de los cambios hice un nuevo cálculo.
+En el ejercicio original intentaba corregir un problema de autocorrelación y cambié varias cosas a la vez, incluidas las variables explicativas. El 80% y el 9% proceden de aquel comentario. Para aislar el cambio de variable dependiente hice una comparación controlada.
 
-Mantuve los mismos 216 meses, de 2008 a 2025, y las mismas variables en las dos regresiones. Para el nivel de la meta de la Selic, el tipo de interés de referencia de Brasil, el R² fue del **98,84%**. Para la variación mensual, del **29,52%**.
+Mantuve los mismos 216 meses, de 2008 a 2025, y exactamente los mismos regresores en ambas ecuaciones. Para el nivel de la meta de la Selic, el R² fue del **98,84%**. Para la variación mensual, del **29,52%**.
 
-El tipo del mes anterior ya figuraba a la derecha de la ecuación. Al restarlo del lado izquierdo, su coeficiente se redujo en una unidad. Al volver a sumarlo, recuperé exactamente los mismos valores ajustados para la Selic.
+El tipo del mes anterior ya figuraba a la derecha de la ecuación. Al restarlo del lado izquierdo, su coeficiente simplemente disminuyó en una unidad; al volver a sumarlo, recuperé los mismos valores ajustados. Los 216 residuos siguieron siendo idénticos mes a mes. Lo único que se redujo fue el denominador del R², porque las variaciones mensuales tienen mucha menos dispersión que el nivel del tipo —más aún en una cuadrícula mensual en la que un tercio de los meses no tiene reunión—. La duda sobre la autocorrelación del ejercicio original sigue abierta.
 
-Los residuos siguieron siendo idénticos. Cambió el denominador del R² porque los movimientos mensuales tienen mucha menos dispersión que el nivel del tipo de interés. La pregunta sobre la autocorrelación en el ejercicio original sigue abierta.
+## Con y sin el calendario
 
-## ¿Cuánto cuesta fallar?
+Para ejecutar la prueba de la línea 341 en los 120 meses de 2016 a 2025, mantuve primero las tres regresiones mensuales tal como las habría estimado en la universidad, sin indicar cuándo se reúne el Copom. El tramo final de 2021 muestra cómo ese diseño tropieza en ambos sentidos.
 
-En septiembre de 2021, la meta de la Selic cerró en el 6,25%. Quien repitió ese tipo para octubre se equivocó en 150 puntos básicos. La meta llegó al 7,75%. Mi versión de la regla de Taylor se acercó más al prever un 6,74%.
+En octubre de 2021, la meta subió del 6,25% al 7,75%. Repetir el tipo anterior falló por 150 puntos básicos (cien puntos básicos equivalen a un punto porcentual), mientras que la regresión mensual con actividad económica proyectó un 6,74%. En noviembre **no hubo reunión del Copom**, pero el modelo mensual anticipó otra subida, hasta el 8,41%, mientras la meta seguía en el 7,75%. En diciembre **el Copom volvió a reunirse** y elevó el tipo al 9,25%: como noviembre había quedado vacío, la tabla mensual leyó la última variación como cero, perdió el pulso del ciclo de subidas y proyectó solo un 8,02% (7,94% sin actividad).
 
-En noviembre el modelo anticipó otra subida, hasta el 8,41%. La meta se mantuvo en el 7,75%. Esta vez, repetir el tipo fue un acierto pleno.
+En los 120 meses, el tipo se mantuvo sin cambios **73 veces**, 40 de ellas simplemente porque no entró en vigor ninguna decisión. Por eso, las tres regresiones mensuales sin calendario perdieron en error absoluto medio frente a repetir el tipo anterior (**26,46 puntos básicos**).
 
-Hice la prueba de la línea 341 para los 120 meses de 2016 a 2025. En **73 de ellos**, el tipo se mantuvo estable. Repetir el tipo anterior dio el menor error absoluto medio, **26,46 puntos básicos**. Cien puntos básicos equivalen a un punto porcentual.
+Añadí entonces una quinta línea a la comparación: **historial + Focus + calendario**. En los 40 meses sin entrada en vigor de una decisión mantiene el tipo anterior; en los 80 meses con reunión vigente estima la regresión solo sobre reuniones previas y mide el movimiento reciente a partir de la **última decisión del Copom**, no del último mes natural. En noviembre de 2021 mantuvo el 7,75%; en diciembre, conservando la subida de 150 puntos básicos de octubre, proyectó un **9,19%**. En el conjunto de los 120 meses, el error absoluto medio bajó a **11,33 puntos básicos**, un **57,2% menos** que al repetir el tipo.
 
 <SelicScores />
 
-Al dar más peso a los errores grandes, el mejor resultado correspondió al historial de la Selic con las expectativas de inflación de la encuesta Focus. La raíz del error cuadrático medio fue de **40,14 puntos básicos**, frente a los 47,27 de repetir el tipo. Añadir la actividad económica empeoró ligeramente ambas medidas en esta muestra.
+Al cambiar a la **raíz del error cuadrático medio**, que penaliza más los fallos grandes como el de octubre, **historial + Focus + calendario** también encabeza la tabla con **17,98 puntos básicos**, por delante de historial + Focus mensual (**40,14**) y de repetir el tipo (**47,27**). Añadir el índice de actividad económica del banco central (IBC-Br) tampoco mejoró ninguno de los dos enfoques: combinado con el calendario obtuvo **11,42 puntos básicos** de error absoluto medio.
 
-Pero en noviembre de 2021 no hubo reunión de política monetaria. ¿Cuánto de la ventaja de repetir el tipo se debía al calendario?
+## Solo en meses de decisión
 
-Revisé las 80 decisiones que entraron en vigor en el periodo. Siete ya se conocían en la fecha de la previsión. En **decisión del mes** conservé las otras 73, con 43 cambios y 30 decisiones de mantener el tipo. El orden se invirtió. El error absoluto medio fue de **32,16 puntos básicos** con el historial y Focus, frente a **40,41** al repetir el tipo. Solo usé las fechas para agrupar las previsiones una vez terminada la prueba.
+Quedaba comprobar cómo se comporta el promedio cuando realmente había una decisión abierta. Revisé las 80 decisiones que entraron en vigor entre 2016 y 2025. Siete se habían anunciado el último día del mes anterior, como el recorte del 31 de enero de 2024 que entró en vigor el 1 de febrero y ya era público al cierre de enero.
+
+Al elegir **decisión del mes** en el gráfico quedan los **73 meses** en que la decisión se anunció y entró en vigor dentro del propio mes previsto (43 cambios y 30 decisiones de mantener el tipo). Sin los 40 meses vacíos reduciendo el promedio, el error absoluto medio de repetir el tipo sube a **40,41 puntos básicos**.
+
+Incluso la regresión mensual sin calendario (**historial + Focus**) invierte ya el orden en este recorte con **32,16 puntos básicos** (alrededor de un 20% menos que repetir el tipo). Pero la mejora decisiva proviene de alinear la propia estimación con las reuniones: **historial + Focus + calendario** rebaja el error en esos 73 meses de decisión a **17,08 puntos básicos** (**un 57,7% menos** que repetir el tipo y casi la mitad que la regresión mensual sin calendario; al sumar la actividad queda en 17,28). Evitar que los ceros del calendario amortigüen los coeficientes —y no borrar el ritmo del ciclo tras cada mes sin reunión— marca la diferencia justo cuando el comité decide.
 
 ## ¿Cómo hice la prueba?
 
-Empecé con ocho años de datos. Cada mes añadí una observación y volví a estimar las regresiones para predecir la meta vigente al cierre del mes siguiente, incluso en los meses sin reunión de política monetaria.
+Empecé con ocho años de datos (de 2008 a 2015, con 96 meses y 64 decisiones del Copom). Al cierre de cada mes añadí una observación y reestimé los modelos para predecir la meta vigente al final del mes siguiente: primero con el último nivel y el movimiento reciente de la Selic, después añadiendo la distancia entre la expectativa de inflación a doce meses de la encuesta Focus y la meta de inflación y, por último, la desviación del IBC-Br respecto a su tendencia de tres años.
 
-Primero usé el último tipo y su variación más reciente. Después añadí la diferencia entre la expectativa de inflación a doce meses de la encuesta Focus y la meta de inflación. Por último, incorporé la desviación del índice de actividad económica del banco central (IBC-Br) respecto a su tendencia de los últimos tres años.
+Los cinco modelos observan exactamente la misma serie de la Selic hasta el último día del mes anterior; el modelo con calendario utiliza únicamente si entra en vigor una reunión en el mes previsto, sin leer tipos futuros ni comunicados publicados tras el cierre. El Banco Central de Brasil publica el calendario de sus ocho reuniones ordinarias en junio del año anterior —y celebró ocho reuniones anuales durante todo el periodo 2006–2025, sin sesiones extraordinarias—, aunque el código emplea las fechas efectivas de la tabla histórica del banco. Elegí el periodo y las especificaciones de forma retrospectiva, y el IBC-Br incorpora revisiones posteriores. La prueba mide errores de predicción, no cuál debería haber sido el tipo de interés.
 
-Elegí el periodo y los modelos después de conocer la serie. Introduje retardos para tener en cuenta los plazos de publicación, pero el IBC-Br incluye revisiones posteriores. Esta prueba retrospectiva mide errores de predicción. No permite determinar cuál debería haber sido el tipo de interés.
-
-## Lo que explica el calendario
-
-En 2024 ya había dejado anotada en la línea 341 la idea de probar el modelo fuera de la muestra. Eso fue lo que me llevó a retomar el código dos años después.
-
-Al repetir el ejercicio, vi que el R² podía caer sin que cambiaran los errores de ajuste. Al evaluar las previsiones, quise entender por qué costaba tanto superar una estrategia tan sencilla como repetir el tipo del mes anterior.
-
-En 40 de los 120 meses no entró en vigor ninguna decisión del Copom. Repetir el tipo fue un acierto en todos ellos. Para quien necesita prever el tipo de interés al cierre de cada mes, esa regularidad tiene valor.
-
-¿Y cuando aún quedaba por anunciar una decisión que entraría en vigor ese mismo mes? En esos meses, el modelo que combinaba el historial del tipo con las expectativas de inflación de la encuesta Focus tuvo un error absoluto medio **cerca de un 20 % menor** que el de repetir el tipo anterior.
-
-Volví al código por una duda sobre el ajuste de una regresión. Me quedé con una pregunta que hoy me interesa más. ¿Cuánto de lo que hace previsible una variable económica se debe a las reglas de la institución que la determina?
+Volví a aquel script de 2024 por una caída del R². Lo que parecía una rareza de ajuste escondía una lección más elemental de modelado: antes de complicar la regresión, conviene llevar a la ecuación la regla de la institución que mueve la variable.
 
 [código, datos y método en GitHub ↗](https://github.com/v1nometrics/brazil-policy-rate-forecasts) · [descargar el estudio en R, los datos y las pruebas (ZIP) ↓](/blog/selic/selic.zip)
 

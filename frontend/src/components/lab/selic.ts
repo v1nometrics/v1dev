@@ -1,4 +1,4 @@
-export const forecasts = ["last", "history", "focus", "taylor"] as const;
+export const forecasts = ["last", "history", "focus", "taylor", "calendar"] as const;
 export type Month = Record<(typeof forecasts)[number] | "actual", number> & { year: string; decision: boolean };
 
 // The R export is a fixed, unquoted file of dates and numbers.
@@ -21,6 +21,7 @@ export function readMonths(csv: string): Month[] {
       decision: flag === "1",
       year: date.slice(0, 4), actual: rate("actual"), last: rate("last"),
       history: rate("history"), focus: rate("focus"), taylor: rate("taylor"),
+      calendar: rate("calendar"),
     };
   });
 }

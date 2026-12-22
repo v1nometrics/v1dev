@@ -2,62 +2,56 @@
 title: "O R² caiu. E o erro?"
 date: "2026-12-22"
 tags: ["econometria", "Selic", "R"]
-summary: "Refiz uma conta da graduação. O R² caiu de 98,84% para 29,52% e os erros continuaram iguais, mês a mês."
+summary: "Voltei a um script da graduação que tratava a Selic como se ela pudesse mudar todo mês. O R² caiu de 98,84% para 29,52% com os mesmos erros — e colocar o calendário do Copom no modelo cortou o erro de previsão pela metade."
 ---
 
 Na linha 216 de um script de R de 2024, encontrei este comentário.
 
 > Pois o R2 abaixou muito, de 80 para 9%.
 
-Era um exercício sobre a regra de Taylor na aula de Econometria do professor Sinézio, na [Universidade Federal da Paraíba (UFPB)](/pt-BR/readme#trajetoria). Ele foi um dos melhores professores que tive na minha formação como economista.
+Era um exercício sobre a regra de Taylor na aula de Econometria do professor Sinézio, na [Universidade Federal da Paraíba (UFPB)](/pt-BR/readme#trajetoria). Ele foi um dos melhores professores que tive na minha formação como economista. Na linha 341, em caixa alta, eu tinha anotado que precisava testar o modelo fora do período de estimação.
 
-Eu tentava resolver um problema de autocorrelação. Na linha 341, em caixa alta, anotei que precisava testar o modelo em um período que ficasse fora da estimação.
+Relendo aquele código dois anos depois, porém, outra coisa salta aos olhos antes mesmo da econometria. Na época, ainda na graduação, olhei só para a planilha e tratei a meta Selic como uma série mensal comum — como se o Banco Central pudesse alterá-la todo fim de mês. Desde 2006, o Comitê de Política Monetária (Copom) faz oito reuniões ordinárias por ano. Quatro meses de cada ano passam sem nenhuma decisão nova em vigor.
+
+Voltei ao script para separar as duas coisas: o que realmente tinha acontecido com o R² e quanto custava ignorar — ou incluir — o calendário das reuniões na previsão.
 
 ## Por que o R² caiu?
 
-No exercício antigo, eu tinha alterado várias coisas ao mesmo tempo, inclusive as variáveis explicativas. Os 80% e 9% ficaram anotados no código. Para entender uma parte do problema, fiz uma conta nova.
+No exercício antigo, eu tentava lidar com autocorrelação e mudei várias coisas ao mesmo tempo, inclusive as variáveis explicativas. Os 80% e 9% ficaram anotados no código. Para isolar a troca da variável dependente, fiz uma conta controlada.
 
-Usei os mesmos 216 meses, de 2008 a 2025, e as mesmas variáveis nas duas regressões. Quando tentei explicar o nível da meta Selic, o R² deu **98,84%**. Quando tentei explicar quanto a taxa mudou de um mês para o outro, deu **29,52%**.
+Usei os mesmos 216 meses, de 2008 a 2025, e exatamente os mesmos regressores nas duas equações. Quando expliquei o nível da meta Selic, o R² deu **98,84%**. Quando expliquei a variação de um mês para o outro, deu **29,52%**.
 
-A taxa do mês anterior já estava do lado direito da equação. Quando a subtraí do lado esquerdo, o coeficiente dela diminuiu em uma unidade. Ao somá-la de volta, recuperei exatamente os mesmos valores ajustados para a Selic.
+A taxa do mês anterior já estava do lado direito da equação. Subtraí-la do lado esquerdo apenas reduziu o coeficiente dela em uma unidade; ao somá-la de volta, recuperei os mesmos valores ajustados. Os 216 resíduos continuaram idênticos, mês a mês. O que encolheu foi o denominador do R², porque as variações mensais têm muito menos dispersão que o nível da taxa — ainda mais numa grade mensal em que um terço dos meses não tem reunião. A dúvida sobre a autocorrelação no script original continua aberta.
 
-Os resíduos continuaram iguais. O que mudou foi o denominador do R². As variações mensais têm muito menos dispersão que o nível da taxa. A dúvida sobre a autocorrelação no exercício antigo continua em aberto.
+## Com e sem o calendário
 
-## Quanto custa errar?
+Para fazer o teste da linha 341 nos 120 meses de 2016 a 2025, mantive primeiro as três regressões mensais como eu faria na graduação, sem informar quando o Copom se reúne. O final de 2021 mostra onde esse desenho tropeça nos dois sentidos.
 
-Em setembro de 2021, a meta Selic fechou em 6,25%. Quem repetiu a taxa para outubro errou por 150 pontos-base. A meta chegou a 7,75%. Minha versão da regra de Taylor projetou 6,74%. Ficou mais perto.
+Em setembro de 2021, a Selic fechou em 6,25%, e em outubro subiu para 7,75%. Repetir a taxa anterior errou por 150 pontos-base (cem pontos-base equivalem a um ponto percentual); a regressão mensal com atividade econômica projetou 6,74%. Em novembro, **não houve reunião do Copom**, mas o modelo mensal projetou outra alta, para 8,41%, enquanto a meta ficou parada em 7,75%. Em dezembro, **o Copom voltou a se reunir** e levou a taxa a 9,25%: como novembro não teve reunião, a planilha mensal leu a última variação como zero, esqueceu o ritmo do ciclo e projetou só 8,02% (7,94% sem atividade).
 
-Em novembro, o modelo projetou outra alta, para 8,41%. A meta continuou em 7,75%. Dessa vez, repetir a taxa acertou em cheio.
+Nos 120 meses, a taxa ficou igual ao mês anterior **73 vezes** — 40 delas simplesmente porque nenhuma decisão entrou em vigor. Por isso, todas as três regressões mensais sem calendário perderam no erro absoluto médio para quem apenas repetiu a taxa (**26,46 pontos-base**).
 
-Fiz o teste da linha 341 para os 120 meses de 2016 a 2025. Em **73 deles**, a taxa ficou no mesmo lugar. Repetir a Selic teve o menor erro absoluto médio, **26,46 pontos-base**. Cem pontos-base equivalem a um ponto percentual.
+Incluí então uma quinta linha no teste: **histórico + Focus + calendário**. Nos 40 meses sem decisão entrando em vigor, ela mantém a taxa anterior; nos 80 meses com vigência de reunião, estima a regressão apenas sobre reuniões anteriores e mede o impulso recente pela **última decisão do Copom**, não pelo último mês do calendário. Em novembro de 2021, ela manteve 7,75%; em dezembro, lendo a alta de 150 pontos-base de outubro, projetou **9,19%**. No conjunto dos 120 meses, o erro absoluto médio caiu para **11,33 pontos-base** — **57,2% menor** que repetir a taxa.
 
 <SelicScores />
 
-Quando dei mais peso aos erros grandes, o histórico da Selic com a expectativa de inflação da pesquisa Focus teve o melhor resultado. A raiz do erro quadrático médio ficou em **40,14 pontos-base**, contra 47,27 de quem repetiu a taxa. Acrescentar a atividade econômica piorou um pouco as duas medidas nessa amostra.
+Ao trocar para a **raiz do erro quadrático médio**, que penaliza mais erros grandes como o de outubro, o modelo com Focus e calendário também lidera com **17,98 pontos-base**, seguido por histórico + Focus mensal (**40,14**) e por repetir a taxa (**47,27**). Acrescentar o índice de atividade econômica (IBC-Br) não melhorou nenhum dos dois desenhos: combinado ao calendário, deu **11,42 pontos-base** de erro absoluto médio.
 
-Mas novembro de 2021 tinha uma particularidade. Não houve reunião do Comitê de Política Monetária (Copom). Quanto da vantagem de repetir a taxa vinha do calendário?
+## Só nos meses de decisão
 
-Conferi as 80 decisões que entraram em vigor no período. Sete já tinham sido anunciadas na data de previsão. Em **decisão no mês**, mantive as outras 73, incluindo 43 mudanças e 30 manutenções. A ordem se inverteu. O erro absoluto médio foi de **32,16 pontos-base** com histórico e Focus, contra **40,41** ao repetir a taxa. Usei as datas só para separar as previsões depois do teste.
+Faltava testar a média apenas quando uma mudança estava realmente em jogo. Conferi as 80 decisões que entraram em vigor entre 2016 e 2025. Sete delas tinham sido anunciadas no último dia do mês anterior — como o corte de 31 de janeiro de 2024, que passou a valer em 1º de fevereiro e já era público no fechamento de janeiro.
+
+Ao selecionar **decisão no mês** no gráfico, ficam os **73 meses** em que o Copom anunciou a decisão e ela entrou em vigor dentro do próprio mês previsto (43 mudanças e 30 manutenções). Sem os 40 meses vazios derrubando a média, o erro absoluto médio de repetir a taxa sobe para **40,41 pontos-base**.
+
+Mesmo a regressão mensal sem calendário (**histórico + Focus**) já inverte a posição nesse recorte, com **32,16 pontos-base** (cerca de 20% abaixo de repetir a taxa). Mas o ganho principal vem de alinhar a própria estimação às reuniões: **histórico + Focus + calendário** baixa o erro nos 73 meses de decisão para **17,08 pontos-base** (**57,7% menor** que repetir a taxa e quase metade da regressão mensal sem calendário; com atividade econômica, fica em 17,28). Evitar que zeros de calendário amorteçam os coeficientes — e não zerar o ciclo após cada mês sem reunião — melhora a previsão justamente quando o comitê decide.
 
 ## Como fiz o teste?
 
-Comecei com oito anos de dados. A cada mês, acrescentei uma observação e reestimei as regressões para prever a meta em vigor no fim do mês seguinte. Incluí também os meses sem reunião.
+Comecei com oito anos de dados (2008 a 2015, com 96 meses e 64 decisões do Copom). A cada fechamento de mês, acrescentei uma observação e reestimei os modelos para prever a meta em vigor no fim do mês seguinte: primeiro com o nível anterior e o movimento recente da Selic, depois somando a distância entre a expectativa de inflação de 12 meses do Focus e a meta de inflação e, por fim, o desvio do IBC-Br frente à tendência dos últimos três anos.
 
-Primeiro usei a última taxa e sua variação mais recente. Depois incluí a distância entre a expectativa de inflação do Focus para os 12 meses seguintes e a meta de inflação. Por fim, acrescentei o desvio do Índice de Atividade Econômica do Banco Central (IBC-Br) em relação à sua tendência dos últimos três anos.
+Todos os cinco modelos observam exatamente a mesma série da Selic até o último dia do mês anterior; o modelo com calendário usa apenas a indicação de haver vigência de reunião no mês, sem ler taxas futuras nem comunicados divulgados após o fechamento. O Banco Central publica o calendário das oito reuniões ordinárias em junho do ano anterior — e houve oito reuniões por ano em todo o período de 2006 a 2025, sem sessões extraordinárias —, mas o script usa as datas efetivas registradas na tabela histórica do BCB. Escolhi o período e as especificações retrospectivamente, e o IBC-Br incorpora revisões posteriores. O teste mede erro de previsão, não a taxa ideal de juros.
 
-Escolhi o período e os modelos depois de conhecer a série. Usei defasagens para respeitar os prazos de divulgação, mas o IBC-Br incorpora revisões posteriores. O teste é retrospectivo e mede o erro de previsão. A taxa ideal de juros é outra pergunta.
-
-## O que o calendário explica
-
-Quando escrevi aquele script em 2024, já tinha deixado na linha 341 a ideia de testar o modelo fora da amostra. Foi o que me trouxe de volta a ele dois anos depois.
-
-Refiz a conta e vi que o R² podia cair sem que os erros de ajuste mudassem. Ao testar as previsões, quis entender por que era tão difícil superar uma estratégia tão simples quanto repetir a Selic do mês anterior.
-
-Em 40 dos 120 meses, nenhuma decisão do Copom entrou em vigor. Em todos eles, quem repetiu a taxa acertou. Para quem precisa projetar a Selic no fechamento de cada mês, essa regularidade tem valor.
-
-Quando o Copom anunciou a decisão e ela entrou em vigor no mesmo mês, o resultado mudou. Nesses 73 meses, o modelo com o histórico da Selic e as expectativas de inflação do Focus teve um erro absoluto médio **cerca de 20% menor** que o de repetir a taxa.
-
-Voltei ao código por causa de uma dúvida sobre o ajuste de uma regressão. Saí dele com uma pergunta que hoje me interessa mais. Quanto da previsibilidade de uma variável econômica vem das regras da instituição que a determina?
+Voltei àquele script de 2024 por causa de uma queda no R². O que parecia um problema de ajuste escondia uma lição mais simples de modelagem: antes de sofisticar a regressão, vale colocar na equação a regra da instituição que move a variável.
 
 [código, dados e método no GitHub ↗](https://github.com/v1nometrics/brazil-policy-rate-forecasts) · [baixar o estudo em R, os dados e os testes (ZIP) ↓](/blog/selic/selic.zip)
 
