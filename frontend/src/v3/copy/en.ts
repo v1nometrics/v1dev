@@ -169,7 +169,7 @@ const en: Copy = {
     "slo-busca": "a search in production, answering in under a second.",
   },
   bridges: {
-    selic: "as an undergraduate, i worried about a drop in R². i went back to the code to check what happened to the errors.",
+    selic: "i went back to an old econometrics assignment. could i forecast Brazil’s benchmark interest rate better than someone who always guessed “no change”?",
     "llms-nao-tornam-pipelines-obsoletos": "in the next article, i explain how i decide which comments need a language model.",
     "econometria-modelo": "here i measured forecast error. in Manaus, i had to separate what the model measures from what i wanted to know about tax incentives.",
     "pgvector-default": "another decision i like to make early is where to keep the vectors of a search.",
@@ -301,7 +301,7 @@ const en: Copy = {
     gantt: "the career in years; pick a place to read about it",
     today: "today",
     short: { ua: "univ. of alicante", sip: "sip", innovatis: "innovatis", cinep: "cinep", ufpb: "univ. of paraíba", v1: "independent", nacional: "nacional media", infocus: "infocus" },
-    selicNote: "forecasting the Selic",
+    selicNote: "forecasting Brazil’s benchmark rate",
     econometricsNote: "note on econometrics",
   },
   now: {

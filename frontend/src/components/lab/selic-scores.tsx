@@ -17,9 +17,9 @@ const copy = {
   en: {
     metric: "error measure", sample: "sample", mae: "mean absolute error", rmse: "root mean squared error",
     changed: "rate changed", unchanged: "rate held", months: "months",
-    models: ["repeat the rate", "rate history", "history + Focus", "history + Focus + activity"],
+    models: ["no change", "rate history", "history + inflation outlook", "history + outlook + activity"],
     units: "basis points", best: "lowest error", note: "We only know whether the rate changed after the month ends.",
-    decision: "decision in month", timing: "The decision was announced and took effect within the forecast month.",
+    decision: "decision months", timing: "The decision was announced and took effect within the forecast month.",
     csv: "monthly forecasts",
   },
   es: {

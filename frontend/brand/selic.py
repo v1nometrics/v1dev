@@ -8,12 +8,15 @@ root = Path(__file__).resolve().parents[1]
 with zipfile.ZipFile(root / "public/blog/selic/selic.zip") as archive:
     fonts = archive.read("selic/assets/fonts.css").decode()
     fit = list(csv.DictReader(archive.read("selic/results/fit.csv").decode().splitlines()))
+    predictions = csv.DictReader(archive.read("selic/results/predictions.csv").decode().splitlines())
+    november = next(row for row in predictions if row["month"] == "2021-11")
+assert november["last"] == november["actual"] and november["decision_date"] == "NA"
 assert [r["response"] for r in fit] == ["level", "change"]
 assert fit[0]["rmse_bp"] == fit[1]["rmse_bp"]
 
 copy = {
     "pt-BR": ("nota", "nível da Selic", "variação mensal", "mesmos erros, mês a mês", "pontos-base"),
-    "en": ("note", "Selic level", "monthly change", "same errors, month by month", "basis points"),
+    "en": ("note", "model forecast", "actual rate", "The model predicted another hike.", "The committee didn’t meet."),
     "es": ("nota", "nivel de la Selic", "variación mensual", "mismos errores, mes a mes", "puntos básicos"),
 }
 
@@ -40,18 +43,26 @@ p{margin-top:30px;color:#bdcad5;line-height:1.55}
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     page = browser.new_page(viewport={"width": 1200, "height": 630})
-    for lang, (note, level, change, finding, unit) in copy.items():
+    for lang, (note, first, second, finding, suffix) in copy.items():
         def local(number):
             return f"{number:.2f}".replace(".", "." if lang == "en" else ",")
 
+        if lang == "en":
+            subject, period, scale = "Brazil’s benchmark rate", "November 2021", 10
+            values = [(first, float(november["taylor"])), (second, float(november["actual"]))]
+            detail = suffix
+        else:
+            subject, period, scale = "Selic", "2008–2025", 100
+            values = [("R² · " + name, float(row["r2"]) * 100) for row, name in zip(fit, [first, second])]
+            detail = f"RMSE · {local(float(fit[0]['rmse_bp']))} {suffix}"
         rows = ""
-        for row, name in zip(fit, [level, change]):
-            value = float(row["r2"]) * 100
-            rows += f'<section>R² · {name}<strong>{local(value)}%</strong><div><i style="width:{value}%"></i></div></section>'
+        for name, value in values:
+            assert 0 <= value <= scale
+            rows += f'<section>{name}<strong>{local(value)}%</strong><div><i style="width:{value / scale * 100}%"></i></div></section>'
         page.set_content(f"""<!doctype html><html lang="{lang}"><meta charset="utf-8"><style>{fonts}{style}</style>
         <aside>›v1_</aside><em>{note}</em><b>vinícius<br>torres</b><footer>v1torres.dev</footer>
-        <main><header>Selic<span>2008–2025</span></header>{rows}
-        <p>{finding}<br>RMSE · {local(float(fit[0]['rmse_bp']))} {unit}</p></main></html>""")
+        <main><header>{subject}<span>{period}</span></header>{rows}
+        <p>{finding}<br>{detail}</p></main></html>""")
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.querySelector('main').scrollHeight === 630")
         page.screenshot(path=root / f"public/share/v3/selic-{lang}.png")
