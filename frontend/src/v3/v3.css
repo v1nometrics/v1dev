@@ -446,7 +446,7 @@ body:has(dialog[open]){overflow:hidden}
   .strip{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding-inline:calc(var(--pad) - 12px)}
   .strip::-webkit-scrollbar{display:none}
   .track{width:max-content}
-  .group{flex:none;width:calc(var(--c)*88px)}
+  .group{flex:none;width:max-content;grid-template-columns:repeat(var(--c),minmax(88px,auto))}
   .area{position:sticky;left:0;color:var(--ink)}
   .stamp{padding:8px 10px 10px;min-height:84px;align-content:space-between}
   .stamp span{position:static;opacity:1;translate:none;background:none;color:inherit;padding:4px 0 0;transition:none}

@@ -159,12 +159,20 @@ export function V3Shell({
       document.head.appendChild(themeMeta);
     }
 
-    // Center current project in mobile strip
+    // Keep the current stamp visible on rotation and after web fonts settle.
+    // Only react to layout changes so swiping the strip remains unrestricted.
     const mine = view.querySelector<HTMLElement>(".stamp[aria-current]");
     const rail = view.querySelector<HTMLElement>(".strip");
-    if (mine && rail && rail.scrollWidth > rail.clientWidth) {
-      const parentLeft = mine.offsetParent instanceof HTMLElement ? mine.offsetParent.offsetLeft : 0;
-      rail.scrollLeft = mine.offsetLeft + parentLeft - (rail.clientWidth - mine.offsetWidth) / 2;
+    let stripObserver: ResizeObserver | undefined;
+    if (mine && rail) {
+      stripObserver = new ResizeObserver(() => {
+        if (rail.scrollWidth <= rail.clientWidth) return;
+        const stamp = mine.getBoundingClientRect();
+        const strip = rail.getBoundingClientRect();
+        rail.scrollLeft += stamp.left - strip.left + (stamp.width - strip.width) / 2;
+      });
+      stripObserver.observe(rail);
+      if (rail.firstElementChild) stripObserver.observe(rail.firstElementChild);
     }
 
     // Scroll to hash target smoothly on Lab area links (#g-sip or legacy #lab-sip)
@@ -355,6 +363,7 @@ export function V3Shell({
 
     return () => {
       eye.disconnect();
+      stripObserver?.disconnect();
       if (resting) clearTimeout(resting);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", queue);
