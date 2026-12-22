@@ -8,6 +8,7 @@ const months = readMonths(csv);
 test("Selic errors agree with the R export in basis points", () => {
   for (const [sample, count, mae, rmse] of [
     ["all", 120, [26.46, 29.46, 28.47, 29.56], [47.27, 43.47, 40.14, 40.92]],
+    ["decision", 73, [40.41, 34.91, 32.16, 34.27], [58.81, 50.24, 44.94, 45.99]],
     ["changed", 47, [67.55, 55.75, 49.38, 50.78], [75.53, 65.01, 57.92, 59.11]],
     ["unchanged", 73, [0, 12.53, 15.01, 15.90], [0, 19.61, 22.12, 22.42]],
     ["2025", 12, [22.92, 27.5, 27.37, 27.13], [43.90, 41.39, 36.64, 35.31]],
@@ -31,4 +32,10 @@ test("every annual selection covers twelve months and the shared scale bounds bo
     assert.equal(absolute.count, 12);
     assert.ok(absolute.errors.every((error, i) => error <= squared.errors[i]));
   }
+});
+
+test("calendar differs from selecting months by outcome", () => {
+  assert.equal(months.filter(m => m.decision && m.actual !== m.last).length, 43);
+  assert.equal(months.filter(m => m.decision && m.actual === m.last).length, 30);
+  assert.throws(() => readMonths(csv.replace("decision_window", "unknown")));
 });

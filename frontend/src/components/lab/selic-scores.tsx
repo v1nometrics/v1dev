@@ -11,6 +11,7 @@ const copy = {
     changed: "com mudança", unchanged: "sem mudança", months: "meses",
     models: ["repetir a taxa", "histórico da Selic", "histórico + Focus", "histórico + Focus + atividade"],
     units: "pontos-base", best: "menor erro", note: "Só sabemos se houve mudança depois de fechar o mês.",
+    decision: "decisão no mês", timing: "O Copom anunciou a decisão e ela entrou em vigor no mês previsto.",
     csv: "previsões mensais",
   },
   en: {
@@ -18,6 +19,7 @@ const copy = {
     changed: "rate changed", unchanged: "rate held", months: "months",
     models: ["repeat the rate", "rate history", "history + Focus", "history + Focus + activity"],
     units: "basis points", best: "lowest error", note: "We only know whether the rate changed after the month ends.",
+    decision: "decision in month", timing: "The decision was announced and took effect within the forecast month.",
     csv: "monthly forecasts",
   },
   es: {
@@ -25,6 +27,7 @@ const copy = {
     changed: "con cambio", unchanged: "sin cambio", months: "meses",
     models: ["repetir el tipo", "historial de la Selic", "historial + Focus", "historial + Focus + actividad"],
     units: "puntos básicos", best: "menor error", note: "Solo sabemos si hubo un cambio una vez cerrado el mes.",
+    decision: "decisión del mes", timing: "La decisión se anunció y entró en vigor en el mes previsto.",
     csv: "previsiones mensuales",
   },
 };
@@ -52,6 +55,7 @@ export function SelicScores({ locale, months }: { locale: Locale; months: Month[
           <label>{t.sample}
             <select value={sample} onChange={e => setSample(e.target.value)}>
               <option value="all">{years[0]}–{years.at(-1)}</option>
+              <option value="decision">{t.decision}</option>
               <option value="changed">{t.changed}</option>
               <option value="unchanged">{t.unchanged}</option>
               {years.map(year => <option key={year}>{year}</option>)}
@@ -72,6 +76,7 @@ export function SelicScores({ locale, months }: { locale: Locale; months: Month[
       <figcaption>
         <span aria-live="polite" aria-atomic="true">
           {t.best} · {t.models[best]} ({format.format(errors[best])} {t.units}).
+          {sample === "decision" && " " + t.timing}
           {["changed", "unchanged"].includes(sample) && " " + t.note}
         </span>{" "}
         <a download href="/blog/selic/predictions.csv">{t.csv} (CSV) ↓</a>

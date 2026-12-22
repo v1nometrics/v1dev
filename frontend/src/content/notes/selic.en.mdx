@@ -31,6 +31,10 @@ I ran the test from line 341 for all 120 months from 2016 through 2025. The rate
 
 When I gave more weight to large misses, rate history and inflation expectations from the Focus survey did best. Root mean squared error came to **40.14 basis points**, against 47.27 for repeating the rate. Adding economic activity made both scores slightly worse in this sample.
 
+But November 2021 had no monetary policy meeting. How much of the advantage of repeating the rate came from the calendar?
+
+I checked the 80 decisions that took effect over the period. Seven were already public at the forecast date. Select **decision in month** to keep the other 73, including 43 changes and 30 holds. The ranking reversed. Rate history plus Focus had a mean absolute error of **32.16 basis points**, against **40.41** for repeating the rate. I used the dates only to group the finished forecasts.
+
 Here’s the question I’d put on line 342 today. What does it cost me to miss by 150 basis points in October, and what does it cost me to anticipate a hike that never came in November?
 
 ## How did I test it?
@@ -41,8 +45,8 @@ I started with the last rate and its most recent change. Then I added the gap be
 
 I chose the period and models after seeing the series. I lagged the inputs to allow for publication delays, but the activity data include later revisions. This retrospective test measures forecast errors. It says nothing about where the central bank should have set rates.
 
-[download the R study, data and tests (ZIP) ↓](/blog/selic/selic.zip)
+[code, data and methods on GitHub ↗](https://github.com/v1nometrics/selic-em-tempo) · [download the R study, data and tests (ZIP) ↓](/blog/selic/selic.zip)
 
 Unzip the study and run `Rscript --vanilla run.R` in its directory. Base R is enough.
 
-Data from Banco Central do Brasil · [Selic ↗](https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom) · [Focus ↗](https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado) · [Inflation targets ↗](https://www.bcb.gov.br/controleinflacao/historicometas) · [IBC-Br ↗](https://dadosabertos.bcb.gov.br/dataset/24364-indice-de-atividade-economica-do-banco-central-ibc-br---com-ajuste-sazonal)
+Data from Banco Central do Brasil · [Selic ↗](https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom) · [Focus ↗](https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado) · [Inflation targets ↗](https://www.bcb.gov.br/controleinflacao/historicometas) · [IBC-Br ↗](https://dadosabertos.bcb.gov.br/dataset/24364-indice-de-atividade-economica-do-banco-central-ibc-br---com-ajuste-sazonal) · [Copom decisions ↗](https://www.bcb.gov.br/controleinflacao/historicotaxasjuros)

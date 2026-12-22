@@ -1,5 +1,5 @@
 export const forecasts = ["last", "history", "focus", "taylor"] as const;
-export type Month = Record<(typeof forecasts)[number] | "actual", number> & { year: string };
+export type Month = Record<(typeof forecasts)[number] | "actual", number> & { year: string; decision: boolean };
 
 // The R export is a fixed, unquoted file of dates and numbers.
 export function readMonths(csv: string): Month[] {
@@ -15,7 +15,10 @@ export function readMonths(csv: string): Month[] {
       if (!value?.trim() || !Number.isFinite(Number(value))) throw new Error("Invalid rate " + key);
       return Number(value);
     }
+    const flag = row[fields.indexOf("decision_window")];
+    if (flag !== "0" && flag !== "1") throw new Error("Missing Copom calendar flag for " + date);
     return {
+      decision: flag === "1",
       year: date.slice(0, 4), actual: rate("actual"), last: rate("last"),
       history: rate("history"), focus: rate("focus"), taylor: rate("taylor"),
     };
@@ -24,6 +27,7 @@ export function readMonths(csv: string): Month[] {
 
 export function scores(months: Month[], sample: string, metric: "mae" | "rmse") {
   const rows = months.filter(m => {
+    if (sample === "decision") return m.decision;
     if (sample === "changed") return m.actual !== m.last;
     if (sample === "unchanged") return m.actual === m.last;
     return sample === "all" || sample === m.year;

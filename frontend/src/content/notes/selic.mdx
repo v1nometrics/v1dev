@@ -33,18 +33,22 @@ Fiz o teste da linha 341 para os 120 meses de 2016 a 2025. Em **73 deles**, a ta
 
 Quando dei mais peso aos erros grandes, o histórico da Selic com a expectativa de inflação da pesquisa Focus teve o melhor resultado. A raiz do erro quadrático médio ficou em **40,14 pontos-base**, contra 47,27 de quem repetiu a taxa. Acrescentar a atividade econômica piorou um pouco as duas medidas nessa amostra.
 
+Mas novembro de 2021 tinha uma particularidade. Não houve reunião do Comitê de Política Monetária (Copom). Quanto da vantagem de repetir a taxa vinha do calendário?
+
+Conferi as 80 decisões que entraram em vigor no período. Sete já tinham sido anunciadas na data de previsão. Em **decisão no mês**, mantive as outras 73, incluindo 43 mudanças e 30 manutenções. A ordem se inverteu. O erro absoluto médio foi de **32,16 pontos-base** com histórico e Focus, contra **40,41** ao repetir a taxa. Usei as datas só para separar as previsões depois do teste.
+
 Na linha 342, hoje eu escreveria uma pergunta. Quanto me custa errar por 150 pontos-base em outubro e quanto me custa antecipar uma alta que nunca veio em novembro?
 
 ## Como fiz o teste?
 
-Comecei com oito anos de dados. A cada mês, acrescentei uma observação e reestimei as regressões para prever a meta em vigor no fim do mês seguinte. Incluí os meses sem reunião do Comitê de Política Monetária.
+Comecei com oito anos de dados. A cada mês, acrescentei uma observação e reestimei as regressões para prever a meta em vigor no fim do mês seguinte. Incluí também os meses sem reunião.
 
 Primeiro usei a última taxa e sua variação mais recente. Depois incluí a distância entre a expectativa de inflação do Focus para os 12 meses seguintes e a meta de inflação. Por fim, acrescentei o desvio do Índice de Atividade Econômica do Banco Central (IBC-Br) em relação à sua tendência dos últimos três anos.
 
 Escolhi o período e os modelos depois de conhecer a série. Usei defasagens para respeitar os prazos de divulgação, mas o IBC-Br incorpora revisões posteriores. O teste é retrospectivo e mede o erro de previsão. A taxa ideal de juros é outra pergunta.
 
-[baixar o estudo em R, os dados e os testes (ZIP) ↓](/blog/selic/selic.zip)
+[código, dados e método no GitHub ↗](https://github.com/v1nometrics/selic-em-tempo) · [baixar o estudo em R, os dados e os testes (ZIP) ↓](/blog/selic/selic.zip)
 
 Descompacte o arquivo e rode `Rscript --vanilla run.R` na pasta do estudo. Basta o R base.
 
-Dados do Banco Central do Brasil · [Selic ↗](https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom) · [Focus ↗](https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado) · [Metas de inflação ↗](https://www.bcb.gov.br/controleinflacao/historicometas) · [IBC-Br ↗](https://dadosabertos.bcb.gov.br/dataset/24364-indice-de-atividade-economica-do-banco-central-ibc-br---com-ajuste-sazonal)
+Dados do Banco Central do Brasil · [Selic ↗](https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom) · [Focus ↗](https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado) · [Metas de inflação ↗](https://www.bcb.gov.br/controleinflacao/historicometas) · [IBC-Br ↗](https://dadosabertos.bcb.gov.br/dataset/24364-indice-de-atividade-economica-do-banco-central-ibc-br---com-ajuste-sazonal) · [Decisões do Copom ↗](https://www.bcb.gov.br/controleinflacao/historicotaxasjuros)
