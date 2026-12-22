@@ -15,9 +15,9 @@ Separar esses três estimandos no papel antes de escrever o código mudou a arqu
 
 ## Quando limpar o dado esconde o fenômeno
 
-No meu [TCC sobre o Polo Industrial de Manaus](/pt-BR/lab/tcc-pim), analisei 137 observações de 23 subsetores em fronteiras de eficiência (DEA). Aplicar winsorização automática nos percentis 1 e 99 parecia higiene estatística de livro, mas alterava escores individuais em até 0,14.
+No meu [TCC sobre o Polo Industrial de Manaus](/pt-BR/lab/tcc-pim), comparei a eficiência de 23 subsetores em 137 observações. Na seção 4.3 descrevi a winsorização, que limita os extremos aos percentis 1 e 99.
 
-Como a especificação estava escrita antes, ficou evidente que aparar caudas ali não corrigia ruído: apagava justamente a dependência fiscal atípica que o estudo queria medir. Mantive a série sem recorte, totalmente reproduzível.
+No artigo, registrei quanto essa escolha mudava o resultado. O escore de um subsetor podia variar até 0,14 numa escala de 0 a 1. Em Brinquedos, por exemplo, o ICMS restituído superou o faturamento em dois anos. Eu queria entender justamente essa exposição fiscal. Na seção 4.1 do artigo, mantive os valores observados.
 
 ## O que mudou entre duas estimativas
 

@@ -8,7 +8,7 @@ period: "2025 — 2026"
 order: 1
 layout: "study"
 stack: ["DEA (BCC/CCR)", "metafrontier", "global Malmquist", "k-means", "Python", "HiGHS"]
-summary: "Seis de los 23 subsectores alcanzaron la frontera de eficiencia técnica cada año entre 2018 y 2023. En mi trabajo de fin de grado, la eficiencia de escala fue del 13,8 % en electrónica y del 95,9 % en el textil."
+summary: "En mi trabajo de fin de grado comparé 23 subsectores del Polo Industrial de Manaus entre 2018 y 2023. Seis alcanzaron la frontera técnica cada año. Entre ellos, la eficiencia media de escala fue del 13,8 % en electrónica y del 95,9 % en el textil."
 metrics:
   - value: "23"
     label: "subsectores industriales"
@@ -36,19 +36,19 @@ links:
 
 <Lede>
 
-De 2018 a 2023, Electrónica concentró el 47,9% de la facturación del polo. Su eficiencia técnica media fue del 100%. La de escala, del 13,8%.
+Electrónica concentró el 47,9 % de la facturación del polo. Tanto Electrónica como Textil alcanzaron la frontera técnica los seis años. ¿Por qué están tan separadas las dos líneas de la portada?
 
 </Lede>
 
-El análisis envolvente de datos (DEA) compara la facturación y el empleo de cada subsector con dos insumos, la inversión y el ICMS reembolsado. En 68 de las 137 observaciones, el subsector alcanzó la mejor combinación observada para los recursos disponibles.
+El análisis envolvente de datos (DEA) compara la facturación y el empleo de cada subsector con dos insumos, la inversión y las devoluciones del ICMS, un impuesto estatal brasileño sobre bienes y servicios. En 68 de las 137 observaciones, el subsector alcanzó la mejor combinación observada para los recursos disponibles.
 
 Con rendimientos variables (VRS), la comparación admite diferencias de tamaño. Con rendimientos constantes (CRS), pregunta qué sería posible si la producción pudiera variar en la misma proporción que los insumos.
 
 <Note>
 
-La eficiencia de escala es el cociente entre las dos puntuaciones, CRS ÷ VRS, calculado año a año. Un valor bajo no dice, por sí solo, si el subsector debe crecer o reducirse.
+La eficiencia de escala es el cociente entre las dos puntuaciones, CRS ÷ VRS, calculado año a año. Cuanto más se acerca el cociente a 1, menor es la pérdida de eficiencia por la escala. El índice por sí solo no permite decidir si conviene crecer o reducirse.
 
-La tabla 7 del trabajo tiene cinco puntuaciones de escala para Electrónica. En la revisión del artículo rehíce el cálculo en miles de reales y recuperé 2020. Con los seis años, la media pasa del 13,8% al 14,5%. El comparador conserva la serie original para que la tabla pueda verificarse.
+La tabla 7 de la tesis y el anexo B del artículo indican un **13,8 %** para Electrónica. Faltaba la puntuación CRS de 2020. Al reproducir el cálculo en miles de reales recuperé ese año. La media de los seis años fue del **14,5 %**. El gráfico y el comparador conservan la serie original.
 
 </Note>
 
@@ -60,38 +60,47 @@ La tabla 7 del trabajo tiene cinco puntuaciones de escala para Electrónica. En 
 </Visual>
 </Split>
 
-<Finding title="¿Dónde fue mayor la distancia a la frontera en 2023?">
+<Split>
+<Side>
 
-Las puntuaciones más bajas del año fueron las de Artículos de cuero (0,224), Óptica (0,371) y Química (0,479). El diagnóstico cambia cuando la comparación se limita al propio perfil productivo.
+### ¿Qué cambia al elegir otros pares?
 
-Artículos de cuero mantuvo 0,224 dentro de su clúster. Óptica llegó a 1. En el primer caso, sus propios pares muestran que es posible rendir más. En el segundo, la distancia aparece al ampliar la comparación a todo el polo.
+En 2023, Artículos de cuero obtuvo 0,224 tanto frente al polo como frente a subsectores de perfil similar. Dentro de su propio clúster ya había ejemplos de mejor desempeño.
+
+Óptica pasó de 0,371 a 1. La brecha solo aparece al ampliar la comparación al polo entero. En Química, el cambio de referencia explica parte de la diferencia.
 
 [Examinar las 23 puntuaciones de 2023 en el panel (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=dea&ano=2023#dados)
 
-</Finding>
+</Side>
+<Visual>
+
+<PimPeers />
+
+</Visual>
+</Split>
 
 <Sources>
 
-Trabajo · pp. 34 y 43–45 · tabla 7 &nbsp;/&nbsp; Artículo · tabla 3 y anexo B
+Trabajo · pp. 34 y 43–45 · tabla 7 &nbsp;/&nbsp; Artículo · tabla 3 y anexo B &nbsp;/&nbsp; [Puntuaciones anuales ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/data/processed/dea_scores.csv)
 
 </Sources>
 
 </Chapter>
 
-<Chapter id="perfis" n="02" label="Perfiles productivos" title="Tres formas de producir">
+<Chapter id="perfis" n="02" label="Perfiles productivos" title="¿Qué subsectores producen en condiciones similares?">
 
 <Split>
 <Side>
 
-k-means agrupó subsectores parecidos en tres aspectos: la inversión por trabajador, la masa salarial por trabajador y el ICMS reembolsado por real facturado.
+Dieciséis subsectores forman el clúster diversificado y seis son intensivos en capital. Juguetes quedó solo. En 2021 y 2022 recibió más en devoluciones de ICMS de lo que declaró en facturación.
 
-Los cinco criterios de selección no coincidieron. El índice de silueta, que mide la separación entre clústeres, favoreció tres clústeres (0,501). Juguetes quedó solo por su exposición fiscal atípica.
+Utilicé **clusterización con k-means**, una técnica de aprendizaje automático no supervisado, para identificar perfiles a partir de tres indicadores estructurales. Los criterios de selección discreparon. La silueta media, que mide la separación entre clústeres, alcanzó su máximo con tres (0,5012).
 
-El resultado menos intuitivo es el de **Electrónica**, que cae en el clúster diversificado. Es el mayor subsector por facturación, pero invierte R$ 363 mil por trabajador, frente a R$ 867 mil de media en el clúster intensivo en capital. Encaja con una actividad de montaje: grande en volumen y menos intensiva en capital por puesto.
+**Electrónica lideró la facturación.** Invirtió 363.000 reales por trabajador, muy por debajo de los 867.000 del clúster intensivo en capital. Su perfil corresponde al clúster diversificado.
 
 <Note>
 
-Los clústeres se definieron con los tres cocientes estandarizados. La proyección por componentes principales recoge el 91,5% de la varianza y solo sirve para la lectura. Los cocientes comparten componentes con las variables de la frontera, así que parte de la separación refleja diferencias de productividad parcial.
+El agrupamiento utiliza inversión y salarios por trabajador e ICMS devuelto por real facturado. Algunas de estas variables también entran en el cálculo de la eficiencia, por lo que la separación entre perfiles refleja en parte diferencias de productividad.
 
 </Note>
 
@@ -138,7 +147,7 @@ Trabajo · pp. 40–43 y 51 · figura 16 &nbsp;/&nbsp; Artículo · secciones 5.
 
 <Lede>
 
-Con fronteras de años vecinos, el trabajo encontró una caída. Midiendo todos los años frente a una única frontera, el artículo encontró un pequeño avance. Al revisar el código original, encontré además un cociente invertido en el cálculo del cambio tecnológico.
+La tesis registró una caída del 16,6 % por transición anual. El artículo estimó un aumento medio del 1,6 %. Para entender el cambio de signo volví a los mismos pares de años y encontré un cociente invertido en el código original.
 
 </Lede>
 
@@ -192,26 +201,20 @@ Trabajo · pp. 47–50 · tablas 8 y 9 &nbsp;/&nbsp; Artículo · sección 5.4 �
 
 </Chapter>
 
-<Chapter id="dados" n="04" label="Datos por subsector" title="Seis años, 137 observaciones">
+<Chapter id="dados" n="04" label="Incentivos y datos" title="¿Qué parte del incentivo entra en el cálculo?">
 
 <Split>
 <Side>
 
-<Lede>
+<PimFiscal />
 
-El panel está muy concentrado. Electrónica reúne el 47,9% de la facturación, el 38,6% del empleo y el 53,8% del ICMS reembolsado.
+El mínimo de 34,28 mil millones de reales equivale a cerca del **0,31 % del PIB brasileño** de 2023. La parte federal abarca la Zona Franca de Manaus y la estatal cubre las industrias del polo. Solo el ICMS devuelto tiene una serie pública por subsector.
 
-</Lede>
-
-Los seis mayores subsectores suman cerca del 93% de la facturación. El cociente entre incentivo y facturación tiene una media de 0,09 y una mediana de 0,04. En Juguetes superó 1,0 algunos años: el impuesto reembolsado fue mayor que la facturación declarada.
-
-Los datos proceden de Suframa, a precios de diciembre de 2023 según el IPCA. Artículos de cuero solo aparece a partir de 2019.
-
-Este estudio explica los resultados. Los números están en el panel de datos, en portugués: allí cada indicador se consulta por subsector y año, la base se descarga en CSV y cada cálculo indica su fuente. Cada indicador del panel enlaza de vuelta al capítulo que lo interpreta.
+Suframa revisó el total de ICMS de 2023 a 13,62 mil millones de reales. La estimación conserva la serie anterior de **13,24 mil millones de reales**, disponible en el panel.
 
 <Note>
 
-Cada subsector pesa lo mismo en la media de la portada (81,8%). Cuando cada observación anual pesa lo mismo, la media es 82,1%.
+El panel reúne 137 observaciones a precios de diciembre de 2023. En 2018 hay 22 subsectores. Artículos de cuero se incorpora en 2019 y completa los 23.
 
 </Note>
 
@@ -223,25 +226,47 @@ Cada subsector pesa lo mismo en la media de la portada (81,8%). Cuando cada obse
 </Visual>
 </Split>
 
+<Sources>
+
+Artículo · tabla 1 y secciones 4.1 y 5.1 &nbsp;/&nbsp; Suframa · serie de estimación y revisión de agosto de 2026
+
+</Sources>
+
 </Chapter>
 
-<Chapter id="conclusoes" label="Conclusiones · política industrial" title="¿Una meta para todo el polo?">
+<Chapter id="conclusoes" n="05" label="Política industrial" title="¿Una meta para todo el polo?">
 
 <Split>
 <Side>
 
 <Lede>
 
-Las diferencias entre subsectores sugieren que las contrapartidas de los incentivos deben tener en cuenta el perfil productivo.
+Una meta única puede ignorar lo que algunos pares ya consiguen y exigir a otros que superen barreras de acceso a la tecnología.
 
 </Lede>
+
+El artículo propone seguir los resultados por perfil productivo. Los datos que Suframa ya publica permiten repetir la evaluación cada año.
+
+<Note>
+
+Sin un escenario comparable sin incentivos, el estudio no estima cuántos empleos creó la política ni cuánto se recaudaría al retirarla.
+
+</Note>
 
 </Side>
 <Side>
 
-En Electrónica y en Vehículos de dos ruedas, la distancia entre puntuaciones apunta a investigar el tamaño y los cuellos de botella de proveedores. En Óptica, Química y Minerales no metálicos, conviene examinar el acceso a la tecnología y a los procesos de los demás subsectores.
+### Procesos
 
-La investigación compara desempeños observados. Sin un escenario equivalente sin incentivo, no estima cuántos empleos creó la política ni cuánto se recaudaría si se retirara.
+En Artículos de cuero, conviene investigar qué hacen los pares más eficientes con recursos similares.
+
+### Escala
+
+En Electrónica y Dos ruedas, el primer paso es identificar restricciones de tamaño y cuellos de botella en la red de proveedores.
+
+### Tecnología
+
+En Óptica, Química y Minerales no metálicos, la brecha sugiere investigar el acceso a la tecnología. La composición del clúster es sensible a las variables elegidas. Cada caso requiere verificación.
 
 </Side>
 </Split>
@@ -254,17 +279,19 @@ Trabajo · conclusión, pp. 59–61 &nbsp;/&nbsp; Artículo · discusión y reco
 
 </Chapter>
 
-<Chapter id="metodo" label="Método y fuentes" title="Cómo verificar la investigación">
+<Chapter id="metodo" n="06" label="Método y fuentes" title="Cómo verificar la investigación">
 
 <Lede>
 
-El trabajo de fin de grado se aprobó con un 10 sobre 10, sin solicitudes de corrección. Preparé el artículo para la 31.ª edición del Premio del Tesoro Nacional de Brasil (2026), en la categoría de evaluación de políticas públicas (JEL H25, D24, R58). Cada etapa incluye la especificación, las decisiones y las pruebas.
+Defendí esta tesis de Economía en la UFPB bajo la dirección del Prof. Dr. Aléssio Tony Cavalcanti de Almeida. El tribunal calificó el trabajo con un **10/10**, sin solicitar correcciones.
+
+En el artículo de 2026 cambié la referencia para medir la productividad. Después reproduje los cálculos para rastrear las diferencias.
 
 </Lede>
 
 <Method title="Diseño de la evaluación">
 
-En 2023, los beneficios fiscales directamente identificables de la Zona Franca de Manaus ascendieron al menos a 34.280 millones de reales, aproximadamente el 0,31 % del PIB brasileño. ¿Qué capacidad tienen los distintos subsectores para transformar esos recursos en actividad económica y empleo?
+La pregunta central es cuánta facturación y empleo logró cada subsector con la inversión y el incentivo estatal disponibles.
 
 Planteé tres preguntas. ¿Qué subsectores se acercan a la frontera de producción? ¿Cuánto de la distancia observada se explica por la tecnología disponible en cada clúster? ¿Qué parte del cambio de productividad se debe a la eficiencia, a la escala o al desplazamiento de la frontera?
 
@@ -280,7 +307,11 @@ El panel reúne 137 observaciones. De los 23 subsectores, solo el de artículos 
 | Facturación y empleo | Resultados |
 | Inversión por trabajador, salario medio e incentivos sobre facturación | Perfil productivo |
 
-La electrónica concentra el 47,9 % de la facturación, el 38,6 % del empleo y el 53,8 % del ICMS devuelto. Los seis mayores subsectores representan cerca del 93 % de la facturación. Limitar los valores extremos a los percentiles 1 y 99 alteraba algunas puntuaciones hasta en 0,14. Conservé los datos originales.
+La electrónica concentra el 47,9 % de la facturación, el 38,6 % del empleo y el 53,8 % del ICMS devuelto. Los seis mayores subsectores representan cerca del 93 % de la facturación.
+
+El ICMS observado del sector maderero fue cero en 2023. Solo el modelo utilizó un real para mantener el insumo positivo. El CSV distingue ambos valores.
+
+La tesis describe la winsorización en los percentiles 1 y 99 (sección 4.3). En el artículo, la prueba alteró las puntuaciones hasta en 0,14 y se conservaron los extremos (sección 4.1). La etapa 09 emplea la base sin recortes.
 
 </Method>
 
@@ -309,7 +340,7 @@ Con dos recursos y dos resultados, la regla de dimensión mínima exige 12 unida
 
 <Method title="Clusterización con k-means de perfiles productivos">
 
-Estandaricé las medias de 2018 a 2023 de los tres indicadores estructurales. Apliqué clusterización con k-means, un modelo de aprendizaje automático no supervisado, en ese espacio tridimensional. El gráfico utiliza componentes principales para visualizar los clústeres. Puedes alternar entre el mapa, las variables y los criterios para elegir k.
+La tesis (sección 4.4) y el artículo (sección 4.2) describen la estandarización del panel apilado. En la [etapa 08 del código](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/scripts/08_kmeans_cluster.py), calculo primero la media de cada indicador por subsector. Estandarizo esas 23 medias por variable y aplico **k-means con inicialización k-means++**. El clúster permanece fijo durante todo el período.
 
 | Clúster | Inversión por trabajador (miles de R$) | Salario medio (R$) | Incentivo / facturación | n |
 |---|---|---|---|---|
@@ -333,13 +364,13 @@ La frontera de cada clúster describe lo que consiguen unidades con perfiles par
 TGR = θ_meta / θ_group
 ```
 
-Óptica y minerales no metálicos alcanzaron la frontera de su grupo todos los años. Al compararlos con todo el polo, sus puntuaciones medias bajan a **0,383 y 0,341**. Los datos no permiten atribuir esa diferencia a la gestión de las empresas.
+Óptica y minerales no metálicos alcanzaron la frontera de su clúster todos los años. Al compararlos con todo el polo, sus puntuaciones medias bajan a **0,383 y 0,341**. Los datos no permiten atribuir esa diferencia a la gestión de las empresas.
 
 </Method>
 
 <Method title="Resultados por subsector">
 
-La media de las 23 medias sectoriales es **0,818**. Si cada una de las 137 observaciones recibe el mismo peso, el resultado es 0,821. Hay 68 observaciones en la frontera, el 49,6 % del total.
+Con el mismo peso para cada subsector, las medias son **0,818** con rendimientos variables y **0,362** con rendimientos constantes. Por observación anual son 0,821 y 0,364. Hay 137 puntuaciones VRS y 136 CRS. Con rendimientos variables, 68 de las 137 observaciones (49,6 %) están en la frontera.
 
 | Clúster | VRS | CRS | Escala | TGR |
 |---|---|---|---|---|
@@ -411,7 +442,9 @@ Seis años dejan poco margen para contrastes temporales y el periodo 2020–2021
 
 GOMES, Vinícius Torres Nóbrega. *Eficiência de conversão de incentivos fiscais no Polo Industrial de Manaus (2018–2023): evidências setoriais.* Trabalho de Conclusão de Curso (Ciências Econômicas), Universidade Federal da Paraíba, João Pessoa, 2026.
 
-[Versiones y fuentes (PT)](https://github.com/v1nometrics/tcc-pim-resultados/blob/3a9fbed4869b816ed3aece2da73d8eb1837ba3cc/PESQUISA.md)
+*Análise de eficiência no Polo Industrial de Manaus sob o regime de incentivos fiscais: heterogeneidade subsetorial (2018–2023).* Artículo preparado para el 31.º Premio del Tesoro Nacional de Brasil, categoría Evaluaciones de Políticas Públicas, 2026. JEL H25, D24, R58.
+
+[Versiones y fuentes (PT)](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/PESQUISA.md)
 
 ### Referencias principales
 

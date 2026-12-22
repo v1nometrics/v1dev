@@ -8,7 +8,7 @@ period: "2025 — 2026"
 order: 1
 layout: "study"
 stack: ["DEA (BCC/CCR)", "metafronteira", "Malmquist global", "k-means", "Python", "HiGHS"]
-summary: "De 2018 a 2023, seis dos 23 subsetores atingiram a fronteira de eficiência técnica todos os anos. No TCC, a eficiência média de escala foi de 13,8% no Eletroeletrônico e 95,9% no Têxtil."
+summary: "No TCC, comparei 23 subsetores do Polo Industrial de Manaus de 2018 a 2023. Seis atingiram a fronteira técnica todos os anos. Entre eles, a eficiência média de escala foi de 13,8% no Eletroeletrônico e 95,9% no Têxtil."
 metrics:
   - value: "23"
     label: "subsetores industriais"
@@ -36,7 +36,7 @@ links:
 
 <Lede>
 
-De 2018 a 2023, o Eletroeletrônico concentrou 47,9% do faturamento do polo. Sua eficiência técnica média foi de 100%. A de escala, de 13,8%.
+O Eletroeletrônico respondeu por 47,9% do faturamento do polo. Ele e o Têxtil atingiram a fronteira técnica nos seis anos. Por que as duas linhas da capa ficam tão distantes?
 
 </Lede>
 
@@ -46,9 +46,9 @@ Com retornos variáveis (VRS), a comparação admite diferenças de porte. Com r
 
 <Note>
 
-A eficiência de escala é a razão entre os dois escores, CRS ÷ VRS, calculada ano a ano. Um valor baixo não diz, por si só, se o subsetor deve crescer ou encolher.
+A eficiência de escala é a razão entre os dois escores, CRS ÷ VRS, calculada ano a ano. Quanto mais perto de 1, menor a perda de eficiência associada à escala. O índice sozinho não indica se convém crescer ou encolher.
 
-A tabela 7 do TCC tem cinco escores de escala para o Eletroeletrônico. Na revisão do artigo, refiz o cálculo em milhares de reais e recuperei 2020. Com os seis anos, a média passa de 13,8% para 14,5%. O comparador preserva a série original para permitir a conferência da tabela.
+A tabela 7 do TCC e o anexo B do artigo registram **13,8%** para o Eletroeletrônico. Faltou o escore CRS de 2020. Na reprodução posterior, refiz a estimação em milhares de reais e recuperei esse ano. A média dos seis anos ficou em **14,5%**. O gráfico e o comparador preservam a série publicada.
 
 </Note>
 
@@ -60,38 +60,47 @@ A tabela 7 do TCC tem cinco escores de escala para o Eletroeletrônico. Na revis
 </Visual>
 </Split>
 
-<Finding title="Onde foi maior a distância à fronteira em 2023?">
+<Split>
+<Side>
 
-Os menores escores do ano foram os de Couros e Similares (0,224), Ótico (0,371) e Químico (0,479). O diagnóstico muda quando a comparação fica restrita ao próprio perfil produtivo.
+### E se mudarmos os pares de comparação?
 
-Couros e Similares manteve 0,224 dentro do seu cluster. O Ótico chegou a 1. Para o primeiro, há exemplos de desempenho melhor entre os próprios pares. Para o segundo, a distância aparece ao ampliar a comparação para o polo inteiro.
+Em 2023, Couros e Similares marcou 0,224 tanto diante do polo quanto diante de subsetores com perfil semelhante. Dentro do próprio cluster já havia exemplos de desempenho melhor.
+
+O Ótico passou de 0,371 a 1. Toda a distância aparece ao ampliar a comparação para o polo. No Químico, mudar a referência explica parte da diferença.
 
 [Examinar os 23 escores de 2023 no painel ↗](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=dea&ano=2023#dados)
 
-</Finding>
+</Side>
+<Visual>
+
+<PimPeers />
+
+</Visual>
+</Split>
 
 <Sources>
 
-TCC · pp. 34 e 43–45 · tabela 7 &nbsp;/&nbsp; Artigo · tabela 3 e anexo B
+TCC · pp. 34 e 43–45 · tabela 7 &nbsp;/&nbsp; Artigo · tabela 3 e anexo B &nbsp;/&nbsp; [Escores anuais ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/data/processed/dea_scores.csv)
 
 </Sources>
 
 </Chapter>
 
-<Chapter id="perfis" n="02" label="Perfis produtivos" title="Três perfis de produção">
+<Chapter id="perfis" n="02" label="Perfis produtivos" title="Quem produz em condições parecidas?">
 
 <Split>
 <Side>
 
-O método k-means agrupou subsetores parecidos em três aspectos: o investimento por trabalhador, a massa salarial por trabalhador e o ICMS restituído por real faturado.
+Dezesseis subsetores formam o cluster diversificado e seis são intensivos em capital. Brinquedos ficou sozinho. Em 2021 e 2022, recebeu mais ICMS restituído do que declarou em faturamento.
 
-Os cinco critérios de seleção divergiram. O índice de silhueta, que mede a separação entre clusters, favoreceu três clusters (0,501). Brinquedos ficou sozinho pela exposição fiscal atípica.
+Usei **clusterização por k-means**, uma técnica de aprendizado de máquina não supervisionado. Os cinco critérios de escolha divergiram. A silhueta média, que mede a separação entre os clusters, atingiu seu maior valor com três clusters (0,5012).
 
-O resultado menos intuitivo é o do **Eletroeletrônico**, que cai no cluster diversificado. É o maior subsetor em faturamento, mas investe R$ 363 mil por trabalhador, contra R$ 867 mil na média do cluster intensivo em capital. Isso combina com uma atividade de montagem, grande em volume e menos intensiva em capital por posto.
+**O Eletroeletrônico liderou em faturamento.** Por trabalhador, investiu R$ 363 mil, bem abaixo dos R$ 867 mil do cluster intensivo em capital. Seu perfil o aproxima do cluster diversificado.
 
 <Note>
 
-Os clusters foram definidos nas três razões padronizadas. A projeção por componentes principais representa 91,5% da variância e serve só para a leitura. As razões compartilham componentes com as variáveis da fronteira, então parte da separação incorpora diferenças de produtividade parcial.
+O k-means usa investimento e salários por trabalhador e ICMS restituído por real faturado. Algumas dessas medidas também entram no cálculo da eficiência. Por isso, a separação entre perfis capta, em parte, diferenças de produtividade.
 
 </Note>
 
@@ -138,7 +147,7 @@ TCC · pp. 40–43 e 51 · figura 16 &nbsp;/&nbsp; Artigo · seções 5.2, 5.3 e
 
 <Lede>
 
-Com fronteiras de anos vizinhos, o TCC encontrou queda. Medindo todos os anos contra uma única fronteira, o artigo encontrou um pequeno avanço. Ao conferir o código original, encontrei também uma razão invertida no cálculo da mudança tecnológica.
+O TCC registrou queda de 16,6% por transição anual. O artigo estimou um ganho médio de 1,6%. Para entender a mudança de sinal, voltei aos mesmos pares de anos e encontrei uma razão invertida no código original.
 
 </Lede>
 
@@ -192,26 +201,20 @@ TCC · pp. 47–50 · tabelas 8 e 9 &nbsp;/&nbsp; Artigo · seção 5.4 · tabel
 
 </Chapter>
 
-<Chapter id="dados" n="04" label="Dados por subsetor" title="Seis anos, 137 observações">
+<Chapter id="dados" n="04" label="Incentivos e dados" title="Quanto do incentivo entra no cálculo?">
 
 <Split>
 <Side>
 
-<Lede>
+<PimFiscal />
 
-O painel é muito concentrado. O Eletroeletrônico responde por 47,9% do faturamento, 38,6% do emprego e 53,8% do ICMS restituído.
+O piso de R$ 34,28 bilhões equivale a cerca de **0,31% do PIB brasileiro** em 2023. A parcela federal cobre a Zona Franca de Manaus e a estadual cobre as indústrias do polo. Desses benefícios, só o ICMS restituído tem uma série pública por subsetor.
 
-</Lede>
-
-Os seis maiores subsetores somam cerca de 93% do faturamento. A razão entre incentivo e faturamento tem média de 0,09 e mediana de 0,04. Em Brinquedos, passou de 1,0 em alguns anos: o imposto restituído superou o faturamento declarado.
-
-Os dados vêm da Suframa, com valores a preços de dezembro de 2023 pelo IPCA. Couros e Similares só aparece a partir de 2019.
-
-Este estudo explica os resultados. Os números ficam no painel de dados: lá, cada indicador pode ser consultado por subsetor e ano, a base sai em CSV e cada cálculo tem a sua fonte. Cada indicador do painel traz um link de volta para o capítulo que o interpreta.
+A Suframa revisou o total de ICMS de 2023 para R$ 13,62 bilhões. A estimação preserva a série anterior, de **R$ 13,24 bilhões**, que você encontra no painel.
 
 <Note>
 
-Cada subsetor tem o mesmo peso na média da capa (81,8%). Quando cada observação anual recebe o mesmo peso, a média é 82,1%.
+O painel reúne 137 observações a preços de dezembro de 2023. Em 2018 há 22 subsetores. Couros e Similares entra em 2019, completando os 23.
 
 </Note>
 
@@ -223,25 +226,47 @@ Cada subsetor tem o mesmo peso na média da capa (81,8%). Quando cada observaç�
 </Visual>
 </Split>
 
+<Sources>
+
+Artigo · tabela 1 e seções 4.1 e 5.1 &nbsp;/&nbsp; Suframa · série de estimação e revisão de agosto de 2026
+
+</Sources>
+
 </Chapter>
 
-<Chapter id="conclusoes" label="Conclusões · política industrial" title="Uma meta para todo o polo?">
+<Chapter id="conclusoes" n="05" label="Política industrial" title="Uma meta para todo o polo?">
 
 <Split>
 <Side>
 
 <Lede>
 
-As diferenças entre subsetores sugerem que as contrapartidas dos incentivos precisam levar em conta o perfil produtivo.
+A mesma meta pode cobrar de um subsetor o que depende do acesso a tecnologia e deixar de cobrar de outro o que seus pares já conseguem fazer.
 
 </Lede>
+
+O artigo propõe acompanhar os resultados por perfil produtivo. Com os dados que a Suframa já publica, é possível repetir a avaliação todos os anos.
+
+<Note>
+
+Sem um cenário comparável sem incentivo, o estudo não mede quantos empregos a política criou ou quanto se arrecadaria com sua retirada.
+
+</Note>
 
 </Side>
 <Side>
 
-No Eletroeletrônico e em Duas Rodas, a distância entre os escores sugere investigar porte e gargalos de fornecedores. Em Ótico, Químico e Mineral Não Metálico, vale examinar o acesso à tecnologia e aos processos dos demais subsetores.
+### Processos
 
-A pesquisa compara desempenhos observados. Sem um cenário equivalente sem incentivo, ela não estima quantos empregos a política criou, nem quanto se arrecadaria se fosse retirada.
+Em Couros e Similares, vale investigar o que os pares mais eficientes fazem com recursos parecidos.
+
+### Escala
+
+No Eletroeletrônico e em Duas Rodas, o primeiro passo é identificar restrições de porte e gargalos na rede de fornecedores.
+
+### Tecnologia
+
+Em Ótico, Químico e Mineral Não Metálico, o hiato sugere investigar acesso a tecnologia. A composição do cluster é sensível ao recorte. Cada caso pede confirmação.
 
 </Side>
 </Split>
@@ -254,17 +279,19 @@ TCC · conclusão, pp. 59–61 &nbsp;/&nbsp; Artigo · discussão e recomendaç�
 
 </Chapter>
 
-<Chapter id="metodo" label="Método e fontes" title="Como conferir a pesquisa">
+<Chapter id="metodo" n="06" label="Método e fontes" title="Como conferir a pesquisa">
 
 <Lede>
 
-O TCC foi aprovado com nota 10 de 10, sem pedidos de correção. O artigo foi preparado para o 31º Prêmio Tesouro Nacional (2026), na categoria Avaliações de Políticas Públicas (JEL H25, D24, R58). Cada etapa abaixo traz a especificação, as escolhas e os testes.
+Defendi o TCC em Ciências Econômicas na UFPB, sob orientação do Prof. Dr. Aléssio Tony Cavalcanti de Almeida. A banca atribuiu **nota 10/10**, sem pedidos de correção.
+
+No artigo de 2026, mudei a referência da produtividade. Na reprodução posterior, conferi o que muda ao refazer cada cálculo.
 
 </Lede>
 
 <Method title="Desenho avaliativo">
 
-A Zona Franca de Manaus tem um **piso de R$ 34,28 bilhões** em benefícios fiscais diretamente identificáveis em 2023, cerca de 0,31% do PIB. A política se justifica publicamente por dois resultados, faturamento e emprego. A pergunta deste trabalho é com que **eficiência relativa** o incentivo mensurável e o investimento se convertem nesses dois resultados, subsetor a subsetor.
+A pergunta central é quanto faturamento e emprego cada subsetor alcançou com o investimento e o incentivo estadual disponíveis.
 
 É uma avaliação **ex post** que combina análise de eficiência, avaliação de resultados e dados administrativos. **Não é uma avaliação de impacto.** O desenho é observacional e não há variação exógena nos incentivos, então ele não estima contrafactual nem efeito causal. Três perguntas avaliativas organizam o trabalho:
 
@@ -286,8 +313,8 @@ A Zona Franca de Manaus tem um **piso de R$ 34,28 bilhões** em benefícios fisc
 
 - **Câmbio:** o investimento é divulgado em dólares e foi convertido pela média anual das cotações diárias de compra e venda do Banco Central.
 - **Deflação:** todas as variáveis monetárias estão a preços de dezembro de 2023, pelo IPCA (SIDRA/IBGE).
-- **Painel:** 137 observações de 23 subsetores, levemente desbalanceado porque Couros não registrou operação em 2018. Não há valores nulos em insumos ou resultados, o que preserva a viabilidade dos programas lineares.
-- **Sem aparar caudas:** a winsorização nos percentis 1 e 99 alterava escores individuais em até 0,14. Ficou a especificação sem tratamento, mais transparente e integralmente reproduzível.
+- **Painel:** 137 observações de 23 subsetores, levemente desbalanceado porque Couros não registrou operação em 2018. Em 2023, o ICMS observado do Madeireiro foi zero. Só no modelo entrou R$ 1 para manter o insumo positivo. O CSV diferencia os dois valores.
+- **Valores extremos.** O TCC descreve winsorização nos percentis 1 e 99 (seção 4.3). No artigo, o teste mudou escores em até 0,14 e os extremos foram mantidos (seção 4.1). A etapa 09 do código usa a base sem aparar as caudas.
 - **Só o ICMS entra na fronteira.** As rubricas federais da ZFM não têm série pública desagregada por subsetor, e algumas são publicadas junto com outros regimes regionais. A parcela federal só dimensiona a materialidade fiscal.
 
 O painel é muito concentrado. O Eletroeletrônico responde por 47,9% do faturamento, 38,6% do emprego e 53,8% do ICMS restituído, e os seis maiores subsetores somam cerca de 93% do faturamento. A razão incentivo/faturamento tem média de 0,09 e mediana de 0,04. Em Brinquedos, ela passou de 1,0 em alguns anos: o imposto restituído superou o faturamento declarado.
@@ -323,7 +350,7 @@ Cada escolha da especificação tem uma justificativa:
 
 <Method title="Clusterização por k-means dos perfis produtivos">
 
-Antes da metafronteira, era preciso saber quais subsetores compartilham tecnologia. As médias 2018–2023 das três razões estruturais, por subsetor, foram padronizadas (z-score) e submetidas à **clusterização por k-means com inicialização k-means++** (Arthur e Vassilvitskii, 2007), um modelo de aprendizado de máquina não supervisionado.
+O texto do TCC (seção 4.4) e o do artigo (seção 4.2) descrevem a padronização do painel empilhado. Na [etapa 08 do código](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/scripts/08_kmeans_cluster.py), calculo primeiro as médias das três razões para cada subsetor. Padronizo essas 23 médias por variável e aplico **k-means com inicialização k-means++** (Arthur e Vassilvitskii, 2007). O cluster permanece fixo ao longo dos anos.
 
 - **Escolha de k.** Cinco critérios internos de validação não convergiram para o mesmo número de clusters. A regra de desempate foi o maior **coeficiente de silhueta** médio (Milligan e Cooper, 1985): k = 3, com 0,5012, acima do limiar de 0,50 associado a uma estrutura razoável (Kaufman e Rousseeuw, 1990).
 - **Estabilidade.** Por reamostragem, o **índice Rand ajustado (ARI)** médio foi 0,621.
@@ -335,8 +362,6 @@ Antes da metafronteira, era preciso saber quais subsetores compartilham tecnolog
 | 1 · dependência fiscal atípica | 49 | 5.112 | 0,631 | 1 |
 | 2 · diversificado | 225 | 4.259 | 0,057 | 16 |
 | 3 · capital-intensivo | 867 | 8.188 | 0,071 | 6 |
-
-O resultado mais contraintuitivo: o **Eletroeletrônico cai no cluster diversificado**, não no capital-intensivo. É o maior subsetor em faturamento, mas investe R$ 363 mil por trabalhador, contra R$ 867 mil da média do cluster 3. Isso é coerente com uma atividade predominantemente de montagem: grande em volume, mas não a mais intensiva em capital por posto. É o tipo de distinção que a análise agregada dissolve.
 
 <Callout type="warning" title="Uma ressalva da própria clusterização">
 Brinquedos é o único integrante do primeiro cluster. Seu escore interno é 1 por convenção.
@@ -354,13 +379,13 @@ Cada cluster tem a sua fronteira, e a **metafronteira** envolve as tecnologias d
 TGR = θ_meta / θ_cluster
 ```
 
-O Ótico e o Mineral Não Metálico chegaram à fronteira do próprio grupo todos os anos. Quando a referência passa a ser o polo inteiro, os escores médios são **0,383 e 0,341**. Essa distância mostra quanto a escolha dos pares de comparação pesa no resultado. Os dados não permitem atribuí-la à gestão das empresas.
+O Ótico e o Mineral Não Metálico chegaram à fronteira do próprio cluster todos os anos. Quando a referência passa a ser o polo inteiro, os escores médios são **0,383 e 0,341**. Essa distância mostra quanto a escolha dos pares de comparação pesa no resultado. Os dados não permitem atribuí-la à gestão das empresas.
 
 </Method>
 
 <Method title="Resultados por subsetor">
 
-A eficiência técnica média é **0,818** pela média das médias por subsetor, e 0,821 nas 137 observações. 68 observações (49,6%) ficam sobre a fronteira. É uma proporção alta, mas esperada com retornos variáveis, dois insumos, dois resultados e cerca de vinte unidades por corte: a fronteira convexa tem alta dimensionalidade efetiva. Sob retornos constantes, a média cai para **0,364**.
+Com o mesmo peso para cada subsetor, as médias são **0,818** com retornos variáveis e **0,362** com retornos constantes. Por observação anual, são 0,821 e 0,364. Há 137 escores VRS e 136 CRS disponíveis. Com retornos variáveis, 68 das 137 observações (49,6%) estão na fronteira. A proporção reflete também a dimensão da análise, com dois insumos e dois resultados para 22 ou 23 unidades por ano.
 
 | Cluster / subsetor | θ VRS | θ CRS | Escala | TGR |
 |---|---|---|---|---|
@@ -424,7 +449,7 @@ A melhor prática de cada ano se aproximou da fronteira global (BPC 1,160), enqu
 A [etapa 12](https://github.com/v1nometrics/tcc-pim-resultados/blob/3a9fbed4869b816ed3aece2da73d8eb1837ba3cc/scripts/12_malmquist_global.py) reestima as fronteiras em Python com HiGHS. Os 45 valores da tabela 4 do artigo coincidem a três casas decimais. Os [114 pares anuais em CSV](https://v1nometrics.github.io/tcc-pim-resultados/malmquist-global.csv) incluem os componentes do índice. Na regressão do TCC, a nova execução preservou sinais e significância, mas os coeficientes e intervalos mudaram.
 
 <Callout type="decision" title="Por que não há segundo estágio">
-O TCC tinha uma regressão de Simar e Wilson (2007) explicando os escores por variáveis estruturais. No artigo ela saiu. O procedimento permite inferência em DEA de dois estágios sob a **hipótese de separabilidade**, mas as três variáveis estruturais disponíveis compartilham componentes com os insumos e resultados da própria fronteira. Um coeficiente "significativo" ali seria parcialmente mecânico.
+O TCC tinha uma regressão de Simar e Wilson (2007) explicando os escores por variáveis estruturais. No artigo, retirei essa regressão. O procedimento permite inferência em DEA de dois estágios sob a **hipótese de separabilidade**, mas as três variáveis estruturais disponíveis compartilham componentes com os insumos e resultados da própria fronteira. Um coeficiente "significativo" ali seria parcialmente mecânico.
 </Callout>
 
 </Method>
@@ -464,7 +489,9 @@ O TCC tinha uma regressão de Simar e Wilson (2007) explicando os escores por va
 
 GOMES, Vinícius Torres Nóbrega. *Eficiência de conversão de incentivos fiscais no Polo Industrial de Manaus (2018–2023): evidências setoriais.* Trabalho de Conclusão de Curso (Ciências Econômicas), Universidade Federal da Paraíba, João Pessoa, 2026.
 
-[Guia de versões e fontes](https://github.com/v1nometrics/tcc-pim-resultados/blob/3a9fbed4869b816ed3aece2da73d8eb1837ba3cc/PESQUISA.md)
+*Análise de eficiência no Polo Industrial de Manaus sob o regime de incentivos fiscais: heterogeneidade subsetorial (2018–2023).* Artigo preparado para o 31º Prêmio Tesouro Nacional, categoria Artigos em Avaliações de Políticas Públicas, 2026. JEL H25, D24, R58.
+
+[Guia de versões e fontes](https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/PESQUISA.md)
 
 ### Referências principais
 

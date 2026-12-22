@@ -7,31 +7,31 @@ import { measures, scores, panelUrl } from "./pim-scores";
 
 const copy = {
   "pt-BR": {
-    sector: "Subsetor", period: "Período", average: "Média", paths: ["Escala", "Hiato tecnológico", "Grupo unitário"],
-    metrics: ["Técnica · VRS", "Técnica · CRS", "Escala", "Dentro do grupo", "Hiato · TGR"],
+    sector: "Subsetor", period: "Período", average: "Média", paths: ["Escala", "Hiato tecnológico", "Cluster unitário"],
+    metrics: ["Técnica · VRS", "Técnica · CRS", "Escala", "No cluster", "Hiato · TGR"],
     panel: "Série anual", empty: "sem observação", missing: "sem escore",
     note: "Escores de 0 a 1. A média usa os anos disponíveis para cada indicador.",
     scale: "Faltam CRS e escala do Eletroeletrônico em 2020.",
     leather: "Couros e Similares não operou em 2018.",
-    single: "Brinquedos está sozinho no grupo. O escore interno vale 1 por convenção.",
+    single: "Brinquedos está sozinho no cluster. O escore interno vale 1 por convenção.",
   },
   en: {
-    sector: "Subsector", period: "Period", average: "Mean", paths: ["Scale", "Technology gap", "Single member"],
-    metrics: ["Technical · VRS", "Technical · CRS", "Scale", "Within group", "Gap ratio · TGR"],
+    sector: "Subsector", period: "Period", average: "Mean", paths: ["Scale", "Technology gap", "Singleton cluster"],
+    metrics: ["Technical · VRS", "Technical · CRS", "Scale", "Within cluster", "Gap ratio · TGR"],
     panel: "Annual data (PT)", empty: "no observation", missing: "no score",
     note: "Scores range from 0 to 1. Each mean uses the available years for that measure.",
     scale: "Electronics has no CRS or scale score for 2020.",
     leather: "Leather had no operations in 2018.",
-    single: "Toys is the only member of its group. Its within-group score is 1 by convention.",
+    single: "Toys is the only member of its cluster. Its within-cluster score is 1 by convention.",
   },
   es: {
-    sector: "Subsector", period: "Periodo", average: "Media", paths: ["Escala", "Brecha tecnológica", "Grupo unitario"],
-    metrics: ["Técnica · VRS", "Técnica · CRS", "Escala", "Dentro del grupo", "Brecha · TGR"],
+    sector: "Subsector", period: "Periodo", average: "Media", paths: ["Escala", "Brecha tecnológica", "Clúster unitario"],
+    metrics: ["Técnica · VRS", "Técnica · CRS", "Escala", "En el clúster", "Brecha · TGR"],
     panel: "Serie anual (PT)", empty: "sin observación", missing: "sin puntuación",
     note: "Puntuaciones de 0 a 1. Cada media incluye los años disponibles para ese indicador.",
     scale: "Faltan los valores de CRS y escala de Electrónica en 2020.",
     leather: "El subsector del cuero no operó en 2018.",
-    single: "Juguetes es el único miembro de su grupo. Su eficiencia interna vale 1 por convenio.",
+    single: "Juguetes es el único miembro de su clúster. Su eficiencia interna vale 1 por convenio.",
   },
 };
 
@@ -45,6 +45,8 @@ export function PimComparison({ locale }: { locale: Locale }) {
   const c = copy[locale];
   const [pair, setPair] = useState(examples[0]);
   const [year, setYear] = useState<number | null>(null);
+  const activeExample = examples.findIndex(row => row.every((name, i) => pair[i] === name));
+  const indicator = ["escala", "tgr", "interna"][activeExample] ?? "dea";
   const label = locale === "en" ? "nameEn" : locale === "es" ? "nameEs" : "name";
   const options = [...data.subsectors].sort((a, b) => a[label].localeCompare(b[label], locale));
   const names = pair.map(name => options.find(s => s.name === name)![label]);
@@ -56,7 +58,7 @@ export function PimComparison({ locale }: { locale: Locale }) {
       <div className="pim-board">
         <div className="pim-paths">
           {examples.map((example, i) => (
-            <button type="button" key={example[0]} aria-pressed={example.every((n, j) => n === pair[j])}
+            <button type="button" key={example[0]} aria-pressed={i === activeExample}
               onClick={() => { setPair(example); setYear(null); }}>
               {c.paths[i]}
             </button>
@@ -108,7 +110,7 @@ export function PimComparison({ locale }: { locale: Locale }) {
         </div>
         <div className="links">
           {pair.map((name, i) => (
-            <a key={name} href={panelUrl(name, year ?? 2023)} target="_blank" rel="noopener noreferrer">
+            <a key={name} href={panelUrl(name, year ?? 2023, indicator, locale)} target="_blank" rel="noopener noreferrer">
               {c.panel} · {names[i]} ↗
             </a>
           ))}

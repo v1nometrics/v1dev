@@ -11,7 +11,7 @@ const es: Copy = {
   works: {
     "tcc-pim": {
       word: "manaus",
-      ask: "¿qué subsectores convierten con mayor eficiencia los incentivos y la inversión en facturación y empleo?",
+      ask: "¿qué subsectores convierten con mayor eficiencia los incentivos fiscales y la inversión en facturación y empleo?",
       rule: "cinco métodos en secuencia: fronteras dea, clusterización con k-means (un modelo de aprendizaje automático no supervisado), una metafrontera, el índice de malmquist global y su descomposición. cada etapa responde lo que la anterior no podía.",
       then: "en mi mac quería bajar el volumen de una llamada sin tocar la música. así nació timbr.",
       near: ["la nota sobre escribir la ecuación antes del código"],

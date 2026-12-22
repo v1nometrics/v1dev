@@ -36,9 +36,10 @@ export function publicMetadata({
   const work = section === "blog" ? reads[slug] : section === "lab" ? slug : undefined;
   const cover = trail.find((item) => item.slug === work)?.slug ?? "index";
   const file = cover === "tcc-pim" ? cover + "-" + locale : cover;
+  const version = cover === "tcc-pim" ? "20261222" : SHARE_VERSION;
   const images = [
     {
-      url: getAbsoluteUrl(`/share/v3/${file}.png?v=${SHARE_VERSION}`),
+      url: getAbsoluteUrl(`/share/v3/${file}.png?v=${version}`),
       width: 1200,
       height: 630,
       type: "image/png",

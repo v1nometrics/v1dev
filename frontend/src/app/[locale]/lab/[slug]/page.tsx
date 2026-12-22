@@ -5,7 +5,7 @@ import { MdxArticle } from "@/components/mdx/mdx-article";
 import type { Locale } from "@/i18n";
 import { getAllNotes, getAllPosts, getAllProjects, getProjectBySlug, projectMetadata } from "@/lib/content";
 import { publicMetadata } from "@/lib/metadata";
-import { calculateReadingTime } from "@/lib/utils";
+import { calculateReadingTime, studyReadingTime } from "@/lib/utils";
 import { V3WorkPage } from "@/v3/pages/work-page";
 
 export function generateStaticParams() {
@@ -52,7 +52,7 @@ export default async function LabProjectPage({
 
   const allProjects = getAllProjects(loc);
   const allWriting = [...getAllPosts(loc), ...getAllNotes(loc)];
-  const readingMinutes = calculateReadingTime(project.content);
+  const readingMinutes = project.layout === "study" ? studyReadingTime(project.content) : calculateReadingTime(project.content);
 
   return (
     <V3WorkPage

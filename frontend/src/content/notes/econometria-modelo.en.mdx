@@ -15,9 +15,9 @@ Writing those three estimands down before writing code reshaped the whole system
 
 ## When cleaning the data hides the signal
 
-In my [undergraduate thesis on the Manaus Industrial Pole](/lab/tcc-pim), I evaluated 137 observations across 23 industrial subsectors using Data Envelopment Analysis (DEA). Automatic winsorising at the 1st and 99th percentiles looked like textbook data hygiene, yet it shifted individual efficiency scores by up to 0.14.
+My [undergraduate thesis on the Manaus Industrial Pole](/lab/tcc-pim) compared the efficiency of 23 subsectors across 137 observations. Section 4.3 described winsorisation, capping extreme values at the 1st and 99th percentiles.
 
-Because the specification was settled upfront, it was clear that trimming the tails was not removing noise: it was erasing the atypical fiscal dependence the study was meant to explain. I kept the raw specification, transparent and fully reproducible.
+In the paper I measured what that choice changed. A subsector’s score could shift by up to 0.14 on a scale from 0 to 1. In Toys, for example, refunded ICMS exceeded revenue twice. That unusual exposure was part of the question. Section 4.1 of the paper retained the observed values.
 
 ## What changed between estimates
 

@@ -1,3 +1,5 @@
+import { PimCover } from "@/components/lab/pim-cover";
+import { researchUrl } from "@/components/lab/pim-scores";
 import { Translated } from "../components/translated";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -27,13 +29,18 @@ export function V3WorkPage({
   body: ReactNode;
 }) {
   const c = copyFor(locale);
-  // The study's four chapters, as on the research panel.
+  const study = project.layout === "study";
   const chapters = {
-    "pt-BR": ["eficiência", "perfis", "produtividade", "dados"],
-    en: ["efficiency", "profiles", "productivity", "data"],
-    es: ["eficiencia", "perfiles", "productividad", "datos"],
+    "pt-BR": ["escala", "perfis", "produtividade", "incentivos", "conclusões", "método"],
+    en: ["scale", "profiles", "productivity", "incentives", "conclusions", "method"],
+    es: ["escala", "perfiles", "productividad", "incentivos", "conclusiones", "método"],
   }[locale];
-  const chapterIds = ["eficiencia", "perfis", "produtividade", "dados"];
+  const chapterIds = ["eficiencia", "perfis", "produtividade", "dados", "conclusoes", "metodo"];
+  const chartHint = {
+    "pt-BR": "selecione um ano para comparar",
+    en: "select a year to compare",
+    es: "elige un año para comparar",
+  }[locale];
   const slug = project.slug as WorkSlug;
   const w = c.works[slug];
   const area = areaForProject(project);
@@ -69,15 +76,23 @@ export function V3WorkPage({
                 <span className="full"><Translated text={w.ask} /></span>
               </h1>
               <p className="lead"><Translated text={project.summary} /></p>
-              {project.layout === "study" && (
-                <nav className="ch-index" aria-label={c.ui.chaptersNav}>
-                  {chapters.map((label, i) => (
-                    <a key={label} href={`#${chapterIds[i]}`}>
-                      <span>{String(i + 1).padStart(2, "0")}</span>
-                      {label}
-                    </a>
-                  ))}
-                </nav>
+              {study && (
+                <>
+                  <nav id="capitulos" className="ch-index" aria-label={c.ui.chaptersNav}>
+                    {chapters.map((label, i) => (
+                      <a key={label} href={`#${chapterIds[i]}`}>
+                        <span>{String(i + 1).padStart(2, "0")}</span>
+                        {label}
+                      </a>
+                    ))}
+                  </nav>
+                  <div className="study-access">
+                    {project.links.slice(0, 2).map(({ href, label }) => (
+                      <a className="link" key={href} href={researchUrl(href, locale)}
+                        target="_blank" rel="noopener noreferrer">{label} ↗</a>
+                    ))}
+                  </div>
+                </>
               )}
             </div>
 
@@ -86,97 +101,117 @@ export function V3WorkPage({
               alt={w.alt}
               locale={locale}
               backSlug={project.slug}
-              captionRest={project.period}
+              front={study ? <PimCover locale={locale} /> : undefined}
+              captionRest={study ? chartHint : project.period}
               autoPlay
             />
           </div>
           <WorkStrip locale={locale} projects={ordered} currentSlug={project.slug} />
         </section>
 
-        <Section
-          label={c.ui.sheet}
-          hue={area.tone}
-          rail={
-            <>
-              <p>
-                {readingMinutes} {c.ui.readingMinutes}
-              </p>
-              <p className="plate-note">
-                <strong>{c.ui.cover}</strong>
-                <br />
-                {w.caption}
-              </p>
-              <Link className="link" href={areaHref(locale, project.group)}>
-                ← {c.ui.backArea}
-              </Link>
-            </>
-          }
-        >
-          <p className="big name">{project.title}</p>
-          {project.metrics.length > 0 && (
-            <dl className="metrics">
-              {project.metrics.map((met, i) => (
-                <div key={i} className="rise">
-                  <dt>{met.label}</dt>
-                  <dd>{met.value}</dd>
-                </div>
+        {study ? (
+          <div className="study-credit band">
+            <div>
+              <p>{project.title}</p>
+              <p>Vinícius Torres Nóbrega Gomes · UFPB · 2026 · {readingMinutes} {c.ui.readingMinutes}</p>
+            </div>
+            <div className="links">
+              {project.links.slice(2).map(({ href, label }) => (
+                <a className="link" key={href} href={researchUrl(href, locale)}
+                  target="_blank" rel="noopener noreferrer">{label} ↗</a>
               ))}
-            </dl>
-          )}
-          <dl className="sheet">
-            <div>
-              <dt>{c.ui.for}</dt>
-              <dd>{project.org}</dd>
             </div>
-            <div>
-              <dt>{c.ui.role}</dt>
-              <dd>{project.role}</dd>
-            </div>
-            <div>
-              <dt>{c.ui.period}</dt>
-              <dd>{project.period}</dd>
-            </div>
-            <div>
-              <dt>{c.ui.state}</dt>
-              <dd>{statusLabel[locale][project.status]}</dd>
-            </div>
-            <div>
-              <dt>stack</dt>
-              <dd>{project.stack.join(", ")}</dd>
-            </div>
-            {project.links.length > 0 && (
-              <div>
-                <dt>{c.ui.links}</dt>
-                <dd className="links">
-                  {project.links.map((l) => {
-                    const resolved = resolveHref(locale, l.href);
-                    return resolved.external ? (
-                      <a
-                        key={l.href}
-                        className="link"
-                        href={resolved.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {l.label} ↗
-                      </a>
-                    ) : (
-                      <Link key={l.href} className="link" href={resolved.href}>
-                        {l.label} →
-                      </Link>
-                    );
-                  })}
-                </dd>
-              </div>
+          </div>
+        ) : (
+          <Section
+            label={c.ui.sheet}
+            hue={area.tone}
+            rail={
+              <>
+                <p>
+                  {readingMinutes} {c.ui.readingMinutes}
+                </p>
+                <p className="plate-note">
+                  <strong>{c.ui.cover}</strong>
+                  <br />
+                  {w.caption}
+                </p>
+                <Link className="link" href={areaHref(locale, project.group)}>
+                  ← {c.ui.backArea}
+                </Link>
+              </>
+            }
+          >
+            <p className="big name">{project.title}</p>
+            {project.metrics.length > 0 && (
+              <dl className="metrics">
+                {project.metrics.map((met, i) => (
+                  <div key={i} className="rise">
+                    <dt>{met.label}</dt>
+                    <dd>{met.value}</dd>
+                  </div>
+                ))}
+              </dl>
             )}
-          </dl>
-        </Section>
+            <dl className="sheet">
+              <div>
+                <dt>{c.ui.for}</dt>
+                <dd>{project.org}</dd>
+              </div>
+              <div>
+                <dt>{c.ui.role}</dt>
+                <dd>{project.role}</dd>
+              </div>
+              <div>
+                <dt>{c.ui.period}</dt>
+                <dd>{project.period}</dd>
+              </div>
+              <div>
+                <dt>{c.ui.state}</dt>
+                <dd>{statusLabel[locale][project.status]}</dd>
+              </div>
+              <div>
+                <dt>stack</dt>
+                <dd>{project.stack.join(", ")}</dd>
+              </div>
+              {project.links.length > 0 && (
+                <div>
+                  <dt>{c.ui.links}</dt>
+                  <dd className="links">
+                    {project.links.map((l) => {
+                      const resolved = resolveHref(locale, l.href);
+                      return resolved.external ? (
+                        <a
+                          key={l.href}
+                          className="link"
+                          href={resolved.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {l.label} ↗
+                        </a>
+                      ) : (
+                        <Link key={l.href} className="link" href={resolved.href}>
+                          {l.label} →
+                        </Link>
+                      );
+                    })}
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </Section>
+        )}
 
         {body}
 
-        <Section label={c.ui.criterion} cls="close">
-          <Spoken className="big" text={w.rule} />
-          <h3 className="tag">{c.ui.linked}</h3>
+        <Section label={study ? c.ui.linked : c.ui.criterion} cls="close">
+          {!study && (
+            <>
+              <Spoken className="big" text={w.rule} />
+              <h3 className="tag">{c.ui.linked}</h3>
+            </>
+          )}
           {(trailEntry?.near ?? []).map((nearSlug, i) => (
             <NearLink
               key={nearSlug}

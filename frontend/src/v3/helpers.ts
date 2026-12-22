@@ -1,5 +1,6 @@
 import { localPath, plainPath } from "@/config/site";
 import type { Locale } from "@/i18n";
+import { monthNames } from "@/lib/dates";
 import type { ContentMeta, ProjectMeta } from "@/lib/content";
 import { copyFor } from "./copy";
 import { areas, order, screens, trail, type PageKey, type Tone, type WorkSlug } from "./story";
@@ -60,11 +61,9 @@ export function orderedProjects(projects: ProjectMeta[]): ProjectMeta[] {
 }
 
 export function formatDay(dateStr: string, locale: Locale): string {
-  const tag = locale === "pt-BR" ? "pt-BR" : locale === "es" ? "es-ES" : "en-GB";
-  return new Date(dateStr + "T12:00:00")
-    .toLocaleDateString(tag, { day: "numeric", month: "short", year: "numeric" })
-    .replaceAll(".", "")
-    .toLowerCase();
+  // The calendar and the server must agree even when browser ICU abbreviates September differently.
+  const [year, month, day] = dateStr.slice(0, 10).split("-").map(Number);
+  return [day, monthNames(locale)[month - 1], year].join(locale === "pt-BR" ? " de " : " ");
 }
 
 export function resolveHref(locale: Locale, href: string): { href: string; external: boolean } {

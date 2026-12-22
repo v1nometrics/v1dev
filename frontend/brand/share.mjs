@@ -11,7 +11,9 @@ async function generate() {
     const page = await browser.newPage({viewport:{width:1600,height:1100}, deviceScaleFactor:2, reducedMotion:"reduce"});
     await page.goto(base + "/lab");
     const paths = await page.locator("main a[href^='/lab/']").evaluateAll(as => [...new Set(as.map(a => a.pathname))]);
+    if (process.argv[3] && !paths.includes("/lab/" + process.argv[3])) throw Error("Unknown project");
     for (const path of ["/", ...paths]) {
+      if (process.argv[3] && path !== "/lab/" + process.argv[3]) continue;
       const locales = path === "/lab/tcc-pim" ? ["en", "pt-BR", "es"] : ["en"];
       for (const locale of locales) {
         await page.goto(base + (locale === "en" ? "" : "/" + locale) + path);
@@ -19,10 +21,18 @@ async function generate() {
         const slug = path.split("/").pop() || "index";
         await page.evaluate(async ({home, number}) => {
           await document.fonts.ready;
-          const canvas = document.querySelector("main canvas");
-          const art = new Image();
-          art.src = canvas.toDataURL();
-          await art.decode();
+          const plot = document.querySelector("main .pim-cover");
+          const art = plot ? document.createElement("div") : new Image();
+          if (plot) {
+            // Keep the real SVG and its container-relative typography in the central square crop.
+            const copy = plot.cloneNode(true);
+            copy.style.height = "100%";
+            copy.querySelector(".pc-head span").prepend("Manaus · ");
+            art.append(copy);
+          } else {
+            art.src = document.querySelector("main canvas").toDataURL();
+            await art.decode();
+          }
           const img = new Image();
           img.src = "/portrait.webp";
           await img.decode();
@@ -47,7 +57,7 @@ async function generate() {
             text("vinícius\ntorres", "left:300px;top:161px;width:600px;text-align:center;letter-spacing:-.08em;font:500 163px/.92 "+sans);
             text("joão pessoa  →  alicante", "left:300px;top:529px;width:600px;text-align:center;font:400 25px "+mono);
           } else {
-            place(art,"width:504px;height:630px;left:348px;top:0");
+            place(art,"width:504px;height:630px;left:348px;top:0;container-type:inline-size");
             text("›v1_", "left:44px;top:39px;font:500 50px "+mono);
             text("vinícius\ntorres","left:44px;bottom:48px;letter-spacing:-.065em;font:500 64px/.94 "+sans);
             text("v1torres.dev","right:44px;bottom:48px;font:400 27px "+mono);

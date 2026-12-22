@@ -11,7 +11,7 @@ const en: Copy = {
   works: {
     "tcc-pim": {
       word: "manaus",
-      ask: "which subsectors turn incentives and investment into revenue and jobs most efficiently?",
+      ask: "which subsectors turn tax incentives and investment into revenue and jobs most efficiently?",
       rule: "five methods in sequence: dea frontiers, k-means clustering (an unsupervised machine learning model), a metafrontier, a global malmquist index and its decomposition. each step answers what the previous one could not.",
       then: "on my mac, i wanted to turn down a call without touching the music. that’s how timbr started.",
       near: ["the note on writing the equation before the code"],
