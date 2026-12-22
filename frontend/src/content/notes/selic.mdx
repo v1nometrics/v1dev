@@ -39,8 +39,6 @@ Mas novembro de 2021 tinha uma particularidade. Não houve reunião do Comitê d
 
 Conferi as 80 decisões que entraram em vigor no período. Sete já tinham sido anunciadas na data de previsão. Em **decisão no mês**, mantive as outras 73, incluindo 43 mudanças e 30 manutenções. A ordem se inverteu. O erro absoluto médio foi de **32,16 pontos-base** com histórico e Focus, contra **40,41** ao repetir a taxa. Usei as datas só para separar as previsões depois do teste.
 
-Na linha 342, hoje eu escreveria uma pergunta. Quanto me custa errar por 150 pontos-base em outubro e quanto me custa antecipar uma alta que nunca veio em novembro?
-
 ## Como fiz o teste?
 
 Comecei com oito anos de dados. A cada mês, acrescentei uma observação e reestimei as regressões para prever a meta em vigor no fim do mês seguinte. Incluí também os meses sem reunião.
@@ -48,6 +46,14 @@ Comecei com oito anos de dados. A cada mês, acrescentei uma observação e rees
 Primeiro usei a última taxa e sua variação mais recente. Depois incluí a distância entre a expectativa de inflação do Focus para os 12 meses seguintes e a meta de inflação. Por fim, acrescentei o desvio do Índice de Atividade Econômica do Banco Central (IBC-Br) em relação à sua tendência dos últimos três anos.
 
 Escolhi o período e os modelos depois de conhecer a série. Usei defasagens para respeitar os prazos de divulgação, mas o IBC-Br incorpora revisões posteriores. O teste é retrospectivo e mede o erro de previsão. A taxa ideal de juros é outra pergunta.
+
+## O que eu escreveria hoje
+
+Em 2024, o que me incomodava era o R² ter caído. Hoje, a anotação que mais me interessa naquele script é a da linha 341.
+
+Refiz a conta e vi o R² cair sem que os erros mudassem. Quando passei a testar as previsões, bastou mudar o peso dos erros grandes ou os meses que entravam na comparação para mudar qual modelo se saía melhor.
+
+Se eu voltasse àquela aula de Econometria, começaria por uma pergunta que na época deixei para o fim. Para que, exatamente, eu quero usar esse modelo?
 
 [código, dados e método no GitHub ↗](https://github.com/v1nometrics/selic-em-tempo) · [baixar o estudo em R, os dados e os testes (ZIP) ↓](/blog/selic/selic.zip)
 

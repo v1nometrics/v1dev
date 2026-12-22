@@ -37,8 +37,6 @@ Pero en noviembre de 2021 no hubo reunión de política monetaria. ¿Cuánto de 
 
 Revisé las 80 decisiones que entraron en vigor en el periodo. Siete ya se conocían en la fecha de la previsión. En **decisión del mes** conservé las otras 73, con 43 cambios y 30 decisiones de mantener el tipo. El orden se invirtió. El error absoluto medio fue de **32,16 puntos básicos** con el historial y Focus, frente a **40,41** al repetir el tipo. Solo usé las fechas para agrupar las previsiones una vez terminada la prueba.
 
-Hoy apuntaría esta pregunta en la línea 342. ¿Cuánto me cuesta equivocarme en 150 puntos básicos en octubre y cuánto me cuesta anticipar una subida que nunca llegó en noviembre?
-
 ## ¿Cómo hice la prueba?
 
 Empecé con ocho años de datos. Cada mes añadí una observación y volví a estimar las regresiones para predecir la meta vigente al cierre del mes siguiente, incluso en los meses sin reunión de política monetaria.
@@ -46,6 +44,14 @@ Empecé con ocho años de datos. Cada mes añadí una observación y volví a es
 Primero usé el último tipo y su variación más reciente. Después añadí la diferencia entre la expectativa de inflación a doce meses de la encuesta Focus y la meta de inflación. Por último, incorporé la desviación del índice de actividad económica del banco central (IBC-Br) respecto a su tendencia de los últimos tres años.
 
 Elegí el periodo y los modelos después de conocer la serie. Introduje retardos para tener en cuenta los plazos de publicación, pero el IBC-Br incluye revisiones posteriores. Esta prueba retrospectiva mide errores de predicción. No permite determinar cuál debería haber sido el tipo de interés.
+
+## Lo que escribiría hoy
+
+En 2024 me preocupaba la caída del R². Hoy, de todas las anotaciones de aquel script, la que más me interesa es la de la línea 341.
+
+Al repetir el ejercicio, vi que el R² bajaba y los errores seguían siendo los mismos. Cuando pasé a evaluar las previsiones, bastó con dar más peso a los errores grandes o cambiar los meses de la comparación para que otro modelo quedara en primer lugar.
+
+Si volviera a aquella clase de Econometría, empezaría por una pregunta que entonces dejé para el final. ¿Para qué quiero usar exactamente este modelo?
 
 [código, datos y método en GitHub ↗](https://github.com/v1nometrics/selic-em-tempo) · [descargar el estudio en R, los datos y las pruebas (ZIP) ↓](/blog/selic/selic.zip)
 
