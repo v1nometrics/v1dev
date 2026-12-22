@@ -137,7 +137,7 @@ const en: Copy = {
     },
   },
   chapters: {
-    "tcc-pim": "i compared 23 subsectors of the manaus industrial pole, year by year, from 2018 to 2023.",
+    "tcc-pim": "six of the 23 subsectors i studied reached the technical frontier every year from 2018 to 2023. among them, scale efficiency was 13.8% in electronics and 95.9% in textiles.",
     saep: "every day, the system reads more than 35,000 public records and brings together texts that say the same thing in other words.",
     "sip-stance": "from january to october 2026, we classified 1,210,360 comments. today, only 2.3% go to the llm in sentiment analysis.",
     timbr: "timbr lives in the notch: a mixer, an equaliser and a record of the path the sound takes.",
@@ -279,7 +279,7 @@ const en: Copy = {
     onPage: "on this page",
     sections: { about: "about me", path: "career", method: "how i work", stack: "stack", activity: "github", languages: "languages" },
     story: [
-      ["i am from joão pessoa. while studying economics at the federal university of paraíba, ufpb, i spent a year as an economist intern at cinep, the state development company. in ", { to: "/lab/tcc-pim", text: "my undergraduate thesis" }, ", i tested a hypothesis. sectors with different technologies should not be measured against a single frontier, and part of what looks like inefficiency is really a technology gap between clusters."],
+      ["i am from joão pessoa. while studying economics at the federal university of paraíba, ufpb, i spent a year as an economist intern at cinep, the state development company. in ", { to: "/lab/tcc-pim", text: "my undergraduate thesis" }, ", i tested whether a sector’s technology changes how we measure its efficiency. for example, the optical subsector averaged 100% efficiency against its peers and 38.3% against the whole industrial pole."],
       ["before cinep, i worked at a digital product launch company in são paulo and co-founded nacional media in joão pessoa, a programmatic media agency for local businesses. running it meant other people's salaries depended on my decisions, and that taught me more about managing than any course. it happened as i was starting university, just before economics and data science took over."],
       ["then i joined innovatis, a consultancy that secures public funding and runs government projects. there, the question came from whoever needed to fund a project. an amendment and a programme could describe the same thing in different words. i built a ", { to: "/lab/saep", text: "search that brought the two texts together" }, " and showed the team where each result came from. that year i was named ", { to: "https://www.linkedin.com/posts/v1torres_fecho-2025-com-um-sentimento-forte-de-gratid%C3%A3o-share-7408542747587997697-ETth/", text: "employee of the year" }, ", by a vote of the whole company combined with performance criteria."],
       ["i was innovatis’s first data scientist. as demand for analysis grew, i built the data team and took on technical leadership. i also helped plan fieldwork, moved our services to a private aws network and automated deployments so we could ", { to: "/lab/infra-aws", text: "go back to a known version" }, "."],

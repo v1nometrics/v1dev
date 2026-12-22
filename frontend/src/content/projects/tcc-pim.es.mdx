@@ -7,20 +7,36 @@ status: "completed"
 period: "2025 — 2026"
 order: 1
 stack: ["DEA (BCC/CCR)", "metafrontier", "global Malmquist", "k-means", "Python", "HiGHS"]
-summary: "Estudié cómo 23 subsectores transformaron la devolución del ICMS y la inversión en facturación y empleo entre 2018 y 2023. Utilicé análisis envolvente de datos, una metafrontera y el índice global de Malmquist."
+summary: "Seis de los 23 subsectores alcanzaron la frontera de eficiencia técnica cada año entre 2018 y 2023. En mi trabajo de fin de grado, la eficiencia de escala fue del 13,8 % en electrónica y del 95,9 % en el textil."
 metrics:
   - value: "23"
     label: "subsectores industriales"
   - value: "137"
     label: "observaciones de subsector y año"
-  - value: "0,818"
-    label: "eficiencia técnica media (VRS)"
+  - value: "81,8%"
+    label: "media de los subsectores (VRS)"
   - value: "114/114"
     label: "transiciones de Malmquist calculadas"
 links:
+  - label: "explorar datos (PT)"
+    href: "https://v1nometrics.github.io/tcc-pim-resultados/"
+  - label: "presentación (PT)"
+    href: "https://v1nometrics.github.io/tcc-pim-resultados/apresentacao.html"
+  - label: "síntesis en PDF (PT)"
+    href: "https://v1nometrics.github.io/tcc-pim-resultados/pesquisa-pim.pdf"
   - label: "datos y código"
     href: "https://github.com/v1nometrics/tcc-pim-resultados"
 ---
+
+## Eficiencia y escala
+
+La electrónica concentró el **47,9 % de la facturación** del Polo Industrial de Manaus. Durante los seis años alcanzó la frontera de facturación y empleo para su tamaño. El textil también. ¿Por qué la eficiencia media de escala fue del **13,8 %** en electrónica y del **95,9 %** en el textil?
+
+La diferencia aparece al cambiar la referencia. Con rendimientos variables a escala (VRS), cada subsector puede ser eficiente con su tamaño actual. Los rendimientos constantes (CRS) permiten redimensionar las actividades observadas. La eficiencia de escala se obtiene dividiendo la puntuación CRS entre la VRS.
+
+<PimComparison />
+
+La tabla 7 del trabajo de fin de grado recoge cinco puntuaciones de escala para electrónica. Al preparar el artículo repetí el cálculo en miles de reales y recuperé 2020. Con los seis años la media pasa del **13,8 % al 14,5 %**. El comparador conserva la serie original para poder comprobar la tabla.
 
 ## Diseño de la evaluación
 
@@ -89,6 +105,8 @@ La frontera de cada clúster describe lo que consiguen unidades con perfiles par
 TGR = θ_meta / θ_group
 ```
 
+Óptica y minerales no metálicos alcanzaron la frontera de su grupo todos los años. Al compararlos con todo el polo, sus puntuaciones medias bajan a **0,383 y 0,341**. Los datos no permiten atribuir esa diferencia a la gestión de las empresas.
+
 ## Resultados por subsector
 
 La media de las 23 medias sectoriales es **0,818**. Si cada una de las 137 observaciones recibe el mismo peso, el resultado es 0,821. Hay 68 observaciones en la frontera, el 49,6 % del total.
@@ -100,10 +118,6 @@ La media de las 23 medias sectoriales es **0,818**. Si cada una de las 137 obser
 | 1 | 1,000 | 0,348 | 0,348 | 1,000 |
 | 2 | 0,866 | 0,457 | 0,538 | 0,990 |
 | 3 | 0,660 | 0,112 | 0,199 | 0,720 |
-
-<Callout type="note" title="Eficiencia técnica y tamaño">
-La electrónica alcanza la frontera VRS todos los años, pero su eficiencia de escala es de 0,138. En los vehículos de dos ruedas es de 0,187. Una unidad puede aprovechar bien los recursos a su escala actual y, aun así, operar lejos de su tamaño óptimo.
-</Callout>
 
 ## Evolución de la productividad y Malmquist global
 
@@ -133,11 +147,17 @@ La productividad aumentó un 1,6 % por transición. El avance de las mejores pr�
 
 ### Del trabajo de fin de grado al artículo
 
-En el trabajo original utilicé fronteras contemporáneas con rendimientos constantes. Las diferencias de escala complicaban las comparaciones entre periodos. La versión del artículo utiliza una referencia global para comparar todas las transiciones.
+En la etapa 10 del trabajo de fin de grado quedó invertido un cociente al calcular el cambio tecnológico. Al corregir solo ese cociente, manteniendo los mismos 91 pares de años consecutivos, la variación media pasó del **−16,6 % al +0,7 %**. Después cambié la frontera sin modificar los pares.
+
+<PimAudit />
+
+Calculé la media geométrica de las transiciones de cada subsector y luego la media geométrica entre subsectores, con el mismo peso para cada uno. Las dos últimas filas utilizan la misma frontera global estimada con las 137 observaciones. Solo cambian los pares que entran en la media. El **aumento del 1,6 % por transición** corresponde al panel completo del artículo. No mide el crecimiento acumulado ni el efecto causal del incentivo.
 
 ## Robustez y reproducibilidad
 
-La cadena de cálculo está escrita en Python. Utilicé HiGHS para resolver los programas lineales y documenté las versiones y semillas. En la comprobación de robustez, la correlación de Pearson entre puntuaciones fue de 0,999 y la correlación de rangos de 0,985. Solo una de las 137 observaciones cambió su condición de pertenencia a la frontera.
+En la [etapa 12](https://github.com/v1nometrics/tcc-pim-resultados/blob/3a9fbed4869b816ed3aece2da73d8eb1837ba3cc/scripts/12_malmquist_global.py) volví a estimar las fronteras en Python con HiGHS. Los 45 valores de la tabla 4 del artículo coinciden a tres decimales. Los [114 pares anuales en CSV](https://v1nometrics.github.io/tcc-pim-resultados/malmquist-global.csv) incluyen los componentes del índice. Al repetir la regresión del trabajo original se mantuvieron los signos y la significación, pero cambiaron los coeficientes y los intervalos.
+
+Al incluir una estimación de los incentivos federales, la correlación de Pearson entre puntuaciones fue de 0,999 y la correlación de rangos de 0,985. Solo una de las 137 observaciones cambió su condición de pertenencia a la frontera.
 
 <Callout type="decision" title="Por qué eliminé la segunda etapa">
 El trabajo original incluía una regresión de Simar y Wilson (2007) para explicar las puntuaciones a partir de variables estructurales. La inferencia en dos etapas exige que se cumpla el supuesto de separabilidad. Las tres variables estructurales disponibles compartían componentes con los recursos y los resultados del propio modelo, de modo que un coeficiente significativo podía reflejar esa relación mecánica.
@@ -163,9 +183,13 @@ Seis años dejan poco margen para contrastes temporales y el periodo 2020–2021
 
 El trabajo de fin de grado se aprobó con un 10 sobre 10, sin solicitudes de corrección. Preparé el artículo para la 31.ª edición del Premio del Tesoro Nacional de Brasil (2026), en la categoría de evaluación de políticas públicas.
 
+### Cómo citar
+
+GOMES, Vinícius Torres Nóbrega. *Eficiência de conversão de incentivos fiscais no Polo Industrial de Manaus (2018–2023): evidências setoriais.* Trabalho de Conclusão de Curso (Ciências Econômicas), Universidade Federal da Paraíba, João Pessoa, 2026.
+
+[Versiones y fuentes (PT)](https://github.com/v1nometrics/tcc-pim-resultados/blob/3a9fbed4869b816ed3aece2da73d8eb1837ba3cc/PESQUISA.md)
+
 ### Referencias principales
-
-
 
 - Banker, Charnes and Cooper (1984). Some models for estimating technical and scale inefficiencies in data envelopment analysis. *Management Science*, 30(9).
 - Battese, Rao and O'Donnell (2004). A metafrontier production function for estimation of technical efficiencies and technology gaps for firms operating under different technologies. *Journal of Productivity Analysis*, 21(1).

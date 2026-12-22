@@ -27,6 +27,11 @@ export function V3WorkPage({
   body: ReactNode;
 }) {
   const c = copyFor(locale);
+  const research = {
+    "pt-BR": ["comparar subsetores", "do TCC ao artigo"],
+    en: ["compare subsectors", "thesis to paper"],
+    es: ["comparar subsectores", "del TFG al artículo"],
+  }[locale];
   const slug = project.slug as WorkSlug;
   const w = c.works[slug];
   const area = areaForProject(project);
@@ -62,6 +67,12 @@ export function V3WorkPage({
                 <span className="full"><Translated text={w.ask} /></span>
               </h1>
               <p className="lead"><Translated text={project.summary} /></p>
+              {slug === "tcc-pim" && (
+                <div className="links mt-4">
+                  <a className="link" href="#comparar">{research[0]} ↓</a>
+                  <a className="link" href="#malmquist">{research[1]} ↓</a>
+                </div>
+              )}
             </div>
 
             <LivingPrint

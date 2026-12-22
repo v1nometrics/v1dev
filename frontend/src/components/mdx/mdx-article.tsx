@@ -11,6 +11,8 @@ import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import { Callout } from "@/components/mdx/callout";
 import { Compare, Delta, Diagram, Flow, Shot } from "@/components/mdx/diagrams";
+import { PimComparison } from "@/components/lab/pim-comparison";
+import { PimAudit } from "@/components/lab/pim-audit";
 import { PimClusters, PimExplorer, PimMalmquist, PimSeries } from "@/components/lab/pim-charts";
 import type { Locale } from "@/i18n";
 import { ClusterStudy } from "@/components/lab/cluster-study";
@@ -77,6 +79,8 @@ export async function MdxArticle({
     Compare,
     Delta,
     Shot,
+    PimComparison: () => <PimComparison locale={locale} />,
+    PimAudit: () => <PimAudit locale={locale} />,
     PimExplorer: () => <PimExplorer locale={locale} />,
     PimSeries: () => <PimSeries locale={locale} />,
     ClusterStudy: () => <ClusterStudy locale={locale} />,

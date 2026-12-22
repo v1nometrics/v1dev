@@ -461,11 +461,11 @@ body:has(dialog[open]){overflow:hidden}
   .chapter-text{display:contents}
   .chapter .kicker{order:0}.chapter .intro{order:1;margin:0;font-size:16px}.chapter .word-wrap{order:2}.chapter .print{order:3;align-self:center;width:min(68vw,32svh)}
   .chapter .beats{order:4;font-size:clamp(18px,4.8vw,24px)}
-  .chapter .doors{order:5;margin:0;min-height:0;justify-content:space-between;gap:8px}
+  .chapter .doors{flex-wrap:wrap;order:5;margin:0;min-height:0;justify-content:space-between;gap:8px}
   .chapter .word{margin-block:0;font-size:min(24vw,calc(150vw/var(--n)),16svh,140px)}
   .beats li{grid-template-columns:minmax(0,1fr);align-content:start;padding:.26em 0}
   .beats li span{padding:0 0 2px}
-  .also{display:none}.kin{margin:0 -8px 0 0;gap:0}.kin a{padding:6px 8px}.kin svg{width:44px}
+  .also{display:none}.kin{flex-wrap:wrap;margin:0 -8px 0 0;gap:0}.kin a{padding:6px 8px}.kin svg{width:44px}
   .spoken{font-size:min(8.7vw,72px)}
   .spoken:not(:lang(en)){font-size:min(7.5vw,62px)}
   .spoken,.thesis .lead{grid-column:1/13}
@@ -842,6 +842,7 @@ body:has(dialog[open]){overflow:hidden}
 .story .mdx-chart ul{list-style:none;padding-left:0}
 .story .mdx-chart li{padding-left:0;margin-top:0}
 .story .mdx-chart button,.story .mdx-chart select{min-height:34px;width:auto}
+.story .mdx-chart button[aria-expanded].w-full{width:100%}
 .story .mdx-chart input[type=range],.story .tn input[type=range]{border:0;min-height:24px}
 .story .mdx-chart .sector-readout{min-height:4em;text-wrap:pretty}
 .series-plot{position:relative}
@@ -864,3 +865,45 @@ body:has(dialog[open]){overflow:hidden}
 [data-decoding] [data-frame]::after{content:attr(data-frame)}
 .translation-layer{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
 .translation-layer span{position:absolute;white-space:pre;overflow:clip}
+
+/* Manaus: keep the ink and paper of the cover in the paired score plot. */
+.pim-compare,.pim-audit{scroll-margin-top:88px;container-type:inline-size}
+.pim-board{background:#101820;color:#fbfaf2;padding:clamp(16px,4cqw,36px);--blue:#96d3ff}
+.pim-paths,.pim-pickers{display:flex;flex-wrap:wrap;gap:6px 24px}
+.pim-paths button{color:#bdcad5;border-bottom:1px solid transparent}
+.pim-paths button[aria-pressed=true],.pim-paths button:hover{color:var(--blue);border-color:currentColor}
+.pim-board :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.pim-pickers{margin:24px 0 16px}
+.pim-pickers label{min-width:0;flex:1 1 0;color:var(--blue)}
+.pim-pickers label:last-child{flex:0 0 165px}
+.story .pim-pickers select{display:block;width:100%;min-height:44px;background-color:#101820;color:#fbfaf2;border-color:#637b8d;font-size:16px;text-overflow:ellipsis}
+.pim-measure{display:grid;grid-template-columns:16ch minmax(0,1fr);align-items:center;gap:3px 20px;border-top:1px dotted #536473;padding-block:14px}
+.pim-measure>span{grid-row:span 2;color:#bdcad5}
+.pim-score{display:flex;align-items:center;gap:12px}
+.pim-score:nth-child(2){color:var(--blue)}
+.pim-track{flex:1;background:#374653;height:1px}
+.pim-track i{display:block;position:relative;background:currentColor;height:2px}
+.pim-track i:after{content:"";position:absolute;right:-3px;top:-2px;width:6px;height:6px;border-radius:50%;background:currentColor}
+.pim-score:last-child i:after{border-radius:0}
+.pim-notes{color:#bdcad5}
+.pim-board .links{margin-top:14px;color:var(--blue)}
+.pim-board .links a{padding-block:8px;overflow-wrap:anywhere}
+.pim-step{display:grid;grid-template-columns:clamp(23ch,35%,34ch) 1fr 10ch;gap:18px;align-items:center;border-top:1px dotted var(--line);color:var(--mute)}
+.pim-step:last-child{border-bottom:1px dotted var(--line);background:var(--wash)}
+.pim-step>div{padding-block:16px}
+.pim-step>div:last-child{text-align:right}
+.pim-step strong{font:500 clamp(17px,3cqw,24px)/1.35 var(--sans);letter-spacing:-.03em;color:var(--ink)}
+.pim-axis{position:relative;height:100%}
+.pim-axis:after,.pim-axis i{position:absolute;background:var(--ink)}
+.pim-axis:after{content:"";inset:0 auto 0 80%;width:1px}
+.pim-axis i{height:10px;top:calc(50% - 5px)}
+.story :is(.pim-audit,.pim-compare) figcaption{margin-top:14px}
+@container (max-width:560px){
+  .pim-pickers{display:grid;grid-template-columns:minmax(0,1fr);margin:14px 0;gap:12px}
+  .pim-paths{gap:4px 16px}
+  .pim-measure{grid-template-columns:1fr}
+  .pim-measure>span{grid-row:auto}
+  .pim-step{grid-template-columns:1fr auto;gap:4px 10px;padding-block:14px}
+  .pim-step>div{padding:0}
+  .pim-axis{grid-row:2;grid-column:1/-1;height:24px;background:var(--wash)}
+}

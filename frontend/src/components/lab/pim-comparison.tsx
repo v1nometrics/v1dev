@@ -1,0 +1,120 @@
+"use client";
+
+import { useState } from "react";
+import type { Locale } from "@/i18n";
+import data from "@/data/pim-dea.json";
+import { measures, scores, panelUrl } from "./pim-scores";
+
+const copy = {
+  "pt-BR": {
+    sector: "Subsetor", period: "Período", average: "Média", paths: ["Escala", "Hiato tecnológico", "Grupo unitário"],
+    metrics: ["Técnica · VRS", "Técnica · CRS", "Escala", "Dentro do grupo", "Hiato · TGR"],
+    panel: "Série anual", empty: "sem observação", missing: "sem escore",
+    note: "Escores de 0 a 1. A média usa os anos disponíveis para cada indicador.",
+    scale: "Faltam CRS e escala do Eletroeletrônico em 2020.",
+    leather: "Couros e Similares não operou em 2018.",
+    single: "Brinquedos está sozinho no grupo. O escore interno vale 1 por convenção.",
+  },
+  en: {
+    sector: "Subsector", period: "Period", average: "Mean", paths: ["Scale", "Technology gap", "Single member"],
+    metrics: ["Technical · VRS", "Technical · CRS", "Scale", "Within group", "Gap ratio · TGR"],
+    panel: "Annual data (PT)", empty: "no observation", missing: "no score",
+    note: "Scores range from 0 to 1. Each mean uses the available years for that measure.",
+    scale: "Electronics has no CRS or scale score for 2020.",
+    leather: "Leather had no operations in 2018.",
+    single: "Toys is the only member of its group. Its within-group score is 1 by convention.",
+  },
+  es: {
+    sector: "Subsector", period: "Periodo", average: "Media", paths: ["Escala", "Brecha tecnológica", "Grupo unitario"],
+    metrics: ["Técnica · VRS", "Técnica · CRS", "Escala", "Dentro del grupo", "Brecha · TGR"],
+    panel: "Serie anual (PT)", empty: "sin observación", missing: "sin puntuación",
+    note: "Puntuaciones de 0 a 1. Cada media incluye los años disponibles para ese indicador.",
+    scale: "Faltan los valores de CRS y escala de Electrónica en 2020.",
+    leather: "El subsector del cuero no operó en 2018.",
+    single: "Juguetes es el único miembro de su grupo. Su eficiencia interna vale 1 por convenio.",
+  },
+};
+
+const examples = [
+  ["Eletroeletrônico", "Têxtil"],
+  ["Ótico", "Mineral Não Metálico"],
+  ["Brinquedos", "Duas Rodas"],
+];
+
+export function PimComparison({ locale }: { locale: Locale }) {
+  const c = copy[locale];
+  const [pair, setPair] = useState(examples[0]);
+  const [year, setYear] = useState<number | null>(null);
+  const label = locale === "en" ? "nameEn" : locale === "es" ? "nameEs" : "name";
+  const options = [...data.subsectors].sort((a, b) => a[label].localeCompare(b[label], locale));
+  const names = pair.map(name => options.find(s => s.name === name)![label]);
+  const samples = pair.map(name => scores(name, year));
+  const format = new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+
+  return (
+    <figure className="mdx-chart pim-compare" id="comparar">
+      <div className="pim-board">
+        <div className="pim-paths">
+          {examples.map((example, i) => (
+            <button type="button" key={example[0]} aria-pressed={example.every((n, j) => n === pair[j])}
+              onClick={() => { setPair(example); setYear(null); }}>
+              {c.paths[i]}
+            </button>
+          ))}
+        </div>
+        <div className="pim-pickers">
+          {pair.map((name, i) => (
+            <label key={i}>
+              {c.sector} {i ? "B" : "A"}
+              <select value={name} onChange={e => setPair(pair.map((n, j) => i === j ? e.target.value : n))}>
+                {options.map(s => (
+                  <option key={s.name} value={s.name} disabled={s.name === pair[1-i]}>{s[label]}</option>
+                ))}
+              </select>
+            </label>
+          ))}
+          <label>
+            {c.period}
+            <select value={year ?? ""} onChange={e => setYear(Number(e.target.value) || null)}>
+              <option value="">{c.average} 2018–23</option>
+              {data.years.map(y => <option key={y.year}>{y.year}</option>)}
+            </select>
+          </label>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          {measures.map((key, index) => (
+            <div key={key} className="pim-measure">
+              <span>{c.metrics[index]}</span>
+              {samples.map((sample, i) => {
+                const value = sample.mean(key);
+                return (
+                  <div key={i} className="pim-score">
+                    <span className="sr-only">{names[i]} </span>
+                    <b aria-hidden="true">{i ? "B" : "A"}</b>
+                    <span className="pim-track" aria-hidden="true">
+                      {value !== null && <i style={{ width: Math.min(1, value) * 100 + "%" }} />}
+                    </span>
+                    {value === null ? (sample.count ? c.missing : c.empty) : format.format(value)}
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+          <div className="pim-notes">
+            {samples.some(s => s.count !== s.scaleCount) && <p>{c.scale}</p>}
+            {pair.includes("Couros e Similares") && (!year || year === 2018) && <p>{c.leather}</p>}
+            {pair.includes("Brinquedos") && <p>{c.single}</p>}
+          </div>
+        </div>
+        <div className="links">
+          {pair.map((name, i) => (
+            <a key={name} href={panelUrl(name, year ?? 2023)} target="_blank" rel="noopener noreferrer">
+              {c.panel} · {names[i]} ↗
+            </a>
+          ))}
+        </div>
+      </div>
+      <figcaption>{c.note}</figcaption>
+    </figure>
+  );
+}

@@ -173,3 +173,11 @@ Antes de publicar, rodar `bun run lint`, `bun test`, `bun run build` e `./node_m
 ### Notch do timbr
 
 A miniatura mostra o ícone em repouso e, no hover, foco ou toque, abre como o app: a mesma forma cresce, o olho e as barras vão para as asas e os faders aparecem. A página do projeto traz um estudo interativo ([timbr-notch.tsx](src/components/lab/timbr-notch.tsx), [notch.css](src/app/notch.css)) com os cinco estados e os tempos do design system do timbr: pop imediato, espiada após 150 ms, abertura com mola de 420 ms e fechamento sem rebote. A ilha é preto puro nos dois temas. O estudo não toca áudio e precisa dizer isso.
+
+### Comparação e auditoria de Manaus
+
+O comparador usa as cores da gravura de Manaus. Letras e marcadores distinguem as séries mesmo sem cor. Os exemplos permitem explorar escala, hiato tecnológico e o grupo unitário de Brinquedos. Os nomes do painel em português são as chaves dos dados nos três idiomas.
+
+Para atualizar os escores, execute `node scripts/pim-scores.mjs caminho/para/docs/painel.json` em `frontend`, depois `bun test`. A fonte inicial é [o painel na revisão 3a9fbed](https://github.com/v1nometrics/tcc-pim-resultados/blob/3a9fbed4869b816ed3aece2da73d8eb1837ba3cc/docs/painel.json). As médias excluem ausências por indicador. A tabela original não tem CRS nem escala do Eletroeletrônico em 2020. A reestimativa de seis anos fica no texto, separada do comparador.
+
+O gráfico de produtividade é compartilhado pelo estudo e pela nota de econometria. Ao revisar os valores em `pim-audit.tsx`, conferir a [auditoria das transições](https://github.com/v1nometrics/tcc-pim-resultados/blob/3a9fbed4869b816ed3aece2da73d8eb1837ba3cc/verificacao/transicoes.md) e os textos nos três idiomas. A linha vertical representa M = 1.

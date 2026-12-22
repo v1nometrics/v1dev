@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { panelUrl } from "./pim-scores";
 import data from "@/data/pim-dea.json";
 import observations from "@/data/pim-obs.json";
 import { ScrollArea } from "@/components/mdx/scroll-area";
@@ -188,7 +189,7 @@ export function PimExplorer({ locale = "pt-BR" }: { locale?: Locale }) {
                 </span>
                 <span className="text-right tabular-nums text-fg-primary">{fmt(locale, v)}</span>
               </button>
-              {isOpen ? <SubsectorDetail s={s} locale={locale} /> : null}
+              {isOpen ? <SubsectorDetail s={s} locale={locale} metric={metric} /> : null}
             </li>
           );
         })}
@@ -205,7 +206,7 @@ export function PimExplorer({ locale = "pt-BR" }: { locale?: Locale }) {
   );
 }
 
-function SubsectorDetail({ s, locale }: { s: Subsector; locale: Locale }) {
+function SubsectorDetail({ s, locale, metric }: { s: Subsector; locale: Locale; metric: MetricKey }) {
   const en = locale === "en";
   const stats: [string, string][] = [
     [locale === "es" ? "facturación (M R$/año)" : en ? "revenue (R$ mn/yr)" : "faturamento (R$ mi/ano)", fmtInt(locale, s.fat)],
@@ -225,6 +226,10 @@ function SubsectorDetail({ s, locale }: { s: Subsector; locale: Locale }) {
           {locale === "es" ? "eficiencia vrs por año" : en ? "vrs efficiency by year" : "eficiência vrs por ano"}
         </div>
         <YearSpark values={s.yearly} locale={locale} />
+        <a className="link" target="_blank" rel="noopener noreferrer"
+          href={panelUrl(s.name, 2023, { vrs: "dea", crs: "crs", se: "escala", tgr: "tgr" }[metric])}>
+          {locale === "es" ? "Ver en el panel (PT)" : en ? "Open in dashboard (PT)" : "Abrir no painel"} ↗
+        </a>
       </div>
       <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-[12px]">
         {stats.map(([k, v]) => (

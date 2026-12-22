@@ -7,20 +7,36 @@ status: "completed"
 period: "2025 — 2026"
 order: 1
 stack: ["DEA (BCC/CCR)", "metafrontier", "global Malmquist", "k-means", "Python", "HiGHS"]
-summary: "Ex post evaluation of how efficiently refunded ICMS and investment turn into revenue and employment across the 23 Manaus subsectors, 2018–2023: output-oriented DEA, metafrontier and global Malmquist."
+summary: "Six of the 23 subsectors reached the technical efficiency frontier every year from 2018 to 2023. In my thesis, scale efficiency averaged 13.8% in electronics and 95.9% in textiles."
 metrics:
   - value: "23"
     label: "industrial subsectors"
   - value: "137"
     label: "subsector-year observations"
-  - value: "0.818"
-    label: "mean technical efficiency (VRS)"
+  - value: "81.8%"
+    label: "mean across subsectors (VRS)"
   - value: "114/114"
     label: "Malmquist transitions computed"
 links:
+  - label: "explore data (PT)"
+    href: "https://v1nometrics.github.io/tcc-pim-resultados/"
+  - label: "slides (PT)"
+    href: "https://v1nometrics.github.io/tcc-pim-resultados/apresentacao.html"
+  - label: "PDF summary (PT)"
+    href: "https://v1nometrics.github.io/tcc-pim-resultados/pesquisa-pim.pdf"
   - label: "data and code"
     href: "https://github.com/v1nometrics/tcc-pim-resultados"
 ---
+
+## Efficiency and scale
+
+Electronics accounted for **47.9% of revenue** in the Manaus Industrial Pole. In all six years it reached the frontier for revenue and employment at its size. So did textiles. Why did scale efficiency average **13.8%** in electronics and **95.9%** in textiles?
+
+The comparison changes with the benchmark. Variable returns to scale (VRS) allow a subsector to be efficient at its current size. Constant returns (CRS) allow the model to rescale observed activities. Dividing the CRS score by the VRS score gives scale efficiency.
+
+<PimComparison />
+
+Table 7 of the thesis has five scale scores for electronics. For the paper I reran the calculation in thousands of reais and recovered 2020. Including all six years raises the mean from **13.8% to 14.5%**. The comparison above preserves the original series so you can check the table.
 
 ## Evaluation design
 
@@ -97,6 +113,8 @@ Before the metafrontier, I needed to know which subsectors share a technology. E
 The most counterintuitive result: **Electronics lands in the diversified cluster**, not the capital-intensive one. It is the largest subsector by revenue, but invests R$ 363k per worker against R$ 867k for the cluster 3 average. That fits a predominantly assembly activity: big in volume, but not the most capital-intensive per job. It is exactly the kind of distinction aggregate analysis dissolves.
 
 <Callout type="warning" title="A caveat from the clustering itself">
+Toys is the only member of the first cluster. Its within-group score is 1 by convention.
+
 The ratios used for clustering share components with the frontier variables. Part of the separation between clusters therefore embeds, by construction, differences in partial productivity. Removing fiscal dependence from the set yields a partition that only moderately agrees.
 </Callout>
 
@@ -108,10 +126,7 @@ Each cluster has its own frontier, and the **metafrontier** envelops all cluster
 TGR = θ_meta / θ_group
 ```
 
-- **Within-cluster distance** (cluster θ below 1): a conversion shortfall relative to the best practice of the same profile. A management problem.
-- **Gap between frontiers** (TGR below 1): a structural difference, consistent with technological limits of the profile. Better management is not enough.
-
-The reading is comparative, not ontological.
+Optical products and non-metallic minerals reached their own group frontier every year. Against the full industrial pole their mean scores were **0.383 and 0.341**. The gap shows how much the benchmark matters. These data cannot isolate the role of management.
 
 ## Results by subsector
 
@@ -130,11 +145,7 @@ Mean technical efficiency is **0.818** as the mean of subsector means, and 0.821
 
 - **Six subsectors stay on the frontier every year:** Toys, Miscellaneous, Electronics, Timber, Textiles and Two-wheelers.
 - **Cluster 2 is practically aligned with the pole's best practice** (TGR 0.990).
-- **In cluster 3 the problem is the frontier.** Two-wheelers, Lighters and Thermoplastics sit close to the metafrontier, but Chemicals, Optical and Non-metallic minerals hold the largest gaps even when efficient within their cluster. For those three, management-only interventions may not be enough.
-
-<Callout type="note" title="Efficient and out of scale">
-Electronics is VRS-efficient every year and has a scale efficiency of 0.138. Two-wheelers repeats the pattern at 0.187. Both convert well at the size they operate; it is the size that is far from the most technically productive scale.
-</Callout>
+- **In cluster 3**, chemicals, optical products and non-metallic minerals show the widest gaps relative to the pole.
 
 ## Productivity dynamics: global Malmquist
 
@@ -165,13 +176,15 @@ The global index and reference technology are estimated under constant returns. 
 | 3 · capital-intensive | 1.005 | 0.775 | 0.778 | 1.261 | 0.981 |
 | **Total** | **0.997** | **0.879** | **0.876** | **1.160** | **1.016** |
 
-The reading is **aggregate progress with relative drift, not collapse**. Against a single frontier, productivity rose 1.6% per transition. That progress comes from two opposite movements: best practice moved closer to the global frontier (BPC 1.160), while subsectors moved away from their own year's frontier (EC 0.876). Within that drift, pure efficiency was stable (PEC 0.997) and scale fell (SC 0.879). **The diagnosis is about size, not a loss of conversion capacity.**
-
-2021–2022 concentrates the deterioration (SC 0.667), and pure efficiency was above 1 in exactly that interval, which reinforces the sizing reading.
+Each year’s best practice moved closer to the global frontier (BPC 1.160), while subsectors on average moved away from their own year’s frontier (EC 0.876). Pure efficiency barely changed (PEC 0.997). Scale accounted for most of the decline in relative efficiency (SC 0.879), especially in 2021–2022 (SC 0.667).
 
 ### From thesis to paper
 
-The thesis used Malmquist with **contemporaneous frontiers** under constant returns. With the pole's extreme scale differences, some cross-period distance functions were undefined: 91 of 114 transitions survived, and the mean index pointed to a **16.6% drop** (M = 0.834). Switching to the global Malmquist recovered all 114 transitions and flipped the sign of the result. It was the most important methodological correction between the two versions.
+Step 10 of my thesis used an inverted ratio in the technological change calculation. Fixing that ratio alone, on the same 91 pairs of consecutive years, changed the mean from **−16.6% to +0.7%**. I then changed the frontier while keeping the pairs fixed.
+
+<PimAudit />
+
+I took the geometric mean of each subsector’s transitions, then the geometric mean across subsectors, giving each equal weight. The last two rows use the same global frontier estimated on all 137 observations. Only the pairs included in the mean change. The paper’s **1.6% gain per transition** describes the full panel. It measures neither cumulative growth nor the causal effect of tax incentives.
 
 ## Robustness and reproducibility
 
@@ -186,7 +199,7 @@ The thesis used Malmquist with **contemporaneous frontiers** under constant retu
 | Observations changing frontier status | 1 of 137 |
 | Largest change in a subsector's mean score | 0.023 |
 
-**Reproducibility.** The whole chain runs in Python, linear programs use the HiGHS solver, and seeds and versions are documented. Distance functions and the Malmquist decomposition were re-audited term by term against Pastor and Lovell (2005). Scores against each year's own frontier reproduce the DEA scores exactly. The scripts are numbered 01 to 11 in the repository.
+In [step 12](https://github.com/v1nometrics/tcc-pim-resultados/blob/3a9fbed4869b816ed3aece2da73d8eb1837ba3cc/scripts/12_malmquist_global.py) I re-estimated the frontiers in Python with HiGHS. All 45 entries in Table 4 of the paper match to three decimal places. The [114 annual pairs in CSV](https://v1nometrics.github.io/tcc-pim-resultados/malmquist-global.csv) include the index components. Rerunning the thesis regression preserved signs and significance levels, but the coefficients and intervals changed.
 
 <Callout type="decision" title="Why there is no second stage">
 The thesis had a Simar and Wilson (2007) regression explaining the scores with structural variables. The paper dropped it. The procedure allows inference in two-stage DEA under the **separability assumption**, but the three available structural variables share components with the frontier's own inputs and outputs. A "significant" coefficient there would be partly mechanical.
@@ -225,7 +238,13 @@ The thesis had a Simar and Wilson (2007) regression explaining the scores with s
 The thesis was approved with a **grade of 10 out of 10**, with no correction requests.
 </Callout>
 
-The paper was prepared for the 31st Brazilian National Treasury Award (2026), Public Policy Evaluation category (JEL H25, D24, R58). The repository holds the processed data, scores per subsector-year, output tables and scripts, and every number on this page can be rebuilt from public sources.
+The paper was prepared for the 31st Brazilian National Treasury Award (2026), Public Policy Evaluation category (JEL H25, D24, R58).
+
+### How to cite
+
+GOMES, Vinícius Torres Nóbrega. *Eficiência de conversão de incentivos fiscais no Polo Industrial de Manaus (2018–2023): evidências setoriais.* Trabalho de Conclusão de Curso (Ciências Econômicas), Universidade Federal da Paraíba, João Pessoa, 2026.
+
+[Versions and sources (PT)](https://github.com/v1nometrics/tcc-pim-resultados/blob/3a9fbed4869b816ed3aece2da73d8eb1837ba3cc/PESQUISA.md)
 
 ### Main references
 

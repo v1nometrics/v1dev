@@ -137,7 +137,7 @@ const pt = {
   },
   // The middle sentence of each home chapter.
   chapters: {
-    "tcc-pim": "comparei 23 subsetores do polo industrial de manaus, ano a ano, de 2018 a 2023.",
+    "tcc-pim": "dos 23 subsetores que comparei de 2018 a 2023, seis atingiram a fronteira técnica todos os anos. entre eles, a eficiência de escala foi de 13,8% no eletroeletrônico e 95,9% no têxtil.",
     saep: "todo dia, o sistema lê mais de 35 mil registros públicos e aproxima textos que dizem a mesma coisa com outras palavras.",
     "sip-stance": "de jan. a out. de 2026, classificamos 1.210.360 comentários. hoje, só 2,3% passam pelo llm na análise de sentimento.",
     timbr: "o timbr mora no notch: um mixer, um equalizador e o registro do caminho do som.",
@@ -281,7 +281,7 @@ const pt = {
     sections: { about: "quem sou", path: "trajetória", method: "como trabalho", stack: "stack", activity: "github", languages: "idiomas" },
     // [text, linked text, href] triples are rendered in order.
     story: [
-      ["sou de joão pessoa. enquanto estudava ciências econômicas na universidade federal da paraíba, a ufpb, passei um ano estagiando como economista na cinep, a companhia de desenvolvimento do estado. no ", { to: "/lab/tcc-pim", text: "meu trabalho de conclusão de curso" }, ", testei uma hipótese. setores com tecnologias diferentes não deveriam ser medidos contra uma fronteira única, e parte do que parece ineficiência é, na verdade, hiato tecnológico entre clusters."],
+      ["sou de joão pessoa. enquanto estudava ciências econômicas na universidade federal da paraíba, a ufpb, passei um ano estagiando como economista na cinep, a companhia de desenvolvimento do estado. no ", { to: "/lab/tcc-pim", text: "meu trabalho de conclusão de curso" }, ", testei a hipótese de que a tecnologia de cada setor muda a forma de medir sua eficiência. no setor ótico, por exemplo, a eficiência média foi de 100% dentro do próprio grupo e de 38,3% diante do polo inteiro."],
       ["antes da cinep, passei por uma empresa de lançamentos digitais em são paulo e cofundei em joão pessoa a nacional media, uma agência de mídia programática para empresas da cidade. ali, o salário de outras pessoas dependia das minhas decisões, e isso me ensinou mais sobre gestão do que qualquer curso. foi quando eu começava a faculdade, pouco antes de a economia e a ciência de dados tomarem conta."],
       ["depois, entrei na innovatis, uma consultoria que capta recursos públicos e executa projetos de governo. ali, a pergunta vinha de quem precisava financiar um projeto. uma emenda e um programa podiam descrever a mesma coisa com palavras diferentes. construí uma ", { to: "/lab/saep", text: "busca que aproximava os dois textos" }, " e mostrava à equipe de onde tinha saído cada resultado. naquele ano, fui eleito ", { to: "https://www.linkedin.com/posts/v1torres_fecho-2025-com-um-sentimento-forte-de-gratid%C3%A3o-share-7408542747587997697-ETth/", text: "colaborador do ano" }, ", numa votação de toda a empresa somada a critérios de desempenho."],
       ["na innovatis, fui o primeiro cientista de dados da empresa. conforme a demanda por análises cresceu, montei a equipe de dados e assumi a liderança técnica. também ajudei a planejar o trabalho de campo, migrei nossos serviços para uma rede própria na aws e automatizei os deploys para podermos ", { to: "/lab/infra-aws", text: "voltar a uma versão conhecida" }, "."],
