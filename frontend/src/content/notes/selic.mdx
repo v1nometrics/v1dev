@@ -1,0 +1,48 @@
+---
+title: "O R² caiu. E o erro?"
+date: "2026-12-22"
+tags: ["econometria", "Selic", "R"]
+summary: "Uma dúvida que deixei num script da graduação me levou a testar se, para prever a Selic, bastava repetir a taxa do mês anterior."
+---
+
+Na linha 216 de um script de R da graduação, encontrei uma pergunta que deixei em 2024. Na aula de Econometria do professor Sinézio, na UFPB, eu tentava resolver um problema de autocorrelação num exercício sobre a Regra de Taylor. O comentário terminava assim.
+
+> Pois o R2 abaixou muito, de 80 para 9%.
+
+Na linha 341, em caixa alta, eu já tinha anotado o teste que queria fazer. Separar um período que ficasse de fora da estimação e ver como o modelo se saía nele.
+
+## Dois R² para os mesmos erros
+
+No exercício antigo, eu tinha alterado várias coisas ao mesmo tempo, inclusive as variáveis explicativas. Para isolar uma delas, fiz uma conta nova. Mantive os mesmos 216 meses, de 2008 a 2025, e as mesmas variáveis. Mudei apenas o que a regressão tentava explicar.
+
+Para o nível da Selic, o R² deu **98,84%**. Para a variação mensal, **29,52%**. Fui conferir os resíduos, mês a mês. Eram idênticos.
+
+A Selic do mês anterior já estava do lado direito da equação. Quando subtraí essa taxa do lado esquerdo, o coeficiente dela diminuiu em uma unidade. Todo o resto ficou no lugar. O R² mudou porque a variação mensal da Selic tem muito menos dispersão que o nível da taxa.
+
+Isso explica a diferença na conta nova. A dúvida sobre a autocorrelação no script antigo continua sendo outra questão.
+
+## Quanto custa prever uma mudança?
+
+Em setembro de 2021, a meta Selic fechou em 6,25%. Quem repetiu a taxa para outubro errou por 150 pontos-base. A meta chegou a 7,75%. Minha versão da Regra de Taylor, com histórico da Selic, expectativa de inflação e atividade econômica, projetou 6,74%. Ficou mais perto.
+
+Em novembro, o modelo projetou outra alta, para 8,41%. A meta continuou em 7,75%. Dessa vez, repetir a taxa acertou em cheio.
+
+Fiz essa comparação de janeiro de 2016 a dezembro de 2025. Comecei com oito anos de dados. A cada mês, reestimei as regressões com mais uma observação e previ a meta em vigor no fim do mês seguinte, mesmo nos meses sem reunião do Copom.
+
+Para medir o que cada variável acrescentava, comecei só com a última taxa e sua variação mais recente. Depois incluí a distância entre a expectativa de inflação do Focus e a meta de inflação. Por fim, acrescentei o desvio do IBC-Br em relação à sua tendência dos últimos três anos.
+
+<SelicScores />
+
+Em **73 dos 120 meses**, a taxa ficou no mesmo lugar. Repetir a Selic teve o menor erro absoluto médio, 26,46 pontos-base. Cem pontos-base equivalem a um ponto percentual.
+
+Troque a medida no gráfico pela raiz do erro quadrático médio. Ao dar mais peso aos erros grandes, o menor erro passa a ser o do histórico da Selic com o Focus. Acrescentar a atividade piorou um pouco as duas medidas nessa amostra.
+
+Esse é o detalhe que eu gostaria de ter anotado na linha 342. Antes de escolher um modelo, preciso decidir quanto me custa errar por 150 pontos-base em outubro e quanto me custa antecipar uma alta que nunca veio em novembro.
+
+## Para refazer a conta
+
+Escolhi o período e os modelos depois de conhecer a série. Usei defasagens para respeitar o tempo de divulgação dos dados, mas o IBC-Br incorpora revisões posteriores. É um teste retrospectivo. A pergunta aqui é quanto eu teria errado ao prever a Selic, sem tirar conclusões sobre qual deveria ser a taxa.
+
+[Baixar o estudo em R com dados e testes](/blog/selic/selic.zip) ou [abrir as 120 previsões mensais em CSV](/blog/selic/predictions.csv). Com o arquivo descompactado, rode `Rscript --vanilla run.R` na pasta do estudo. Basta o R base.
+
+Dados do Banco Central do Brasil · [Selic](https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom) · [Focus](https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado) · [Metas de inflação](https://www.bcb.gov.br/controleinflacao/historicometas) · [IBC-Br](https://dadosabertos.bcb.gov.br/dataset/24364-indice-de-atividade-economica-do-banco-central-ibc-br---com-ajuste-sazonal)

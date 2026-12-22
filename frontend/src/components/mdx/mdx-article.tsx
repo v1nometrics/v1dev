@@ -18,6 +18,7 @@ import { PimClusters, PimMalmquist } from "@/components/lab/pim-charts";
 import type { Locale } from "@/i18n";
 import { ClusterStudy } from "@/components/lab/cluster-study";
 import { ReportSnapshots } from "@/components/lab/report-snapshots";
+import { SelicFigure } from "@/components/lab/selic-figure";
 import { TimbrNotch } from "@/components/lab/timbr-notch";
 
 // Code always sits on dark paper, including in the light theme.
@@ -75,6 +76,7 @@ export async function MdxArticle({
 }) {
   const mdxComponents = {
     Callout: (props: ComponentProps<typeof Callout>) => <Callout {...props} locale={locale} />,
+    SelicScores: () => <SelicFigure locale={locale} />,
     Diagram,
     Flow,
     Compare,

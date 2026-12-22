@@ -1,0 +1,25 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { readMonths, scores } from "./selic";
+
+const csv = readFileSync("public/blog/selic/predictions.csv", "utf8");
+const months = readMonths(csv);
+test("Selic errors agree with the R export in basis points", () => {
+  for (const [sample, count, mae, rmse] of [
+    ["all", 120, [26.46, 29.46, 28.47, 29.56], [47.27, 43.47, 40.14, 40.92]],
+    ["changed", 47, [67.55, 55.75, 49.38, 50.78], [75.53, 65.01, 57.92, 59.11]],
+    ["unchanged", 73, [0, 12.53, 15.01, 15.90], [0, 19.61, 22.12, 22.42]],
+    ["2025", 12, [22.92, 27.5, 27.37, 27.13], [43.90, 41.39, 36.64, 35.31]],
+  ] as const) {
+    for (const metric of ["mae", "rmse"] as const) {
+      const result = scores(months, sample, metric);
+      assert.equal(result.count, count);
+      assert.deepEqual(result.errors.map(x => Number(x.toFixed(2))), metric === "mae" ? mae : rmse);
+    }
+  }
+});
+test("reject malformed or missing observations", () => {
+  assert.throws(() => readMonths(csv.replace("2016-01,", "2016-02,")));
+  assert.throws(() => readMonths(csv.replace(",14.25,", ",,")));
+});
