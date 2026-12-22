@@ -273,9 +273,22 @@ export function V3Shell({
           if (canvas) findPrint(canvas)?.set(p);
           // The reading clock starts only once the chapter has settled.
           const reading = pinned.matches ? clamp(-r.top / travel) : 1;
-          const lit = reading >= 0.78 ? 2 : reading >= 0.44 ? 1 : 0;
-          ch.querySelectorAll<HTMLElement>(".beats li").forEach((b, idx) => {
-            b.toggleAttribute("data-on", idx <= lit);
+          const beats = ch.querySelectorAll<HTMLElement>(".beats li");
+          // Each sentence fades in on its own, in order. On a phone the three sit
+          // in a column, so each waits until it reaches the screen; on a desktop
+          // the first waits for the frame and the other two follow the reading clock.
+          const inView = (el: HTMLElement) => el.getBoundingClientRect().top < vh * 0.88;
+          let lit = -1;
+          if (!pinned.matches) lit = beats.length - 1;
+          else if (mobile) beats.forEach((el, idx) => { if (idx === lit + 1 && inView(el)) lit = idx; });
+          else if (beats[0] && inView(beats[0])) lit = reading >= 0.78 ? 2 : reading >= 0.44 ? 1 : 0;
+          // A fast scroll can light several at once: stagger the ones that arrive together.
+          let arriving = 0;
+          beats.forEach((el, idx) => {
+            const on = idx <= lit;
+            if (on === el.hasAttribute("data-on")) return;
+            el.style.setProperty("--beat-delay", on ? `${arriving++ * 180}ms` : "0ms");
+            el.toggleAttribute("data-on", on);
           });
         });
 
