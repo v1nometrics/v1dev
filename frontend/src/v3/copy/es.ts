@@ -169,8 +169,9 @@ const es: Copy = {
     "slo-busca": "una búsqueda en producción, con respuesta en menos de un segundo.",
   },
   bridges: {
+    selic: "en la universidad me preocupó una caída del R². volví al código para comprobar qué pasó con los errores.",
     "llms-nao-tornam-pipelines-obsoletos": "en el siguiente artículo explico cómo decido qué comentarios necesitan pasar por un modelo de lenguaje.",
-    "econometria-modelo": "antes de elegir un algoritmo, escribo lo que quiero estimar. en la próxima nota lo hago con una ecuación.",
+    "econometria-modelo": "aquí medí el error de predicción. en Manaos tuve que distinguir entre lo que mide el modelo y lo que quería saber sobre los incentivos.",
     "pgvector-default": "otra decisión que prefiero tomar pronto es dónde guardar los vectores de una búsqueda.",
     "slo-busca": "una vez elegido dónde buscar, ¿cómo saber si la respuesta llega a tiempo?",
     fallback: "el siguiente texto continúa la conversación.",
@@ -300,6 +301,7 @@ const es: Copy = {
     gantt: "la trayectoria en años; elige un lugar para leer sobre él",
     today: "hoy",
     short: { ua: "univ. de alicante", sip: "sip", innovatis: "innovatis", cinep: "cinep", ufpb: "univ. de paraíba", v1: "independiente", nacional: "nacional media", infocus: "infocus" },
+    selicNote: "previsión de la Selic",
     econometricsNote: "nota sobre econometría",
   },
   now: {

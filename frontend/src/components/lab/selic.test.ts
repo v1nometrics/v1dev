@@ -23,3 +23,12 @@ test("reject malformed or missing observations", () => {
   assert.throws(() => readMonths(csv.replace("2016-01,", "2016-02,")));
   assert.throws(() => readMonths(csv.replace(",14.25,", ",,")));
 });
+
+test("every annual selection covers twelve months and the shared scale bounds both measures", () => {
+  for (let year = 2016; year <= 2025; year++) {
+    const absolute = scores(months, String(year), "mae");
+    const squared = scores(months, String(year), "rmse");
+    assert.equal(absolute.count, 12);
+    assert.ok(absolute.errors.every((error, i) => error <= squared.errors[i]));
+  }
+});

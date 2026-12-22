@@ -2,45 +2,47 @@
 title: "R² fell. What happened to the errors?"
 date: "2026-12-22"
 tags: ["econometrics", "Selic", "R"]
-summary: "A question I left in an undergraduate R script led me to test how hard it is to beat last month’s Brazilian policy rate as a forecast."
+summary: "I revisited an undergraduate exercise. R² fell from 98.84% to 29.52% and the errors stayed exactly the same, month after month."
 ---
 
-On line 216 of an old R script, I found a question I’d left there in 2024. I was taking Professor Sinézio’s econometrics class at UFPB, trying to deal with autocorrelation in a Taylor rule exercise. The last part of the comment translates roughly as “My R² fell all the way from 80% to 9%.”
+On line 216 of an R script from 2024, I found a comment that translates roughly as “My R² fell all the way from 80% to 9%.”
 
-On line 341, in all caps, I’d already written down the test I wanted to run. Set aside a period and see how the model fares on months it hasn’t seen.
+I was working on a Taylor rule exercise in Professor Sinézio’s econometrics class at the [Federal University of Paraíba (UFPB)](/readme#trajetoria). I was trying to deal with autocorrelation. On line 341, in all caps, I’d written that I needed to test the model on a period I’d left out of the estimation.
 
-## Two R² values, identical errors
+## Why did R² fall?
 
-In the original exercise I’d changed several things at once, including the explanatory variables. To isolate one change, I ran a new experiment. I kept the same 216 months from 2008 through 2025 and the same predictors. I changed only what I was trying to explain.
+In the old exercise I’d changed several things at once, including the predictors. The 80% and 9% figures come from that comment. To isolate one change, I ran a new experiment.
 
-For the level of the Selic, Brazil’s policy rate, I got an R² of **98.84%**. For the monthly change, **29.52%**. I checked the residuals month by month. They were identical.
+I kept the same 216 months from 2008 through 2025 and the same predictors in both regressions. For the level of Brazil’s policy rate, the Selic target, I got an R² of **98.84%**. For the monthly change, **29.52%**.
 
-Last month’s rate was already on the right side of the equation. Subtracting it from the left side simply reduced its coefficient by one. R² changed because monthly moves in the Selic have much less variation than the level of the rate.
+Last month’s rate was already on the right side of the equation. Subtracting it from the left reduced its coefficient by one. Adding it back gave me exactly the same fitted rates.
 
-That explains the new pair of numbers. The autocorrelation question in the old script remains open.
+The residuals stayed the same. The denominator of R² changed because monthly moves vary much less than the level of the rate. The autocorrelation question in the old script remains open.
 
-## What does it cost to predict a move?
+## What does a miss cost?
 
-The Selic target ended September 2021 at 6.25%. Carrying that rate into October meant missing by 150 basis points. The target reached 7.75%. My version of the Taylor rule used rate history, expected inflation and economic activity. It came closer, at 6.74%.
+The Selic target ended September 2021 at 6.25%. Carrying that rate into October meant missing by 150 basis points. The target reached 7.75%. My version of the Taylor rule came closer, at 6.74%.
 
 In November the model called for another increase, to 8.41%. The target stayed at 7.75%. This time, repeating last month’s rate was exactly right.
 
-I ran this comparison from January 2016 through December 2025. I started with eight years of data, added one observation each month and refitted the regressions to predict the target in force at the end of the following month. That includes months without a policy meeting.
-
-I started with the last rate and its most recent change. Then I added the gap between the Focus survey’s inflation expectation and the inflation target. Finally, I added the deviation of the central bank’s activity index, IBC-Br, from its trailing three-year trend.
+I ran the test from line 341 for all 120 months from 2016 through 2025. The rate held in **73 of them**. Repeating the previous rate had the lowest mean absolute error at **26.46 basis points**. A hundred basis points make one percentage point.
 
 <SelicScores />
 
-The rate held in **73 of 120 months**. Repeating the previous rate had the lowest mean absolute error at 26.46 basis points. A hundred basis points make one percentage point.
+When I gave more weight to large misses, rate history and inflation expectations from the Focus survey did best. Root mean squared error came to **40.14 basis points**, against 47.27 for repeating the rate. Adding economic activity made both scores slightly worse in this sample.
 
-Switch the chart to root mean squared error. Once large misses carry more weight, the lowest error comes from rate history and Focus. Adding activity made both scores slightly worse in this sample.
+Here’s the question I’d put on line 342 today. What does it cost me to miss by 150 basis points in October, and what does it cost me to anticipate a hike that never came in November?
 
-Here’s what I wish I’d written on line 342. Before picking a model, I need to decide what it costs me to miss by 150 basis points in October and what it costs me to anticipate a hike that never came in November.
+## How did I test it?
 
-## Run the numbers
+I started with eight years of data, added one observation each month and refitted the regressions to predict the target in force at the end of the following month. That includes months without a monetary policy meeting.
 
-I chose the period and the models after seeing the series. I lagged the inputs to allow for publication delays, but the activity data include later revisions. This retrospective test measures forecast errors. It says nothing about where the central bank should have set rates.
+I started with the last rate and its most recent change. Then I added the gap between the Focus survey’s 12-month inflation expectation and the inflation target. Finally, I added the deviation of the central bank’s economic activity index (IBC-Br) from its trailing three-year trend.
 
-[Download the R study with data and tests](/blog/selic/selic.zip) or [open all 120 monthly forecasts as CSV](/blog/selic/predictions.csv). Unzip the study and run `Rscript --vanilla run.R` in its directory. Base R is enough.
+I chose the period and models after seeing the series. I lagged the inputs to allow for publication delays, but the activity data include later revisions. This retrospective test measures forecast errors. It says nothing about where the central bank should have set rates.
 
-Data from Banco Central do Brasil · [Selic](https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom) · [Focus](https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado) · [Inflation targets](https://www.bcb.gov.br/controleinflacao/historicometas) · [IBC-Br](https://dadosabertos.bcb.gov.br/dataset/24364-indice-de-atividade-economica-do-banco-central-ibc-br---com-ajuste-sazonal)
+[download the R study, data and tests (ZIP) ↓](/blog/selic/selic.zip)
+
+Unzip the study and run `Rscript --vanilla run.R` in its directory. Base R is enough.
+
+Data from Banco Central do Brasil · [Selic ↗](https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom) · [Focus ↗](https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado) · [Inflation targets ↗](https://www.bcb.gov.br/controleinflacao/historicometas) · [IBC-Br ↗](https://dadosabertos.bcb.gov.br/dataset/24364-indice-de-atividade-economica-do-banco-central-ibc-br---com-ajuste-sazonal)

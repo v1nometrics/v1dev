@@ -170,8 +170,9 @@ const pt = {
   } as Record<string, string>,
   // Keyed by the text that comes next.
   bridges: {
+    selic: "na graduação, fiquei preocupado com a queda do R². voltei ao código para conferir o que aconteceu com o erro.",
     "llms-nao-tornam-pipelines-obsoletos": "no próximo texto, mostro como decido quais comentários precisam passar por um modelo de linguagem.",
-    "econometria-modelo": "antes de escolher um algoritmo, escrevo o que quero estimar. na próxima nota, faço isso com uma equação.",
+    "econometria-modelo": "aqui medi o erro de previsão. em Manaus, precisei separar o que o modelo mede do que eu queria saber sobre os incentivos.",
     "pgvector-default": "outra decisão que prefiro tomar cedo é onde guardar os vetores de uma busca.",
     "slo-busca": "depois de escolher onde buscar, como saber se a resposta chega a tempo?",
     fallback: "o próximo texto continua a conversa.",
@@ -302,6 +303,7 @@ const pt = {
     gantt: "a trajetória em anos; escolha um lugar para ler sobre ele",
     today: "hoje",
     short: { ua: "univ. de alicante", sip: "sip", innovatis: "innovatis", cinep: "cinep", ufpb: "univ. da paraíba", v1: "independente", nacional: "nacional media", infocus: "infocus" },
+    selicNote: "previsão da Selic",
     econometricsNote: "nota sobre econometria",
   },
   now: {

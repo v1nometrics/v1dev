@@ -7,22 +7,25 @@ import styles from "./selic.module.css";
 
 const copy = {
   "pt-BR": {
-    metric: "Medida de erro", sample: "Amostra", mae: "Erro absoluto médio", rmse: "Raiz do erro quadrático médio",
-    all: "2016–2025", changed: "Com mudança", unchanged: "Sem mudança", months: "meses",
-    models: ["Repetir a taxa", "Histórico da Selic", "Histórico + Focus", "Histórico + Focus + atividade"],
-    units: "Pontos-base", best: "Menor erro", note: "Só sabemos se houve mudança depois de fechar o mês.",
+    metric: "medida de erro", sample: "amostra", mae: "erro absoluto médio", rmse: "raiz do erro quadrático médio",
+    changed: "com mudança", unchanged: "sem mudança", months: "meses",
+    models: ["repetir a taxa", "histórico da Selic", "histórico + Focus", "histórico + Focus + atividade"],
+    units: "pontos-base", best: "menor erro", note: "Só sabemos se houve mudança depois de fechar o mês.",
+    csv: "previsões mensais",
   },
   en: {
-    metric: "Error measure", sample: "Sample", mae: "Mean absolute error", rmse: "Root mean squared error",
-    all: "2016–2025", changed: "Rate changed", unchanged: "Rate held", months: "months",
-    models: ["Repeat the rate", "Rate history", "History + Focus", "History + Focus + activity"],
-    units: "Basis points", best: "Lowest error", note: "We only know whether the rate changed after the month ends.",
+    metric: "error measure", sample: "sample", mae: "mean absolute error", rmse: "root mean squared error",
+    changed: "rate changed", unchanged: "rate held", months: "months",
+    models: ["repeat the rate", "rate history", "history + Focus", "history + Focus + activity"],
+    units: "basis points", best: "lowest error", note: "We only know whether the rate changed after the month ends.",
+    csv: "monthly forecasts",
   },
   es: {
-    metric: "Medida de error", sample: "Muestra", mae: "Error absoluto medio", rmse: "Raíz del error cuadrático medio",
-    all: "2016–2025", changed: "Con cambio", unchanged: "Sin cambio", months: "meses",
-    models: ["Repetir la tasa", "Historial de la Selic", "Historial + Focus", "Historial + Focus + actividad"],
-    units: "Puntos básicos", best: "Menor error", note: "Solo sabemos si hubo un cambio una vez cerrado el mes.",
+    metric: "medida de error", sample: "muestra", mae: "error absoluto medio", rmse: "raíz del error cuadrático medio",
+    changed: "con cambio", unchanged: "sin cambio", months: "meses",
+    models: ["repetir el tipo", "historial de la Selic", "historial + Focus", "historial + Focus + actividad"],
+    units: "puntos básicos", best: "menor error", note: "Solo sabemos si hubo un cambio una vez cerrado el mes.",
+    csv: "previsiones mensuales",
   },
 };
 
@@ -34,38 +37,44 @@ export function SelicScores({ locale, months }: { locale: Locale; months: Month[
   const years = Array.from(new Set(months.map(m => m.year)));
   const format = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const best = errors.indexOf(Math.min(...errors));
-  const scale = Math.ceil(Math.max(...errors) / 10) * 10;
+  // RMSE bounds MAE. Keep the same axis when the reader switches measures.
+  const scale = Math.ceil(Math.max(...scores(months, sample, "rmse").errors) / 10) * 10;
   return (
-    <figure className={styles.figure}>
-      <div className={styles.controls}>
-        <label>{t.metric}
-          <select value={metric} onChange={e => setMetric(e.target.value === "mae" ? "mae" : "rmse")}>
-            <option value="mae">{t.mae}</option>
-            <option value="rmse">{t.rmse}</option>
-          </select>
-        </label>
-        <label>{t.sample}
-          <select value={sample} onChange={e => setSample(e.target.value)}>
-            <option value="all">{t.all}</option>
-            <option value="changed">{t.changed}</option>
-            <option value="unchanged">{t.unchanged}</option>
-            {years.map(year => <option key={year}>{year}</option>)}
-          </select>
-        </label>
-      </div>
-      <div className={styles.legend}><span>{count} {t.months}</span><span>{t.units}</span></div>
-      {forecasts.map((key, i) => (
-        <div key={key} className={styles.row} data-best={best === i}>
-          <span>{t.models[i]}</span>
-          <div className={styles.track} aria-hidden="true">
-            <div style={{ width: (100 * errors[i] / scale) + "%" }} />
-          </div>
-          <span className={styles.value}>{format.format(errors[i])}</span>
+    <figure id="selic" className={styles.figure}>
+      <div className={styles.board}>
+        <div className={styles.controls}>
+          <label>{t.metric}
+            <select value={metric} onChange={e => setMetric(e.target.value === "mae" ? "mae" : "rmse")}>
+              <option value="mae">{t.mae}</option>
+              <option value="rmse">{t.rmse}</option>
+            </select>
+          </label>
+          <label>{t.sample}
+            <select value={sample} onChange={e => setSample(e.target.value)}>
+              <option value="all">{years[0]}–{years.at(-1)}</option>
+              <option value="changed">{t.changed}</option>
+              <option value="unchanged">{t.unchanged}</option>
+              {years.map(year => <option key={year}>{year}</option>)}
+            </select>
+          </label>
         </div>
-      ))}
-      <figcaption aria-live="polite" aria-atomic="true">
-        {t.best} · {t.models[best]} ({format.format(errors[best])}).
-        {["changed", "unchanged"].includes(sample) && " " + t.note}
+        <div className={styles.legend}><span data-count>{count} {t.months}</span><span data-scale>0–{scale} {t.units}</span></div>
+        {forecasts.map((key, i) => (
+          <div key={key} className={styles.row} data-best={best === i}>
+            <span>{t.models[i]}</span>
+            <div className={styles.track} aria-hidden="true">
+              <i style={{ width: (100 * errors[i] / scale) + "%" }} />
+            </div>
+            <span className={styles.value}>{format.format(errors[i])}</span>
+          </div>
+        ))}
+      </div>
+      <figcaption>
+        <span aria-live="polite" aria-atomic="true">
+          {t.best} · {t.models[best]} ({format.format(errors[best])} {t.units}).
+          {["changed", "unchanged"].includes(sample) && " " + t.note}
+        </span>{" "}
+        <a download href="/blog/selic/predictions.csv">{t.csv} (CSV) ↓</a>
       </figcaption>
     </figure>
   );

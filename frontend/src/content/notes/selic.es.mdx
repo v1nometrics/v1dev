@@ -2,45 +2,47 @@
 title: "El R² cayó. ¿Y los errores?"
 date: "2026-12-22"
 tags: ["econometría", "Selic", "R"]
-summary: "Una duda que dejé en un script de R en la universidad me llevó a comprobar si, para predecir la Selic, bastaba con repetir la tasa del mes anterior."
+summary: "Volví a un ejercicio de la universidad. El R² cayó del 98,84% al 29,52% y los errores siguieron siendo idénticos mes a mes."
 ---
 
-En la línea 216 de un viejo script de R encontré una pregunta que dejé escrita en 2024. En la clase de Econometría del profesor Sinézio, en la UFPB, intentaba resolver un problema de autocorrelación en un ejercicio sobre la regla de Taylor. El comentario acababa así, traducido del portugués. «El R² ha caído muchísimo, del 80% al 9%».
+En la línea 216 de un script de R de 2024 encontré un comentario que, traducido del portugués, decía «El R² ha caído muchísimo, del 80% al 9%».
 
-En la línea 341, en mayúsculas, ya había apuntado la prueba que quería hacer. Reservar un periodo y comprobar cómo le iba al modelo en los meses que habían quedado fuera de la estimación.
+Era un ejercicio sobre la regla de Taylor de la clase de Econometría del profesor Sinézio en la [Universidad Federal de Paraíba (UFPB)](/es/readme#trajetoria). Intentaba resolver un problema de autocorrelación. En la línea 341 había apuntado en mayúsculas que tenía que probar el modelo en un periodo que hubiese quedado fuera de la estimación.
 
-## Dos valores de R² y los mismos errores
+## ¿Por qué cayó el R²?
 
-En el ejercicio original había cambiado varias cosas a la vez, incluidas las variables explicativas. Para aislar uno de los cambios, hice un nuevo cálculo. Mantuve los mismos 216 meses, de 2008 a 2025, y las mismas variables. Solo cambié lo que quería explicar.
+En el ejercicio original había cambiado varias cosas a la vez, incluidas las variables explicativas. El 80% y el 9% proceden de aquel comentario. Para aislar uno de los cambios hice un nuevo cálculo.
 
-Para el nivel de la Selic, la tasa de referencia de Brasil, el R² fue del **98,84%**. Para la variación mensual, del **29,52%**. Comprobé los residuos mes a mes. Eran idénticos.
+Mantuve los mismos 216 meses, de 2008 a 2025, y las mismas variables en las dos regresiones. Para el nivel de la meta de la Selic, el tipo de interés de referencia de Brasil, el R² fue del **98,84%**. Para la variación mensual, del **29,52%**.
 
-La tasa del mes anterior ya figuraba a la derecha de la ecuación. Al restarla del lado izquierdo, su coeficiente se redujo en una unidad. Todo lo demás quedó igual. El R² cambió porque la variación mensual de la Selic tiene mucha menos dispersión que el nivel de la tasa.
+El tipo del mes anterior ya figuraba a la derecha de la ecuación. Al restarlo del lado izquierdo, su coeficiente se redujo en una unidad. Al volver a sumarlo, recuperé exactamente los mismos valores ajustados para la Selic.
 
-Eso explica los dos valores del nuevo cálculo. La pregunta sobre la autocorrelación en el script original sigue abierta.
+Los residuos siguieron siendo idénticos. Cambió el denominador del R² porque los movimientos mensuales tienen mucha menos dispersión que el nivel del tipo de interés. La pregunta sobre la autocorrelación en el ejercicio original sigue abierta.
 
-## ¿Cuánto cuesta anticipar un cambio?
+## ¿Cuánto cuesta fallar?
 
-En septiembre de 2021, la meta de la Selic cerró en el 6,25%. Quien repitió esa tasa para octubre se equivocó en 150 puntos básicos. La meta llegó al 7,75%. Mi versión de la regla de Taylor, con el historial de la Selic, la expectativa de inflación y la actividad económica, se acercó más al prever un 6,74%.
+En septiembre de 2021, la meta de la Selic cerró en el 6,25%. Quien repitió ese tipo para octubre se equivocó en 150 puntos básicos. La meta llegó al 7,75%. Mi versión de la regla de Taylor se acercó más al prever un 6,74%.
 
-En noviembre el modelo anticipó otra subida, hasta el 8,41%. La meta se mantuvo en el 7,75%. Esta vez, repetir la tasa fue un acierto pleno.
+En noviembre el modelo anticipó otra subida, hasta el 8,41%. La meta se mantuvo en el 7,75%. Esta vez, repetir el tipo fue un acierto pleno.
 
-Hice esta comparación desde enero de 2016 hasta diciembre de 2025. Empecé con ocho años de datos. Cada mes añadí una observación y volví a estimar las regresiones para predecir la meta vigente al cierre del mes siguiente, incluso en los meses sin reunión de política monetaria.
-
-Empecé con la última tasa y su variación más reciente. Después añadí la diferencia entre la expectativa de inflación de la encuesta Focus y la meta de inflación. Por último, incorporé la desviación del índice de actividad del banco central, el IBC-Br, respecto a su tendencia de los últimos tres años.
+Hice la prueba de la línea 341 para los 120 meses de 2016 a 2025. En **73 de ellos**, el tipo se mantuvo estable. Repetir el tipo anterior dio el menor error absoluto medio, **26,46 puntos básicos**. Cien puntos básicos equivalen a un punto porcentual.
 
 <SelicScores />
 
-En **73 de los 120 meses**, la tasa se mantuvo estable. Repetir la tasa anterior dio el menor error absoluto medio, 26,46 puntos básicos. Cien puntos básicos equivalen a un punto porcentual.
+Al dar más peso a los errores grandes, el mejor resultado correspondió al historial de la Selic con las expectativas de inflación de la encuesta Focus. La raíz del error cuadrático medio fue de **40,14 puntos básicos**, frente a los 47,27 de repetir el tipo. Añadir la actividad económica empeoró ligeramente ambas medidas en esta muestra.
 
-Cambia la medida del gráfico a la raíz del error cuadrático medio. Al dar más peso a los errores grandes, el menor error corresponde al historial de la Selic con Focus. Añadir la actividad empeoró ligeramente ambas medidas en esta muestra.
+Hoy apuntaría esta pregunta en la línea 342. ¿Cuánto me cuesta equivocarme en 150 puntos básicos en octubre y cuánto me cuesta anticipar una subida que nunca llegó en noviembre?
 
-Esto es lo que me habría gustado apuntar en la línea 342. Antes de elegir un modelo, tengo que decidir cuánto me cuesta equivocarme en 150 puntos básicos en octubre y cuánto me cuesta anticipar una subida que nunca llegó en noviembre.
+## ¿Cómo hice la prueba?
 
-## Cómo repetir el cálculo
+Empecé con ocho años de datos. Cada mes añadí una observación y volví a estimar las regresiones para predecir la meta vigente al cierre del mes siguiente, incluso en los meses sin reunión de política monetaria.
 
-Elegí el periodo y los modelos después de conocer la serie. Introduje retardos para tener en cuenta los plazos de publicación, pero el IBC-Br incluye revisiones posteriores. Esta prueba retrospectiva mide errores de predicción. No permite determinar cuál debería haber sido la tasa.
+Primero usé el último tipo y su variación más reciente. Después añadí la diferencia entre la expectativa de inflación a doce meses de la encuesta Focus y la meta de inflación. Por último, incorporé la desviación del índice de actividad económica del banco central (IBC-Br) respecto a su tendencia de los últimos tres años.
 
-[Descarga el estudio en R con datos y pruebas](/blog/selic/selic.zip) o [abre las 120 previsiones mensuales en CSV](/blog/selic/predictions.csv). Descomprime el archivo y ejecuta `Rscript --vanilla run.R` en la carpeta del estudio. Basta con R base.
+Elegí el periodo y los modelos después de conocer la serie. Introduje retardos para tener en cuenta los plazos de publicación, pero el IBC-Br incluye revisiones posteriores. Esta prueba retrospectiva mide errores de predicción. No permite determinar cuál debería haber sido el tipo de interés.
 
-Datos del Banco Central de Brasil · [Selic](https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom) · [Focus](https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado) · [Metas de inflación](https://www.bcb.gov.br/controleinflacao/historicometas) · [IBC-Br](https://dadosabertos.bcb.gov.br/dataset/24364-indice-de-atividade-economica-do-banco-central-ibc-br---com-ajuste-sazonal)
+[descargar el estudio en R, los datos y las pruebas (ZIP) ↓](/blog/selic/selic.zip)
+
+Descomprime el archivo y ejecuta `Rscript --vanilla run.R` en la carpeta del estudio. Basta con R base.
+
+Datos del Banco Central de Brasil · [Selic ↗](https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom) · [Focus ↗](https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado) · [Metas de inflación ↗](https://www.bcb.gov.br/controleinflacao/historicometas) · [IBC-Br ↗](https://dadosabertos.bcb.gov.br/dataset/24364-indice-de-atividade-economica-do-banco-central-ibc-br---com-ajuste-sazonal)

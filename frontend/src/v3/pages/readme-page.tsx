@@ -31,7 +31,7 @@ const periodLinks: Partial<Record<PathMark, string[]>> = {
   ua: ["econometria-modelo"],
   sip: ["sip-coleta", "sip-stance", "sip-central-pesquisas", "sip-relatorios"],
   innovatis: ["saep", "geo-estrategia", "rbac-console", "infra-aws"],
-  ufpb: ["tcc-pim"],
+  ufpb: ["tcc-pim", "selic"],
   v1: ["timbr", "prospeccao-proprietarios", "operacao-anuncios"],
 };
 
@@ -347,7 +347,7 @@ export function V3ReadmePage({
                             >
                               {isWork && <ProjectMark slug={slug} />}
                               <span>
-                                {isWork ? c.works[slug as WorkSlug].word : c.profile.econometricsNote} →
+                                {isWork ? c.works[slug as WorkSlug].word : slug === "selic" ? c.profile.selicNote : c.profile.econometricsNote} →
                               </span>
                             </Link>
                           );

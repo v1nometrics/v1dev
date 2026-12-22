@@ -1,50 +1,82 @@
 .figure {
   container-type: inline-size;
-  border-block: 1px solid var(--line);
-  padding-block: 22px;
+  scroll-margin-top: 120px;
+  font: var(--small)/1.55 var(--mono);
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+/* Research plate, shared with the Manaus comparison and the SVG in the R package. */
+.board {
+  --plate: #101820;
+  --text: #fbfaf2;
+  --secondary: #bdcad5;
+  --accent: #96d3ff;
+  --rule: #536473;
+  padding: clamp(16px, 4cqw, 36px);
+  background: var(--plate);
+  color: var(--text);
+  color-scheme: dark;
 }
 .controls, .legend, .row {
   display: grid;
   align-items: center;
-  gap: 16px;
+  gap: 12px 24px;
 }
-.controls, .legend {
+.controls {
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  color: var(--mute);
-  font: var(--small)/1.4 var(--mono);
+  color: var(--accent);
 }
 .controls select {
   display: block;
   width: 100%;
   min-height: 44px;
-  margin-top: 6px;
-  padding-inline: 10px 24px;
-  border: 1px solid var(--line);
-  background-color: var(--paper);
-  color: var(--ink);
-  font: 16px var(--sans);
+  color: var(--text);
+  background-color: var(--plate);
+  border-color: var(--secondary);
+  font: 16px var(--mono);
   cursor: pointer;
 }
-.legend { margin: 28px 0 8px; }
-.legend span:last-child { text-align: right; }
+.controls select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.legend {
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  color: var(--secondary);
+  margin: 28px 0 8px;
+}
 .row {
-  grid-template-columns: 14em 1fr 6ch;
-  font: 15px/1.35 var(--sans);
-  padding-block: 10px;
-  color: var(--mute);
+  grid-template-columns: 13em minmax(0,1fr) 6ch;
+  font: 400 16px/1.35 var(--sans);
+  letter-spacing: -.02em;
+  padding-block: 16px;
+  border-top: 1px dotted var(--rule);
 }
-.row[data-best="true"] { color: var(--ink); font-weight: 600; }
-.value { font-family: var(--mono); text-align: right; }
-.track { height: 10px; background: var(--wash); }
-.track div { height: 100%; background: var(--line); }
-.row[data-best="true"] .track div { background: var(--ink); }
-.figure figcaption { margin-top: 18px; }
-@container (max-width: 550px) {
-  .controls { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .row { grid-template-columns: 1fr auto; gap: 7px; }
-  .track { grid-area: 2 / 1 / 3 / -1; height: 7px; }
+.row[data-best="true"] { color: var(--accent); }
+.value { font: 400 16px var(--mono); text-align: right; }
+.track { height: 1px; background: var(--rule); color: var(--secondary); }
+.track i { display: block; position: relative; height: 2px; background: currentColor; }
+.track i::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid;
+  border-radius: 50%;
+  background: var(--plate);
 }
-.controls select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-@container (max-width: 315px) {
-  .controls select { padding-inline-start: 5px; letter-spacing: -.035em; }
+.row[data-best="true"] .track { color: var(--accent); }
+.row[data-best="true"] i::after { background: currentColor; }
+.figure figcaption { margin-top: 14px; }
+.figure figcaption a { display: inline-flex; min-height: 44px; align-items: center; }
+@container (max-width: 610px) {
+  .controls { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .controls select { font-family: var(--sans); }
+  .row { grid-template-columns: 1fr auto; gap: 14px 8px; padding-block: 14px 20px; }
+  .track { grid-area: 2 / 1 / 3 / -1; margin-inline: 5px; }
+}
+@container (max-width: 335px) {
+  .row { font-size: 15px; }
+  .controls select { letter-spacing: -.04em; }
+  .legend { gap: 8px; }
 }
