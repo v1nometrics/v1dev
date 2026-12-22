@@ -2,7 +2,7 @@ import type { Copy } from "./pt";
 
 const es: Copy = {
   areas: {
-    academico: { name: "investigación", at: "en la investigación", intro: "al final del grado en la universidad federal de paraíba (ufpb), estudié el polo industrial de manaus." },
+    academico: { name: "investigación", at: "en la investigación", intro: "empecé a estudiar el polo industrial de manaus durante el grado en economía en la ufpb. continué la investigación con datos hasta 2025." },
     innovatis: { name: "innovatis", at: "en innovatis", intro: "en innovatis, empecé como primer científico de datos y formé el equipo." },
     sip: { name: "sip", at: "en sip", intro: "en sip (santana inteligência política), dirijo el equipo que sigue las encuestas y la reacción del público en redes." },
     independente: { name: "independiente", at: "por mi cuenta", intro: "entre un proyecto y otro, escribo software para el mac que uso a diario." },
@@ -12,7 +12,7 @@ const es: Copy = {
     "tcc-pim": {
       word: "manaus",
       ask: "¿qué subsectores convierten con mayor eficiencia los incentivos fiscales y la inversión en facturación y empleo?",
-      rule: "cinco métodos en secuencia: fronteras dea, clusterización con k-means (un modelo de aprendizaje automático no supervisado), una metafrontera, el índice de malmquist global y su descomposición. cada etapa responde lo que la anterior no podía.",
+      rule: "comparé 23 subsectores, seguí la productividad hasta 2025 e investigué por qué una puntuación puede cambiar cuando solo cambian los datos de sus pares.",
       then: "en mi mac quería bajar el volumen de una llamada sin tocar la música. así nació timbr.",
       near: ["la nota sobre escribir la ecuación antes del código"],
       caption: "cada línea es uno de los 23 subsectores. el punto muestra cuánto se acercó a la mejor práctica, en promedio de 2018 a 2023. cinco están en la frontera, la línea continua, y la línea discontinua marca la media de 81,7%. pasa el puntero para leer uno.",

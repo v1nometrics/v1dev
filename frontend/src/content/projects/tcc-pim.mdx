@@ -8,7 +8,7 @@ period: "2025 — 2026"
 order: 1
 layout: "study"
 stack: ["DEA (BCC/CCR)", "metafronteira", "Malmquist global", "k-means", "Python", "HiGHS"]
-summary: "Refiz as contas do meu TCC. De 2018 a 2023, cinco dos 23 subsetores do Polo Industrial de Manaus atingiram a fronteira técnica todos os anos. A eficiência média de escala foi de 14,5% no Eletroeletrônico e 95,9% no Têxtil."
+summary: "De 2018 a 2023, cinco dos 23 subsetores do Polo Industrial de Manaus atingiram a fronteira técnica todos os anos. Entre eles, a eficiência média de escala foi de 14,5% no Eletroeletrônico e 95,9% no Têxtil."
 metrics:
   - value: "23"
     label: "subsetores industriais"
@@ -29,7 +29,7 @@ links:
     href: "https://github.com/v1nometrics/tcc-pim-resultados"
 ---
 
-<PimRevision />
+<PimPath />
 
 <Chapter id="eficiencia" n="01" label="Eficiência e escala" title="Na fronteira, mas em que escala?">
 
@@ -38,7 +38,7 @@ links:
 
 <Lede>
 
-O Eletroeletrônico respondeu por 47,9% do faturamento do polo. Ele e o Têxtil atingiram a fronteira técnica nos seis anos. Por que as duas linhas da capa ficam tão distantes?
+As duas linhas da capa medem a eficiência de escala. Para entender por que elas se afastam tanto, comparei cada subsetor duas vezes. O que muda é como cada comparação leva em conta o tamanho da operação.
 
 </Lede>
 
@@ -149,7 +149,7 @@ TCC · pp. 40–43 e 51 · figura 16 &nbsp;/&nbsp; Artigo · seções 5.2, 5.3 e
 
 <Lede>
 
-O TCC registrou queda de 16,6% por transição anual. O artigo estimou um ganho médio de 1,6%. Para entender a mudança de sinal, voltei aos mesmos pares de anos e encontrei uma razão invertida no código original.
+Entre 2018 e 2023, a produtividade cresceu **1,6% por transição anual** na média geométrica dos 23 subsetores. Para comparar os seis anos, usei no artigo uma única fronteira de produção. No TCC eu havia obtido uma queda de 16,6%. De onde veio a diferença?
 
 </Lede>
 
@@ -158,9 +158,9 @@ O TCC registrou queda de 16,6% por transição anual. O artigo estimou um ganho 
 <Split>
 <Side>
 
-### O que muda ao refazer a conta?
+### Por que o sinal mudou?
 
-Nos mesmos 91 pares e com as mesmas distâncias do TCC, corrigir o sentido de uma razão já muda o índice de 0,834 para **1,007**. Por isso, a queda de 16,6% deve ser lida como registro do cálculo original.
+Encontrei uma razão invertida no código do TCC. Corrigindo apenas essa razão, com as mesmas distâncias e os mesmos 91 pares de anos, o índice passa de 0,834 para **1,007**. A queda de 16,6% fica no histórico do cálculo.
 
 Aplicando a fronteira global só a esses pares, o índice fica em 0,978. Com os 114 pares, chega a **1,016**. A comparação muda com a fórmula, a fronteira e a cobertura, e esses passos não isolam o efeito de cada escolha.
 
@@ -183,7 +183,7 @@ Na média, a eficiência pura quase não mudou. A escala explica a maior parte d
 
 <Note>
 
-Refiz as 114 contas com frações exatas. O índice passou de 1,016209 a 1,016234. A conclusão do artigo se mantém em **+1,6% por transição**. Essa média geométrica não mede ganho acumulado nem efeito causal do incentivo.
+O índice de 1,016209 do artigo chegou a 1,016234 com frações exatas. Ambos dão **1,6% por transição**. O ganho acumulado no período e o efeito causal dos incentivos são perguntas diferentes.
 
 </Note>
 
@@ -194,6 +194,14 @@ Refiz as 114 contas com frações exatas. O índice passou de 1,016209 a 1,01623
 
 </Visual>
 </Split>
+
+<Lede>
+
+Até aqui, mantive os dados de cada ano fixos. Ao abrir os cadernos seguintes da SUFRAMA, vi que até os números de um ano já encerrado podiam mudar. O que isso faz com a comparação?
+
+</Lede>
+
+<PimRevision />
 
 <Split>
 <Side>
@@ -209,16 +217,33 @@ Na simulação, atualizar só as linhas de Diversos de 2022 e 2023 já inverteu 
 </Side>
 <Side>
 
-### E o que aconteceu depois?
+### Por que não emendar as duas séries?
 
-De 2021 a 2025, o ganho médio foi de **6,8% por transição**. Fixei a mesma fronteira para os cinco anos do caderno de outubro de 2026. A média passou de 3,26% para 10,45% entre os dois biênios. Só 11 dos 23 subsetores melhoraram o próprio ritmo.
+Os seis anos do artigo e os cinco da extensão têm três anos em comum. Além do período, mudam o caderno da SUFRAMA e os pares que definem a fronteira. Para saber se houve aceleração depois de 2023, comparei dois biênios dentro de um único caderno.
 
-Das [253 duplas possíveis](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao), só uma inverteu a comparação ao sair da média. Sem Brinquedos e Couros, o ganho caiu de 5,73% para 2,94%.
+</Side>
+</Split>
+
+<div id="extensao" className="pim-extension">
+<Split>
+<Side>
+
+### O que mudou com os dados de 2024 e 2025?
+
+Com os dois novos anos completos, comparei 2021–2023 a 2023–2025. Mantive a mesma fronteira para os cinco anos do caderno de outubro de 2026. A produtividade cresceu em média **6,8% por transição**. O ritmo médio aumentou no segundo biênio, mas só 11 dos 23 subsetores aceleraram.
+
+Quando tirei Brinquedos e Couros da média, o ritmo caiu. Foi a única das [253 duplas possíveis](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao) que inverteu a comparação com a fronteira fixa. Houve crescimento nos dois biênios.
 
 Com os 23, a média acelera tanto incluindo quanto excluindo temporários e terceirizados em toda a série. Na simulação em que [incluí esses trabalhadores só em 2023](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html?ocupacao=RRARR#emprego), a média desacelera. O ano fecha o primeiro biênio e abre o segundo.
 
 </Side>
+<Visual>
+
+<PimRhythm />
+
+</Visual>
 </Split>
+</div>
 
 <Sources>
 
@@ -270,11 +295,13 @@ Artigo · tabela 1 e seções 4.1 e 5.1 &nbsp;/&nbsp; [Rubricas federais · PDF 
 
 <Lede>
 
-A mesma meta pode cobrar de um subsetor o que depende do acesso a tecnologia e deixar de cobrar de outro o que seus pares já conseguem fazer.
+Um bom ponto de partida é perguntar quem serve de referência para cada subsetor. O Eletroeletrônico e o Têxtil atingiram a mesma fronteira técnica, mas têm eficiências de escala muito diferentes. Em Couros, bastou uma revisão nos dados dos pares para mudar o diagnóstico.
 
 </Lede>
 
 Antes de chamar um subsetor para explicar uma queda, eu verificaria a edição da fonte. Em 3.193 comparações nas quais o próprio subsetor não mudou, [consegui descartar variações acima de um ponto percentual em 2.979](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#triagem). Das 214 restantes, 34 passaram desse limite.
+
+Eu acompanharia a média do polo junto com o número de subsetores que aceleraram. Depois de 2023, o ritmo médio aumentou e só 11 dos 23 ganharam velocidade. A próxima pergunta é se esse avanço se espalha quando entra mais um ano completo de dados.
 
 <Note>
 
@@ -314,7 +341,7 @@ TCC · conclusão, pp. 59–61 &nbsp;/&nbsp; Artigo · discussão e recomendaç�
 
 Defendi o TCC em Ciências Econômicas na UFPB, sob orientação do Prof. Dr. Aléssio Tony Cavalcanti de Almeida. A banca atribuiu **nota 10/10**, sem pedidos de correção.
 
-No artigo de 2026, mudei a referência da produtividade. Na reprodução posterior, conferi o que muda ao refazer cada cálculo.
+A edição 2026.1 reúne o painel do TCC, a análise de produtividade do artigo e os testes com dados até 2025. Os dois anos novos entram na extensão de produtividade. Os resultados de 2018 a 2023 continuam identificados pela versão do cálculo.
 
 </Lede>
 
@@ -523,6 +550,8 @@ O TCC tinha uma regressão de Simar e Wilson (2007) explicando os escores por va
 </Method>
 
 <Method title="Como citar e referências">
+
+Para citar os dados e cálculos desta edição, consulte a [ficha da edição 2026.1](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-1.html#citar).
 
 GOMES, Vinícius Torres Nóbrega. *Eficiência de conversão de incentivos fiscais no Polo Industrial de Manaus (2018–2023): evidências setoriais.* Trabalho de Conclusão de Curso (Ciências Econômicas), Universidade Federal da Paraíba, João Pessoa, 2026.
 

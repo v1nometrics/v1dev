@@ -6,7 +6,7 @@ import { PANEL, researchUrl, revisionTrial } from "./pim-scores";
 
 const copy = {
   "pt-BR": {
-    kicker: "Depois do artigo", title: "73 empregos, dois escores",
+    kicker: "Revisões da SUFRAMA", title: "73 empregos, dois escores",
     opening: "Conferi os dados de 2023 em 33 cadernos da Suframa. Todos registram média mensal de 73 pessoas ocupadas em Couros e Similares. Faturamento, investimento e ICMS também se repetem.",
     finding: "Mesmo assim, calculei 22,95% de eficiência técnica para Couros com o caderno de outubro de 2024 e 100% com o de novembro.",
     why: "O que mudou foi a comparação. O ICMS restituído a Diversos passou de R$ 503.932 para R$ 13.080.142 na tabela. Com essa revisão, nenhuma combinação dos outros subsetores cabia nos limites de investimento e ICMS de Couros.",
@@ -20,7 +20,7 @@ const copy = {
     reverse: "Com o ICMS antigo e os outros 91 valores de novembro, Couros cai a 19,58%. As outras revisões também pesam no resultado.",
   },
   en: {
-    kicker: "After the paper", title: "73 jobs, two scores",
+    kicker: "SUFRAMA revisions", title: "73 jobs, two scores",
     opening: "I checked the 2023 figures in 33 editions of SUFRAMA’s industrial statistics. All recorded a monthly average of 73 people employed in Leather Goods. Revenue, investment and ICMS tax rebates were also identical.",
     finding: "Yet the technical efficiency score I calculated for 2023 jumped from 22.95% to 100% between the October and November 2024 editions.",
     why: "The benchmark changed. Recorded tax rebates for Miscellaneous went from R$503,932 to R$13,080,142. No mix of the other subsectors could fit within the limits on both investment and tax rebates for Leather Goods.",
@@ -34,7 +34,7 @@ const copy = {
     reverse: "Keep November’s other 91 figures and restore the old rebate. The score drops to 19.58%. Other revisions also matter.",
   },
   es: {
-    kicker: "Después del artículo", title: "73 empleos, dos resultados",
+    kicker: "Revisiones de la SUFRAMA", title: "73 empleos, dos resultados",
     opening: "Revisé las cifras de 2023 en 33 ediciones de las estadísticas de la SUFRAMA. Todas registran una media mensual de 73 personas ocupadas en Artículos de cuero. La facturación, la inversión y la devolución del ICMS también coinciden.",
     finding: "Aun así, la eficiencia técnica que calculé para 2023 pasó del 22,95 % al 100 % entre las ediciones de octubre y noviembre de 2024.",
     why: "Cambió la referencia. La devolución del ICMS a Diversos pasó de 503.932 a 13.080.142 reales en la tabla. Ya ninguna combinación de los demás subsectores respetaba a la vez los límites de inversión e ICMS de Cuero.",
@@ -59,10 +59,10 @@ export function PimRevision({ locale }: { locale: Locale }) {
   }).format(value);
   const tax = new Intl.NumberFormat(locale === "es" ? "es-ES" : locale).format(trial.tax);
   return (
-    <section className="pim-revision sec g" id="revisoes" aria-labelledby="revision-title">
+    <section className="pim-revision g" id="revisoes" aria-labelledby="revision-title">
       <div className="revision-copy">
         <p className="ch-kicker"><span>2026</span>{c.kicker}</p>
-        <h2 className="ch-title" id="revision-title">{c.title}</h2>
+        <h3 className="ch-title" id="revision-title">{c.title}</h3>
         <p className="st-lede">{c.opening}</p>
         <p>{c.finding}</p>
         <p>{c.why}</p>

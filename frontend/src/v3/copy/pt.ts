@@ -1,6 +1,6 @@
 const pt = {
   areas: {
-    academico: { name: "pesquisa", at: "na pesquisa", intro: "no fim da graduação na universidade federal da paraíba (ufpb), estudei o polo industrial de manaus." },
+    academico: { name: "pesquisa", at: "na pesquisa", intro: "comecei a estudar o polo industrial de manaus na graduação em economia na ufpb. continuei a pesquisa com dados até 2025." },
     innovatis: { name: "innovatis", at: "na innovatis", intro: "na innovatis, comecei como primeiro cientista de dados e formei a equipe." },
     sip: { name: "sip", at: "na sip", intro: "na sip (santana inteligência política), lidero a equipe que acompanha pesquisas e a reação do público nas redes." },
     independente: { name: "independente", at: "por conta própria", intro: "entre um projeto e outro, escrevo software para o mac que uso todo dia." },
@@ -11,7 +11,7 @@ const pt = {
     "tcc-pim": {
       word: "manaus",
       ask: "quais subsetores transformam incentivos fiscais e investimento em faturamento e emprego com mais eficiência?",
-      rule: "cinco métodos em sequência: fronteiras dea, clusterização por k-means (um modelo de aprendizado de máquina não supervisionado), uma metafronteira, o índice de malmquist global e sua decomposição. cada etapa responde o que a anterior não conseguia.",
+      rule: "comparei 23 subsetores, acompanhei a produtividade até 2025 e investiguei por que um escore pode mudar quando só os dados dos pares mudam.",
       then: "no mac, eu queria baixar o volume de uma chamada sem mexer na música. foi assim que comecei o timbr.",
       near: ["a nota sobre escrever a equação antes do código"],
       caption: "cada linha é um dos 23 subsetores. o ponto mostra o quanto ele chegou perto da melhor prática, na média de 2018 a 2023. cinco estão na fronteira, a linha cheia, e a linha tracejada marca a média de 81,7%. passe o ponteiro para ler um deles.",

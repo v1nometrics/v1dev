@@ -1239,3 +1239,40 @@ body:has(dialog[open]){overflow:hidden}
   .revision-static thead th:not(:first-child){text-align:right}
   .revision-static :is(caption,th,td),.pim-static{padding-block:12px;border-bottom:1px solid currentColor}
 }
+
+/* The four research stages are a reading path, separate from the six subject chapters. */
+.pim-path,.pim-extension{scroll-margin-top:78px}
+.path-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 18px}
+.path-head h2{font:480 clamp(32px,3.8vw,64px)/1.04 var(--sans);letter-spacing:-.05em;text-wrap:balance}
+.path-head .link,.pim-path li a>span,.pim-rhythm .link{font:var(--small)/1.4 var(--mono)}
+.pim-path ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(28px,4vw,60px)}
+.pim-path li{position:relative;padding:16px var(--gut) 0 0;border-top:1px solid var(--line)}
+.pim-path li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.pim-path li:last-child::before{outline:1px solid var(--ink);outline-offset:3px}
+.pim-path li a{display:block;width:fit-content}
+.pim-path li a>span{color:var(--mute)}
+.pim-path strong{display:block;font:480 clamp(23px,2.1vw,38px)/1.12 var(--sans);letter-spacing:-.044em;margin-top:12px}
+.pim-path strong span{font-size:.72em}
+.pim-path a:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.pim-path li p{max-width:36em;font:400 clamp(16px,1.08vw,19px)/1.5 var(--sans);letter-spacing:-.014em;text-wrap:pretty;margin-top:12px}
+.ch-body>.pim-revision{margin-top:clamp(22px,3vw,48px);border-block:1px dotted var(--line);padding-block:clamp(32px,4vw,64px)}
+.pim-extension{border-top:1px dotted var(--line);padding-top:clamp(36px,5vw,76px)}
+.study .story>.pim-rhythm{padding:clamp(16px,2.8vw,50px);background:#adbfcd;color:#101622;margin:0}
+.study .pim-rhythm h3{margin:0;font:500 clamp(26px,2.5vw,42px)/1.08 var(--sans);letter-spacing:-.04em}
+.pim-rhythm>div{border-top:1px solid #6c7d8b;padding-block:16px}
+.pim-rhythm>div>strong{display:block;font:500 clamp(16px,1.35vw,22px)/1.25 var(--sans);margin-bottom:10px}
+.pim-rhythm>p,.pim-rhythm figcaption,.rhythm-bar{font:var(--small)/1.5 var(--mono)}
+.pim-rhythm>p{margin-bottom:22px}
+.rhythm-bar{display:grid;grid-template-columns:7.25ch 1fr 8.5ch;align-items:center;gap:12px;min-height:28px;font-size:clamp(12px,1.1vw,18px)}
+.rhythm-bar i{display:block;background:#496274;height:12px}
+.rhythm-bar+.rhythm-bar i{background:currentColor}
+.rhythm-bar b{text-align:right;font-weight:550}
+.pim-rhythm figcaption{color:inherit;border-top:1px dotted #6c7d8b;padding-top:16px}
+.pim-rhythm .link{margin-top:8px;text-decoration-color:currentColor}
+@media(max-width:1050px){
+  .pim-path ol{display:block}
+  .pim-path li{border:0;border-left:1px solid var(--line);padding:0 0 30px 24px;margin-left:5px}
+  .pim-path li:last-child{padding-bottom:0;border-color:transparent}
+  .pim-path li::before{left:-5px;top:7px}
+  .pim-path strong,.pim-path li p{margin-top:6px}
+}

@@ -13,17 +13,17 @@ const series = ["Eletroeletrônico", "Têxtil"].map(name => ({
 const copy = {
   "pt-BR": {
     heading: "Eficiência de escala", mean: "média", labels: ["Eletroeletrônico", "Têxtil"],
-    note: "Recálculo com os seis anos. A média original do Eletroeletrônico excluía 2020.",
+    note: "Os dois atingiram a fronteira técnica nos seis anos. As linhas mostram a eficiência de escala.",
     missing: "sem escore",
   },
   en: {
     heading: "Scale efficiency", mean: "mean", labels: ["Electronics", "Textiles"],
-    note: "Recalculated over all six years. The original Electronics mean excluded 2020.",
+    note: "Both reached the technical frontier every year. The lines show scale efficiency.",
     missing: "no score",
   },
   es: {
     heading: "Eficiencia de escala", mean: "media", labels: ["Electrónica", "Textil"],
-    note: "Recálculo de los seis años. La media original de Electrónica excluía 2020.",
+    note: "Ambos alcanzaron la frontera técnica cada año. Las líneas muestran la eficiencia de escala.",
     missing: "sin dato",
   },
 };

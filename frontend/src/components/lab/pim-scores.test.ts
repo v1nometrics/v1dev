@@ -28,10 +28,11 @@ test("missing records and missing scores stay distinct from zero", () => {
   assert.equal(url.hash, "#dados");
 });
 
-test("links preserve the reading language on all three pages but keep downloads stable", () => {
+test("links preserve the reading language across research pages but keep downloads stable", () => {
   for (const locale of ["pt-BR", "es", "en"] as const) {
     for (const target of [
       PANEL + "#fontes",
+      PANEL + "edicao-2026-1.html#citar",
       PANEL + "apresentacao.html#5",
       PANEL + "revisoes.html?de=2024-10&ate=2024-11#edicoes",
       PANEL + "revisoes.html?ocupacao=RRARR#emprego",
@@ -43,7 +44,7 @@ test("links preserve the reading language on all three pages but keep downloads 
       assert.equal(url.hash, initial.hash);
       for (const [k, v] of initial.searchParams) assert.equal(url.searchParams.get(k), v);
     }
-    for (const file of ["pesquisa-pim.pdf", "malmquist-global.csv", "revisoes.pdf", "reproducao-pim.zip"]) {
+    for (const file of ["painel-2021-2025.csv", "pesquisa-pim.pdf", "malmquist-global.csv", "revisoes.pdf", "reproducao-pim.zip"]) {
       assert.equal(researchUrl(PANEL + file, locale), PANEL + file);
     }
     assert.equal(new URL(panelUrl("Ótico", 2023, "interna", locale)).searchParams.get("lang"),

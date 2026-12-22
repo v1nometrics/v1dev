@@ -46,7 +46,7 @@ export const PANEL = "https://v1nometrics.github.io/tcc-pim-resultados/";
 export function researchUrl(href: string, locale: Locale) {
   if (locale === "pt-BR" || !href.startsWith(PANEL)) return href;
   const url = new URL(href);
-  if (["", "apresentacao.html", "revisoes.html"].some(page => url.origin + url.pathname === PANEL + page))
+  if (["", "apresentacao.html", "revisoes.html", "edicao-2026-1.html"].some(page => url.origin + url.pathname === PANEL + page))
     url.searchParams.set("lang", locale);
   return url.href;
 }

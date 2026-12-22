@@ -2,7 +2,7 @@ import type { Copy } from "./pt";
 
 const en: Copy = {
   areas: {
-    academico: { name: "research", at: "in research", intro: "at the end of my degree at the federal university of paraíba (ufpb), i studied the manaus industrial pole." },
+    academico: { name: "research", at: "in research", intro: "i started studying the manaus industrial pole as an economics student at ufpb. i continued the research with data through 2025." },
     innovatis: { name: "innovatis", at: "at innovatis", intro: "at innovatis, i started as the first data scientist and built the team." },
     sip: { name: "sip", at: "at sip", intro: "at sip (santana inteligência política), i lead the team that follows the polls and how people react on social media." },
     independente: { name: "independent", at: "on my own", intro: "between projects, i write software for the mac i use every day." },
@@ -12,7 +12,7 @@ const en: Copy = {
     "tcc-pim": {
       word: "manaus",
       ask: "which subsectors turn tax incentives and investment into revenue and jobs most efficiently?",
-      rule: "five methods in sequence: dea frontiers, k-means clustering (an unsupervised machine learning model), a metafrontier, a global malmquist index and its decomposition. each step answers what the previous one could not.",
+      rule: "i compared 23 subsectors, tracked productivity through 2025 and asked why a score can change when only the figures for its peers change.",
       then: "on my mac, i wanted to turn down a call without touching the music. that’s how timbr started.",
       near: ["the note on writing the equation before the code"],
       caption: "each line is one of the 23 subsectors. the dot shows how close it came to the best practice, 2018 to 2023 on average. five sit on the frontier, the solid line, and the dashed line marks the mean of 81.7%. move the pointer to read one.",

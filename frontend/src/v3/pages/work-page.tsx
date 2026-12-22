@@ -89,8 +89,8 @@ export function V3WorkPage({
                     ))}
                   </nav>
                   <div className="study-access">
-                    <a className="link" href="#revisoes">
-                      {{ "pt-BR": "depois do artigo", en: "after the paper", es: "después del artículo" }[locale]} ↓
+                    <a className="link" href="#trajetoria">
+                      {{ "pt-BR": "pesquisa até 2025", en: "research through 2025", es: "estudio hasta 2025" }[locale]} ↓
                     </a>
                     {project.links.slice(0, 2).map(({ href, label }) => (
                       <a className="link" key={href} href={researchUrl(href, locale)}

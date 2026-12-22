@@ -8,7 +8,7 @@ period: "2025 — 2026"
 order: 1
 layout: "study"
 stack: ["DEA (BCC/CCR)", "metafrontier", "global Malmquist", "k-means", "Python", "HiGHS"]
-summary: "I revisited my thesis on the Manaus Industrial Pole. Five of its 23 subsectors reached the technical frontier every year from 2018 to 2023. Scale efficiency averaged 14.5% in electronics and 95.9% in textiles."
+summary: "Five of the 23 subsectors in the Manaus Industrial Pole reached the technical frontier every year from 2018 to 2023. Among them, scale efficiency averaged 14.5% in Electronics and 95.9% in Textiles."
 metrics:
   - value: "23"
     label: "industrial subsectors"
@@ -29,7 +29,7 @@ links:
     href: "https://github.com/v1nometrics/tcc-pim-resultados"
 ---
 
-<PimRevision />
+<PimPath />
 
 <Chapter id="eficiencia" n="01" label="Efficiency and scale" title="On the frontier, but at what scale?">
 
@@ -38,7 +38,7 @@ links:
 
 <Lede>
 
-Electronics accounted for 47.9% of the pole’s revenue. Both Electronics and Textiles reached the technical frontier in all six years. Why are the two lines on the cover so far apart?
+The two lines on the cover show scale efficiency. To understand why they are so far apart, I compared each subsector twice, changing how the comparison accounts for the size of the operation.
 
 </Lede>
 
@@ -149,7 +149,7 @@ Thesis · pp. 40–43 and 51 · figure 16 &nbsp;/&nbsp; Paper · sections 5.2, 5
 
 <Lede>
 
-The thesis recorded a 16.6% decline per annual transition. The paper estimated a 1.6% gain. To understand the change of sign, I went back to the same pairs of years and found an inverted ratio in the original code.
+From 2018 to 2023, productivity grew by a geometric mean of **1.6% per annual transition** across 23 subsectors. In the paper I used one production frontier for all six years. My thesis had reported a 16.6% decline. What accounts for the difference?
 
 </Lede>
 
@@ -158,9 +158,9 @@ The thesis recorded a 16.6% decline per annual transition. The paper estimated a
 <Split>
 <Side>
 
-### What changes when the calculation is redone?
+### Why did the sign change?
 
-On the same 91 pairs and with the same distances as the thesis, correcting the direction of one ratio already moves the index from 0.834 to **1.007**. The 16.6% decline should therefore be read as a record of the original calculation.
+I found an inverted ratio in the thesis code. Correcting that ratio alone, with the same distances and 91 pairs of years, moves the index from 0.834 to **1.007**. The 16.6% decline belongs to the original calculation.
 
 Applying the global frontier to those pairs only, the index is 0.978. With all 114 pairs, it reaches **1.016**. The comparison changes with the formula, the frontier and the coverage, and these steps do not isolate the effect of each choice.
 
@@ -183,7 +183,7 @@ On average, pure efficiency barely changed. Scale explains most of the loss in r
 
 <Note>
 
-I recomputed all 114 transitions with exact fractions. The index moved from 1.016209 to 1.016234. The paper’s **1.6% gain per transition** holds. This geometric mean measures neither cumulative growth nor the causal effect of the incentive.
+Using exact fractions changes the paper’s index from 1.016209 to 1.016234. Both imply **1.6% per transition**. Cumulative growth and the causal effect of incentives are separate questions.
 
 </Note>
 
@@ -194,6 +194,14 @@ I recomputed all 114 transitions with exact fractions. The index moved from 1.01
 
 </Visual>
 </Split>
+
+<Lede>
+
+So far, I have held each year’s data fixed. Later editions of SUFRAMA’s statistics revised figures for years that had already ended. What happens to the comparison then?
+
+</Lede>
+
+<PimRevision />
 
 <Split>
 <Side>
@@ -209,16 +217,33 @@ In a simulation, updating just the Miscellaneous rows for 2022 and 2023 reversed
 </Side>
 <Side>
 
-### What happened next?
+### Why keep the two series separate?
 
-From 2021 to 2025, the average gain was **6.8% per transition**. I used one frontier for all five years in the October 2026 edition. The gain rose from 3.26% in the first two years to 10.45% in the next two. Only 11 of the 23 subsectors improved their own pace.
+The six years in the paper and the five in the extension overlap for three years. The SUFRAMA edition and the peers defining the frontier also change. To see whether growth accelerated after 2023, I compared two two-year periods within a single edition.
 
-Of [253 possible pairs (PT)](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao), only one reversed the comparison when left out of the average. Without Toys and Leather goods, the gain fell from 5.73% to 2.94%.
+</Side>
+</Split>
+
+<div id="extensao" className="pim-extension">
+<Split>
+<Side>
+
+### What did the 2024 and 2025 data reveal?
+
+With two more full years, I could compare 2021–2023 with 2023–2025. I used a single frontier for all five years in the October 2026 edition. Productivity grew by **6.8% per annual transition** on average. Growth picked up in the second period, yet only 11 of the 23 subsectors grew faster.
+
+Leaving Toys and Leather Goods out of the average reversed the comparison. They were the only one of [253 possible pairs (PT)](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao) to do so with a fixed frontier. Productivity still grew in both periods.
 
 Across all 23, average growth picks up whether I count temporary and outsourced workers every year or leave them out throughout. In a simulation where I [count them only in 2023 (PT)](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html?ocupacao=RRARR#emprego), growth slows. That year ends the first period and starts the second.
 
 </Side>
+<Visual>
+
+<PimRhythm />
+
+</Visual>
 </Split>
+</div>
 
 <Sources>
 
@@ -270,11 +295,13 @@ Paper · Table 1 and sections 4.1 and 5.1 &nbsp;/&nbsp; [Federal items · PDF pp
 
 <Lede>
 
-A single target can overlook what some peers already achieve while asking others to overcome barriers to technology.
+Start by asking which peers set the benchmark. Electronics and Textiles reached the same technical frontier at very different levels of scale efficiency. For Leather Goods, a revision to the figures for its peers changed the assessment.
 
 </Lede>
 
 Before asking a subsector to explain a decline, I would check the data edition. Across 3,193 comparisons in which the subsector’s own figures stayed the same, [I could rule out changes above one percentage point in 2,979 cases (PT)](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#triagem). Of the remaining 214, only 34 crossed that threshold.
+
+I would track the average alongside the number of subsectors where growth accelerated. After 2023, average growth picked up while only 11 of 23 subsectors gained speed. The next full year of data will let us test whether that acceleration spreads.
 
 <Note>
 
@@ -314,7 +341,7 @@ Thesis · conclusion, pp. 59–61 &nbsp;/&nbsp; Paper · discussion and recommen
 
 I completed this economics thesis at UFPB under the supervision of Prof. Dr. Aléssio Tony Cavalcanti de Almeida. The committee awarded the thesis **10/10** and requested no corrections.
 
-In the 2026 paper I changed the benchmark for productivity. I later reproduced both estimates to trace the differences.
+Edition 2026.1 brings together the thesis panel, the paper’s productivity analysis and tests through 2025. The two additional years enter the productivity extension. The 2018–2023 results retain their calculation labels.
 
 </Lede>
 
@@ -523,6 +550,8 @@ The thesis had a Simar and Wilson (2007) regression explaining the scores with s
 </Method>
 
 <Method title="How to cite and main references">
+
+To cite the data and calculations in this edition, see the [record for edition 2026.1 (PT)](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-1.html#citar).
 
 GOMES, Vinícius Torres Nóbrega. *Eficiência de conversão de incentivos fiscais no Polo Industrial de Manaus (2018–2023): evidências setoriais.* Trabalho de Conclusão de Curso (Ciências Econômicas), Universidade Federal da Paraíba, João Pessoa, 2026.
 

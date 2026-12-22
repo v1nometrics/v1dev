@@ -8,7 +8,7 @@ period: "2025 — 2026"
 order: 1
 layout: "study"
 stack: ["DEA (BCC/CCR)", "metafrontier", "global Malmquist", "k-means", "Python", "HiGHS"]
-summary: "Volví a calcular los resultados de mi tesis sobre el Polo Industrial de Manaus. Cinco de los 23 subsectores alcanzaron la frontera técnica cada año de 2018 a 2023. La eficiencia media de escala fue del 14,5 % en electrónica y del 95,9 % en el textil."
+summary: "Entre 2018 y 2023, cinco de los 23 subsectores del Polo Industrial de Manaus alcanzaron la frontera técnica cada año. Entre ellos, la eficiencia media de escala fue del 14,5 % en Electrónica y del 95,9 % en Textil."
 metrics:
   - value: "23"
     label: "subsectores industriales"
@@ -29,7 +29,7 @@ links:
     href: "https://github.com/v1nometrics/tcc-pim-resultados"
 ---
 
-<PimRevision />
+<PimPath />
 
 <Chapter id="eficiencia" n="01" label="Eficiencia y escala" title="En la frontera, pero ¿a qué escala?">
 
@@ -38,7 +38,7 @@ links:
 
 <Lede>
 
-Electrónica concentró el 47,9 % de la facturación del polo. Tanto Electrónica como Textil alcanzaron la frontera técnica los seis años. ¿Por qué están tan separadas las dos líneas de la portada?
+Las dos líneas de la portada muestran la eficiencia de escala. Para entender por qué están tan separadas, comparé cada subsector dos veces. Lo que cambia es cómo se tiene en cuenta el tamaño de la operación.
 
 </Lede>
 
@@ -149,7 +149,7 @@ Trabajo · pp. 40–43 y 51 · figura 16 &nbsp;/&nbsp; Artículo · secciones 5.
 
 <Lede>
 
-La tesis registró una caída del 16,6 % por transición anual. El artículo estimó un aumento medio del 1,6 %. Para entender el cambio de signo volví a los mismos pares de años y encontré un cociente invertido en el código original.
+De 2018 a 2023, la productividad de los 23 subsectores creció un **1,6 % por transición anual** en media geométrica. En el artículo usé una sola frontera de producción para los seis años. En la tesis había obtenido una caída del 16,6 %. ¿A qué se debe la diferencia?
 
 </Lede>
 
@@ -158,9 +158,9 @@ La tesis registró una caída del 16,6 % por transición anual. El artículo es
 <Split>
 <Side>
 
-### ¿Qué cambia al rehacer la cuenta?
+### ¿Por qué cambió el signo?
 
-En los mismos 91 pares y con las mismas distancias del trabajo, corregir el sentido de un cociente ya lleva el índice de 0,834 a **1,007**. Por eso la caída del 16,6% debe leerse como registro del cálculo original.
+Encontré un cociente invertido en el código de la tesis. Al corregir solo ese cociente, con las mismas distancias y los mismos 91 pares de años, el índice pasa de 0,834 a **1,007**. La caída del 16,6 % corresponde al cálculo original.
 
 Aplicando la frontera global solo a esos pares, el índice queda en 0,978. Con los 114 pares, llega a **1,016**. La comparación cambia con la fórmula, la frontera y la cobertura, y estos pasos no aíslan el efecto de cada decisión.
 
@@ -183,7 +183,7 @@ En promedio, la eficiencia pura casi no cambió. La escala explica la mayor part
 
 <Note>
 
-Recalculé las 114 transiciones con fracciones exactas. El índice pasó de 1,016209 a 1,016234. Se mantiene la conclusión del artículo, **un avance del 1,6 % por transición**. Esta media geométrica no mide crecimiento acumulado ni efectos causales del incentivo.
+Con fracciones exactas, el índice del artículo pasa de 1,016209 a 1,016234. Ambos valores dan **1,6 % por transición**. El crecimiento acumulado y el efecto causal de los incentivos son cuestiones distintas.
 
 </Note>
 
@@ -194,6 +194,14 @@ Recalculé las 114 transiciones con fracciones exactas. El índice pasó de 1,01
 
 </Visual>
 </Split>
+
+<Lede>
+
+Hasta aquí mantuve fijos los datos de cada año. Al consultar las siguientes ediciones de la SUFRAMA, encontré revisiones de años ya cerrados. ¿Cómo afectan a la comparación?
+
+</Lede>
+
+<PimRevision />
 
 <Split>
 <Side>
@@ -209,16 +217,33 @@ En la simulación bastó con actualizar las filas de Diversos de 2022 y 2023 par
 </Side>
 <Side>
 
-### ¿Qué ocurrió después?
+### ¿Por qué separar las dos series?
 
-De 2021 a 2025, el avance medio fue del **6,8 % por transición**. Fijé una sola frontera para los cinco años del cuaderno de octubre de 2026. El avance pasó del 3,26 % al 10,45 % entre los dos bienios. Solo 11 de los 23 subsectores mejoraron su propio ritmo.
+Los seis años del artículo y los cinco de la extensión tienen tres años en común. También cambian la edición de la SUFRAMA y los pares que definen la frontera. Para saber si el crecimiento se aceleró después de 2023, comparé dos bienios dentro de una misma edición.
 
-De las [253 parejas posibles (PT)](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao), solo una invirtió la comparación al salir de la media. Sin Juguetes y Artículos de cuero, el avance bajó del 5,73 % al 2,94 %.
+</Side>
+</Split>
+
+<div id="extensao" className="pim-extension">
+<Split>
+<Side>
+
+### ¿Qué revelan los datos de 2024 y 2025?
+
+Con dos años completos más, comparé 2021–2023 con 2023–2025. Usé una sola frontera para los cinco años de la edición de octubre de 2026. La productividad creció un **6,8 % por transición** en promedio. El ritmo medio aumentó en el segundo bienio, pero solo 11 de los 23 subsectores aceleraron.
+
+Al excluir Juguetes y Artículos de cuero de la media, el ritmo bajó. Fue la única de las [253 parejas posibles (PT)](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao) que invirtió la comparación con la frontera fija. Hubo crecimiento en ambos bienios.
 
 Con los 23, el crecimiento medio se acelera tanto si cuento al personal temporal y subcontratado todos los años como si lo excluyo siempre. En la simulación en la que [lo incluí solo en 2023 (PT)](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html?ocupacao=RRARR#emprego), el crecimiento se ralentiza. Ese año cierra el primer bienio y abre el segundo.
 
 </Side>
+<Visual>
+
+<PimRhythm />
+
+</Visual>
 </Split>
+</div>
 
 <Sources>
 
@@ -270,11 +295,13 @@ Artículo · tabla 1 y secciones 4.1 y 5.1 &nbsp;/&nbsp; [Partidas federales · 
 
 <Lede>
 
-Una meta única puede ignorar lo que algunos pares ya consiguen y exigir a otros que superen barreras de acceso a la tecnología.
+El primer paso es preguntar qué pares sirven de referencia. Electrónica y Textil alcanzaron la misma frontera técnica con eficiencias de escala muy distintas. En Artículos de cuero, una revisión de los datos de sus pares cambió el diagnóstico.
 
 </Lede>
 
 Antes de pedir a un subsector que explique una caída, comprobaría la edición de los datos. En 3.193 comparaciones sin cambios en el propio subsector, [pude descartar variaciones superiores a un punto porcentual en 2.979 casos (PT)](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#triagem). De los 214 restantes, 34 superaron ese límite.
+
+Seguiría la media del polo junto con el número de subsectores que aceleraron. Después de 2023, el ritmo medio aumentó y solo 11 de los 23 crecieron más deprisa. Con otro año completo de datos podremos comprobar si la aceleración se extiende a más subsectores.
 
 <Note>
 
@@ -314,7 +341,7 @@ Trabajo · conclusión, pp. 59–61 &nbsp;/&nbsp; Artículo · discusión y reco
 
 Defendí esta tesis de Economía en la UFPB bajo la dirección del Prof. Dr. Aléssio Tony Cavalcanti de Almeida. El tribunal calificó el trabajo con un **10/10**, sin solicitar correcciones.
 
-En el artículo de 2026 cambié la referencia para medir la productividad. Después reproduje los cálculos para rastrear las diferencias.
+La edición 2026.1 reúne el panel de la tesis, el análisis de productividad del artículo y las pruebas con datos hasta 2025. Los dos años nuevos entran en la extensión de productividad. Los resultados de 2018 a 2023 conservan la identificación del cálculo.
 
 </Lede>
 
@@ -488,6 +515,8 @@ Seis años dejan poco margen para contrastes temporales y el periodo 2020–2021
 </Method>
 
 <Method title="Cómo citar y referencias principales">
+
+Para citar los datos y cálculos de esta edición, consulte la [ficha de la edición 2026.1 (PT)](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-1.html#citar).
 
 GOMES, Vinícius Torres Nóbrega. *Eficiência de conversão de incentivos fiscais no Polo Industrial de Manaus (2018–2023): evidências setoriais.* Trabalho de Conclusão de Curso (Ciências Econômicas), Universidade Federal da Paraíba, João Pessoa, 2026.
 

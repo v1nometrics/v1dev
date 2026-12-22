@@ -45,6 +45,20 @@ def check(browser, base, locale, width):
         if speculative:
             raise AssertionError(f"Study cover prefetched {len(speculative)} route requests")
 
+        path = page.locator("#trajetoria")
+        destinations = ["#eficiencia", "#produtividade", "#revisoes", "#extensao"]
+        assert path.locator("li a").evaluate_all("aa => aa.map(a => a.hash)") == destinations
+        for anchor in destinations:
+            expect(page.locator(anchor)).to_have_count(1)
+        edition = urlsplit(path.locator(".path-head a").get_attribute("href") or "")
+        assert edition.path == "/tcc-pim-resultados/edicao-2026-1.html"
+        assert edition.fragment == "citar"
+        assert parse_qs(edition.query) == ({} if locale == "pt-BR" else {"lang": [locale]})
+        expect(page.locator("#extensao .rhythm-bar")).to_have_count(4)
+        expect(page.locator(".pim-rhythm a")).to_have_attribute(
+            "href", "https://v1nometrics.github.io/tcc-pim-resultados/painel-2021-2025.csv"
+        )
+
         note = page.locator('#produtividade a[href$="#emprego"]')
         expect(note).to_be_visible()
         url = urlsplit(note.get_attribute("href") or "")
