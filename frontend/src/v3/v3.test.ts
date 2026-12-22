@@ -5,7 +5,7 @@ import { pathDates, period } from "@/lib/dates";
 import { nowItems, pathItems } from "@/lib/profile";
 import { copyFor } from "./copy";
 import { areas, order, trail } from "./story";
-import { pageHref, routeMeta, workHref } from "./helpers";
+import { formatDay, pageHref, routeMeta, workHref } from "./helpers";
 
 test("confirmed career dates and transitions align without unemployment gaps", () => {
   assert.deepEqual(pathDates.ufpb, ["2021-03", "2026-03"]);
@@ -84,4 +84,10 @@ test("SIP opens the portfolio and the project sequence follows the chapters", ()
     "saep", "geo-estrategia", "rbac-console", "infra-aws", "tcc-pim",
     "timbr", "prospeccao-proprietarios", "operacao-anuncios", "trecho-coletor", "rasc",
   ]);
+});
+
+test("the GitHub calendar and article dates use the same month names across engines", () => {
+  assert.equal(formatDay("2026-09-01", "en"), "1 sep 2026");
+  assert.equal(formatDay("2026-09-01", "es"), "1 sep 2026");
+  assert.equal(formatDay("2026-09-01", "pt-BR"), "1 de set de 2026");
 });

@@ -22,6 +22,7 @@ type LivingPrintProps = {
   backPhoto?: string;
   backAlt?: string;
   caption?: ReactNode;
+  front?: ReactNode;
   captionRest?: string;
   clocks?: boolean;
   href?: string;
@@ -38,6 +39,7 @@ export function LivingPrint({
   backPhoto,
   backAlt,
   caption,
+  front,
   captionRest,
   clocks,
   href,
@@ -99,16 +101,16 @@ export function LivingPrint({
     <div
       className="card"
       data-morph=""
-      onClick={flippable && !href ? toggleFlip : undefined}
+      onClick={flippable && !href && !front ? toggleFlip : undefined}
     >
-      <div className="face" aria-hidden={flipped ? "true" : "false"}>
+      <div className="face" inert={flipped} aria-hidden={flipped ? "true" : "false"}>
         {art === "relatorios" && (
           <div className="report-key" aria-hidden="true">
             <div><b>679</b> {reportLegend[locale][0]}</div>
             <div><i />{reportLegend[locale][1]}</div>
           </div>
         )}
-        <canvas ref={canvasRef} width={960} height={1200} data-art={art} role="img" aria-label={alt} />
+        {front ?? <canvas ref={canvasRef} width={960} height={1200} data-art={art} role="img" aria-label={alt} />}
       </div>
       {(backSlug || backPhoto) && (
         <div className="face back" aria-hidden={flipped ? "false" : "true"}>
@@ -130,8 +132,8 @@ export function LivingPrint({
       className="print"
       id={id}
       data-flipped={flipped ? "" : undefined}
-      onPointerMove={art === "manaus" ? onPointerMove : undefined}
-      onPointerLeave={art === "manaus" ? onPointerLeave : undefined}
+      onPointerMove={art === "manaus" && !front ? onPointerMove : undefined}
+      onPointerLeave={art === "manaus" && !front ? onPointerLeave : undefined}
     >
       {href ? (
         <Link href={href} tabIndex={-1} aria-hidden="true">

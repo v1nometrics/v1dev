@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Locale } from "@/i18n";
+import { PANEL, panelUrl, researchUrl } from "./pim-scores";
 import rows from "@/data/pim-scores.json";
 import data from "@/data/pim-dea.json";
 
@@ -7,12 +8,14 @@ import data from "@/data/pim-dea.json";
 // and keeps the figure beside the text instead of below it.
 
 export function Chapter({
+  locale,
   id,
   n,
   label,
   title,
   children,
 }: {
+  locale: Locale;
   id: string;
   n?: string;
   label: string;
@@ -24,6 +27,7 @@ export function Chapter({
       <p className="ch-kicker">
         {n ? <span>{n}</span> : null}
         {label}
+        <a href="#capitulos">{{ "pt-BR": "capítulos", en: "chapters", es: "capítulos" }[locale]} ↑</a>
       </p>
       <h2 className="ch-title" id={`${id}-title`}>
         {title}
@@ -51,15 +55,6 @@ export function Lede({ children }: { children: ReactNode }) {
 
 export function Note({ children }: { children: ReactNode }) {
   return <div className="st-note">{children}</div>;
-}
-
-export function Finding({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="st-finding">
-      <h3>{title}</h3>
-      <div className="story">{children}</div>
-    </div>
-  );
 }
 
 export function Sources({ children }: { children: ReactNode }) {
@@ -180,7 +175,6 @@ export function PimGap({ locale }: { locale: Locale }) {
   );
 }
 
-const PANEL = "https://v1nometrics.github.io/tcc-pim-resultados/";
 
 // The study explains; the panel is where the numbers are queried. Each link opens the panel on the matching selection.
 const panelCopy = {
@@ -240,7 +234,7 @@ export function PimPanel({ locale }: { locale: Locale }) {
       <ul>
         {c.rows.map(([title, sub], i) => (
           <li key={title}>
-            <a href={PANEL + panelLinks[i]} target="_blank" rel="noopener noreferrer">
+            <a href={researchUrl(PANEL + panelLinks[i], locale)} target="_blank" rel="noopener noreferrer">
               <span>
                 <strong>{title}</strong>
                 <span>{sub}</span>
@@ -252,11 +246,74 @@ export function PimPanel({ locale }: { locale: Locale }) {
       </ul>
       <p className="pim-panel-more">
         {c.more.map((label, i) => (
-          <a key={label} href={more[i]} target="_blank" rel="noopener noreferrer">
+          <a key={label} href={researchUrl(more[i], locale)} target="_blank" rel="noopener noreferrer">
             {label} ↗
           </a>
         ))}
       </p>
     </nav>
+  );
+}
+
+const peerCopy = {
+  "pt-BR": ["Os três menores escores do polo em 2023", "Polo", "Cluster", "Selecione um subsetor para consultar a série anual no painel."],
+  en: ["The three lowest scores in the pole in 2023", "Pole", "Cluster", "Select a subsector to see its annual data in the panel (PT)."],
+  es: ["Las tres puntuaciones más bajas del polo en 2023", "Polo", "Clúster", "Elige un subsector para consultar la serie anual en el panel (PT)."],
+};
+
+export function PimPeers({ locale }: { locale: Locale }) {
+  const [title, overall, group, tip] = peerCopy[locale];
+  const format = new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  const sectors = rows.filter(r => r.year === 2023).sort((a, b) => a.dea - b.dea).slice(0, 3);
+
+  return (
+    <figure className="pim-peers">
+      <p className="pim-version-label">{title}</p>
+      <div className="peer-head" aria-hidden="true">
+        <span>● {overall}</span><span>□ {group}</span>
+      </div>
+      {sectors.map(row => {
+        const s = data.subsectors.find(sector => sector.name === row.name)!;
+        return (
+          <a className="peer" key={row.name} href={panelUrl(row.name, 2023, "interna", locale)} target="_blank" rel="noopener noreferrer">
+            <span>{locale === "en" ? s.nameEn : locale === "es" ? s.nameEs : s.name} ↗</span>
+            <span className="peer-axis" aria-hidden="true">
+              <i style={{ left: row.dea * 100 + "%", width: Math.max(0, row.interna - row.dea) * 100 + "%" }} />
+            </span>
+            <span><span className="sr">{overall} </span>{format.format(row.dea)}</span>
+            <span><span className="sr">{group} </span>{format.format(row.interna)}</span>
+          </a>
+        );
+      })}
+      <figcaption>{tip}</figcaption>
+    </figure>
+  );
+}
+
+const fiscalCopy = {
+  "pt-BR": ["Benefícios identificáveis em 2023", "bilhões", "Tributos federais · Zona Franca", "ICMS revisto · Polo Industrial"],
+  en: ["Identifiable tax benefits in 2023", "billion", "Federal taxes · Free Trade Zone", "Revised ICMS · Industrial Pole"],
+  es: ["Beneficios identificables en 2023", "mil millones", "Tributos federales · Zona Franca", "ICMS revisado · Polo Industrial"],
+};
+
+export function PimFiscal({ locale }: { locale: Locale }) {
+  const [title, unit, federal, state] = fiscalCopy[locale];
+  const amounts = [20.66, 13.62]; // Paper, Table 1, in R$ billions.
+  const floor = amounts[0] + amounts[1];
+  const format = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return (
+    <figure className="pim-fiscal">
+      <figcaption>{title}</figcaption>
+      <p><strong>R$ {format.format(floor)}</strong> {unit}</p>
+      <div aria-hidden="true"><i style={{ width: amounts[0] / floor * 100 + "%" }} /></div>
+      <dl>
+        {[federal, state].map((label, i) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{format.format(amounts[i])}</dd>
+          </div>
+        ))}
+      </dl>
+    </figure>
   );
 }

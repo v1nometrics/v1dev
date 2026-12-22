@@ -81,3 +81,11 @@ export function getAbsoluteUrl(path: string = ""): string {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://v1torres.dev";
   return `${baseUrl}${path}`;
 }
+
+// The study's collapsible methods are a reference appendix, separate from the main reading.
+export function studyReadingTime(source: string): number {
+  return calculateReadingTime(source
+    .replace(/<Method\b[^>]*>[\s\S]*?<\/Method>/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"));
+}

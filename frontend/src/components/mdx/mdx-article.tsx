@@ -11,9 +11,10 @@ import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import { Callout } from "@/components/mdx/callout";
 import { Compare, Delta, Diagram, Flow, Shot } from "@/components/mdx/diagrams";
+import { researchUrl } from "@/components/lab/pim-scores";
 import { PimComparison } from "@/components/lab/pim-comparison";
 import { PimAudit } from "@/components/lab/pim-audit";
-import { Chapter, Finding, Lede, Method, Note, PimGap, PimPanel, PimVersions, Side, Sources, Split, Visual } from "@/components/lab/pim-study";
+import { Chapter, Lede, Method, Note, PimFiscal, PimGap, PimPanel, PimPeers, PimVersions, Side, Sources, Split, Visual } from "@/components/lab/pim-study";
 import { PimClusters, PimMalmquist } from "@/components/lab/pim-charts";
 import type { Locale } from "@/i18n";
 import { ClusterStudy } from "@/components/lab/cluster-study";
@@ -85,15 +86,16 @@ export async function MdxArticle({
     PimComparison: () => <PimComparison locale={locale} />,
     PimAudit: () => <PimAudit locale={locale} />,
     PimVersions: () => <PimVersions locale={locale} />,
+    PimPeers: () => <PimPeers locale={locale} />,
+    PimFiscal: () => <PimFiscal locale={locale} />,
     PimGap: () => <PimGap locale={locale} />,
     PimPanel: () => <PimPanel locale={locale} />,
-    Chapter,
+    Chapter: (props: Omit<ComponentProps<typeof Chapter>, "locale">) => <Chapter {...props} locale={locale} />,
     Split,
     Side,
     Visual,
     Lede,
     Note,
-    Finding,
     Sources,
     Method,
     ClusterStudy: () => <ClusterStudy locale={locale} />,
@@ -102,6 +104,11 @@ export async function MdxArticle({
     ReportSnapshots: () => <ReportSnapshots locale={locale} />,
     TimbrNotch: () => <TimbrNotch locale={locale} />,
     pre: CodeSample,
+    ...(kind === "study" && {
+      a: ({ href, ...rest }: ComponentProps<"a">) => (
+        <a {...rest} href={href && researchUrl(href, locale)} />
+      ),
+    }),
     // Wide tables scroll inside their own box instead of widening the page.
     table: (props: ComponentProps<"table">) => (
       <ScrollArea className="mdx-table-scroll">

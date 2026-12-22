@@ -15,9 +15,9 @@ Separar esos tres estimandos antes de escribir código cambió toda la arquitect
 
 ## Cuando limpiar los datos oculta el fenómeno
 
-En mi [tesis sobre el Polo Industrial de Manaus](/es/lab/tcc-pim), analicé 137 observaciones de 23 subsectores mediante fronteras de eficiencia (DEA). Aplicar winsorización automática en los percentiles 1 y 99 parecía higiene estadística de manual, pero alteraba puntuaciones individuales hasta en 0,14.
+En mi [tesis sobre el Polo Industrial de Manaus](/es/lab/tcc-pim) comparé la eficiencia de 23 subsectores en 137 observaciones. En la sección 4.3 describí la winsorización, que limita los extremos a los percentiles 1 y 99.
 
-Como la especificación estaba definida de antemano, quedó claro que recortar las colas no limpiaba ruido: borraba precisamente la dependencia fiscal atípica que el estudio buscaba medir. Mantuve la especificación sin recortes, transparente y reproducible.
+En el artículo medí cuánto cambiaba el resultado. La puntuación de un subsector podía variar hasta 0,14 en una escala de 0 a 1. En Juguetes, por ejemplo, el ICMS devuelto superó la facturación en dos años. Me interesaba entender precisamente esa exposición fiscal. En la sección 4.1 del artículo conservé los valores observados.
 
 ## Qué cambió entre las dos estimaciones
 
