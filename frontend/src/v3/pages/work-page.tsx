@@ -89,6 +89,9 @@ export function V3WorkPage({
                     ))}
                   </nav>
                   <div className="study-access">
+                    <a className="link" href="#debate">
+                      {{ "pt-BR": "o debate", en: "the debate", es: "el debate" }[locale]} ↓
+                    </a>
                     <a className="link" href="#trajetoria">
                       {{ "pt-BR": "pesquisa até 2025", en: "research through 2025", es: "estudio hasta 2025" }[locale]} ↓
                     </a>

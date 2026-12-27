@@ -10,7 +10,7 @@ const pt = {
   works: {
     "tcc-pim": {
       word: "manaus",
-      ask: "quando alguém diz que o subsídio à Zona Franca é dinheiro mal gasto, de qual indústria está falando?",
+      ask: "a Zona Franca pode ter feito bem a Manaus e ainda assim custar caro demais?",
       rule: "comparei 23 subsetores com a melhor prática observada entre eles, medi quanto da distância vem da escala e acompanhei a produtividade até 2025.",
       then: "no mac, eu queria baixar o volume de uma chamada sem mexer na música. foi assim que comecei o timbr.",
       near: ["a nota sobre escrever a equação antes do código"],

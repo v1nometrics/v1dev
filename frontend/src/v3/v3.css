@@ -1167,6 +1167,12 @@ body:has(dialog[open]){overflow:hidden}
 .study .pim-panel .pim-panel-title{max-width:22em}
 .cover[data-work=tcc-pim] .study-access{display:flex;flex-wrap:wrap;gap:0 clamp(14px,1.9vw,30px);margin-top:12px;font:var(--small)/1.4 var(--mono)}
 .study-access .link{min-height:40px}
+@media(max-width:600px){
+  .cover[data-work=tcc-pim] .study-access{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:start;column-gap:16px}
+}
+@media(max-width:360px){
+  .cover[data-work=tcc-pim] .study-access{font-size:11px;column-gap:10px}
+}
 .study #conclusoes .st-side:last-child h3{border-top:1px dotted var(--line);padding-top:18px;margin-top:24px}
 .study #conclusoes .st-side:last-child h3:first-child{margin-top:0}
 .study #conclusoes .st-side:last-child h3+p{margin-top:10px}
@@ -1241,7 +1247,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 
 /* The four research stages are a reading path, separate from the six subject chapters. */
-.pim-path,.pim-extension{scroll-margin-top:78px}
+.study #debate,.pim-path,.pim-extension{scroll-margin-top:78px}
 .path-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 18px}
 .path-head h2{font:480 clamp(32px,3.8vw,64px)/1.04 var(--sans);letter-spacing:-.05em;text-wrap:balance}
 .path-head .link,.pim-path li a>span,.pim-rhythm .link{font:var(--small)/1.4 var(--mono)}

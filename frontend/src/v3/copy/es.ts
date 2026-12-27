@@ -11,7 +11,7 @@ const es: Copy = {
   works: {
     "tcc-pim": {
       word: "manaus",
-      ask: "cuando alguien dice que los incentivos de la Zona Franca son un despilfarro de dinero público, ¿de qué industria habla?",
+      ask: "¿puede la Zona Franca haber beneficiado a Manaus y aun así salirle demasiado cara a Brasil?",
       rule: "comparé 23 subsectores con la mejor práctica observada entre ellos, medí cuánto de la distancia viene de la escala y seguí la productividad hasta 2025.",
       then: "en mi mac quería bajar el volumen de una llamada sin tocar la música. así nació timbr.",
       near: ["la nota sobre escribir la ecuación antes del código"],

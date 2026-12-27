@@ -11,7 +11,7 @@ const en: Copy = {
   works: {
     "tcc-pim": {
       word: "manaus",
-      ask: "when people say tax breaks in the Manaus Free Trade Zone are a waste of public money, which industry do they mean?",
+      ask: "could the free trade zone have helped Manaus and still cost Brazil too much?",
       rule: "i compared 23 subsectors with the best practice observed among them, measured how much of the gap comes from scale and tracked productivity through 2025.",
       then: "on my mac, i wanted to turn down a call without touching the music. that’s how timbr started.",
       near: ["the note on writing the equation before the code"],

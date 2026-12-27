@@ -45,6 +45,11 @@ def check(browser, base, locale, width):
         if speculative:
             raise AssertionError(f"Study cover prefetched {len(speculative)} route requests")
 
+        debate = page.locator("#debate")
+        page.locator('.study-access a[href="#debate"]').click()
+        expect(debate.locator(".st-lede").first).to_be_in_viewport()
+        expect(page.locator("#debate ~ #trajetoria")).to_have_count(1)
+
         path = page.locator("#trajetoria")
         destinations = ["#eficiencia", "#produtividade", "#revisoes", "#extensao"]
         assert path.locator("li a").evaluate_all("aa => aa.map(a => a.hash)") == destinations
