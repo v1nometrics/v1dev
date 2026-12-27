@@ -89,6 +89,68 @@ The main branch only takes a change once that check is green, including when the
 
 An instruction depends on the model remembering it. A gate works with any model, in any session. When writing the rule down is not enough, it becomes a gate.
 
+## When an agent works for hours
+
+In December, a single message from me turned into about 12 hours of work by one agent. There were no subagents, just GPT-6.3 Astra in [persistent mode](https://learn.chatgpt.com/docs/long-running-work), which keeps looking for things to improve without waiting for another prompt.
+
+<Shot
+  src="/blog/t3-working-timer.webp"
+  width={262}
+  height={40}
+  alt="T3 Code status reading Working 19h 49m"
+  caption="the T3 Code clock, which counts the whole run, from request to delivery"
+/>
+
+It ran 4,785 commands. It reproduced bugs, fixed them, tested the fixes and put new versions into production. In one of those bugs, five simultaneous clicks could start five identical jobs. After the fix, they started just one. The run ended with 2,447 backend tests passing.
+
+Along the way, the context filled up 21 times. Each time, the agent summarized the conversation and went back to the project docs, where it had the plan and the acceptance criteria. A long run depends on that: whatever matters has to be written down outside the conversation. At the end, it separated what was ready from what still depended on someone.
+
+The goal is the most delicate part. There’s always something else to improve, and persistent mode goes after it. With a vague request, every fix exposes a rarer case, which calls for one more test. Once the cases get rare enough, you’re in a loop of nits, the review details that don’t change the outcome.
+
+A plausible goal depends only on things the agent can measure and change, and it says when to stop. To speed up a system’s search, for example, I’d start with this:
+
+```md
+# goal
+search p95 under 300 ms
+with 50 concurrent users
+today: 840 ms
+
+# done when
+- 3 measurements in a row meet the goal
+- every test passes,
+  with none of them loosened
+
+# before you start
+- open the test database, the logs
+  and the benchmark
+- if access is missing, stop and tell me
+
+# while you work
+- log each attempt in docs/search.md:
+  what changed, the p95, the decision
+- anything that doesn't lower the p95
+  or fix a serious bug: docs/later.md
+
+# limits
+- this branch only
+- no deploys or migrations
+- up to US$20 in paid services
+
+# stop when
+- you reach the goal
+- 3 attempts in a row gain
+  less than 5% each
+- you need a decision from me
+- 6 hours have passed
+
+when you stop, tell me the final p95,
+what changed and what's left
+```
+
+The nits get a file of their own and stop eating into the run. The 5% limit is there for diminishing returns. When three attempts barely move the number, I’d rather get what exists and decide whether to keep going.
+
+The rest is preparation. In Codex, `/persistent` turns the mode on, and in T3 Code it’s listed with Astra’s reasoning levels. There’s no other level to adjust, so I put the effort into the goal. I test the access before I leave, grant only the permissions the task needs and keep the computer plugged in.
+
 ## What stays with me
 
 I’m still responsible for framing the problem, choosing the architecture, deciding how much reasoning is worth paying for and answering for what reaches production.

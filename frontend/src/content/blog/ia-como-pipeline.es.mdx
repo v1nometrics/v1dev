@@ -89,6 +89,68 @@ La rama principal solo acepta un cambio con esa comprobación en verde, también
 
 Una instrucción depende de que el modelo la recuerde. Un control funciona con cualquier modelo, en cualquier sesión. Cuando no basta con escribir la regla, se convierte en un control.
 
+## Cuando un agente trabaja durante horas
+
+En diciembre, un solo mensaje mío dio para unas 12 horas de trabajo de un agente. Sin subagentes, solo GPT-6.3 Astra en [modo persistent](https://learn.chatgpt.com/docs/long-running-work), que sigue buscando qué mejorar sin esperar otro prompt.
+
+<Shot
+  src="/blog/t3-working-timer.webp"
+  width={262}
+  height={40}
+  alt="Indicador de T3 Code con el texto Working 19h 49m"
+  caption="el reloj de T3 Code, que cuenta la ronda entera, de la petición a la entrega"
+/>
+
+Fueron 4.785 comandos. Reprodujo fallos, los corrigió, probó los cambios y llevó versiones nuevas a producción. En uno de esos fallos, cinco clics simultáneos podían lanzar cinco trabajos iguales. Tras la corrección, pasaron a lanzar uno solo. La ronda terminó con 2.447 pruebas de backend superadas.
+
+Por el camino, el contexto se llenó 21 veces. En todas, el agente resumió la conversación y volvió a los documentos del proyecto, donde estaban el plan y los criterios de aceptación. Una ronda larga depende de eso: lo que importa tiene que estar escrito fuera de la conversación. Al final, separó lo que estaba listo de lo que aún dependía de alguien.
+
+La meta es la parte más delicada. Siempre hay algo más que mejorar, y el modo persistent va a por ello. Con una petición vaga, cada corrección deja ver un caso más raro, que pide otra prueba. Cuando los casos se vuelven demasiado raros, eso acaba en un bucle de NITs, esos detalles de revisión que no cambian el resultado.
+
+Una meta plausible depende solo de lo que el agente puede medir y cambiar, y dice cuándo parar. Para acelerar la búsqueda de un sistema, por ejemplo, yo empezaría así:
+
+```md
+# meta
+p95 de la búsqueda bajo 300 ms
+con 50 usuarios simultáneos
+hoy: 840 ms
+
+# listo cuando
+- 3 mediciones seguidas cumplan la meta
+- pasen todas las pruebas,
+  sin relajar ninguna
+
+# antes de empezar
+- abre la base de prueba, los logs
+  y el benchmark
+- si falta un acceso, para y avísame
+
+# mientras trabajas
+- cada intento va a docs/busqueda.md:
+  qué cambió, el p95 y la decisión
+- lo que no baje el p95 ni corrija un
+  fallo grave va a docs/despues.md
+
+# límites
+- solo en esta rama
+- sin despliegues ni migraciones
+- hasta 20 USD en servicios de pago
+
+# para cuando
+- alcances la meta
+- 3 intentos seguidos mejoren
+  menos de un 5 % cada uno
+- necesites una decisión mía
+- pasen 6 horas
+
+al parar, dime el p95 final,
+qué cambió y qué falta
+```
+
+Los NITs tienen su propio archivo y dejan de consumir la ronda. El límite del 5 % es rendimiento marginal. Cuando tres intentos apenas mueven el número, prefiero recibir lo que hay y decidir si merece la pena seguir.
+
+El resto es preparación. En Codex, `/persistent` activa el modo, y en T3 Code aparece entre los niveles de razonamiento de Astra. No hay otro nivel que ajustar, así que me esmero en la meta. Pruebo los accesos antes de irme, doy solo los permisos que pide la tarea y dejo el ordenador enchufado.
+
 ## Lo que sigue en mis manos
 
 Sigo siendo responsable de definir el problema, elegir la arquitectura, decidir hasta dónde compensa pagar por más razonamiento y responder por lo que llega a producción.
