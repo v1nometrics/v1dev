@@ -104,6 +104,8 @@ def check(browser, base, locale, width):
         pins = figure.locator("[data-stop]")
         expect(pins).to_have_count(9)
         pair = figure.locator('[data-stop="03 07"]')
+        label = "2 records" if locale == "en" else "2 registros"
+        expect(pair).to_have_accessible_name(re.compile(rf"^{label} .*03, Lia .*07, Tom"))
         press(pair)
         expect(figure.locator("[data-receipt]")).to_have_count(2)
         fits()

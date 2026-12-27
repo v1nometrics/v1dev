@@ -134,9 +134,10 @@ export function DoorHangerMap({ locale }: { locale: Locale }) {
           {pins.map((group, i) => {
             const { x, y } = group[0];
             const ids = group.map(row => row.id).join(" ");
+            const names = group.map(row => `${t.receipt} ${row.id}, ${row.person}`).join(" · ");
             return (
               <button type="button" key={ids} className={styles.pin} data-stop={ids}
-                aria-label={group.map(row => `${t.receipt} ${row.id}, ${row.person}`).join(" · ")}
+                aria-label={group.length > 1 ? `${group.length} ${t.entries} · ${names}` : names}
                 aria-pressed={point === i} onClick={() => choose(i)}
                 style={{ left: x / 5 + "%", top: y / 3.1 + "%" }}>
                 <span aria-hidden="true">{group.length > 1 ? group.length : null}</span>
