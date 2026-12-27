@@ -4,7 +4,7 @@ Design system e arquitetura editorial de `v1torres.dev`, integrados diretamente 
 
 ## a história
 
-"a economia me ensinou / a perguntar como as coisas funcionam. / a curiosidade fez o resto." A frase abre a home, presa na tela enquanto as palavras acendem com a rolagem, e é o fio de tudo. São catorze trabalhos, de joão pessoa a alicante, sempre contados do mesmo jeito: **a pergunta, o trabalho e o critério**.
+"a economia me ensinou / a perguntar como as coisas funcionam. / a curiosidade fez o resto." A frase abre a home, presa na tela enquanto as palavras acendem com a rolagem, e é o fio de tudo. São quinze trabalhos, de joão pessoa a alicante, sempre contados do mesmo jeito: **a pergunta, o trabalho e o critério**.
 
 A ordem editorial, os tons, as ligações laterais e os caminhos moram em `frontend/src/v3/story.ts`; os textos localizados em `frontend/src/v3/copy/{pt,en,es}.ts`. Para mudar a história, muda-se só essa camada.
 
@@ -13,7 +13,7 @@ A ordem editorial, os tons, as ligações laterais e os caminhos moram em `front
 | sip | monitoramento, comentários, pesquisas, relatórios | o trabalho atual, da coleta à entrega |
 | innovatis | emendas (saep), rotas, acesso, nuvem | a formação da equipe de dados e a infraestrutura |
 | pesquisa | manaus | a base em economia e o estudo de seis anos |
-| independente | timbr, leads, onboarding | a mesma regra, por conta própria e para um cliente nos EUA (anônimo) |
+| independente | timbr, leads, onboarding, panfletos | produtos próprios e trabalho para duas empresas nos EUA, ambas anônimas |
 | colaborações | trecho, rasc | ferramentas criadas por outras pessoas |
 
 ## leitura dos capítulos da home
@@ -23,8 +23,8 @@ Até 820 px de largura, pergunta, trabalho e critério ocupam linhas próprias e
 ## os caminhos
 
 - **uma ordem só**: a fileira de miniaturas, os capítulos, o lab, o índice e as setas seguem o roteiro.
-- **catorze trabalhos iguais**: todos têm imagem própria, miniatura no verso, pergunta na capa, critério e ligações no fim.
-- **um par de setas**, sempre no mesmo lugar do cabeçalho e também no teclado (← →). Na home, passa pelas nove paradas; num trabalho, segue os catorze e termina em agora; num texto, segue os textos e termina em refs; nas páginas, segue o menu.
+- **quinze trabalhos iguais**: todos têm imagem própria, miniatura no verso, pergunta na capa, critério e ligações no fim.
+- **um par de setas**, sempre no mesmo lugar do cabeçalho e também no teclado (← →). Na home, passa pelas nove paradas; num trabalho, segue os quinze e termina em agora; num texto, segue os textos e termina em refs; nas páginas, segue o menu.
 - **nenhum fim de linha**: toda página termina com uma frase que explica por que a próxima vem agora. Esse convite e a seta → levam ao mesmo lugar.
 - **ligações com motivo**: cada trabalho aponta para textos e trabalhos relacionados e diz qual é a relação. A trajetória no readme leva aos trabalhos de cada lugar; cada texto leva ao trabalho de onde saiu. `/lab#innovatis`, `/lab#sip` etc. abrem o lab já filtrado na área.
 
@@ -58,7 +58,7 @@ Não existe tema claro ou escuro. A cor faz parte da leitura, é decidida pela d
 | titânio `#c5c8ca` | santana inteligência política | comentários, pesquisas, monitoramento, relatórios |
 | sálvia `#b5bfae` | innovatis | emendas (saep), rotas, acesso, nuvem |
 | névoa `#adbfcd` | pesquisa e escrita | manaus, blog, abertura dos textos |
-| grafite `#19191b` | trabalho independente | timbr, leads, onboarding |
+| grafite `#19191b` | trabalho independente | timbr, leads, onboarding, panfletos |
 | areia `#d9d6ca` | o que é de outras pessoas | trecho, rasc, refs |
 | atlântico `#132c51` | onde estou | agora, contato |
 
@@ -84,6 +84,7 @@ Desenhos da ideia, com dados inventados:
 - **timbr**: três ondas; só a do meio aumenta.
 - **onboarding** (`anuncios`): as janelas acendem quando a casa fica pronta; as casas pontilhadas esperam uma pessoa.
 - **leads**: cada ponto é um anúncio novo; anéis procuram os lotes em volta; quando um lote bate, acende e vira uma linha da planilha; quando nenhum bate, o anel some.
+- **panfletos** (`door-hanger-tracker`) · um panfleto na maçaneta com os nove pontos do ensaio simulado. O círculo duplo corresponde aos recibos 03 e 07. No texto, `DoorHangerMap` deixa o leitor conferir as ilustrações e repetir o envio. A contagem diária de dez registros se mantém ao filtrar as três pessoas.
 - **trecho**: uma página lida linha a linha; cinco colunas, uma por rede.
 - **rasc**: a fala vira escrita.
 
@@ -91,10 +92,10 @@ Desenhos da ideia, com dados inventados:
 
 - `frontend/src/lib/dates.ts`: datas mensais da trajetória e formatação localizada.
 - `frontend/src/lib/profile.ts`: apresentação, trajetória, stack, idiomas, certificado e "agora" nos 3 idiomas.
-- `frontend/src/v3/story.ts`: roteiro, ordem dos 14 trabalhos, tons e ligações laterais.
+- `frontend/src/v3/story.ts`: roteiro, ordem dos 15 trabalhos, tons e ligações laterais.
 - `frontend/src/v3/copy/{pt,en,es}.ts`: textos editoriais da v3 nos três idiomas.
 - `frontend/src/v3/v3.css`: sistema visual completo (grid de 12 colunas, tons, perfil, agora, física das miniaturas, MDX).
-- `frontend/src/v3/client/painters.ts`: as 14 imagens vivas em `<canvas>`.
+- `frontend/src/v3/client/painters.ts`: as 15 imagens vivas em `<canvas>`.
 - `frontend/src/v3/client/marks.ts`: resposta por mola das miniaturas `.project-mark`.
 - `frontend/src/v3/components/{v3-shell,living-print,pieces,reading-section}.tsx`: casca, navegação, busca ⌘K, troca de idioma e leitura.
 - `frontend/src/v3/pages/{home,readme,lab,work,blog,post,refs,now}-page.tsx`: todas as páginas em Next.js App Router.
@@ -107,4 +108,4 @@ O idioma da primeira visita vem do país (`frontend/src/proxy.ts`), a medição 
 
 - **siglas** aparecem por extenso na primeira menção: saep (sistema de análises de emendas parlamentares), sip (santana inteligência política), ufpb (universidade federal da paraíba).
 - **clusters**: no TCC é sempre "cluster" e "clusterização por k-means", um modelo de aprendizado de máquina não supervisionado. Nunca "grupo".
-- **cliente nos EUA**: anônimo. "uma gestora de imóveis nos eua"; nenhum nome de empresa, pessoa ou fornecedor.
+- **clientes nos EUA** · Uma gestora de imóveis e uma empresa de lavagem sob pressão. Manter as duas anônimas e separadas. Não incluir nomes de clientes, links de operação, fotos de campo ou coordenadas. Identificar o piloto e distinguir os ensaios simulados do uso em rota real.

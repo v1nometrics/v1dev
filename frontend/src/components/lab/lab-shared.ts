@@ -5,6 +5,7 @@ import type { ProjectGroup, ProjectStatus } from "@/lib/project-meta";
 
 export const statusGlyph: Record<ProjectStatus, string> = {
   production: "●",
+  pilot: "◉",
   development: "◐",
   completed: "○",
   archived: "□",
@@ -13,18 +14,21 @@ export const statusGlyph: Record<ProjectStatus, string> = {
 export const statusLabel: Record<Locale, Record<ProjectStatus, string>> = {
   es: {
     production: "en producción",
+    pilot: "en fase piloto",
     development: "en desarrollo",
     completed: "finalizado",
     archived: "archivado",
   },
   "pt-BR": {
     production: "em produção",
+    pilot: "em piloto",
     development: "em desenvolvimento",
     completed: "concluído",
     archived: "arquivado",
   },
   en: {
     production: "in production",
+    pilot: "pilot",
     development: "in development",
     completed: "completed",
     archived: "archived",
@@ -69,7 +73,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       role: "own products & client engineering",
       period: period("v1", "en"),
       mark: "v1",
-      note: "software i design, ship and maintain outside full-time roles. spans open-source native macos engineering, like timbr, and end-to-end operational and data platforms built for clients, including, for a property manager in the united states, property onboarding and an ai lead engine that finds new owners.",
+      note: "i built timbr for my mac. for a us property manager, i built tools to find owners and get their homes ready for bookings. a pressure washing company needed a way to check which doors its crew had visited.",
     },
     colaboracao: {
       name: "collaborations",
@@ -105,7 +109,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       role: "produtos próprios e engenharia para clientes",
       period: period("v1", "pt-BR"),
       mark: "v1",
-      note: "software que projeto, publico e mantenho em paralelo aos cargos principais. reúne engenharia nativa de código aberto para macos, como o timbr, e plataformas completas de operação e dados para clientes, como, para uma gestora de imóveis nos estados unidos, o onboarding de imóveis e um coletor de leads com ia que encontra novos proprietários.",
+      note: "fiz o timbr para o meu mac. para uma gestora de imóveis nos eua, criei ferramentas para encontrar proprietários e preparar as casas para receber reservas. uma empresa de lavagem sob pressão queria conferir a distribuição de panfletos porta a porta.",
     },
     colaboracao: {
       name: "colaborações",
@@ -141,7 +145,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       role: "productos propios e ingeniería para clientes",
       period: period("v1", "es"),
       mark: "v1",
-      note: "software que diseño, publico y mantengo en paralelo a mis puestos principales. abarca ingeniería nativa de código abierto para macos, como timbr, y plataformas completas de operaciones y datos para clientes, incluidos, para una gestora de inmuebles en estados unidos, el alta de inmuebles y un captador de leads con ia que encuentra nuevos propietarios.",
+      note: "creé timbr para mi mac. para una gestora inmobiliaria de estados unidos desarrollé herramientas para localizar propietarios y preparar las viviendas para las reservas. una empresa de limpieza a presión quería comprobar el reparto de folletos puerta a puerta.",
     },
     colaboracao: {
       name: "colaboraciones",

@@ -1,6 +1,7 @@
 "use client";
 
 import dea from "@/data/pim-dea.json";
+import { receipts, stops } from "@/components/lab/door-hangers";
 
 export type ArtKind =
   | "atlantic"
@@ -15,6 +16,7 @@ export type ArtKind =
   | "relatorios"
   | "timbr"
   | "anuncios"
+  | "panfletos"
   | "leads"
   | "trecho"
   | "rasc";
@@ -1204,6 +1206,106 @@ function anuncios(c: CanvasRenderingContext2D, s: PrintState) {
   return s.p >= 1;
 }
 
+const hangerPins = stops(receipts);
+
+// The same nine locations as the exercise, turned to fit a die-cut flyer.
+function panfletos(c: CanvasRenderingContext2D, s: PrintState) {
+  const ink = "#161615";
+  const brass = "#d1bb8f";
+  const random = seeded(73);
+  ground(c, "#101011");
+  c.save();
+  c.strokeStyle = "#5f605d";
+  for (const x of [-235, 727]) {
+    for (const y of [-640, 731]) {
+      for (const inset of [0, 20, 28, 52]) {
+        c.lineWidth = inset === 20 ? 4 : 1.8;
+        c.strokeRect(x + inset, y + inset, 517 - inset * 2, 1280 - inset * 2);
+      }
+    }
+  }
+  // Fine cuts around the escutcheon and the rim of the knob.
+  c.translate(532, 286);
+  c.fillStyle = ink;
+  dot(c, 0, 0, 136);
+  c.strokeStyle = brass;
+  for (const r of [132, 123, 108]) ring(c, 0, 0, r);
+  c.save();
+  c.rotate(.134 + s.mx * .15 - .18 * (1 - s.p) * Math.cos(s.p * 8));
+  c.beginPath();
+  c.roundRect(-201, -174, 402, 949, 19);
+  c.moveTo(94, 0);
+  c.arc(0, 0, 94, 0, 2 * Math.PI);
+  c.fillStyle = "#e8e4d7";
+  c.fill("evenodd");
+  c.strokeStyle = ink;
+  c.lineWidth = 3;
+  c.beginPath();
+  c.moveTo(78, -51);
+  c.lineTo(202, -123);
+  c.stroke();
+
+  c.save();
+  c.beginPath();
+  c.rect(-171, 146, 342, 508);
+  c.clip();
+  c.rotate(-.27);
+  c.strokeStyle = "#918f84";
+  c.lineWidth = 1.5;
+  for (let x = -354; x < 190; x += 87) {
+    for (let y = 10; y < 720; y += 132) {
+      c.strokeRect(x, y, 72, 117);
+      for (let j = 1; j < 5; j++) c.strokeRect(x, y + 23 * j, 36, 23);
+      for (let j = 0; j < 4; j++) c.strokeRect(x + 36, y + 29 * j, 36, 29);
+    }
+  }
+  c.restore();
+  for (const [i, group] of hangerPins.entries()) {
+    const reveal = ease(clamp(s.p * 2 - i / hangerPins.length));
+    const x = group[0].y - 155;
+    const y = group[0].x + 150;
+    c.fillStyle = "#e8e4d7";
+    dot(c, x, y, (group.length > 1 ? 36 : 20) * reveal);
+    c.fillStyle = ink;
+    dot(c, x, y, 13 * reveal);
+    if (group.length > 1) {
+      c.lineWidth = 3;
+      for (const r of [22, 32]) ring(c, x, y, r * reveal);
+    }
+  }
+  c.setLineDash([6, 8]);
+  c.lineWidth = 2;
+  c.beginPath();
+  c.moveTo(-201, 686);
+  c.lineTo(201, 686);
+  c.stroke();
+  c.setLineDash([]);
+  c.font = "36px " + fontFamilies().mono;
+  c.fillText("03", -171, 745);
+  c.fillText("07", 123, 745);
+  for (let x = -92; x < 94; x += 7) c.fillRect(x, 717, 1 + random() * 4, 30);
+  c.restore();
+
+  c.fillStyle = ink;
+  dot(c, 0, 0, 111);
+  c.lineWidth = 2;
+  for (const r of [78, 99, 108]) ring(c, 0, 0, r);
+  c.fillStyle = brass;
+  for (let i = 0; i < 80; i++) {
+    c.rotate(Math.PI / 40);
+    c.fillRect(-1, 84, 2, 10);
+  }
+  for (let y = -75; y <= 75; y += 5) {
+    for (let x = -75; x <= 75; x += 5) {
+      if (x * x + y * y > 73 * 73) continue;
+      const shade = clamp(1 - Math.hypot(x + 31, y + 29) / 108);
+      dot(c, x, y, .45 + shade * 3);
+    }
+  }
+  c.restore();
+  return false;
+}
+
 // ——— leads ———
 // Each dot is a new listing. Rings search the parcels around a few pins:
 // where one parcel matches it lights up and becomes a row on the sheet; where none does, the ring fades.
@@ -1473,6 +1575,7 @@ const painters: Record<ArtKind, (c: CanvasRenderingContext2D, s: PrintState) => 
   relatorios,
   timbr,
   anuncios,
+  panfletos,
   leads,
   trecho,
   rasc,

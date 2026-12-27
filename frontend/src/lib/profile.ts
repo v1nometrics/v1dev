@@ -76,7 +76,7 @@ const places: Record<Locale, PathItem[]> = {
       org: "independente",
       role: "produtos próprios e projetos para clientes",
       mark: "v1",
-      note: "entre os projetos recentes estão o timbr, um mixer de áudio de código aberto para macos, o onboarding de imóveis de uma gestora, do contrato assinado à casa disponível para reserva e, para o mesmo cliente, um coletor de leads com ia que encontra os próximos proprietários.",
+      note: "mantenho o timbr, meu mixer de áudio de código aberto para macos. nos eua, desenvolvi a prospecção de proprietários com ia e o onboarding de imóveis para uma gestora. o projeto mais recente é um piloto para acompanhar a entrega de panfletos de uma empresa de lavagem sob pressão.",
       href: "/lab/timbr",
     },
     {
@@ -132,7 +132,7 @@ const places: Record<Locale, PathItem[]> = {
       org: "independiente",
       role: "productos propios y proyectos para clientes",
       mark: "v1",
-      note: "entre los más recientes están timbr, un mezclador de audio de código abierto para macos, el alta de inmuebles de una gestora, del contrato firmado a la casa disponible para reservar y, para el mismo cliente, un captador de leads con ia que encuentra a los próximos propietarios.",
+      note: "mantengo timbr, mi mezclador de audio de código abierto para macos. para una gestora de estados unidos desarrollé una herramienta de ia que localiza propietarios y un sistema de alta de inmuebles. mi proyecto más reciente es un piloto para seguir el reparto de folletos de una empresa de limpieza a presión.",
       href: "/lab/timbr",
     },
     {
@@ -188,7 +188,7 @@ const places: Record<Locale, PathItem[]> = {
       org: "independent",
       role: "my own products and client work",
       mark: "v1",
-      note: "recent projects include timbr, an open-source audio mixer for macos, property onboarding for a manager, from signed contract to a bookable house and, for the same client, an ai lead engine that finds the next owners.",
+      note: "i maintain timbr, my open-source audio mixer for macos. for a us property manager, i built an ai tool to find owners and a workflow to onboard their homes. my latest project is a pilot for a pressure washing company to track door hanger deliveries.",
       href: "/lab/timbr",
     },
     {

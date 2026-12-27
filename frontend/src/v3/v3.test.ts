@@ -82,7 +82,7 @@ test("SIP opens the portfolio and the project sequence follows the chapters", ()
   assert.deepEqual(trail.map(t => t.slug), [
     "sip-coleta", "sip-stance", "sip-central-pesquisas", "sip-relatorios",
     "saep", "geo-estrategia", "rbac-console", "infra-aws", "tcc-pim",
-    "timbr", "prospeccao-proprietarios", "operacao-anuncios", "trecho-coletor", "rasc",
+    "timbr", "prospeccao-proprietarios", "operacao-anuncios", "door-hanger-tracker", "trecho-coletor", "rasc",
   ]);
 });
 

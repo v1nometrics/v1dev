@@ -29,7 +29,7 @@ frontend/src/
 │   ├── marks.css, notch.css
 │   └── globals.css
 ├── v3/
-│   ├── story.ts                 # Ordem dos 14 trabalhos, áreas, cores, ligações
+│   ├── story.ts                 # Ordem dos 15 trabalhos, áreas, cores, ligações
 │   ├── copy/{pt,en,es}.ts       # Textos editoriais nos três idiomas
 │   ├── pages/                   # Uma página por rota
 │   ├── components/              # Casca, navegação, imagens vivas, leitura
@@ -99,7 +99,18 @@ Cada página aponta para uma imagem em `public/share/v3/` (o TCC tem uma por idi
 
 - Artigos: `ia-como-pipeline`, `llms-nao-tornam-pipelines-obsoletos`
 - Notas: `econometria-modelo`, `pgvector-default`, `slo-busca`
-- Trabalhos: os 14 listados em `src/v3/story.ts`
+- Trabalhos: os 15 listados em `src/v3/story.ts`
+
+## Conferência do projeto de panfletos
+
+`/lab/door-hanger-tracker` aparece em Independente com o estado `pilot`. Os dez recibos de demonstração ficam em `src/components/lab/door-hangers.ts`. O mapa e a capa usam a mesma distribuição fictícia. A página funciona sem acesso ao aplicativo de campo, à câmera ou ao GPS.
+
+Com um build local em execução e Playwright para Python, rodar em `frontend/` os comandos abaixo. Eles verificam os três idiomas em 320, 390 e 1360 px, a seleção do ponto duplo, os filtros e os reenvios.
+
+```sh
+python3 scripts/door-hangers-browser.py http://localhost:3000
+python3 scripts/door-hangers-browser.py http://localhost:3000 --engine webkit
+```
 
 ## Desenvolvimento
 

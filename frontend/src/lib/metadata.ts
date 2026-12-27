@@ -6,7 +6,7 @@ import type { Locale } from "@/i18n";
 import { getAbsoluteUrl } from "./utils";
 
 // Bump when a share image changes: WhatsApp and others cache previews by URL.
-const SHARE_VERSION = "20261221";
+const SHARE_VERSION = "20261227";
 
 export function languageUrls(path: string) {
   return {
@@ -37,7 +37,7 @@ export function publicMetadata({
   const cover = section === "blog" && slug === "selic" ? "selic" : trail.find((item) => item.slug === work)?.slug ?? "index";
   const localized = cover === "tcc-pim" || cover === "selic";
   const file = localized ? cover + "-" + locale : cover;
-  const version = cover === "tcc-pim" ? "20261222-r2" : file === "selic-en" ? "20261222-en2" : localized ? "20261222" : SHARE_VERSION;
+  const version = cover === "selic" ? (locale === "en" ? "20261222-en2" : "20261222") : SHARE_VERSION;
   const images = [
     {
       url: getAbsoluteUrl(`/share/v3/${file}.png?v=${version}`),

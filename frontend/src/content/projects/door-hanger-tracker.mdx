@@ -1,0 +1,48 @@
+---
+title: "Panfletos de porta em porta"
+group: "independente"
+org: "cliente · lavagem sob pressão nos EUA"
+role: "produto e engenharia de ponta a ponta"
+status: "pilot"
+period: "dez. 2026"
+order: 4
+stack: ["React", "FastAPI", "Leaflet", "Firestore", "Cloud Storage", "Cloud Run"]
+summary: "Uma empresa de lavagem sob pressão queria distribuir os próprios panfletos. Fiz um app para a equipe fotografar as entregas e um mapa para o dono conferir quantas cada pessoa registrou no dia."
+metrics:
+  - value: "10"
+    label: "recibos na rota simulada"
+  - value: "9"
+    label: "posições distintas no mapa"
+  - value: "6 + 4 + 0"
+    label: "registros por pessoa no ensaio"
+---
+
+## Duas fotos no mesmo ponto
+
+O dono me mandou um vídeo mostrando como conferia o serviço da empresa que distribuía os panfletos. No mapa, ele via por onde a equipe tinha passado. Nas fotos, dava para conferir se o panfleto estava na maçaneta. Ele queria manter essa conferência quando a própria equipe assumisse a distribuição e saber quantos panfletos cada pessoa tinha entregado no dia.
+
+No teste, dei às fotos 03 e 07 a mesma posição de GPS. Se eu contasse os pontos do mapa, uma delas sumiria do total.
+
+<DoorHangerMap />
+
+Abra o ponto marcado com **2**. A Lia fotografou uma porta às 09:17 e o Tom, outra às 09:34. Selecione o Tom e ficam quatro registros no mapa. O total da equipe continua em dez. Os nomes, horários e desenhos são fictícios. As contagens reproduzem o ensaio.
+
+## E se o sinal cair?
+
+Imagine que o servidor salvou a foto, mas o celular perdeu o sinal antes de receber a confirmação. Na calçada, a pessoa só sabe que a tela ainda não mostrou o recibo. Se ela tentar de novo, a contagem pode subir para onze.
+
+Por isso, o servidor identifica a tentativa antes do envio. Quando o celular repete a mesma tentativa, recebe de volta o recibo original, com a mesma hora. Até um reenvio depois da meia-noite fica no dia certo. Dá para experimentar isso no mapa.
+
+A equipe precisa de conexão em cada parada. A câmera abre no navegador, sem acesso à galeria. O aplicativo lê a posição na hora da foto e mostra a margem de erro em metros. A conta identifica a pessoa e o servidor marca a hora. Cabe ao gestor verificar na imagem se o panfleto aparece na porta.
+
+## A conta do dia
+
+Também fiz um ensaio com quatro pessoas e cinquenta registros simulados por pessoa. Se o celular baixasse o histórico inteiro depois de cada entrega, leria um recibo na primeira, dois na segunda e assim por diante até cinquenta. Para a equipe, seriam **5.100 leituras**.
+
+Passei a guardar qual era o último recibo antes de cada confirmação. Se o celular já tem aquele recibo, o servidor só precisa devolver o novo. Com uma gravação a mais por entrega, medi **200 leituras de recibos** no mesmo ensaio. Se a sequência se perde ou o dia muda, o celular pede a lista completa.
+
+## O que falta testar na rua
+
+Publiquei o app de campo para o piloto. Em um teste separado na nuvem, recuperei dez recibos, as dez fotos e suas miniaturas em uma cópia isolada. A contagem por pessoa se manteve.
+
+O dono já tinha um painel que construí para outra empresa. Aproveitei o mesmo login e separei as permissões, os registros e as fotos. Cada pessoa da equipe vê só o próprio histórico. Em dezembro de 2026, o painel do gestor ainda aguardava a validação de acesso. Falta comparar os recibos com uma contagem independente numa rota real, usando os celulares da equipe.

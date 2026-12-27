@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getAllNotes, getAllPosts, getAllProjects, getSearchIndex } from "./content";
+import { getAllNotes, getAllPosts, getAllProjects, getProjectBySlug, getSearchIndex } from "./content";
 import { searchItems } from "./search";
 import { localPath, plainPath } from "@/config/site";
 
@@ -41,6 +41,20 @@ test("language switches round-trip the full site without consuming similar prefi
   assert.equal(plainPath("/es/lab"), "/lab");
   assert.equal(plainPath("/espanol"), "/espanol");
   assert.equal(plainPath("/en"), "/");
+});
+
+test("the field pilot is discoverable in all three languages as independent work", () => {
+  for (const [locale, term] of [["pt-BR", "panfletos"], ["en", "door hangers"], ["es", "folletos"]] as const) {
+    const slug = "door-hanger-tracker";
+    const project = getProjectBySlug(slug, locale);
+    assert.equal(project?.status, "pilot");
+    assert.equal(project.group, "independente");
+    assert.equal(project.links.length, 0);
+    const index = getSearchIndex(locale);
+    for (const query of [term, "door hanger tracker"]) {
+      assert.ok(searchItems(query, index, locale).some(item => item.path === "/lab/" + slug));
+    }
+  }
 });
 
 test("Spanish search covers the published catalogue and finds SAEP by subject", () => {

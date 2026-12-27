@@ -46,7 +46,7 @@ assert.equal(replay(receipts, receipts[2]).length, 10);
 
 ### Task 2. Publicação editorial e verificação
 
-- [ ] Atualizar `src/v3/v3.test.ts` e `src/lib/search.test.ts` e confirmar que `bun test` falha antes da inclusão.
+- [x] Atualizar `src/v3/v3.test.ts` e `src/lib/search.test.ts` e confirmar que `bun test` falha antes da inclusão.
 
 ```ts
 assert.equal(trail[12].slug, "door-hanger-tracker");
@@ -54,7 +54,7 @@ assert.equal(getProjectBySlug(trail[12].slug, locale)?.status, "pilot");
 assert.ok(searchItems("door hanger", getSearchIndex(locale), locale).some(i => i.path === "/lab/door-hanger-tracker"));
 ```
 
-- [ ] Escrever `src/content/projects/door-hanger-tracker{,.en,.es}.mdx` com `<DoorHangerMap />`. Ligar `src/v3/story.ts`, `src/v3/copy/{pt,en,es}.ts`, `src/v3/pages/readme-page.tsx`, `src/lib/profile.ts`, `src/components/lab/lab-shared.ts`, `src/lib/project-meta.ts` e `src/v3/helpers.ts`.
-- [ ] Criar a capa e a marca em `src/v3/client/painters.ts` e `src/components/identity/project-mark.tsx`. Gerar `public/share/v3/door-hanger-tracker.png` de 1200 × 630. Atualizar `DESIGN_SYSTEM.md`, `../docs/v3-design.md` e `../docs/desenvolvimento.md`.
-- [ ] Conferir `bun run lint && bun test && bun run build && bunx tsc --noEmit` sem falhas. Testar nos três idiomas a partir da home, Lab, busca e Readme. No desktop e em 320 e 390 px abrir 03 e 07, alternar os filtros, retornar do zero, reenviar duas vezes e conferir dez registros. Repetir por teclado, verificar foco e mídia reduzida. Conferir as prévias e o sitemap.
-- [ ] Revisar o diff e registrar apenas os arquivos e trechos deste trabalho.
+- [x] Escrever `src/content/projects/door-hanger-tracker{,.en,.es}.mdx` com `<DoorHangerMap />`. Ligar `src/v3/story.ts`, `src/v3/copy/{pt,en,es}.ts`, `src/v3/pages/readme-page.tsx`, `src/lib/profile.ts`, `src/components/lab/lab-shared.ts`, `src/lib/project-meta.ts` e `src/v3/helpers.ts`.
+- [x] Criar a capa e a marca em `src/v3/client/painters.ts` e `src/components/identity/project-mark.tsx`. Gerar `public/share/v3/door-hanger-tracker.png` de 1200 × 630. Atualizar `DESIGN_SYSTEM.md`, `../docs/v3-design.md` e `../docs/desenvolvimento.md`.
+- [x] Conferir `bun run lint && bun test && bun run build && bunx tsc --noEmit` sem falhas. Testar nos três idiomas a partir da home, Lab, busca e Readme. No desktop e em 320 e 390 px abrir 03 e 07, alternar os filtros, retornar do zero, reenviar duas vezes e conferir dez registros. Repetir por teclado, verificar foco e mídia reduzida. Conferir as prévias e o sitemap.
+- [x] Revisar o diff e registrar apenas os arquivos e trechos deste trabalho.

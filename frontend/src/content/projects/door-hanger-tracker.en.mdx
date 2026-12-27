@@ -1,0 +1,48 @@
+---
+title: "Tracking door hangers, one house at a time"
+group: "independente"
+org: "client · US pressure washing company"
+role: "product and end-to-end engineering"
+status: "pilot"
+period: "dec 2026"
+order: 4
+stack: ["React", "FastAPI", "Leaflet", "Firestore", "Cloud Storage", "Cloud Run"]
+summary: "A pressure washing company wanted its own crew to put up door hangers. I built a web app for the crew to photograph each drop and a map for the owner to check each person’s count at the end of the day."
+metrics:
+  - value: "10"
+    label: "receipts on the simulated route"
+  - value: "9"
+    label: "distinct locations on the map"
+  - value: "6 + 4 + 0"
+    label: "records per person in the test"
+---
+
+## Two photos on one pin
+
+The owner sent me a video of how he checked his contractor’s work. A map showed where the crew had been. The photos let him check for a flyer on each doorknob. He wanted to keep both when he brought the work in-house and see how many hangers each person had put up that day.
+
+I gave photos 03 and 07 the same GPS coordinates in a test. Counting pins would have dropped one of them from the total.
+
+<DoorHangerMap />
+
+Open the pin marked **2**. Lia photographed one door at 09:17 and Tom photographed another at 09:34. Select Tom and four records remain on the map. The team total stays at ten. The names, times and drawings are fictional. The counts come from the test.
+
+## What if the signal drops?
+
+Imagine the server saves a photo, but the phone loses its connection before the confirmation arrives. Standing on the sidewalk, all you know is that you haven’t seen a receipt yet. Tapping send again could bring the count to eleven.
+
+I gave each attempt an ID on the server before the upload starts. When the phone retries the same attempt, it gets the original receipt back, timestamp and all. Even a retry after midnight keeps the record on the right day. Try resending a photo on the map.
+
+The crew needs a connection at each stop. The browser opens the live camera with no option to pick a file. The app requests a location when the shutter fires and shows the estimated accuracy in meters. The account identifies the crew member and the server sets the time. The manager checks the photo to see whether the hanger is visible on the door.
+
+## A day’s worth of reads
+
+I also simulated a shift with four people making fifty drops each. If each phone fetched the entire history after every drop, it would read one receipt the first time, two the next, all the way up to fifty. Across the crew, that adds up to **5,100 reads**.
+
+I started saving the ID of the previous receipt with each confirmation. If the phone already has that receipt, the server can send just the new one. With one extra write per drop, I measured **200 receipt reads** in the same test. If the phone misses a record or a new day starts, it fetches the full list.
+
+## What’s left to test in the field
+
+I deployed the field app for the pilot. In a separate cloud test, I restored ten receipts, ten photos and their thumbnails in an isolated copy. The individual counts held up.
+
+The owner already had a dashboard I’d built for another business. I kept one sign-in and separated permissions, records and photos. Each crew member can see only their own history. As of December 2026, access to the manager view still needed verification. The next step is to compare receipts against an independent count on a real route using the crew’s phones.

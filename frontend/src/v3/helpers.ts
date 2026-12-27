@@ -5,12 +5,7 @@ import type { ContentMeta, ProjectMeta } from "@/lib/content";
 import { copyFor } from "./copy";
 import { areas, order, screens, trail, type PageKey, type Tone, type WorkSlug } from "./story";
 
-export const statusGlyph: Record<string, string> = {
-  production: "●",
-  development: "◐",
-  completed: "○",
-  archived: "□",
-};
+export { statusGlyph } from "@/components/lab/lab-shared";
 
 export function plain(s: string) {
   return s

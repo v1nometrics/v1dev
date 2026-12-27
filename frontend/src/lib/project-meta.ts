@@ -13,6 +13,7 @@ export type ProjectGroup = (typeof projectGroups)[number];
 
 export const projectStatuses = [
   "production",
+  "pilot",
   "completed",
   "development",
   "archived",

@@ -69,6 +69,7 @@ Para texto comum, buscar contraste de pelo menos 4,5 para 1. Em controles e grá
 | Símbolo | Significado |
 | --- | --- |
 | `●` | Em produção |
+| `◉` | Em piloto |
 | `◐` | Em desenvolvimento |
 | `○` | Concluído |
 | `□` | Arquivado |
@@ -94,6 +95,10 @@ Os pontos de quebra seguem a largura do conteúdo. Conferir os três idiomas, es
 As [marcas dos projetos](src/components/identity/project-mark.tsx) usam uma área de 96 × 56, traço fino, fundo transparente e `currentColor`. A forma segue o assunto. A rede é o classificador de comentários. As curvas são a simulação eleitoral. O timbr é a ilha do notch do ícone do app, com o olho e as três barras, e não um equalizador. O SAEP são três nuvens irregulares de registros, com pontos soltos ao redor. O TCC usa as observações reais. O mapa interativo do estudo usa a PCA dos 23 subsetores em [pim-dea.json](src/data/pim-dea.json) e as 137 observações anuais em [pim-obs.json](src/data/pim-obs.json), calculadas do painel público com a mesma padronização das médias. A projeção das médias tem de continuar batendo com os 23 pontos publicados. No mapa, os pontos alternam entre as projeções das 137 observações anuais e as 23 médias usadas para formar os clusters. Cada estado usa as coordenadas reais, inclusive para razões maiores que 1. O hover preserva a escolha de vista. Na miniatura, os mesmos pontos alternam entre espalhados e agrupados. Em gráfico de pesquisa, todo ponto é observação real. O [estudo de tópicos](src/components/lab/cluster-study.tsx) usa pontos sintéticos e a figura diz isso. Para consultar valores, usar os gráficos interativos.
 
 A ilustração do Atlântico usa uma projeção ortográfica e uma malha de pontos sobre [Natural Earth Land em escala 1:50 milhões](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/), em [domínio público](https://www.naturalearthdata.com/about/terms-of-use/). Os pontos de [João Pessoa](https://www.geonames.org/3397277/joao-pessoa.html) e [Alicante](https://www.geonames.org/2521978/alicante.html) usam a mesma projeção do mapa. O arco representa a mudança de cidade. Os relógios usam `America/Fortaleza` e `Europe/Madrid`. O horário do dispositivo do visitante só é comparado com eles, sem geolocalização e sem IP, então VPN e proxy não interferem e nada afirma onde a pessoa está. Se o horário coincidir com uma das cidades, o terceiro relógio some: o relógio da cidade ganha o subtítulo `seu horário` (`your time`, `tu hora`) logo abaixo — sem fundo sólido sobre o globo — e o pino recebe um anel pulsante. Se for diferente, aparece o relógio `você` com a linha pontilhada. Os separadores dos relógios e o anel do pino piscam em fase com o cursor da marca, num ciclo de 1,22 s. A faixa de marcas externa tem um brilho que avança de marca em marca (passos de 3°, 60 s por volta), com a mesma espessura e o mesmo comprimento das marcas estáticas, para ficar em harmonia com elas. Os horários se atualizam a cada minuto com a página visível.
+
+### Panfletos de porta em porta
+
+Na capa, o papel gira em torno da maçaneta e mostra nove posições. No mapa do artigo, o marcador com 2 permite abrir os recibos 03 e 07. As ilustrações substituem as fotos da operação. Cada marcador tem uma área de toque de 44 px e aceita teclado. O filtro inclui a pessoa com zero registros. O estado `pilot` e a legenda da simulação devem continuar visíveis até que novas evidências justifiquem uma atualização.
 
 ### Nota sobre a Selic
 
@@ -147,7 +152,7 @@ Conferir os dois AVIF, a amostra de terra `atlantic-land.bin` e os pontos impres
 (cd "$studio" && node share.mjs http://localhost:3000/ tcc-pim)
 ```
 
-Conferir as 14 capas em formato panorâmico e no recorte quadrado central. Copiar os PNGs de `$studio/public/share/v3/` para `public/share/v3/`. Os artigos e notas usam a capa do projeto associado em `reads`. Ao substituir uma edição publicada, versionar também os URLs em `src/lib/metadata.ts` para renovar o cache.
+Ao alterar a ordem ou a quantidade de projetos, regenerar todas as capas numeradas. Conferir as 15 capas em formato panorâmico e no recorte quadrado central. Copiar os PNGs de `$studio/public/share/v3/` para `public/share/v3/`. Os artigos e notas usam a capa do projeto associado em `reads`. Ao substituir uma edição publicada, versionar também os URLs em `src/lib/metadata.ts` para renovar o cache.
 
 ## Interação e movimento
 
@@ -167,7 +172,7 @@ Respeitar `prefers-reduced-motion`. Preservar foco visível, link para saltar a 
 
 - A URL determina o idioma. Inglês é o padrão universal e usa a raiz. Português usa `/pt-BR` e espanhol da Espanha usa `/es`. A única exceção é a primeira visita a um endereço sem prefixo: o país da pessoa escolhe o idioma (lusófonos → `/pt-BR`, Espanha e América Latina hispânica → `/es`, o resto → inglês), uma vez por navegador, guardada no cookie `v1-lang`. Robôs e prévias de link nunca são redirecionados. Regras completas no [README](../README.md#idioma). A chave `v1-locale` registra a escolha local. A troca preserva a página, a consulta e a seção equivalente quando disponível.
 - Siglas por extenso na primeira menção (SAEP, SIP, UFPB). No TCC, sempre "cluster" e "clusterização por k-means", nunca "grupo".
-- Ao trocar uma imagem de prévia, atualizar a versão de Manaus ou a `SHARE_VERSION` geral em [metadata.ts](src/lib/metadata.ts). A medição de visitas e leituras está em [site-analytics.tsx](src/components/site-analytics.tsx); para não contar as próprias visitas, abrir `?owner=on` em cada navegador.
+- Ao trocar uma imagem de prévia, atualizar a `SHARE_VERSION` dos projetos ou a versão da nota da Selic em [metadata.ts](src/lib/metadata.ts). A medição de visitas e leituras está em [site-analytics.tsx](src/components/site-analytics.tsx); para não contar as próprias visitas, abrir `?owner=on` em cada navegador.
 - As mensagens vivem em [pt-BR.json](src/locales/pt-BR.json), [en.json](src/locales/en.json) e [es.json](src/locales/es.json). Manter a ordem das seções nos três arquivos MDX para preservar a posição na troca de idioma. Os dados de perfil que aparecem em mais de um lugar vêm de [profile.ts](src/lib/profile.ts).
 - Ao selecionar um projeto para a home, revisar o título curto e a métrica nos três idiomas. Guardar o valor numérico com o projeto, na abertura do MDX.
 - SIP: o time sustenta 9 grandes campanhas políticas no Brasil. Relatórios e rondas chegam a 9 equipes de candidatos, não a “pessoas”.
