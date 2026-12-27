@@ -51,12 +51,12 @@ def check(browser, base, locale, width):
         for anchor in destinations:
             expect(page.locator(anchor)).to_have_count(1)
         edition = urlsplit(path.locator(".path-head a").get_attribute("href") or "")
-        assert edition.path == "/tcc-pim-resultados/edicao-2026-1.html"
+        assert edition.path == "/tcc-pim-resultados/edicao-2026-3.html"
         assert edition.fragment == "citar"
         assert parse_qs(edition.query) == ({} if locale == "pt-BR" else {"lang": [locale]})
         expect(page.locator("#extensao .rhythm-bar")).to_have_count(4)
-        expect(page.locator(".pim-rhythm a")).to_have_attribute(
-            "href", "https://github.com/v1nometrics/tcc-pim-resultados/releases/download/v2026.1/painel-2021-2025.csv"
+        expect(page.locator('.pim-rhythm a[href$="/painel-2021-2025.csv"]')).to_have_attribute(
+            "href", "https://github.com/v1nometrics/tcc-pim-resultados/releases/download/v2026.3/painel-2021-2025.csv"
         )
 
         note = page.locator('#produtividade a[href$="#emprego"]')
