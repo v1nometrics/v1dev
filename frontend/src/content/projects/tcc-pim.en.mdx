@@ -29,6 +29,35 @@ links:
     href: "https://github.com/v1nometrics/tcc-pim-resultados"
 ---
 
+<div className="sec">
+<Split>
+<Side>
+
+<Lede>
+
+Does Brazil forgo billions in tax revenue just to move factories from one state to another?
+
+</Lede>
+
+That criticism of the Manaus Free Trade Zone led me to my thesis. I keep coming back to the word “just”. For someone who finds work in Manaus, location matters a great deal. Changing where jobs are available is one of the aims of regional development policy.
+
+<Note>
+
+[Thesis · introduction and motivation, pp. 13–16 (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/originais/tcc-ufpb-2026.pdf#page=15)
+
+</Note>
+
+</Side>
+<Side>
+
+In 2023, the pole’s 23 subsectors employed an average of [112,555 people each month (PT)](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=emprego&ano=2023#dados). Without the tax breaks, how many of those jobs would have stayed in Manaus, moved to another state or disappeared altogether?
+
+The figures from SUFRAMA, the agency that runs the free trade zone, can’t tell me that. I compared the subsectors with each other to answer a narrower question. Which ones could have earned more revenue and employed more people at the same level of investment and state tax refunds?
+
+</Side>
+</Split>
+</div>
+
 <PimPath />
 
 <Chapter id="eficiencia" n="01" label="Efficiency and scale" title="On the frontier, but at what scale?">
@@ -38,9 +67,11 @@ links:
 
 <Lede>
 
-The two lines on the cover show scale efficiency. To understand why they are so far apart, I compared each subsector twice, changing how the comparison accounts for the size of the operation.
+An efficient factory may well be getting a tax break it doesn’t need. Suppose it would have installed the same production line in Manaus and hired the same people without it.
 
 </Lede>
+
+The two lines on the cover show scale efficiency. The 14.5% for Electronics doesn’t mean it wasted the other 85.5% of its tax breaks. I compared each subsector twice, changing how I accounted for the size of the operation.
 
 Data envelopment analysis (DEA) compares revenue and jobs against investment and ICMS rebates. ICMS is a Brazilian state tax on goods and services. In **67 of 137 observations**, no mix of peers could increase both outputs proportionally with those resources.
 
@@ -119,7 +150,15 @@ Thesis · pp. 34 and 43–45 · table 7 &nbsp;/&nbsp; Paper · table 3 and annex
 <Split>
 <Side>
 
-Sixteen subsectors form the diversified cluster and six are capital-intensive. Toys stands alone. In 2021 and 2022 its ICMS refunds exceeded reported revenue.
+<Lede>
+
+In 2021 and 2022, Toys received more in ICMS refunds than it reported in revenue. It [reached the pole’s technical frontier (PT)](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=dea&ano=2022&subsetor=Brinquedos#dados) in both years.
+
+</Lede>
+
+If I had looked for waste only at the bottom of the efficiency rankings, I would have missed Toys entirely. It employed an average of 2,494 people in 2021 and 2,408 in 2022. In the VRS model, no combination of the other 22 subsectors could match those employment figures without investing more.
+
+When I compared production profiles, Toys formed a cluster of its own. Sixteen subsectors make up the diversified cluster and six the capital-intensive one.
 
 I used **k-means clustering**, an unsupervised machine learning method, to identify production profiles from three structural ratios. The selection criteria disagreed. The mean silhouette score, a measure of how well the clusters separate, peaked at three clusters (0.5012).
 
@@ -357,7 +396,13 @@ Thesis · pp. 47–50 · tables 8 and 9 &nbsp;/&nbsp; Paper · section 5.4 · ta
 
 <PimFiscal />
 
-I identified R$34.28 billion in tax benefits for 2023, about **0.31% of Brazil’s GDP**. The federal items cover the Manaus Free Trade Zone. The state ICMS refunds cover the industrial pole. Only the latter can be tracked by subsector.
+<Lede>
+
+I can divide R$34.28 billion by 112,555 jobs and give you an answer down to the cent. I still don’t know what it cost to create one job.
+
+</Lede>
+
+That calculation would give the tax breaks credit for every job in the pole. The tax benefits I identified for 2023, about **0.31% of Brazil’s GDP**, also cover different activities. The federal items cover the Manaus Free Trade Zone. The state ICMS refunds cover the industrial pole. Only the latter can be tracked by subsector.
 
 The paper uses R$13.62 billion in ICMS refunds from the August 2026 revision to describe the scale of the programme. To reproduce the estimates I kept the **R$13.24 billion** from the December 2023 edition after excluding the cleaning products line.
 
@@ -392,11 +437,13 @@ Paper · Table 1 and sections 4.1 and 5.1 &nbsp;/&nbsp; [Federal items · PDF pp
 
 <Lede>
 
-A single target can overlook what some peers already achieve while asking others to overcome barriers to technology. The 2024 and 2025 data support that reading.
+If a factory automates its production line, brings in more revenue and employs fewer people, it may have made a sound investment. Was it a good deal for the state that gave up the tax revenue?
 
 </Lede>
 
-The paper proposes tracking outcomes by production profile, using the data SUFRAMA already publishes. I repeated the assessment with the two new years, keeping the thesis clusters. Scale is still the largest part of the distance. Below the frontier, some subsectors trail the peers in their own cluster. Others reach their cluster’s frontier but not the pole’s.
+I would start with what the industry promised in return. If jobs were the reason for granting a tax break, I want to see the employment figures when it comes up for review. A single target can overlook what some peers already achieve while asking others to overcome barriers to technology.
+
+In the paper I proposed tracking outcomes by production profile, using the data SUFRAMA already publishes. I repeated the assessment for 2024 and 2025, keeping the thesis clusters. Scale still accounts for most of the gap. Some subsectors trail the peers in their own cluster. Others reach their cluster’s frontier but not the pole’s.
 
 I would track the average alongside the number of subsectors where growth accelerated. After 2023, average growth picked up while only 11 of 23 subsectors gained speed. The next full year of data will let us test whether that acceleration spreads.
 
@@ -424,9 +471,15 @@ Optical and Non-metallic minerals reached their own cluster’s frontier in both
 </Side>
 </Split>
 
+<Lede>
+
+In 2014, Brazil’s Congress extended the tax breaks for the Manaus Free Trade Zone through 2073. What do we expect each industry to deliver in return by the end of next year?
+
+</Lede>
+
 <Sources>
 
-Thesis · conclusion, pp. 59–61 &nbsp;/&nbsp; Paper · discussion and recommendations, sections 6 and 7 &nbsp;/&nbsp; [2024 and 2025 by subsector (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.3/pos_artigo/resultados/perguntas_subsetores.csv)
+Thesis · conclusion, pp. 59–61 &nbsp;/&nbsp; Paper · discussion and recommendations, sections 6 and 7 &nbsp;/&nbsp; [2024 and 2025 by subsector (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.3/pos_artigo/resultados/perguntas_subsetores.csv) &nbsp;/&nbsp; [Brazilian Chamber of Deputies · Constitutional Amendment 83 of 2014 (PT) ↗](https://www.camara.leg.br/noticias/438935-congresso-promulga-prorrogacao-da-zona-franca-de-manaus-ate-2073/)
 
 </Sources>
 

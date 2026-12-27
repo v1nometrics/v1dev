@@ -29,6 +29,35 @@ links:
     href: "https://github.com/v1nometrics/tcc-pim-resultados"
 ---
 
+<div className="sec">
+<Split>
+<Side>
+
+<Lede>
+
+O Brasil abre mão de bilhões em impostos só para mudar fábricas de endereço?
+
+</Lede>
+
+Essa crítica à Zona Franca de Manaus me levou ao TCC. E a palavra que mais me interessa aí é “só”. Para quem consegue um emprego em Manaus, o endereço faz toda a diferença. Mudar a geografia do emprego é justamente um dos objetivos de uma política de desenvolvimento regional.
+
+<Note>
+
+[TCC · introdução e justificativa, pp. 13–16 ↗](https://v1nometrics.github.io/tcc-pim-resultados/originais/tcc-ufpb-2026.pdf#page=15)
+
+</Note>
+
+</Side>
+<Side>
+
+Em 2023, os 23 subsetores do polo empregavam, em média, [112.555 pessoas por mês](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=emprego&ano=2023#dados). Sem o incentivo, quantos desses empregos continuariam em Manaus, quantos iriam para outro estado e quantos deixariam de existir?
+
+Os dados da Superintendência da Zona Franca de Manaus (SUFRAMA) não respondem a essa pergunta. Comparei os subsetores entre si para responder a outra. Com o mesmo investimento e a mesma restituição de ICMS, quem poderia faturar mais e empregar mais gente ao mesmo tempo?
+
+</Side>
+</Split>
+</div>
+
 <PimPath />
 
 <Chapter id="eficiencia" n="01" label="Eficiência e escala" title="Na fronteira, mas em que escala?">
@@ -38,9 +67,11 @@ links:
 
 <Lede>
 
-As duas linhas da capa medem a eficiência de escala. Para entender por que elas se afastam tanto, comparei cada subsetor duas vezes. O que muda é como cada comparação leva em conta o tamanho da operação.
+Uma fábrica pode ser eficiente e o subsídio que ela recebe, dispensável. Imagine que, mesmo sem o incentivo, ela instalaria a mesma linha de produção em Manaus e contrataria as mesmas pessoas.
 
 </Lede>
+
+As duas linhas da capa medem a eficiência de escala. Os 14,5% do Eletroeletrônico não significam que se desperdiçaram 85,5% do incentivo. Comparei cada subsetor duas vezes, mudando a forma de levar em conta o tamanho da operação.
 
 A análise envoltória de dados (DEA) compara faturamento e emprego com o investimento e o ICMS restituído. Em **67 das 137 observações**, nenhuma combinação dos pares conseguia ampliar os dois resultados na mesma proporção com esses recursos.
 
@@ -119,7 +150,15 @@ TCC · pp. 34 e 43–45 · tabela 7 &nbsp;/&nbsp; Artigo · tabela 3 e anexo B &
 <Split>
 <Side>
 
-Dezesseis subsetores formam o cluster diversificado e seis são intensivos em capital. Brinquedos ficou sozinho. Em 2021 e 2022, recebeu mais ICMS restituído do que declarou em faturamento.
+<Lede>
+
+Em 2021 e 2022, Brinquedos recebeu mais ICMS de volta do que declarou em faturamento. Nos dois anos, [atingiu a fronteira técnica do polo](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=dea&ano=2022&subsetor=Brinquedos#dados).
+
+</Lede>
+
+Se eu procurasse desperdício só no fim do ranking de eficiência, passaria direto por Brinquedos. O subsetor empregava, em média, 2.494 pessoas em 2021 e 2.408 em 2022. No modelo VRS, nenhuma combinação dos outros 22 subsetores alcançou esses níveis de emprego sem investir mais.
+
+Na hora de comparar perfis produtivos, Brinquedos ficou sozinho. Dezesseis subsetores formam o cluster diversificado e seis são intensivos em capital.
 
 Usei **clusterização por k-means**, uma técnica de aprendizado de máquina não supervisionado. Os cinco critérios de escolha divergiram. A silhueta média, que mede a separação entre os clusters, atingiu seu maior valor com três clusters (0,5012).
 
@@ -357,7 +396,13 @@ TCC · pp. 47–50 · tabelas 8 e 9 &nbsp;/&nbsp; Artigo · seção 5.4 · tabel
 
 <PimFiscal />
 
-Em 2023, identifiquei R$ 34,28 bilhões em benefícios fiscais, cerca de **0,31% do PIB brasileiro**. A parcela federal cobre a Zona Franca de Manaus. O ICMS restituído cobre as indústrias do polo e é a única dessas parcelas que consigo acompanhar por subsetor.
+<Lede>
+
+Posso dividir R$ 34,28 bilhões por 112.555 empregos e dar a resposta até os centavos. Continuo sem saber quanto custou criar um emprego.
+
+</Lede>
+
+A conta atribuiria ao incentivo todos os empregos do polo. E os benefícios fiscais que identifiquei em 2023, cerca de **0,31% do PIB brasileiro**, têm alcances diferentes. A parcela federal cobre a Zona Franca de Manaus. O ICMS restituído cobre as indústrias do polo e é a única dessas parcelas que consigo acompanhar por subsetor.
 
 O artigo usa os R$ 13,62 bilhões de ICMS da revisão de agosto de 2026 para dimensionar o regime. Na estimação, mantive os **R$ 13,24 bilhões** do caderno de dezembro de 2023, descontada a linha de Limpeza.
 
@@ -392,11 +437,13 @@ Artigo · tabela 1 e seções 4.1 e 5.1 &nbsp;/&nbsp; [Rubricas federais · PDF 
 
 <Lede>
 
-A mesma meta pode cobrar de um subsetor o que depende do acesso a tecnologia e deixar de cobrar de outro o que seus pares já conseguem fazer. Os dados de 2024 e 2025 mantêm essa leitura.
+Se uma fábrica automatiza a linha, fatura mais e emprega menos gente, pode ter feito um ótimo negócio. E o estado que abriu mão do imposto?
 
 </Lede>
 
-O artigo propõe acompanhar os resultados por perfil produtivo, com os dados que a SUFRAMA já publica. Repeti a avaliação com os dois anos novos, mantendo os clusters do TCC. A escala continua sendo a maior parte da distância. Abaixo da fronteira, alguns subsetores ficam atrás dos pares do próprio cluster. Outros alcançam a fronteira do cluster, mas não a do polo.
+Eu começaria pela contrapartida. Se o emprego justificou a concessão do incentivo, quero ver o emprego na prestação de contas. Uma meta única pode cobrar de um subsetor o que depende do acesso a tecnologia e deixar de cobrar de outro o que seus pares já conseguem fazer.
+
+No artigo, propus acompanhar os resultados por perfil produtivo com os dados que a SUFRAMA já publica. Repeti a avaliação com 2024 e 2025, mantendo os clusters do TCC. A escala continua respondendo pela maior parte da distância. Alguns subsetores ficam atrás dos pares do próprio cluster. Outros alcançam a fronteira do cluster, mas não a do polo.
 
 Eu acompanharia a média do polo junto com o número de subsetores que aceleraram. Depois de 2023, o ritmo médio aumentou e só 11 dos 23 ganharam velocidade. A próxima pergunta é se esse avanço se espalha quando entra mais um ano completo de dados.
 
@@ -424,9 +471,15 @@ Eletroeletrônico e Duas Rodas seguem na fronteira técnica e longe da escala ó
 </Side>
 </Split>
 
+<Lede>
+
+Em 2014, o Congresso prorrogou os benefícios da Zona Franca até 2073. O que cada indústria tem de entregar em troca no ano que vem?
+
+</Lede>
+
 <Sources>
 
-TCC · conclusão, pp. 59–61 &nbsp;/&nbsp; Artigo · discussão e recomendações, seções 6 e 7 &nbsp;/&nbsp; [2024 e 2025 por subsetor ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.3/pos_artigo/resultados/perguntas_subsetores.csv)
+TCC · conclusão, pp. 59–61 &nbsp;/&nbsp; Artigo · discussão e recomendações, seções 6 e 7 &nbsp;/&nbsp; [2024 e 2025 por subsetor ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.3/pos_artigo/resultados/perguntas_subsetores.csv) &nbsp;/&nbsp; [Câmara dos Deputados · Emenda Constitucional 83/2014 ↗](https://www.camara.leg.br/noticias/438935-congresso-promulga-prorrogacao-da-zona-franca-de-manaus-ate-2073/)
 
 </Sources>
 

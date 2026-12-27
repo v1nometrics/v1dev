@@ -29,6 +29,35 @@ links:
     href: "https://github.com/v1nometrics/tcc-pim-resultados"
 ---
 
+<div className="sec">
+<Split>
+<Side>
+
+<Lede>
+
+¿Renuncia Brasil a recaudar miles de millones de reales solo para trasladar fábricas de un estado a otro?
+
+</Lede>
+
+Esa crítica a la Zona Franca de Manaus me llevó a escribir mi trabajo de fin de grado. La palabra que más me interesa es «solo». Para quien encuentra trabajo en Manaus, el lugar importa mucho. Cambiar la distribución geográfica del empleo es precisamente uno de los objetivos de la política de desarrollo regional.
+
+<Note>
+
+[Trabajo de fin de grado · introducción y justificación, pp. 13–16 (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/originais/tcc-ufpb-2026.pdf#page=15)
+
+</Note>
+
+</Side>
+<Side>
+
+En 2023, los 23 subsectores del polo empleaban a una media de [112.555 personas al mes (PT)](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=emprego&ano=2023#dados). Sin los incentivos, ¿cuántos de esos puestos se habrían mantenido en Manaus, cuántos se habrían trasladado a otro estado y cuántos habrían desaparecido?
+
+Los datos de la SUFRAMA, el organismo que gestiona la Zona Franca, no responden a esa pregunta. Comparé los subsectores entre sí para responder a otra. Con la misma inversión y las mismas devoluciones de impuestos estatales, ¿qué subsectores podían facturar más y dar trabajo a más personas a la vez?
+
+</Side>
+</Split>
+</div>
+
 <PimPath />
 
 <Chapter id="eficiencia" n="01" label="Eficiencia y escala" title="En la frontera, pero ¿a qué escala?">
@@ -38,9 +67,11 @@ links:
 
 <Lede>
 
-Las dos líneas de la portada muestran la eficiencia de escala. Para entender por qué están tan separadas, comparé cada subsector dos veces. Lo que cambia es cómo se tiene en cuenta el tamaño de la operación.
+Una fábrica puede ser eficiente y el incentivo que recibe, prescindible. Imaginemos que, incluso sin la ayuda, habría instalado la misma línea de producción en Manaus y contratado a las mismas personas.
 
 </Lede>
+
+Las dos líneas de la portada muestran la eficiencia de escala. El 14,5 % de Electrónica no significa que malgastara el 85,5 % restante del incentivo. Comparé cada subsector dos veces, cambiando la forma de tener en cuenta el tamaño de la operación.
 
 El análisis envolvente de datos (DEA) compara facturación y empleo con la inversión y las devoluciones del ICMS, un impuesto estatal brasileño. En **67 de las 137 observaciones**, ninguna combinación de pares permitía aumentar ambos resultados en la misma proporción con esos recursos.
 
@@ -119,7 +150,15 @@ Trabajo · pp. 34 y 43–45 · tabla 7 &nbsp;/&nbsp; Artículo · tabla 3 y anex
 <Split>
 <Side>
 
-Dieciséis subsectores forman el clúster diversificado y seis son intensivos en capital. Juguetes quedó solo. En 2021 y 2022 recibió más en devoluciones de ICMS de lo que declaró en facturación.
+<Lede>
+
+En 2021 y 2022, Juguetes recibió más en devoluciones de ICMS de lo que declaró en facturación. En ambos años [alcanzó la frontera técnica del polo (PT)](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=dea&ano=2022&subsetor=Brinquedos#dados).
+
+</Lede>
+
+Si hubiera buscado el despilfarro solo en los últimos puestos de la clasificación de eficiencia, habría pasado por alto a Juguetes. El subsector empleaba de media a 2.494 personas en 2021 y a 2.408 en 2022. En el modelo VRS, ninguna combinación de los otros 22 subsectores alcanzó esos niveles de empleo sin invertir más.
+
+Al comparar los perfiles productivos, Juguetes quedó en un clúster propio. Dieciséis subsectores forman el clúster diversificado y seis el intensivo en capital.
 
 Utilicé **clusterización con k-means**, una técnica de aprendizaje automático no supervisado, para identificar perfiles a partir de tres indicadores estructurales. Los criterios de selección discreparon. La silueta media, que mide la separación entre clústeres, alcanzó su máximo con tres (0,5012).
 
@@ -357,7 +396,13 @@ Trabajo · pp. 47–50 · tablas 8 y 9 &nbsp;/&nbsp; Artículo · sección 5.4 �
 
 <PimFiscal />
 
-En 2023 identifiqué 34,28 mil millones de reales en beneficios fiscales, cerca del **0,31 % del PIB brasileño**. Las partidas federales cubren la Zona Franca de Manaus. El ICMS devuelto cubre las industrias del polo y es la única partida que puedo seguir por subsector.
+<Lede>
+
+Puedo dividir 34.280 millones de reales entre 112.555 empleos y dar el resultado hasta el último céntimo. Sigo sin saber cuánto costó crear un puesto de trabajo.
+
+</Lede>
+
+Ese cálculo atribuiría a los incentivos todos los empleos del polo. Además, los beneficios fiscales que identifiqué en 2023, cerca del **0,31 % del PIB brasileño**, tienen distinto alcance. Las partidas federales cubren la Zona Franca de Manaus. El ICMS devuelto cubre las industrias del polo y es la única partida que puedo seguir por subsector.
 
 Para dimensionar el régimen, el artículo usa los 13,62 mil millones de reales de ICMS de la revisión de agosto de 2026. Para las estimaciones conservé los **13,24 mil millones de reales** de la edición de diciembre de 2023 tras excluir la partida de productos de limpieza.
 
@@ -392,11 +437,13 @@ Artículo · tabla 1 y secciones 4.1 y 5.1 &nbsp;/&nbsp; [Partidas federales · 
 
 <Lede>
 
-Una meta única puede ignorar lo que algunos pares ya consiguen y exigir a otros que superen barreras de acceso a la tecnología. Los datos de 2024 y 2025 mantienen esa lectura.
+Si una fábrica automatiza la línea de producción, factura más y emplea a menos personas, quizá haya hecho un buen negocio. ¿Y el estado que renunció a recaudar el impuesto?
 
 </Lede>
 
-El artículo propone seguir los resultados por perfil productivo, con los datos que la SUFRAMA ya publica. Repetí la evaluación con los dos años nuevos y mantuve los clústeres de la tesis. La escala sigue siendo la mayor parte de la distancia. Por debajo de la frontera, algunos subsectores quedan detrás de los pares de su propio clúster. Otros alcanzan la frontera del clúster, pero no la del polo.
+Empezaría por lo que la industria se comprometió a ofrecer a cambio. Si el empleo justificó la concesión del incentivo, quiero ver las cifras de empleo a la hora de rendir cuentas. Una meta única puede pasar por alto lo que algunos pares ya consiguen y exigir a otros que superen barreras de acceso a la tecnología.
+
+En el artículo propuse seguir los resultados por perfil productivo con los datos que la SUFRAMA ya publica. Repetí la evaluación con 2024 y 2025 y mantuve los clústeres de la tesis. La escala sigue explicando la mayor parte de la distancia. Algunos subsectores quedan por detrás de sus pares del mismo clúster. Otros alcanzan la frontera del clúster, pero no la del polo.
 
 Seguiría la media del polo junto con el número de subsectores que aceleraron. Después de 2023, el ritmo medio aumentó y solo 11 de los 23 crecieron más deprisa. Con otro año completo de datos podremos comprobar si la aceleración se extiende a más subsectores.
 
@@ -424,9 +471,15 @@ Electrónica y Dos ruedas siguen en la frontera técnica y lejos de la escala ó
 </Side>
 </Split>
 
+<Lede>
+
+En 2014, el Congreso de Brasil prorrogó los beneficios fiscales de la Zona Franca hasta 2073. ¿Qué resultados vamos a exigir a cada industria de aquí a finales del año que viene?
+
+</Lede>
+
 <Sources>
 
-Trabajo · conclusión, pp. 59–61 &nbsp;/&nbsp; Artículo · discusión y recomendaciones, secciones 6 y 7 &nbsp;/&nbsp; [2024 y 2025 por subsector (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.3/pos_artigo/resultados/perguntas_subsetores.csv)
+Trabajo · conclusión, pp. 59–61 &nbsp;/&nbsp; Artículo · discusión y recomendaciones, secciones 6 y 7 &nbsp;/&nbsp; [2024 y 2025 por subsector (PT) ↗](https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.3/pos_artigo/resultados/perguntas_subsetores.csv) &nbsp;/&nbsp; [Cámara de Diputados de Brasil · Enmienda Constitucional 83 de 2014 (PT) ↗](https://www.camara.leg.br/noticias/438935-congresso-promulga-prorrogacao-da-zona-franca-de-manaus-ate-2073/)
 
 </Sources>
 
