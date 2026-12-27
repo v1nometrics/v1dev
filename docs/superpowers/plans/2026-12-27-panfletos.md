@@ -29,9 +29,9 @@
 
 Caminhos abaixo relativos a `frontend/`.
 
-### 1. Mapa local
+### Task 1. Mapa local
 
-- [ ] Em `src/components/lab/door-hangers.test.ts`, testar o modelo de `src/components/lab/door-hangers.ts`.
+- [x] Em `src/components/lab/door-hangers.test.ts`, testar o modelo de `src/components/lab/door-hangers.ts`.
 
 ```ts
 assert.equal(stops(receipts).length, 9);
@@ -40,11 +40,11 @@ assert.deepEqual(people.map(p => receipts.filter(r => r.person === p).length), [
 assert.equal(replay(receipts, receipts[2]).length, 10);
 ```
 
-- [ ] Rodar `bun test src/components/lab/door-hangers.test.ts` e confirmar a falha pelo modelo ausente.
-- [ ] Exportar `receipts: Receipt[]`, `people`, `stops(rows: Receipt[]): Receipt[][]` por posição e `replay(rows: Receipt[], item: Receipt): Receipt[]` por identificador. Usar em `src/components/lab/door-hanger-map.tsx` e `door-hanger-map.module.css`. Expor `DoorHangerMap({locale}: {locale: Locale})` em `src/components/mdx/mdx-article.tsx`.
-- [ ] Repetir o teste com sucesso e registrar o mapa em commit próprio.
+- [x] Rodar `bun test src/components/lab/door-hangers.test.ts` e confirmar a falha pelo modelo ausente.
+- [x] Exportar `receipts: Receipt[]`, `people`, `stops(rows: Receipt[]): Receipt[][]` por posição e `replay(rows: Receipt[], item: Receipt): Receipt[]` por identificador. Usar em `src/components/lab/door-hanger-map.tsx` e `door-hanger-map.module.css`. Expor `DoorHangerMap({locale}: {locale: Locale})` em `src/components/mdx/mdx-article.tsx`.
+- [x] Repetir o teste com sucesso e registrar o mapa em commit próprio.
 
-### 2. Publicação editorial e verificação
+### Task 2. Publicação editorial e verificação
 
 - [ ] Atualizar `src/v3/v3.test.ts` e `src/lib/search.test.ts` e confirmar que `bun test` falha antes da inclusão.
 

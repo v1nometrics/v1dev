@@ -21,6 +21,7 @@ import { PimClusters, PimMalmquist } from "@/components/lab/pim-charts";
 import type { Locale } from "@/i18n";
 import { ClusterStudy } from "@/components/lab/cluster-study";
 import { ReportSnapshots } from "@/components/lab/report-snapshots";
+import { DoorHangerMap } from "@/components/lab/door-hanger-map";
 import { SelicFigure } from "@/components/lab/selic-figure";
 import { TimbrNotch } from "@/components/lab/timbr-notch";
 
@@ -110,6 +111,7 @@ export async function MdxArticle({
     PimClusters: () => <PimClusters locale={locale} />,
     PimMalmquist: () => <PimMalmquist locale={locale} />,
     ReportSnapshots: () => <ReportSnapshots locale={locale} />,
+    DoorHangerMap: () => <DoorHangerMap locale={locale} />,
     TimbrNotch: () => <TimbrNotch locale={locale} />,
     pre: CodeSample,
     ...(kind === "study" && {
