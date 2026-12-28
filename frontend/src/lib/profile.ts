@@ -76,7 +76,7 @@ const places: Record<Locale, PathItem[]> = {
       org: "independente",
       role: "produtos próprios e projetos para clientes",
       mark: "v1",
-      note: "mantenho o timbr, meu mixer de áudio de código aberto para macos. nos eua, desenvolvi a prospecção de proprietários com ia e o onboarding de imóveis para uma gestora. o projeto mais recente é um piloto para acompanhar a entrega de panfletos de uma empresa de lavagem sob pressão.",
+      note: "mantenho o timbr, meu mixer de áudio de código aberto para macos. nos eua, desenvolvi a prospecção de proprietários com ia e o onboarding de imóveis para uma gestora. para outra empresa, criei o Door Hanger Tracker, um piloto para a equipe assumir a divulgação de porta em porta.",
       href: "/lab/timbr",
     },
     {
@@ -132,7 +132,7 @@ const places: Record<Locale, PathItem[]> = {
       org: "independiente",
       role: "productos propios y proyectos para clientes",
       mark: "v1",
-      note: "mantengo timbr, mi mezclador de audio de código abierto para macos. para una gestora de estados unidos desarrollé una herramienta de ia que localiza propietarios y un sistema de alta de inmuebles. mi proyecto más reciente es un piloto para seguir el reparto de folletos de una empresa de limpieza a presión.",
+      note: "mantengo timbr, mi mezclador de audio de código abierto para macos. para una gestora de estados unidos desarrollé una herramienta de ia que localiza propietarios y un sistema de alta de inmuebles. para otra empresa creé Door Hanger Tracker, un piloto para que su propio equipo se encargue del reparto de publicidad puerta a puerta.",
       href: "/lab/timbr",
     },
     {
@@ -188,7 +188,7 @@ const places: Record<Locale, PathItem[]> = {
       org: "independent",
       role: "my own products and client work",
       mark: "v1",
-      note: "i maintain timbr, my open-source audio mixer for macos. for a us property manager, i built an ai tool to find owners and a workflow to onboard their homes. my latest project is a pilot for a pressure washing company to track door hanger deliveries.",
+      note: "i maintain timbr, my open-source audio mixer for macos. for a us property manager, i built an ai tool to find owners and a workflow to onboard their homes. i also built Door Hanger Tracker, a pilot for a pressure washing company bringing door-to-door distribution in-house.",
       href: "/lab/timbr",
     },
     {

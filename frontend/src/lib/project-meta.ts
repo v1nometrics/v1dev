@@ -34,6 +34,7 @@ export type ProjectMeta = {
   order: number;
   stack: string[];
   summary: string;
+  keywords?: string[];
   metrics: ProjectMetric[];
   links: ProjectLink[];
   /** article: one reading column with chapters. study: question-led chapters with figures beside the text. */

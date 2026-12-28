@@ -158,6 +158,7 @@ const projectFrontmatterSchema = z.object({
   order: z.number().int().default(100),
   stack: z.array(z.string()).default([]),
   summary: z.string().min(1),
+  keywords: z.array(z.string().min(1)).optional(),
   metrics: z
     .array(z.object({ value: z.string().min(1), label: z.string().min(1) }))
     .default([]),
@@ -240,9 +241,9 @@ function stripContent(entry: ContentEntry): ContentMeta {
 /** Only published, public content belongs in the keyboard search. */
 export function getSearchIndex(locale: Locale): SearchItem[] {
   return [
-    ...getAllProjects(locale).map(({ slug, title, stack, org }) => ({
+    ...getAllProjects(locale).map(({ slug, title, stack, org, keywords = [] }) => ({
       type: "lab" as const, path: "/lab/" + slug, title,
-      keywords: [slug, org, ...stack].join(" "),
+      keywords: [slug, org, ...stack, ...keywords].join(" "),
     })),
     ...[...getAllPosts(locale), ...getAllNotes(locale)].map(({ kind, slug, title, tags }) => ({
       type: kind, path: "/blog/" + slug, title, keywords: tags.join(" "),

@@ -1,5 +1,5 @@
 ---
-title: "Reparto de folletos puerta a puerta"
+title: "Door Hanger Tracker"
 group: "independente"
 org: "cliente · limpieza a presión en EE. UU."
 role: "producto y desarrollo integral"
@@ -7,42 +7,50 @@ status: "pilot"
 period: "dic. 2026"
 order: 4
 stack: ["React", "FastAPI", "Leaflet", "Firestore", "Cloud Storage", "Cloud Run"]
-summary: "Una empresa de limpieza a presión quería repartir sus propios folletos. Creé una aplicación para que el equipo fotografiara cada entrega y un mapa para que el dueño pudiera comprobar cuántas había registrado cada persona al final del día."
-metrics:
-  - value: "10"
-    label: "recibos en el recorrido simulado"
-  - value: "9"
-    label: "ubicaciones distintas en el mapa"
-  - value: "6 + 4 + 0"
-    label: "registros por persona en la prueba"
+summary: "En la calle, el equipo fotografía el anuncio que acaba de colgar del pomo de la puerta. En el panel que desarrollé, el dueño puede elegir a una persona, ver su total del día y revisar cada entrega en el mapa."
+keywords: ["puerta a puerta", "folletos"]
 ---
 
-## Dos fotos en el mismo punto
+## El mapa que el dueño quería conservar
 
-El dueño me envió un vídeo en el que me enseñaba cómo comprobaba el trabajo de la empresa de reparto. En el mapa veía por dónde había pasado el equipo. En las fotos podía comprobar si el folleto estaba colgado del pomo de la puerta. Quería seguir haciéndolo cuando su propio equipo asumiera el reparto y saber cuántos folletos había dejado cada persona ese día.
+El dueño me envió un vídeo en el que me enseñaba cómo comprobaba el trabajo de la empresa de reparto. En el mapa veía por dónde había pasado el equipo. Las fotos le permitían comprobar si el anuncio estaba en la puerta.
 
-En una prueba asigné las mismas coordenadas GPS a las fotos 03 y 07. Si hubiera contado los puntos del mapa, una de las dos se habría quedado fuera del total.
+Quería que su propio equipo asumiera el reparto y conservar el mapa. Cuando le pregunté qué más le vendría bien, me pidió que añadiera el total diario de entregas por persona.
+
+## Cómo se registra una entrega
+
+Cada persona entra en Door Hanger Tracker con un código individual. Tras colgar el anuncio del pomo, hace una foto desde el navegador del móvil. La aplicación abre la cámara directamente, sin opción de elegir una imagen de la galería.
+
+La aplicación solicita la ubicación al hacer la foto y muestra el margen de error del GPS en metros. El servidor registra la hora y devuelve un recibo. El equipo necesita conexión en cada parada.
+
+## Las entregas de cada persona
+
+En el informe de hoy aparece todo el equipo, incluso quienes aún no han registrado ninguna entrega. El dueño puede filtrar el mapa por nombre, abrir las fotos de una calle o consultar otro día.
+
+Pruébalo en el **recorrido simulado** que aparece a continuación. Reproduce una prueba con diez registros en nueve puntos. Los nombres, las horas y las ilustraciones son ficticios.
 
 <DoorHangerMap />
 
-Abre el punto marcado con un **2**. Lia fotografió una puerta a las 09:17 y Tom, otra a las 09:34. Si eliges a Tom, quedan cuatro registros en el mapa. El total del equipo sigue en diez. Los nombres, las horas y los dibujos son ficticios. Las cifras reproducen la prueba.
+Abre el punto marcado con un **2**. Lia fotografió una puerta a las 09:17 y Tom, otra a las 09:34. En la prueba asigné las mismas coordenadas GPS a las dos fotos. Si hubiera contado los puntos del mapa, una entrega se habría quedado fuera.
 
-## ¿Y si se pierde la cobertura?
+Elige a Tom para ver sus cuatro registros. Lia tiene seis y Eva aún no ha registrado ninguno. El total del equipo sigue en diez.
 
-Imagina que el servidor guarda la foto, pero el móvil pierde la cobertura antes de recibir la confirmación. Desde la acera, lo único que sabes es que aún no te ha llegado el recibo. Al volver a pulsar el botón de envío, la cuenta podría subir a once.
+## ¿Y si el móvil envía dos veces la misma foto?
 
-Por eso hice que el servidor asignara un identificador a cada intento antes del envío. Si el móvil repite el intento, recibe el comprobante original con la misma hora. Aunque el reenvío llegue pasada la medianoche, el registro sigue en el día que le corresponde. Puedes probarlo en el mapa.
+Imagina que el servidor guarda la foto, pero el móvil pierde la cobertura antes de que llegue la confirmación. Desde la acera, aún tienes que saber si puedes pasar a la siguiente casa.
 
-El equipo necesita conexión en cada parada. La cámara se abre en el navegador, sin opción de elegir una foto de la galería. La aplicación solicita la ubicación al hacer la foto y muestra el margen de error en metros. La cuenta identifica a la persona y el servidor registra la hora. El responsable comprueba en la imagen si se ve el folleto en la puerta.
+Antes del envío, el servidor asigna un identificador a cada intento. Si el móvil repite el intento, el servidor devuelve el recibo original con la misma hora. Aunque el reenvío llegue pasada la medianoche, la entrega sigue en el día que le corresponde. Puedes probarlo en el mapa.
 
-## Las lecturas de un día
+## El historial en el móvil
 
-También simulé una jornada con cuatro personas y cincuenta entregas por persona. Si cada móvil descargara todo el historial tras cada entrega, leería un recibo la primera vez, dos la segunda y así hasta cincuenta. En total, el equipo consumiría **5100 lecturas**.
+Simulé una jornada con cuatro personas y cincuenta entregas por persona. Si cada móvil descargara todo el historial tras cada entrega, leería un recibo la primera vez, dos la segunda y así hasta cincuenta. En total, el equipo consumiría **5100 lecturas**.
 
 Empecé a guardar el identificador del recibo anterior con cada confirmación. Si el móvil ya tiene ese recibo, el servidor solo le devuelve el nuevo. Con una escritura adicional por entrega, medí **200 lecturas de recibos** en la misma prueba. Si se pierde un registro intermedio o cambia el día, el móvil descarga la lista completa.
 
-## Lo que queda por probar en la calle
+## Lo que queda por comprobar en la calle
 
-Publiqué la aplicación de campo para el piloto. En otra prueba en la nube recuperé diez recibos, las diez fotos y sus miniaturas en una copia aislada. Se mantuvieron los totales por persona.
+Publiqué la aplicación de campo para el piloto e incorporé el informe al panel que había desarrollado para otra empresa del mismo dueño. Separé los permisos, los registros y las fotos de las dos empresas. Cada miembro del equipo solo puede consultar su propio historial.
 
-El dueño ya tenía un panel que desarrollé para otra empresa. Conservé el mismo inicio de sesión y separé los permisos, los registros y las fotos. Cada miembro del equipo solo puede consultar su propio historial. En diciembre de 2026 aún quedaba por validar el acceso del responsable al panel. Falta comparar los recibos con un recuento independiente en un recorrido real con los móviles del equipo.
+Con mi cuenta de administrador comprobé el informe y la lista del equipo. En otra prueba en la nube recuperé los recibos, las fotos y las miniaturas en una copia aislada y comprobé los totales por persona.
+
+Falta que el dueño confirme su acceso. La prueba de campo consistirá en comparar los recibos de los móviles del equipo con un recuento independiente de las entregas en un recorrido real.

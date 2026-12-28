@@ -444,7 +444,7 @@ export function V3Shell({
         label: w.word,
         kind: areaName,
         slug: p.slug,
-        text: [w.word, p.slug, w.ask, p.title, p.org, p.summary, ...p.stack].join(" "),
+        text: [w.word, p.slug, w.ask, p.title, p.org, p.summary, ...p.stack, ...(p.keywords ?? [])].join(" "),
       };
     });
 

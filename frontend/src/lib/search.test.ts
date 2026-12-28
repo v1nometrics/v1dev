@@ -43,15 +43,22 @@ test("language switches round-trip the full site without consuming similar prefi
   assert.equal(plainPath("/en"), "/");
 });
 
-test("the field pilot is discoverable in all three languages as independent work", () => {
-  for (const [locale, term] of [["pt-BR", "panfletos"], ["en", "door hangers"], ["es", "folletos"]] as const) {
+test("the field pilot is discoverable by product name, local headline and former search terms", () => {
+  for (const [locale, ...terms] of [
+    ["pt-BR", "porta a porta", "panfletos"],
+    ["en", "door to door", "door hangers", "flyers"],
+    ["es", "puerta a puerta", "folletos"],
+  ] as const) {
     const slug = "door-hanger-tracker";
     const project = getProjectBySlug(slug, locale);
     assert.equal(project?.status, "pilot");
+    assert.equal(project.title, "Door Hanger Tracker");
     assert.equal(project.group, "independente");
     assert.equal(project.links.length, 0);
+    assert.equal(project.metrics.length, 0, "route examples belong with the map");
+    assert.ok(project.content.includes("<DoorHangerMap />"));
     const index = getSearchIndex(locale);
-    for (const query of [term, "door hanger tracker"]) {
+    for (const query of [...terms, "door hanger tracker"]) {
       assert.ok(searchItems(query, index, locale).some(item => item.path === "/lab/" + slug));
     }
   }

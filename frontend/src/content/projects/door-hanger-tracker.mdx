@@ -1,5 +1,5 @@
 ---
-title: "Panfletos de porta em porta"
+title: "Door Hanger Tracker"
 group: "independente"
 org: "cliente · lavagem sob pressão nos EUA"
 role: "produto e engenharia de ponta a ponta"
@@ -7,42 +7,50 @@ status: "pilot"
 period: "dez. 2026"
 order: 4
 stack: ["React", "FastAPI", "Leaflet", "Firestore", "Cloud Storage", "Cloud Run"]
-summary: "Uma empresa de lavagem sob pressão queria distribuir os próprios panfletos. Fiz um app para a equipe fotografar as entregas e um mapa para o dono conferir quantas cada pessoa registrou no dia."
-metrics:
-  - value: "10"
-    label: "recibos na rota simulada"
-  - value: "9"
-    label: "posições distintas no mapa"
-  - value: "6 + 4 + 0"
-    label: "registros por pessoa no ensaio"
+summary: "Na rua, a equipe fotografa o anúncio que acabou de pendurar na maçaneta. No painel que desenvolvi, o dono escolhe uma pessoa, vê o total do dia e confere cada entrega no mapa."
+keywords: ["porta a porta", "panfletos"]
 ---
 
-## Duas fotos no mesmo ponto
+## O mapa que o dono queria manter
 
-O dono me mandou um vídeo mostrando como conferia o serviço da empresa que distribuía os panfletos. No mapa, ele via por onde a equipe tinha passado. Nas fotos, dava para conferir se o panfleto estava na maçaneta. Ele queria manter essa conferência quando a própria equipe assumisse a distribuição e saber quantos panfletos cada pessoa tinha entregado no dia.
+O dono me mandou um vídeo mostrando como conferia o trabalho da distribuidora. No mapa, via por onde a equipe tinha passado. Nas fotos, podia conferir se o anúncio estava na porta.
 
-No teste, dei às fotos 03 e 07 a mesma posição de GPS. Se eu contasse os pontos do mapa, uma delas sumiria do total.
+Ele queria assumir a distribuição com a própria equipe e manter o mapa. Quando perguntei o que mais seria útil, ele pediu a contagem diária de entregas por pessoa.
+
+## Como a equipe registra uma entrega
+
+No Door Hanger Tracker, cada pessoa entra com um código individual. Depois de pendurar o anúncio na maçaneta, tira a foto pelo navegador do celular. A câmera abre ali mesmo, sem opção de escolher uma imagem da galeria.
+
+O app pede a localização na hora da foto e mostra a margem de erro do GPS em metros. O servidor registra a hora e devolve um recibo. A equipe precisa de conexão em cada parada.
+
+## As entregas de cada pessoa
+
+Ao abrir o relatório de hoje, o dono vê toda a equipe, inclusive quem ainda não registrou nenhuma entrega. Pode filtrar o mapa por nome, abrir as fotos de uma rua ou voltar a outro dia.
+
+Experimente com a **rota simulada** abaixo. Ela reproduz um teste com dez registros em nove pontos. Os nomes, os horários e as ilustrações são fictícios.
 
 <DoorHangerMap />
 
-Abra o ponto marcado com **2**. A Lia fotografou uma porta às 09:17 e o Tom, outra às 09:34. Selecione o Tom e ficam quatro registros no mapa. O total da equipe continua em dez. Os nomes, horários e desenhos são fictícios. As contagens reproduzem o ensaio.
+Abra o ponto marcado com **2**. A Lia fotografou uma porta às 09:17 e o Tom, outra às 09:34. No teste, dei às duas fotos a mesma posição de GPS. Se eu contasse os pontos do mapa, uma entrega sumiria do total.
 
-## E se o sinal cair?
+Selecione o Tom para ver os quatro registros dele. A Lia tem seis e a Eva ainda não registrou nenhum. O total da equipe continua em dez.
 
-Imagine que o servidor salvou a foto, mas o celular perdeu o sinal antes de receber a confirmação. Na calçada, a pessoa só sabe que a tela ainda não mostrou o recibo. Se ela tentar de novo, a contagem pode subir para onze.
+## E se o celular enviar a mesma foto duas vezes?
 
-Por isso, o servidor identifica a tentativa antes do envio. Quando o celular repete a mesma tentativa, recebe de volta o recibo original, com a mesma hora. Até um reenvio depois da meia-noite fica no dia certo. Dá para experimentar isso no mapa.
+Imagine que o servidor salvou a foto, mas o sinal caiu antes de o recibo chegar ao celular. Quem está na calçada ainda precisa saber se pode seguir para a próxima casa.
 
-A equipe precisa de conexão em cada parada. A câmera abre no navegador, sem acesso à galeria. O aplicativo lê a posição na hora da foto e mostra a margem de erro em metros. A conta identifica a pessoa e o servidor marca a hora. Cabe ao gestor verificar na imagem se o panfleto aparece na porta.
+Antes do envio, o servidor gera um identificador para aquela tentativa. Se o celular repetir a tentativa, recebe o recibo original, com a mesma hora. Mesmo depois da meia-noite, a entrega continua no dia certo. Dá para testar o reenvio no mapa.
 
-## A conta do dia
+## O histórico no celular
 
-Também fiz um ensaio com quatro pessoas e cinquenta registros simulados por pessoa. Se o celular baixasse o histórico inteiro depois de cada entrega, leria um recibo na primeira, dois na segunda e assim por diante até cinquenta. Para a equipe, seriam **5.100 leituras**.
+Simulei uma jornada com quatro pessoas e cinquenta entregas por pessoa. Se o celular baixasse o histórico inteiro depois de cada entrega, leria um recibo na primeira, dois na segunda e assim por diante até cinquenta. Para a equipe, seriam **5.100 leituras**.
 
-Passei a guardar qual era o último recibo antes de cada confirmação. Se o celular já tem aquele recibo, o servidor só precisa devolver o novo. Com uma gravação a mais por entrega, medi **200 leituras de recibos** no mesmo ensaio. Se a sequência se perde ou o dia muda, o celular pede a lista completa.
+Passei a incluir em cada confirmação o identificador do recibo anterior. Se o celular já tem aquele recibo, o servidor só precisa devolver o novo. Com uma gravação a mais por entrega, medi **200 leituras de recibos** no mesmo ensaio. Se a sequência se perde ou o dia muda, o celular pede a lista completa.
 
-## O que falta testar na rua
+## O que falta conferir na rua
 
-Publiquei o app de campo para o piloto. Em um teste separado na nuvem, recuperei dez recibos, as dez fotos e suas miniaturas em uma cópia isolada. A contagem por pessoa se manteve.
+Publiquei o app de campo para o piloto e integrei o relatório ao painel que já tinha feito para outro negócio do cliente. Separei as permissões, os registros e as fotos das duas empresas. Quem está na rua vê só o próprio histórico.
 
-O dono já tinha um painel que construí para outra empresa. Aproveitei o mesmo login e separei as permissões, os registros e as fotos. Cada pessoa da equipe vê só o próprio histórico. Em dezembro de 2026, o painel do gestor ainda aguardava a validação de acesso. Falta comparar os recibos com uma contagem independente numa rota real, usando os celulares da equipe.
+Com minha conta de administrador, abri o relatório e a lista da equipe. Em um teste separado na nuvem, restaurei recibos, fotos e miniaturas em uma cópia isolada e conferi os totais por pessoa.
+
+Falta o dono confirmar o próprio acesso. O teste de campo será comparar os recibos gerados nos celulares da equipe com uma contagem independente das entregas numa rota real.

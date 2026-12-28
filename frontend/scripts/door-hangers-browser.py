@@ -7,8 +7,16 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 
+HEADINGS = {
+    "pt-BR": ("porta a porta", "Como trazer a distribuição para dentro da empresa sem perder o controle de cada entrega?"),
+    "en": ("door to door", "How do you bring distribution in-house without losing track of a single delivery?"),
+    "es": ("puerta a puerta", "¿Cómo asumir el reparto con un equipo propio sin perder el control de cada entrega?"),
+}
+PRODUCT = "Door Hanger Tracker"
+
+
 def check_links(ctx, base, prefix, project, locale, errors):
-    word = {"pt-BR": "panfletos", "en": "flyers", "es": "folletos"}[locale]
+    word, _ = HEADINGS[locale]
     home = base + (prefix or "/")
     link = f'a[href="{project}"]'
 
@@ -28,6 +36,8 @@ def check_links(ctx, base, prefix, project, locale, errors):
 
     page = visit(home)
     expect(page.locator(".strip .stamp")).to_have_count(15)
+    expect(page.locator(".strip " + link)).to_have_accessible_name(word)
+    expect(page.locator(".kin " + link)).to_contain_text(word)
     expect(page.locator(".kin " + link + " .project-mark")).to_have_count(1)
     page.locator(".strip " + link).click()
     arrive(page)
@@ -39,18 +49,24 @@ def check_links(ctx, base, prefix, project, locale, errors):
     expect(group).to_have_attribute("aria-pressed", "true")
     expect(page.locator("a.row:visible")).to_have_count(4)
     row = page.locator("a.row[data-work='door-hanger-tracker']")
+    expect(row.locator("h3")).to_have_text(word)
+    expect(row.locator(".formal")).to_have_text(PRODUCT)
+    expect(row.locator(".fact b")).to_have_count(0)
     expect(row.locator(".state")).to_contain_text("pilot")
     row.click()
     arrive(page)
 
     page = visit(base + prefix + "/readme")
+    expect(page.locator(".path " + link)).to_contain_text(word)
+    expect(page.locator(".path")).to_contain_text(PRODUCT)
     page.locator(".path " + link).click()
     arrive(page)
 
     page = visit(home)
     page.locator(".strip [data-seen]").first.wait_for()
     page.keyboard.press("Control+k")
-    for query in (word, "door hanger tracker"):
+    previous = {"pt-BR": "panfletos", "en": "flyers", "es": "folletos"}[locale]
+    for query in (word, previous, PRODUCT):
         page.locator("#ask").fill(query)
         expect(page.locator("#hit-0")).to_have_attribute("href", project)
     page.locator("#ask").press("Enter")
@@ -73,6 +89,11 @@ def check(browser, base, locale, width):
         response = page.goto(base + project)
         assert response.ok, (project, response.status)
         page.evaluate("document.fonts.ready")
+        word, question = HEADINGS[locale]
+        expect(page.locator("main h1 .word")).to_have_text(word)
+        expect(page.locator("main h1 .full")).to_have_text(question)
+        expect(page.locator(".big.name")).to_have_text(PRODUCT)
+        expect(page.locator('[property="og:title"]')).to_have_attribute("content", PRODUCT)
         figure = page.locator("figure[data-door-hangers]")
         expect(figure).to_be_visible()
         expect(page.locator(".stamp[aria-current]")).to_have_attribute("href", project)

@@ -13,7 +13,7 @@ A ordem editorial, os tons, as ligações laterais e os caminhos moram em `front
 | sip | monitoramento, comentários, pesquisas, relatórios | o trabalho atual, da coleta à entrega |
 | innovatis | emendas (saep), rotas, acesso, nuvem | a formação da equipe de dados e a infraestrutura |
 | pesquisa | manaus | a base em economia e o estudo de seis anos |
-| independente | timbr, leads, onboarding, panfletos | produtos próprios e trabalho para duas empresas nos EUA, ambas anônimas |
+| independente | timbr, leads, onboarding, porta a porta | produtos próprios e trabalho para duas empresas nos EUA, ambas anônimas |
 | colaborações | trecho, rasc | ferramentas criadas por outras pessoas |
 
 ## leitura dos capítulos da home
@@ -58,7 +58,7 @@ Não existe tema claro ou escuro. A cor faz parte da leitura, é decidida pela d
 | titânio `#c5c8ca` | santana inteligência política | comentários, pesquisas, monitoramento, relatórios |
 | sálvia `#b5bfae` | innovatis | emendas (saep), rotas, acesso, nuvem |
 | névoa `#adbfcd` | pesquisa e escrita | manaus, blog, abertura dos textos |
-| grafite `#19191b` | trabalho independente | timbr, leads, onboarding, panfletos |
+| grafite `#19191b` | trabalho independente | timbr, leads, onboarding, porta a porta |
 | areia `#d9d6ca` | o que é de outras pessoas | trecho, rasc, refs |
 | atlântico `#132c51` | onde estou | agora, contato |
 
@@ -84,7 +84,7 @@ Desenhos da ideia, com dados inventados:
 - **timbr**: três ondas; só a do meio aumenta.
 - **onboarding** (`anuncios`): as janelas acendem quando a casa fica pronta; as casas pontilhadas esperam uma pessoa.
 - **leads**: cada ponto é um anúncio novo; anéis procuram os lotes em volta; quando um lote bate, acende e vira uma linha da planilha; quando nenhum bate, o anel some.
-- **panfletos** (`door-hanger-tracker`) · um panfleto na maçaneta com os nove pontos do ensaio simulado. O círculo duplo corresponde aos recibos 03 e 07. No texto, `DoorHangerMap` deixa o leitor conferir as ilustrações e repetir o envio. A contagem diária de dez registros se mantém ao filtrar as três pessoas.
+- **porta a porta** (`door-hanger-tracker`) · Door Hanger Tracker. A pergunta da capa trata da decisão de assumir a distribuição com a própria equipe. O mapa impresso no anúncio pendurado na porta antecipa a demonstração. O leitor pode abrir as fotos ilustradas, filtrar por pessoa e testar o reenvio em `DoorHangerMap`. Reservar as contagens do ensaio para a demonstração.
 - **trecho**: uma página lida linha a linha; cinco colunas, uma por rede.
 - **rasc**: a fala vira escrita.
 

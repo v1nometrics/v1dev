@@ -73,7 +73,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       role: "own products & client engineering",
       period: period("v1", "en"),
       mark: "v1",
-      note: "i built timbr for my mac. for a us property manager, i built tools to find owners and get their homes ready for bookings. a pressure washing company needed a way to check which doors its crew had visited.",
+      note: "i built timbr for my mac. for a us property manager, i built tools to find owners and get their homes ready for bookings. for a pressure washing company, i built an app that puts the crew’s delivery photos on a map.",
     },
     colaboracao: {
       name: "collaborations",
@@ -109,7 +109,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       role: "produtos próprios e engenharia para clientes",
       period: period("v1", "pt-BR"),
       mark: "v1",
-      note: "fiz o timbr para o meu mac. para uma gestora de imóveis nos eua, criei ferramentas para encontrar proprietários e preparar as casas para receber reservas. uma empresa de lavagem sob pressão queria conferir a distribuição de panfletos porta a porta.",
+      note: "fiz o timbr para o meu mac. para uma gestora de imóveis nos eua, criei ferramentas para encontrar proprietários e preparar as casas para receber reservas. para uma empresa de lavagem sob pressão, fiz o app que liga as fotos da equipe de rua ao mapa de entregas.",
     },
     colaboracao: {
       name: "colaborações",
@@ -145,7 +145,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       role: "productos propios e ingeniería para clientes",
       period: period("v1", "es"),
       mark: "v1",
-      note: "creé timbr para mi mac. para una gestora inmobiliaria de estados unidos desarrollé herramientas para localizar propietarios y preparar las viviendas para las reservas. una empresa de limpieza a presión quería comprobar el reparto de folletos puerta a puerta.",
+      note: "creé timbr para mi mac. para una gestora inmobiliaria de estados unidos desarrollé herramientas para localizar propietarios y preparar las viviendas para las reservas. para una empresa de limpieza a presión creé una aplicación que sitúa las fotos del reparto en un mapa.",
     },
     colaboracao: {
       name: "colaboraciones",
