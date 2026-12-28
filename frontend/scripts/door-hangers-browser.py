@@ -66,7 +66,12 @@ def check_links(ctx, base, prefix, project, locale, errors):
     page.locator(".strip [data-seen]").first.wait_for()
     page.keyboard.press("Control+k")
     previous = {"pt-BR": "panfletos", "en": "flyers", "es": "folletos"}[locale]
-    for query in (word, previous, PRODUCT):
+    readme_query = {
+        "pt-BR": "divulgação de porta em porta",
+        "en": "door-to-door distribution",
+        "es": "reparto de publicidad puerta a puerta",
+    }[locale]
+    for query in (word, previous, readme_query, PRODUCT):
         page.locator("#ask").fill(query)
         expect(page.locator("#hit-0")).to_have_attribute("href", project)
     page.locator("#ask").press("Enter")

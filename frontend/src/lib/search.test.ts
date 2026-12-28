@@ -45,9 +45,9 @@ test("language switches round-trip the full site without consuming similar prefi
 
 test("the field pilot is discoverable by product name, local headline and former search terms", () => {
   for (const [locale, ...terms] of [
-    ["pt-BR", "porta a porta", "panfletos"],
-    ["en", "door to door", "door hangers", "flyers"],
-    ["es", "puerta a puerta", "folletos"],
+    ["pt-BR", "porta a porta", "divulgação de porta em porta", "panfletos"],
+    ["en", "door to door", "door-to-door", "door-to-door distribution", "door hangers", "flyers"],
+    ["es", "puerta a puerta", "reparto de publicidad puerta a puerta", "folletos"],
   ] as const) {
     const slug = "door-hanger-tracker";
     const project = getProjectBySlug(slug, locale);
@@ -59,7 +59,7 @@ test("the field pilot is discoverable by product name, local headline and former
     assert.ok(project.content.includes("<DoorHangerMap />"));
     const index = getSearchIndex(locale);
     for (const query of [...terms, "door hanger tracker"]) {
-      assert.ok(searchItems(query, index, locale).some(item => item.path === "/lab/" + slug));
+      assert.ok(searchItems(query, index, locale).some(item => item.path === "/lab/" + slug), query);
     }
   }
 });
