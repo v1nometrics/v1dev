@@ -103,7 +103,7 @@ const pt = {
       ask: "como descobrir de quem é uma casa sem escrever para a pessoa errada?",
       rule: "quando a evidência não basta, se abstém e diz por quê. pagar pelo contato vem por último.",
       then: "o mesmo cliente, na outra ponta: quando o proprietário assina, a casa precisa ir ao ar.",
-      near: ["o outro sistema para o mesmo cliente"],
+      near: ["o outro sistema para o mesmo cliente", "como testei o reconhecimento de uma casa pelas fotos"],
       caption: "cada ponto é uma casa nova nas plataformas. o anel procura os lotes em volta do pino; só o que confere acende e vira uma linha na planilha.",
       alt: "pontos de casas; anéis procuram em volta de alguns e poucos viram linhas numa lista",
     },
@@ -171,11 +171,13 @@ const pt = {
     readme: "quem sou e trajetória",
   },
   reads: {
+    "a-casa-que-apaguei-da-imagem": "a lista de imóveis à qual essa comparação dá origem.",
     "ia-como-pipeline": "o app de áudio em que uso o ci para preservar as decisões de design.",
     "llms-nao-tornam-pipelines-obsoletos": "o sistema por trás do texto.",
   } as Record<string, string>,
   // Keyed by the text that comes next.
   bridges: {
+    "ia-como-pipeline": "no próximo texto, conto como escolho os modelos que me ajudam a escrever e testar código.",
     selic: "na graduação, fiquei preocupado com a queda do R². voltei ao código para conferir o que aconteceu com o erro.",
     "llms-nao-tornam-pipelines-obsoletos": "no próximo texto, mostro como decido quais comentários precisam passar por um modelo de linguagem.",
     fallback: "o próximo texto continua a conversa.",

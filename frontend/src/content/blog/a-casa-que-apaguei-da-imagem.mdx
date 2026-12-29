@@ -1,0 +1,167 @@
+---
+title: "Apaguei a casa da imagem e o algoritmo continuou apontando para ela"
+date: "2026-12-29"
+tags: ["visão computacional", "LLMs", "dados geográficos", "Google Cloud"]
+summary: "Como passei de um formulário para cadastrar imóveis a um pipeline que compara fotos de anúncios, imagens aéreas e registros públicos em seis mercados nos EUA."
+draft: false
+readingTime: 13
+---
+
+Num dos testes que fiz em dezembro, cobri de cinza uma casa numa imagem aérea. A mancha cobria o terreno inteiro e avançava mais três metros em cada direção. Deixei os vizinhos onde estavam.
+
+Em uma das fotos, o algoritmo conseguiu colocar o centro da imagem do anúncio dentro do lote que eu acabara de esconder.
+
+Se eu tivesse guardado só a coordenada e comparado com o endereço que conhecia de antemão, teria contado um acerto. Como guardei também os pontos que o algoritmo usou pra chegar até ali, dava pra ver que estavam do lado de fora do terreno.
+
+Se eu apagar a sua casa de uma foto da sua rua, você provavelmente ainda consegue me dizer onde ela ficava. Naquele teste eu precisava descobrir se uma foto, tirada de um ângulo completamente diferente, mostrava o seu quintal ou o do vizinho.
+
+<figure>
+  <svg viewBox="0 0 680 226" width="100%" role="img" aria-label="Esquema de três terrenos antes e depois de cobrir o lote central. Os pontos de apoio ficam nos dois lotes vizinhos e a projeção do centro cai dentro da área coberta.">
+    <defs>
+      <g id="quadra-do-ensaio">
+        <rect width="326" height="172" rx="4" fill="#daddc9" />
+        <path d="M0 128H326V171H0Z" fill="#bab8ae" />
+        <path d="M0 151H326" stroke="#f8f6ea" strokeWidth="2" strokeDasharray="15 11" />
+        <path d="M0 127H326M109 0V127M217 0V127" fill="none" stroke="#898e7f" strokeWidth="1.5" />
+        <path d="M42 126V99H68V126M150 126V93H174V126M265 126V89H290V126" fill="#f3eedc" />
+        <path d="M20 53H88V101H20ZM126 48H197V97H162V109H126ZM234 36H301V97H234Z" fill="#ae7356" stroke="#775542" strokeWidth="1.5" />
+        <path d="M20 53L38 75H70L88 53M20 101L38 75M88 101L70 75M126 48L143 71H178L197 48M143 71V109M178 71L197 97M234 36L253 64H282L301 36M234 97L253 64M282 64L301 97" fill="none" stroke="#e5b492" strokeWidth="2" />
+        <path d="M50 14H89V36H50ZM126 10H173V22H150V34H126Z" fill="#68b5c3" stroke="#fff9ee" strokeWidth="4" />
+        <g fill="#799375"><circle cx="23" cy="24" r="13"/><circle cx="194" cy="22" r="12"/><circle cx="246" cy="14" r="10"/><circle cx="301" cy="111" r="10"/></g>
+      </g>
+      <g id="apoios-do-ensaio">
+        <g fill="#124b42" stroke="#fff" strokeWidth="2">
+          <circle cx="20" cy="53" r="5"/><circle cx="88" cy="101" r="5"/><circle cx="89" cy="14" r="5"/><circle cx="70" cy="75" r="5"/>
+          <circle cx="234" cy="36" r="5"/><circle cx="301" cy="97" r="5"/><circle cx="253" cy="64" r="5"/><circle cx="234" cy="97" r="5"/>
+        </g>
+        <circle cx="162" cy="64" r="12" fill="none" stroke="#fff" strokeWidth="6"/>
+        <path d="M143 64H181M162 45V83" stroke="#fff" strokeWidth="6"/>
+        <circle cx="162" cy="64" r="12" fill="none" stroke="#a72e16" strokeWidth="3"/>
+        <path d="M143 64H181M162 45V83" stroke="#a72e16" strokeWidth="3"/>
+      </g>
+    </defs>
+    <g fill="currentColor" fontSize="21" fontWeight="500"><text x="0" y="23">Imagem aérea</text><text x="354" y="23">Lote coberto</text></g>
+    <g transform="translate(0 40)"><use href="#quadra-do-ensaio"/><use href="#apoios-do-ensaio"/></g>
+    <g transform="translate(354 40)"><use href="#quadra-do-ensaio"/><rect x="101" width="124" height="134" fill="#979894"/><use href="#apoios-do-ensaio"/></g>
+  </svg>
+  <figcaption>Esquema com lotes fictícios. Os pontos verdes sustentam o alinhamento das imagens. A mira indica onde foi parar o centro da foto do anúncio.</figcaption>
+</figure>
+
+## Em outubro eu fazia o caminho inverso
+
+Uma gestora de imóveis de temporada nos Estados Unidos me contratou pra reduzir o trabalho de colocar uma casa nova nas plataformas de aluguel. Eu recebia as respostas do proprietário pelo Typeform, as fotos vinham do Google Drive e boa parte do trabalho consistia em levar essas informações até o Guesty, o sistema que a equipe usa pra administrar os imóveis.
+
+Numa das primeiras casas, o formulário dizia que cabiam cinco hóspedes. O Guesty dizia sete. Eu tinha acesso às duas APIs e nenhuma condição de decidir quantas pessoas podiam dormir lá. Deixei a divergência visível pra quem conhecia o imóvel resolver antes da publicação.
+
+Em novembro, a mesma empresa me trouxe um vídeo de outra parte da operação. Uma pessoa abria um anúncio no AirDNA, olhava a localização, procurava a casa no mapa e anotava o endereço numa planilha. O anúncio não mostrava o endereço completo. A equipe precisava dele pra consultar o cadastro do condado e descobrir quem era o proprietário de uma casa que a gestora tinha interesse em administrar.
+
+Até ali, eu recebia uma casa e precisava montar um anúncio. Agora eu recebia um anúncio e precisava descobrir qual era a casa.
+
+Se eu deixasse cada dúvida pra alguém resolver, devolveria à equipe boa parte do trabalho que tinha acabado de assistir no vídeo. Dessa vez, o sistema precisava conseguir encerrar a busca sem preencher o endereço.
+
+## A casa a 22 metros
+
+Comecei por Phoenix. No dia 12 de novembro, consultei o cadastro de lotes do condado de Maricopa em três pontos da região. A ideia era ver quantas casas sobravam depois de filtrar pela área construída que eu esperava pra um imóvel de três quartos.
+
+A 150 metros de um dos pontos sobraram 14 lotes. Em outro, 34. O número de quartos que eu pretendia usar pra desempatar nem vinha na camada do cadastro que eu estava consultando.
+
+Parecia razoável começar pelos mais próximos. Até que, numa das primeiras conferências, a minha regra escolheu um lote em Tempe, a 22 metros do ponto. O número da licença municipal que aparecia no anúncio levou a uma casa em Scottsdale, a 134 metros dali.
+
+No fim do mês, refiz a busca nos dados que tinha guardado. Separei 25 anúncios com localização de baixa confiança para os quais conhecia a resposta. Ordenei todos os lotes disponíveis pela distância até o ponto e peguei os cinco primeiros de cada anúncio.
+
+**Em quantas dessas 25 listas aparecia a casa certa? Em nenhuma.**
+
+Eu podia gastar o quanto quisesse com o melhor modelo de visão disponível. Se entregasse essas cinco opções pra ele, a melhor resposta que poderia me dar, nas 25 vezes, era “nenhuma delas”.
+
+É por isso que meço separadamente quantas vezes consigo colocar a casa na lista e, quando ela está lá, quantas vezes o modelo consegue distingui-la das vizinhas.
+
+Conseguir o gabarito dava quase tanto trabalho quanto fazer a busca. Num teste cego com 300 anúncios novos, só consegui ligar de forma independente oito deles a um lote pela licença municipal. Nesses oito, a etapa geográfica acertou dois e se absteve em seis. Para os outros 292, eu não tinha gabarito independente.
+
+## A piscina e a quadra
+
+Um dos primeiros exemplos em que a comparação visual funcionou tinha uma piscina e uma quadra. Com as fotos do anúncio e imagens aéreas de cinco lotes, o modelo descartou os quatro vizinhos e sugeriu o endereço certo. Eu já sabia a resposta e tinha rodado o teste à parte, pelo terminal.
+
+É o tipo de exemplo que eu escolheria pra demonstrar o projeto. Pra decidir se podia colocar o resultado na planilha, passei a fazer uma segunda versão da demonstração. Tirava a casa certa e colocava mais um vizinho no lugar dela.
+
+A imagem aérea dá bastante trabalho antes de chegar ao modelo. O cadastro do condado me entrega o contorno de cada lote em coordenadas geográficas. No backend em Python, monto um mosaico com imagens da Esri, converto os contornos pra coordenadas em pixels e recorto os terrenos na mesma escala. Consigo mostrar a casa isolada ou deixar um pouco do entorno pra dar contexto.
+
+Do outro lado, tenho uma galeria feita pra vender diárias. Uma piscina pode aparecer em dez fotos e pertencer ao condomínio inteiro. Encontrei fotos que se repetiam em anúncios de casas diferentes. Hoje comparo os identificadores das imagens entre anúncios antes de escolher o que vai pro modelo.
+
+Uso o Claude Haiku 5.5 para fazer a triagem das fotos. Na comparação, peço ao GPT-6.2 Sol que se concentre no que dificilmente teria mudado de lugar entre a captura da imagem aérea e a visita do fotógrafo. Onde termina a cobertura da varanda em relação à piscina? De que lado da casa passa o muro? O telhado tem o mesmo formato? A posição das espreguiçadeiras me interessa bem menos.
+
+Quando o ponto do anúncio cai sobre uma casa e ainda falta comprovar a relação entre os dois, mostro primeiro aquele lote sozinho e peço ao modelo que procure contradições. Se passar, ele precisa escolher a mesma casa em duas comparações com os vizinhos. Troco a ordem das imagens e as letras que identificam os lotes entre uma rodada e outra.
+
+Em cinco cidades fora de Phoenix, testei essa regra em 92 casas que não usei no ajuste inicial. Consegui avaliar 91 casos com o lote correto e 90 com um vizinho no lugar dele. A regra aceitou 28 lotes corretos e nenhum vizinho.
+
+O preço dessa cautela aparece nos 63 lotes certos que ficaram de fora. E ainda há uma distância entre os controles que consigo montar com endereços conhecidos e as casas que chegam em produção justamente porque são difíceis de identificar.
+
+## O que o algoritmo enxergou quando cobri a casa
+
+A foto do início do texto veio de outro experimento. Eu queria saber quanto desse trabalho dava pra resolver medindo a geometria das imagens. Se uma foto de drone pega a casa, parte da rua e dois quintais, talvez eu consiga encaixá-la sobre a imagem aérea e ler em qual terreno ela cai.
+
+Nesse teste, usei imagens aéreas do programa NAIP, disponibilizadas pelo USGS. Rodei o LoFTR, via Kornia e PyTorch, pra encontrar pontos em comum entre a foto do anúncio e a vista de cima. Com esses pares de pontos, estimei uma transformação de perspectiva, a homografia, usando RANSAC pra descartar correspondências incompatíveis entre si.
+
+Quem já juntou várias fotos pra formar uma panorâmica conhece o efeito. Você alinha duas imagens pelo trecho em que elas se sobrepõem. Com isso, consegue posicionar também a parte da segunda foto que ficou fora da primeira.
+
+Era o que estava acontecendo com a casa coberta de cinza. A vizinhança dava informação suficiente pra projetar o centro da foto sobre o terreno. Foi aí que fez diferença conferir também quantos dos pontos que sustentavam a transformação estavam dentro do lote. A regra exigia pelo menos cinco e mais da metade do total de pontos consistentes. A foto com a casa escondida parou aí.
+
+Das 1.042 fotos de 23 anúncios, 459 entraram no teste de geometria. Em duas casas encontrei uma foto com apoio suficiente dentro do lote correto. Em uma delas eu teria corrigido o ponto do mapa. Em nenhuma consegui repetir o resultado com uma segunda foto distinta.
+
+Esse experimento ficou fora de produção. O que acabou tirando quatro casas da lista de verificadas foi bem mais simples.
+
+## O número do vizinho
+
+Rodei o reconhecimento de texto do Apple Vision no meu Mac sobre fotos de 1.842 imóveis que já tinham passado pelas regras da época. Em 167, consegui ler o número do endereço que tínhamos na planilha. Em quatro, a fachada mostrava o número de outra casa. Três delas ficavam na mesma rua, a uma distância de 12 a 21 metros.
+
+Resolvi levar essa leitura pra nuvem. Testei o RapidOCR em 50 imóveis com placa conhecida. Ele encontrou 48 e pegou as quatro divergências. Também me deu dois alarmes falsos. Em um deles, leu um 7 como 1. No outro, leu direitinho o número da casa ao lado, que aparecia no canto da foto.
+
+Hoje o leitor de números roda em CPU, dentro do contêiner. Quando o ponto é aproximado, procuro o mesmo número em fotos distintas. Pra confirmar a casa por esse método, aceito um lote a até 200 metros, mas procuro o número num raio de 320.
+
+O que uma casa a 250 metros faz nessa busca se eu já decidi que não vou aceitá-la? Pode ter o mesmo número da que está a 100 metros, em outra rua. Nesse caso, acabei de perder o único motivo que tinha pra escolher a mais próxima.
+
+## Quanto vale trocar de modelo?
+
+Em novembro, num primeiro teste com seis casas, o GPT-6.2 Sol confirmou corretamente cinco. O Claude Sonnet 5.5 e o Opus 5.5 confirmaram uma cada um. Eu tinha testado os três só com a resposta correta entre as opções. Faltava justamente a metade do teste que mais me preocupava.
+
+No dia 18 de dezembro, rodei outro duelo. Mantive a configuração padrão do Sol 6.2 e usei o Astra 6.3 em `low`. Os dois receberam os mesmos nove anúncios de Phoenix, cada um com e sem a casa certa. Aceitaram os mesmos sete casos positivos e erraram o mesmo controle. O Astra evitou três sugestões equivocadas que o sistema já barrava antes da confirmação.
+
+| Comparador | Chamadas válidas | Custo das 18 listas |
+| --- | ---: | ---: |
+| GPT-6.2 Sol | 40 | US$ 0,48 |
+| GPT-6.3 Astra em `low` | 36 | US$ 1,31 |
+
+O Astra custou 2,72 vezes o que paguei pelo Sol. A amostra era pequena, eu já tinha usado parte dela durante o desenvolvimento e a regra de comparação ainda mudaria. Mantive o Sol. O duelo com o Claude 5.6 continua em aberto.
+
+Quando voltei a essa conta no dia 29, tinha uma medida que me interessava mais. Num lote de 8.485 anúncios, a etapa de revisão com modelos pagos registrou 121 decisões. Ela confirmou 22 imóveis e consumiu US$ 1,77, contando também o que gastei nos casos em que saí sem resposta.
+
+Dá cerca de oito centavos de dólar por confirmação visual nesse lote. A conta inclui a triagem e a comparação. Processamento em nuvem, coleta e consultas de contato têm custos próprios.
+
+Há um detalhe incômodo na hora de controlar esse gasto. Se a conexão cair depois que o provedor recebeu as fotos, posso ficar sem a resposta e ainda assim pagar por ela. Antes de começar uma comparação, reservo verba no Firestore. Se a cobrança ficar em dúvida, a reserva continua aberta até eu conferir o consumo. Repetir a requisição automaticamente seria uma forma bem fácil de pagar duas vezes pela mesma dúvida.
+
+## Às 6h24 a execução terminou com sucesso
+
+Ainda faltavam 41 itens na fila.
+
+Na manhã de 29 de dezembro, pelo relógio em UTC, o leitor da Vrbo usou as cinco horas e meia que eu tinha dado a ele pra processar as galerias. Ao atingir esse limite, salvou o progresso e encerrou normalmente. O Google Cloud Run registrou o sucesso da execução. O acompanhamento que ainda dependia da minha máquina só retomou a leitura às 11h13.
+
+Foi uma boa maneira de descobrir qual pedaço da operação ainda estava no meu computador.
+
+Hoje a revisão automática das galerias roda inteira na nuvem. O Cloud Scheduler chama um supervisor a cada dez minutos. Ele consulta no Firestore quais partes da fila ainda têm trabalho, confere se algum processo está cuidando delas no Cloud Run e distribui só o que falta. Posso processar várias galerias do Airbnb em paralelo. Na Vrbo, mantenho uma fila serial e respeito as pausas da fonte.
+
+Às 12h17 daquele mesmo dia, o leitor terminou com sucesso de novo. Duas galerias ainda admitiam outra tentativa. Às 12h21 o supervisor iniciou a próxima execução, sem repetir as oito partes da outra fila que já tinham terminado.
+
+Entre a leitura de uma foto e a gravação do resultado, a galeria pode mudar e a gestora pode até ter assinado com o proprietário. Na hora de gravar, confiro de novo a versão do anúncio e a carteira de imóveis que vem do Guesty. O imóvel que entrou pela porta do projeto de outubro precisa sair da prospecção de novembro.
+
+## De volta à planilha
+
+Na versão das 13h16 UTC daquele dia, a planilha do Google Sheets tinha 4.597 imóveis verificados pelas regras do sistema e 2.709 prováveis, em abas separadas. A pesquisa já cobria Phoenix, Colorado Springs, Orlando, Tampa, Miami e Charlotte. Dois anúncios da mesma casa ocupam uma linha. Um proprietário com três casas pode ocupar três.
+
+Alguns anúncios já tinham saído do ar. Se eu consegui identificar a casa pelas fotos e pelos registros da época, ainda sei de que imóvel se tratava. A planilha guarda em outra coluna o que aconteceu na última vez que conseguimos consultar a página.
+
+Na hora de escolher os exemplos pro próximo teste de modelos, voltei aos 121 casos da revisão daquele dia. Encontrei cinco em que o Sol não confirmou a casa e o sistema acabou confirmando o endereço pela leitura do número nas fotos.
+
+Quero começar por esses cinco. Mostrar as mesmas fotos aos modelos, guardar as respostas e depois repetir o teste tirando a casa certa. Como já conheço os casos, vou precisar de outra amostra pra decidir se vale a pena trocar.
+
+Se o Claude acertar uma casa que o Sol deixou passar, vou querer saber se ele reconheceu o quintal ou se simplesmente leu o número que o RapidOCR já tinha me dado.
+
+Dessa vez vou deixar a casa inteira na imagem e cobrir só a placa.

@@ -1,0 +1,167 @@
+---
+title: "I erased the house from the image and the algorithm still pointed right at it"
+date: "2026-12-29"
+tags: ["computer vision", "LLMs", "geospatial data", "Google Cloud"]
+summary: "How I went from a property intake form to a pipeline that compares listing photos, aerial imagery and public records across six US markets."
+draft: false
+readingTime: 13
+---
+
+In one of my December tests, I covered a house in an aerial image with a patch of gray. The patch covered the entire lot and extended another three meters in every direction. I left the neighbors right where they were.
+
+In one case, the algorithm managed to place the center of a listing photo inside the lot I’d just hidden.
+
+If I’d saved only the coordinates and checked them against the address I already knew, I’d have counted that as a hit. I’d also saved the points the algorithm used to get there, so I could see they were outside the lot.
+
+If I erase your house from a photo of your street, you can probably still tell me where it stood. What I needed to figure out in that test was whether a photo taken from a completely different angle showed your backyard or your neighbor’s.
+
+<figure>
+  <svg viewBox="0 0 680 226" width="100%" role="img" aria-label="Three lots before and after masking the middle lot. The points used to align the images lie on the two neighboring lots. The projected center falls inside the masked area.">
+    <defs>
+      <g id="quadra-do-ensaio">
+        <rect width="326" height="172" rx="4" fill="#daddc9" />
+        <path d="M0 128H326V171H0Z" fill="#bab8ae" />
+        <path d="M0 151H326" stroke="#f8f6ea" strokeWidth="2" strokeDasharray="15 11" />
+        <path d="M0 127H326M109 0V127M217 0V127" fill="none" stroke="#898e7f" strokeWidth="1.5" />
+        <path d="M42 126V99H68V126M150 126V93H174V126M265 126V89H290V126" fill="#f3eedc" />
+        <path d="M20 53H88V101H20ZM126 48H197V97H162V109H126ZM234 36H301V97H234Z" fill="#ae7356" stroke="#775542" strokeWidth="1.5" />
+        <path d="M20 53L38 75H70L88 53M20 101L38 75M88 101L70 75M126 48L143 71H178L197 48M143 71V109M178 71L197 97M234 36L253 64H282L301 36M234 97L253 64M282 64L301 97" fill="none" stroke="#e5b492" strokeWidth="2" />
+        <path d="M50 14H89V36H50ZM126 10H173V22H150V34H126Z" fill="#68b5c3" stroke="#fff9ee" strokeWidth="4" />
+        <g fill="#799375"><circle cx="23" cy="24" r="13"/><circle cx="194" cy="22" r="12"/><circle cx="246" cy="14" r="10"/><circle cx="301" cy="111" r="10"/></g>
+      </g>
+      <g id="apoios-do-ensaio">
+        <g fill="#124b42" stroke="#fff" strokeWidth="2">
+          <circle cx="20" cy="53" r="5"/><circle cx="88" cy="101" r="5"/><circle cx="89" cy="14" r="5"/><circle cx="70" cy="75" r="5"/>
+          <circle cx="234" cy="36" r="5"/><circle cx="301" cy="97" r="5"/><circle cx="253" cy="64" r="5"/><circle cx="234" cy="97" r="5"/>
+        </g>
+        <circle cx="162" cy="64" r="12" fill="none" stroke="#fff" strokeWidth="6"/>
+        <path d="M143 64H181M162 45V83" stroke="#fff" strokeWidth="6"/>
+        <circle cx="162" cy="64" r="12" fill="none" stroke="#a72e16" strokeWidth="3"/>
+        <path d="M143 64H181M162 45V83" stroke="#a72e16" strokeWidth="3"/>
+      </g>
+    </defs>
+    <g fill="currentColor" fontSize="21" fontWeight="500"><text x="0" y="23">Aerial image</text><text x="354" y="23">Masked lot</text></g>
+    <g transform="translate(0 40)"><use href="#quadra-do-ensaio"/><use href="#apoios-do-ensaio"/></g>
+    <g transform="translate(354 40)"><use href="#quadra-do-ensaio"/><rect x="101" width="124" height="134" fill="#979894"/><use href="#apoios-do-ensaio"/></g>
+  </svg>
+  <figcaption>Diagram of three fictional lots. The green dots mark the points used to align the images. The crosshairs show where the center of the listing photo landed.</figcaption>
+</figure>
+
+## In October I was doing the reverse
+
+A vacation rental management company in the US hired me to cut down on the work it took to list a new home on rental platforms. I got the owner’s answers through Typeform and the photos from Google Drive. Much of the job was getting that information into Guesty, the system the team uses to manage the properties.
+
+For one of the first houses, the form said it slept five. Guesty said seven. I had access to both APIs and no way of deciding how many people could sleep there. I flagged the discrepancy so someone who knew the house could sort it out before the listing went live.
+
+In November, the same company showed me a video of another part of the operation. Someone would open a listing on AirDNA, check its location, look for the house on a map and enter the address in a spreadsheet. The listing didn’t show the full address. The team needed it to look up county records and find out who owned a house the company was interested in managing.
+
+Until then, I’d start with a house and have to put together a listing. Now I’d start with a listing and have to figure out which house it was.
+
+If I left every open question for someone to resolve, I’d be handing the team back much of the work I’d just watched them do. This time, the system had to be able to end a search with the address field blank.
+
+## The house 22 meters away
+
+I started in Phoenix. On November 12, I queried Maricopa County’s parcel records at three points in the area. I wanted to see how many houses would be left after I filtered for the floor area I’d expect in a three-bedroom home.
+
+Within 150 meters of one point, I still had 14 lots. At another, I had 34. I’d planned to use bedroom count to break ties. The map layer I was querying didn’t even include it.
+
+Starting with the closest lots seemed reasonable. Then, in one of my first checks, my rule picked a lot in Tempe, 22 meters from the pin. The city permit number in the listing led me to a house in Scottsdale, 134 meters from the pin.
+
+At the end of the month, I reran the search on the data I’d saved. I picked 25 listings where confidence in the pin location was low and I knew the answer. For each listing, I sorted all available lots by distance from the pin and took the first five.
+
+**How many of those 25 lists included the right house? None.**
+
+I could spend as much as I liked on the best vision model available. If I gave it those five options, the best answer it could give me all 25 times was “none of the above.”
+
+That’s why I measure two things separately. How often do I get the right house onto the list? And when it’s there, how often can the model tell it apart from its neighbors?
+
+Establishing the ground truth took almost as much work as the search itself. In a blind test with 300 new listings, I could independently link just eight of them to a lot using a city permit. Of those eight, the geographic matching step got two right and made no call on six. For the other 292, I had no independent way to check the answer.
+
+## The pool and the court
+
+One of the first houses I could match visually had a pool and a sports court. Given the listing photos and aerial images of five lots, the model ruled out the four neighbors and suggested the right address. I already knew the answer, and I’d run the test separately from the command line.
+
+It’s the kind of example I’d pick for a demo. To decide whether I could put the result in the spreadsheet, I started running a second version of the demo. I’d take out the right house and put another neighbor in its place.
+
+There’s quite a bit of work to do before the aerial image reaches the model. The county gives me the outline of each lot in geographic coordinates. In my Python backend, I stitch Esri imagery into a mosaic, convert the outlines to pixel coordinates and crop the lots at the same scale. I can show the house on its own or leave in a little of the surrounding area for context.
+
+On the other side of the comparison, I have a photo gallery designed to sell overnight stays. A pool can appear in ten photos and be shared by the entire complex. I found the same photos in listings for different houses. Now I compare image IDs across listings before choosing what to send to the model.
+
+I use Claude Haiku 5.5 to screen the photos. For the comparison, I ask GPT-6.2 Sol to focus on things unlikely to have moved between the day the aerial image was taken and the photographer’s visit. Where does the patio roof end relative to the pool? Which side of the house does the wall run along? Is the roof the same shape? I care a lot less about where the lounge chairs are.
+
+When the listing pin lands on a house and I still need to establish a connection between the two, I first show the model that lot on its own and ask it to look for contradictions. If the lot passes, the model has to pick the same house twice in comparisons with its neighbors. I change the order of the images and the letters identifying the lots between rounds.
+
+In five cities outside Phoenix, I tested this rule on 92 houses I hadn’t used for the initial tuning. I was able to evaluate 91 cases with the right lot and 90 with a neighbor in its place. The rule accepted 28 correct lots and no neighbors.
+
+The price of that caution shows up in the 63 correct lots that didn’t make the cut. And there’s still a gap between the controls I can put together with known addresses and the houses that reach this stage in production precisely because they’re hard to identify.
+
+## What the algorithm saw when I covered the house
+
+The photo I opened with came from a different experiment. I wanted to know how much of this work I could do by measuring the geometry of the images. If a drone photo shows the house, part of the street and two backyards, maybe I can fit it over the aerial image and see which lot it lands on.
+
+For this test, I used aerial imagery from the NAIP program, made available by the USGS. I ran LoFTR through Kornia and PyTorch to find matching points in the listing photo and the overhead view. From those pairs of points, I estimated a perspective transformation called a homography, using RANSAC to discard matches that were inconsistent with one another.
+
+If you’ve ever stitched several photos together into a panorama, you know the effect. You line up two images where they overlap. That also tells you where to put the part of the second photo that fell outside the first.
+
+That’s what was happening with the house I’d covered in gray. The neighborhood provided enough information to project the center of the photo onto the lot. This is where it paid off to check how many of the points supporting the transformation were inside the lot. The rule required at least five, and they had to account for more than half of all the consistent points. The photo with the hidden house failed that check.
+
+Of the 1,042 photos from 23 listings, 459 made it into the geometry test. For two houses, I found a photo with enough matching points inside the correct lot. In one case I could have corrected the map pin. In neither case could I repeat the result with a second, distinct photo.
+
+That experiment stayed out of production. What eventually took four houses off the verified list was much simpler.
+
+## The neighbor’s house number
+
+I ran Apple Vision text recognition on my Mac across photos of 1,842 properties that had already passed the rules in place at the time. For 167 of them, I could read the house number we had in the spreadsheet. In four cases, the number on the front of the house belonged to a different home. Three of those homes were on the same street, 12 to 21 meters away.
+
+I decided to move that step to the cloud. I tested RapidOCR on 50 properties with known house numbers on display. It found 48 and caught all four discrepancies. It also gave me two false alarms. In one, it read a 7 as a 1. In the other, it read the number on the house next door perfectly. It was right there in the corner of the photo.
+
+Today the number reader runs on a CPU inside the container. When the pin is approximate, I look for the same number in distinct photos. To confirm a house this way, I’ll accept a lot up to 200 meters away, but I search for the number within a radius of 320 meters.
+
+What’s a house 250 meters away doing in that search if I’ve already decided I won’t accept it? It could have the same number as the one 100 meters away, on a different street. There goes my only reason for picking the closer one.
+
+## Is switching models worth it?
+
+In an initial test with six houses in November, GPT-6.2 Sol correctly confirmed five. Claude Sonnet 5.5 and Opus 5.5 each confirmed one. I’d tested all three only with the right answer among the options. I’d left out the half of the test that worried me most.
+
+On December 18, I ran another head-to-head comparison. I kept Sol 6.2 on its default settings and ran Astra 6.3 on `low`. Both got the same nine Phoenix listings, each with and without the right house. They accepted the same seven positive cases and got the same control wrong. Astra avoided three incorrect suggestions that the system was already blocking before confirmation.
+
+| Comparison model | Valid calls | Cost for 18 lists |
+| --- | ---: | ---: |
+| GPT-6.2 Sol | 40 | US$0.48 |
+| GPT-6.3 Astra on `low` | 36 | US$1.31 |
+
+Astra cost 2.72 times what I paid for Sol. The sample was small, I’d already used part of it during development, and the comparison rule would change again. I kept Sol. The comparison with Claude 5.6 is still open.
+
+When I came back to the numbers on December 29, I had a measure I cared more about. In a batch of 8,485 listings, the review stage that uses paid models recorded 121 decisions. It confirmed 22 properties and cost US$1.77, including what I spent on cases where I came away without an answer.
+
+That works out to about eight US cents per visual confirmation in that batch. It covers screening and comparison. Cloud computing, data collection and contact lookups have their own costs.
+
+There’s an annoying wrinkle to keeping that spending under control. If the connection drops after the provider gets the photos, I can end up paying for an answer I never receive. Before starting a comparison, I reserve funds in Firestore. If I’m unsure whether I’ve been charged, I keep the reservation open until I can check usage. Retrying automatically would be an easy way to pay twice for the same question.
+
+## At 06:24 the job finished successfully
+
+There were still 41 items in the queue.
+
+On the morning of December 29, going by UTC, the Vrbo reader used up the five and a half hours I’d given it to process the galleries. When it hit that limit, it saved its progress and exited normally. Google Cloud Run marked the job as successful. The monitoring process still depended on my machine and didn’t restart the reader until 11:13.
+
+That was a good way to find out which part of the operation was still running on my computer.
+
+Today the entire automated gallery review runs in the cloud. Cloud Scheduler calls a supervisor every ten minutes. It checks Firestore to see which parts of the queue still have work left, checks whether a process is handling them in Cloud Run and hands out only the remaining work. I can process several Airbnb galleries in parallel. For Vrbo, I keep a single queue, process one gallery at a time and observe the pauses the site requires.
+
+At 12:17 that same day, the reader finished successfully again. Two galleries were still eligible for another attempt. At 12:21 the supervisor started the next run without repeating the eight parts of the other queue that had already finished.
+
+Between the time I read a photo and the time I save the result, the gallery can change. The management company might even have signed a contract with the owner. When I save the result, I check the listing version and the property portfolio from Guesty again. A house that comes in through October’s project has to come off November’s prospect list.
+
+## Back to the spreadsheet
+
+As of 13:16 UTC that day, the spreadsheet in Google Sheets had 4,597 properties verified under the system’s rules and 2,709 likely matches, on separate tabs. The search already covered Phoenix, Colorado Springs, Orlando, Tampa, Miami and Charlotte. Two listings for the same house take up one row. One owner with three houses can take up three.
+
+Some listings had already gone offline. If I could identify the house from the photos and records available at the time, I still know which property it was. A separate column in the spreadsheet records what happened the last time we were able to check the page.
+
+When it came time to pick examples for the next model test, I went back to the 121 cases from that day’s review. I found five where Sol hadn’t confirmed the house and the system had ended up confirming the address by reading the house number in the photos.
+
+I want to start with those five. Show the models the same photos, save their answers and then repeat the test with the right house removed. Since I already know these cases, I’ll need another sample to decide whether it’s worth switching.
+
+If Claude gets a house that Sol missed, I’ll want to know whether it recognized the backyard or simply read the number RapidOCR had already given me.
+
+This time I’ll leave the whole house in the picture and cover just the house number.

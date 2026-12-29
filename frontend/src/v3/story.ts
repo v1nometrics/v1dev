@@ -24,7 +24,7 @@ export const trail = [
   { slug: "infra-aws", art: "nuvem", near: ["saep"] },
   { slug: "tcc-pim", art: "manaus", near: ["selic"] },
   { slug: "timbr", art: "timbr", near: ["rasc", "ia-como-pipeline"] },
-  { slug: "prospeccao-proprietarios", art: "leads", near: ["operacao-anuncios"] },
+  { slug: "prospeccao-proprietarios", art: "leads", near: ["operacao-anuncios", "a-casa-que-apaguei-da-imagem"] },
   { slug: "operacao-anuncios", art: "anuncios", near: ["prospeccao-proprietarios", "ia-como-pipeline"] },
   { slug: "door-hanger-tracker", art: "panfletos", near: ["geo-estrategia", "rbac-console"] },
   { slug: "trecho-coletor", art: "trecho", near: ["sip-coleta"] },
@@ -48,6 +48,7 @@ export type PageKey = (typeof order)[number];
 
 /** Which work each published text came from. */
 export const reads: Record<string, WorkSlug> = {
+  "a-casa-que-apaguei-da-imagem": "prospeccao-proprietarios",
   "ia-como-pipeline": "timbr",
   "llms-nao-tornam-pipelines-obsoletos": "sip-stance",
 };
