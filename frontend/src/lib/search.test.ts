@@ -117,18 +117,35 @@ test("the public inventory and the listing workflow remain discoverable by produ
   }
 });
 
-test("client case studies link only to public portfolio pages in the reader’s language", () => {
-  for (const locale of ["pt-BR", "en", "es"] as const) {
+test("client case studies stay anonymous in the reader and search and link only to local pages", () => {
+  const contactOrExternalLink = /\/\/|\b(?:mailto:|tel:|data:image)|@|\b[\w-]+\.[a-z]{2,}\b/i;
+  const privateTerms = (process.env.PRIVATE_CASE_TERMS ?? "").split("\n")
+    .map(term => term.trim().toLowerCase()).filter(Boolean);
+  for (const [locale, propertyManager, pressureWashing] of [
+    ["pt-BR", "cliente · gestora de imóveis nos EUA", "cliente · lavagem sob pressão nos EUA"],
+    ["en", "client · US property manager", "client · US pressure washing company"],
+    ["es", "cliente · gestora de inmuebles en EE. UU.", "cliente · limpieza a presión en EE. UU."],
+  ] as const) {
     const index = getSearchIndex(locale);
-    for (const slug of ["prospeccao-proprietarios", "operacao-anuncios", "door-hanger-tracker"]) {
+    for (const [slug, org] of [
+      ["prospeccao-proprietarios", propertyManager],
+      ["operacao-anuncios", propertyManager],
+      ["door-hanger-tracker", pressureWashing],
+    ] as const) {
+      const page = `${locale}/lab/${slug}`;
       const project = getProjectBySlug(slug, locale);
-      assert.ok(project);
+      const indexed = index.find(item => item.path === "/lab/" + slug);
+      assert.ok(project && indexed, page);
+      assert.ok(project.org === org && indexed.keywords?.includes(org), `${page} client label`);
       assert.equal(project.links.length, 0);
-      assert.doesNotMatch(project.content, /https?:\/\/|mailto:|data:image/i);
+      // Check the MDX, all public metadata and the generated index without logging their contents.
+      const publicText = JSON.stringify([project, indexed]).toLowerCase();
+      assert.ok(!contactOrExternalLink.test(publicText), `${page} external reference`);
+      assert.ok(!privateTerms.some(term => publicText.includes(term)), `${page} private term`);
       for (const [, href] of project.content.matchAll(/\]\(([^)]+)\)/g)) {
         const path = plainPath(href);
-        assert.equal(href, localPath(locale, path));
-        assert.ok(index.some(item => item.path === path), href);
+        assert.ok(href === localPath(locale, path), `${page} link language`);
+        assert.ok(index.some(item => item.path === path), `${page} link target`);
       }
     }
   }
