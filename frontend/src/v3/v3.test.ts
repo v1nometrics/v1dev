@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { locales } from "@/i18n";
-import { getAllContentSlugs, getAllProjects } from "@/lib/content";
+import { getAllContentSlugs, getAllProjects, getContentBySlug, getProjectBySlug } from "@/lib/content";
 import { pathDates, period } from "@/lib/dates";
 import { nowItems, pathItems } from "@/lib/profile";
 import { copyFor } from "./copy";
@@ -73,6 +73,24 @@ test("related links from projects, posts and references point to published pages
   const targets = [...trail.flatMap(({ near }) => [...near]), ...Object.values(routesByBook)];
   for (const slug of targets) {
     assert.ok(projects.has(slug) || posts.has(slug), slug);
+  }
+});
+
+test("Owner Outreach and the visual comparison article stay published and linked both ways in every language", () => {
+  const post = "a-casa-que-apaguei-da-imagem";
+  const work = "prospeccao-proprietarios";
+  assert.equal(reads[post], work);
+  const entry = trail.find(item => item.slug === work);
+  assert.ok(entry);
+  const link = entry.near.indexOf(post);
+  assert.ok(link >= 0, "missing link from Owner Outreach to the article");
+
+  for (const locale of locales) {
+    assert.equal(getContentBySlug(post, locale)?.kind, "blog", `${locale} missing article`);
+    assert.ok(getProjectBySlug(work, locale), `${locale} missing Owner Outreach`);
+    const copy = copyFor(locale);
+    assert.ok(copy.works[work].near[link]?.trim(), `${locale} missing article link text`);
+    assert.ok(copy.reads[post]?.trim(), `${locale} missing project link text`);
   }
 });
 
