@@ -27,8 +27,7 @@ import { NextPageBand, Section } from "../components/pieces";
 
 const msgByLocale = { "pt-BR": ptMessages, en: enMessages, es: esMessages };
 
-const periodLinks: Partial<Record<PathMark, string[]>> = {
-  ua: ["econometria-modelo"],
+const periodLinks: Partial<Record<PathMark, (WorkSlug | "selic")[]>> = {
   sip: ["sip-coleta", "sip-stance", "sip-central-pesquisas", "sip-relatorios"],
   innovatis: ["saep", "geo-estrategia", "rbac-console", "infra-aws"],
   ufpb: ["tcc-pim", "selic"],
@@ -339,7 +338,7 @@ export function V3ReadmePage({
                     {linkedSlugs.length > 0 && (
                       <div className="made">
                         {linkedSlugs.map((slug) => {
-                          const isWork = slug in c.works;
+                          const isWork = slug !== "selic";
                           return (
                             <Link
                               key={slug}
@@ -347,7 +346,7 @@ export function V3ReadmePage({
                             >
                               {isWork && <ProjectMark slug={slug} />}
                               <span>
-                                {isWork ? c.works[slug as WorkSlug].word : slug === "selic" ? c.profile.selicNote : c.profile.econometricsNote} →
+                                {isWork ? c.works[slug].word : c.profile.selicNote} →
                               </span>
                             </Link>
                           );

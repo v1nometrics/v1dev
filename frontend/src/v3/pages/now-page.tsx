@@ -11,7 +11,7 @@ import ptMessages from "@/locales/pt-BR.json";
 import enMessages from "@/locales/en.json";
 import esMessages from "@/locales/es.json";
 import { copyFor } from "../copy";
-import { areaHref, orderedProjects, pageHref, postHref, resolveHref, workHref } from "../helpers";
+import { areaHref, orderedProjects, pageHref, resolveHref, workHref } from "../helpers";
 import type { WorkSlug } from "../story";
 import { PageHead, Section, WritingEntry } from "../components/pieces";
 
@@ -94,11 +94,8 @@ export function V3NowPage({
           </dl>
         </div>
         <div className="links">
-          <Link className="link" href={postHref(locale, "econometria-modelo")}>
-            {c.now.studyLinks[0]} →
-          </Link>
           <Link className="link" href={workHref(locale, "tcc-pim")}>
-            {c.now.studyLinks[1]} →
+            {c.now.studyLink} →
           </Link>
         </div>
       </Section>

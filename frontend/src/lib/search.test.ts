@@ -11,7 +11,7 @@ test("the keyboard index searches published work by accents, stack, topic and au
   assert.deepEqual(matches("  COMENTARIOS  umap "), ["/lab/sip-stance"]);
   assert.ok(matches("estatistica basica").includes("/refs#morettin-estatistica"));
   assert.ok(matches("kleppmann").includes("/refs#kleppmann-ddia"));
-  assert.ok(matches("pgvector").includes("/blog/pgvector-default"));
+  assert.ok(matches("pgvector").includes("/lab/saep"));
   assert.ok(matches("obsoletos").includes("/blog/llms-nao-tornam-pipelines-obsoletos"));
   assert.deepEqual(matches("unknown-work-999"), []);
 });
@@ -32,7 +32,7 @@ test("all locales omit drafts, proposals and deleted sections", () => {
 });
 
 test("language switches round-trip the full site without consuming similar prefixes", () => {
-  for (const location of ["/", "/lab/timbr", "/refs", "/blog/econometria-modelo", "/engineering"]) {
+  for (const location of ["/", "/lab/timbr", "/refs", "/blog/selic", "/engineering"]) {
     assert.equal(plainPath(localPath("es", location)), location);
     assert.equal(plainPath(localPath("en", location)), location);
     assert.equal(plainPath(localPath("pt-BR", location)), location);

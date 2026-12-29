@@ -31,7 +31,7 @@ export function V3BlogPage({
               {posts.length} {c.ui.articlesCount}
             </p>
             <p>
-              {notes.length} {c.ui.notesCount}
+              {notes.length} {notes.length === 1 ? c.ui.note : c.ui.notesCount}
             </p>
           </>
         }

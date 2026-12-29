@@ -98,7 +98,7 @@ Cada página aponta para uma imagem em `public/share/v3/` (o TCC tem uma por idi
 ### Publicado
 
 - Artigos: `ia-como-pipeline`, `llms-nao-tornam-pipelines-obsoletos`
-- Notas: `econometria-modelo`, `pgvector-default`, `slo-busca`
+- Nota: `selic`
 - Trabalhos: os 15 listados em `src/v3/story.ts`
 
 ## Conferência do Door Hanger Tracker

@@ -1,10 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { locales } from "@/i18n";
+import { getAllContentSlugs, getAllProjects } from "@/lib/content";
 import { pathDates, period } from "@/lib/dates";
 import { nowItems, pathItems } from "@/lib/profile";
 import { copyFor } from "./copy";
-import { areas, order, trail } from "./story";
+import { areas, order, reads, routesByBook, trail } from "./story";
 import { formatDay, pageHref, routeMeta, workHref } from "./helpers";
 
 test("confirmed career dates and transitions align without unemployment gaps", () => {
@@ -59,6 +60,19 @@ test("all 3 locales define complete v3 copy, works, areas, and Infocus/Nacional 
     assert.ok(infocus?.note && infocus.note.length > 30, `${locale} missing Infocus note`);
     assert.equal(infocus?.link?.url, "https://www.instagram.com/anajords/");
     assert.ok(nacional?.note && nacional.note.length > 30, `${locale} missing Nacional Media note`);
+  }
+});
+
+test("related links from projects, posts and references point to published pages", () => {
+  const posts = new Set(getAllContentSlugs());
+  const projects = new Set(getAllProjects().map(({ slug }) => slug));
+  for (const [post, work] of Object.entries(reads)) {
+    assert.ok(posts.has(post), post);
+    assert.ok(projects.has(work), work);
+  }
+  const targets = [...trail.flatMap(({ near }) => [...near]), ...Object.values(routesByBook)];
+  for (const slug of targets) {
+    assert.ok(projects.has(slug) || posts.has(slug), slug);
   }
 });
 
