@@ -1,28 +1,37 @@
 "use client";
 
-import { useId, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
 import type { Locale } from "@/i18n";
 import { people, receipts, replay, stops, type Receipt } from "./door-hangers";
 import styles from "./door-hanger-map.module.css";
 
 const labels = {
   "pt-BR": {
-    sample: "rota simulada", entries: "registros", pins: "pontos", filter: "filtrar por pessoa",
+    sample: "rota simulada", daily: "totais do dia", filter: "filtrar por pessoa",
+    entry: "registro", entries: "registros", pin: "ponto", pins: "pontos",
     all: "equipe", map: "pontos no mapa", receipt: "recibo", send: "reenviar", empty: "sem registros neste dia",
+    search: "buscar recibo", clear: "limpar", noMatch: "nenhum recibo encontrado",
+    reset: "tente outro número ou limpe a busca.", showTeam: "selecione equipe para buscar entre todos os recibos.",
     hint: "abra o ponto com o número 2 para ver as duas fotos ilustradas.",
     try: "reenvie uma das fotos e confira o total do dia.",
     result: (id: string, n: number, total: number) => `recibo ${id} · ${n} envios da mesma foto · total do dia mantido em ${total}`,
   },
   en: {
-    sample: "simulated route", entries: "records", pins: "pins", filter: "filter by person",
+    sample: "simulated route", daily: "daily totals", filter: "filter by person",
+    entry: "record", entries: "records", pin: "pin", pins: "pins",
     all: "team", map: "map pins", receipt: "receipt", send: "resend", empty: "no records for this day",
+    search: "find receipt", clear: "clear", noMatch: "no matching receipt",
+    reset: "try another number or clear the search.", showTeam: "select team to search everyone’s receipts.",
     hint: "open the pin marked 2 to see both illustrated photos.",
     try: "resend a photo and check the day’s total.",
     result: (id: string, n: number, total: number) => `receipt ${id} · same photo sent ${n} times · daily total still ${total}`,
   },
   es: {
-    sample: "recorrido simulado", entries: "registros", pins: "puntos", filter: "filtrar por persona",
+    sample: "recorrido simulado", daily: "totales del día", filter: "filtrar por persona",
+    entry: "registro", entries: "registros", pin: "punto", pins: "puntos",
     all: "equipo", map: "puntos del mapa", receipt: "recibo", send: "reenviar", empty: "sin registros ese día",
+    search: "buscar recibo", clear: "borrar", noMatch: "no se ha encontrado el recibo",
+    reset: "prueba con otro número o borra la búsqueda.", showTeam: "elige equipo para buscar entre todos los recibos.",
     hint: "abre el punto marcado con un 2 para ver las dos fotos ilustradas.",
     try: "vuelve a enviar una foto y comprueba el total del día.",
     result: (id: string, n: number, total: number) => `recibo ${id} · ${n} envíos de la misma foto · el total del día sigue en ${total}`,
@@ -93,18 +102,32 @@ function move(event: KeyboardEvent<HTMLDivElement>) {
 
 export function DoorHangerMap({ locale }: { locale: Locale }) {
   const t = labels[locale];
+  const search = useRef<HTMLInputElement>(null);
   const [rows, setRows] = useState(receipts);
   const [person, setPerson] = useState<Receipt["person"] | "all">("all");
+  const [query, setQuery] = useState("");
   const [point, setPoint] = useState(0);
   const [retries, setRetries] = useState<Record<string, number>>({});
   const [last, setLast] = useState("");
-  const visible = person === "all" ? rows : rows.filter(row => row.person === person);
-  const pins = stops(visible);
+  const pins = stops(rows, person, query);
+  const visible = pins.flat().length;
   const selected = pins[point] ?? [];
+  const empty = query.trim() ? t.noMatch : t.empty;
+  const canShowTeam = !visible && person !== "all" && stops(rows, "all", query).length > 0;
 
   function choose(index: number) {
     setPoint(index);
     setLast("");
+  }
+
+  function findReceipt(value: string) {
+    setQuery(value);
+    choose(0);
+  }
+
+  function clearSearch() {
+    findReceipt("");
+    search.current?.focus();
   }
 
   function resend(row: Receipt) {
@@ -114,10 +137,10 @@ export function DoorHangerMap({ locale }: { locale: Locale }) {
   }
 
   return (
-    <figure data-door-hangers="" className={styles.figure}>
+    <figure id="demo" tabIndex={-1} data-door-hangers="" className={styles.figure}>
       <figcaption className={styles.caption}>
         <span>{t.sample}</span>
-        <span>{visible.length} {t.entries} · {pins.length} {t.pins}</span>
+        <span>{t.daily}</span>
       </figcaption>
       <div role="group" aria-label={t.filter} className={styles.filters} onKeyDown={move}>
         {(["all", ...people] as const).map(name => (
@@ -127,6 +150,25 @@ export function DoorHangerMap({ locale }: { locale: Locale }) {
             <b>{name === "all" ? rows.length : rows.filter(row => row.person === name).length}</b>
           </button>
         ))}
+      </div>
+      <div className={styles.lookup}>
+        <label>
+          {t.search}
+          <input type="search" inputMode="numeric" autoComplete="off" placeholder="01–10"
+            ref={search} data-receipt-search="" value={query} onChange={event => findReceipt(event.target.value)}
+            onKeyDown={event => {
+              if (event.key === "Escape" && query) {
+                event.preventDefault();
+                clearSearch();
+              }
+            }} />
+        </label>
+        <button type="button" tabIndex={0} data-clear-search="" disabled={!query} onClick={clearSearch}>
+          {t.clear}
+        </button>
+        <span data-visible="" aria-live="polite" aria-atomic="true">
+          {visible} {visible === 1 ? t.entry : t.entries} · {pins.length} {pins.length === 1 ? t.pin : t.pins}
+        </span>
       </div>
       <div className={styles.layout}>
         <div className={styles.map} role="group" aria-label={t.map} onKeyDown={move}>
@@ -144,7 +186,11 @@ export function DoorHangerMap({ locale }: { locale: Locale }) {
               </button>
             );
           })}
-          {!pins.length && <span className={styles.empty}>{person} · {t.empty}</span>}
+          {!pins.length && (
+            <span className={styles.empty} data-no-matches="">
+              {person === "all" ? t.all : person} · {empty}
+            </span>
+          )}
         </div>
         <div className={styles.details} aria-live="polite">
           {selected.map(row => (
@@ -163,8 +209,8 @@ export function DoorHangerMap({ locale }: { locale: Locale }) {
       </div>
       <div role="status" className={styles.hint}>
         {last ? t.result(last, retries[last] + 1, rows.length)
-          : !pins.length ? `${t.all} · ${rows.length} ${t.entries}`
-            : person === "all" && selected.length === 1 ? t.hint : t.try}
+          : !pins.length ? <><span className="sr">{empty}. </span>{canShowTeam ? t.showTeam : t.reset}</>
+            : pins.some(group => group.length > 1) && selected.length === 1 ? t.hint : t.try}
       </div>
     </figure>
   );

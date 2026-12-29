@@ -7,7 +7,7 @@ status: "pilot"
 period: "dec 2026"
 order: 4
 stack: ["React", "FastAPI", "Leaflet", "Firestore", "Cloud Storage", "Cloud Run"]
-summary: "Crew members take a photo as soon as they put up a door hanger. On the dashboard I built, the owner can pick a crew member, see their daily count and open each photo on the map."
+summary: "I built a pilot that lets crew members log door hanger deliveries on their phones. On the map, the owner can find a photo by receipt number and check each person’s daily count."
 keywords: ["door to door", "door-to-door distribution", "tracking door hangers", "flyers"]
 ---
 
@@ -19,38 +19,38 @@ He wanted his own crew to take over distribution and keep using a map like that 
 
 ## How the crew records a delivery
 
-Each crew member signs in to Door Hanger Tracker with a personal code. Once the hanger is on the door, they take a photo in their phone’s browser. The app opens the camera directly, with no option to pick a photo from the gallery.
+Each crew member signs in with a personal code. Once the hanger is on the door, they take a photo in their phone’s browser. The camera opens on the spot, with no option to upload an old photo. They need a connection to save the delivery and open the receipt showing the photo and time.
 
-The app requests a location when the shutter fires and shows the estimated GPS accuracy in meters. The server records the time and sends back a receipt. The crew needs a connection at each stop.
+The app needs a location to save the photo. If the estimated GPS error exceeds 30 meters, it flags the delivery for review and keeps it in the count.
 
-## Checking one person’s work
+## Ten receipts at nine locations
 
-Today’s report lists the entire crew, including anyone who has yet to log a delivery. The owner can filter the map by name, open photos from a particular street or go back to a previous day.
+Today’s report lists the entire crew, including anyone who has yet to log a delivery. If someone calls from the field with a question, the owner can pull up the photo by receipt number. The owner can switch from the street map to aerial imagery without losing the crew member filter.
 
-Try it on the **simulated route** below. It recreates a test with ten records at nine locations. The names, times and illustrations are fictional.
+On the **simulated route** below, open the pin marked **2**. The names, times and illustrations are fictional.
 
 <DoorHangerMap />
 
-Open the pin marked **2**. Lia photographed one door at 09:17 and Tom photographed another at 09:34. I gave the two photos the same GPS coordinates in the test. Counting pins would have left one delivery out.
+Lia photographed one door at 09:17 and Tom photographed another at 09:34. In the test, I gave receipts **03** and **07** the same coordinates. Counting pins would have left one delivery out.
 
-Select Tom to see his four records. Lia has six and Eva has none so far. The team total stays at ten.
+Select Tom and look up receipt **10**. Switch to Lia without clearing the search. The photo disappears from the map, but the daily totals stay the same. Lia has six deliveries, Tom has four and Eva has none.
 
 ## What if the phone sends the same photo twice?
 
-Imagine the server saves a photo, but the phone loses its signal before the receipt arrives. Standing on the sidewalk, you still need to know whether you can move on to the next house.
+The server might save the photo just as the phone loses its signal. The receipt never arrives. Standing on the sidewalk, you still need to know whether you can move on to the next house.
 
-The server assigns each attempt an ID before the upload starts. When the phone retries that attempt, it gets the original receipt back, timestamp and all. Even a retry after midnight keeps the delivery on the right day. Try resending a photo on the map.
+I gave each attempt an ID. If the phone retries the upload with the same ID, the server returns the original receipt, timestamp and all. Select Tom again and press **resend** on receipt 10. The team total stays at ten.
+
+If anyone tries to log the same photo as a new delivery, the server rejects the duplicate. Each photo counts once per day in Phoenix time, even if two people submit it.
 
 ## Delivery history on the phone
 
 I simulated a shift with four people making fifty deliveries each. If each phone fetched the entire history after every delivery, it would read one receipt the first time, two the next, all the way up to fifty. Across the crew, that adds up to **5,100 reads**.
 
-I started saving the ID of the previous receipt with each confirmation. If the phone already has that receipt, the server can send just the new one. With one extra write per delivery, I measured **200 receipt reads** in the same test. If the phone misses a record or a new day starts, it fetches the full list.
+I included the previous receipt ID in each confirmation. If the phone already has that receipt, it only needs to fetch the new one. With one extra write per delivery, I measured **200 receipt reads** in the same test.
 
 ## What’s left to check in the field
 
-I deployed the field app for the pilot and added the report to a dashboard I’d built for another business the owner runs. I kept permissions, records and photos separate for each company. Crew members can see only their own history.
+I checked the report and crew list with my administrator account. I also restored the ten test receipts and their images in an isolated copy. The totals for each person matched the report.
 
-I used my administrator account to check the report and the crew list. In a separate cloud test, I restored receipts, photos and thumbnails in an isolated copy and checked the totals for each person.
-
-The owner still needs to confirm his access. The field test will compare the receipts on the crew’s phones with an independent count of deliveries on a real route.
+The **pilot** is still underway. The next step is to compare receipts on the crew’s phones with an independent count of deliveries on a real route.

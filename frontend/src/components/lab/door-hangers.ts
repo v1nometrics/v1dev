@@ -22,9 +22,12 @@ export const receipts: Receipt[] = [
   { id: "10", person: "Tom", time: "09:45", x: 453, y: 168 },
 ];
 
-export function stops(rows: Receipt[]): Receipt[][] {
+export function stops(rows: Receipt[], person: Receipt["person"] | "all" = "all", query = ""): Receipt[][] {
+  const suffix = query.trim();
   const groups = new Map<string, Receipt[]>();
   for (const row of rows) {
+    if (person !== "all" && row.person !== person) continue;
+    if (!row.id.endsWith(suffix)) continue;
     const key = `${row.x},${row.y}`;
     const group = groups.get(key);
     if (group) group.push(row);

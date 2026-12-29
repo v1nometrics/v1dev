@@ -7,7 +7,7 @@ status: "pilot"
 period: "dez. 2026"
 order: 4
 stack: ["React", "FastAPI", "Leaflet", "Firestore", "Cloud Storage", "Cloud Run"]
-summary: "Na rua, a equipe fotografa o anúncio que acabou de pendurar na maçaneta. No painel que desenvolvi, o dono escolhe uma pessoa, vê o total do dia e confere cada entrega no mapa."
+summary: "Criei um piloto para a equipe registrar pelo celular cada anúncio que pendura na maçaneta. No mapa, o dono pode buscar a foto pelo número do recibo e ver o total diário por pessoa."
 keywords: ["porta a porta", "divulgação de porta em porta", "panfletos"]
 ---
 
@@ -19,38 +19,38 @@ Ele queria assumir a distribuição com a própria equipe e manter o mapa. Quand
 
 ## Como a equipe registra uma entrega
 
-No Door Hanger Tracker, cada pessoa entra com um código individual. Depois de pendurar o anúncio na maçaneta, tira a foto pelo navegador do celular. A câmera abre ali mesmo, sem opção de escolher uma imagem da galeria.
+Cada pessoa entra com um código individual. Depois de pendurar o anúncio na maçaneta, tira a foto pelo navegador do celular. A câmera abre ali mesmo, sem acesso à galeria. Precisa de conexão para salvar a entrega e abrir o recibo com a foto e a hora.
 
-O app pede a localização na hora da foto e mostra a margem de erro do GPS em metros. O servidor registra a hora e devolve um recibo. A equipe precisa de conexão em cada parada.
+Sem a localização, o app não salva a foto. Se o GPS indicar uma margem de erro acima de 30 metros, o app sinaliza a entrega para conferência e a mantém na contagem.
 
-## As entregas de cada pessoa
+## Dez recibos em nove pontos
 
-Ao abrir o relatório de hoje, o dono vê toda a equipe, inclusive quem ainda não registrou nenhuma entrega. Pode filtrar o mapa por nome, abrir as fotos de uma rua ou voltar a outro dia.
+No relatório de hoje, o dono vê toda a equipe, inclusive quem ainda não registrou uma entrega. Se alguém ligar da rua com uma dúvida, ele pode localizar a foto pelo número do recibo. No painel, dá para trocar o mapa de ruas pela vista aérea sem perder o filtro por pessoa.
 
-Experimente com a **rota simulada** abaixo. Ela reproduz um teste com dez registros em nove pontos. Os nomes, os horários e as ilustrações são fictícios.
+Na **rota simulada** abaixo, abra o ponto marcado com **2**. Os nomes, os horários e as ilustrações são fictícios.
 
 <DoorHangerMap />
 
-Abra o ponto marcado com **2**. A Lia fotografou uma porta às 09:17 e o Tom, outra às 09:34. No teste, dei às duas fotos a mesma posição de GPS. Se eu contasse os pontos do mapa, uma entrega sumiria do total.
+A Lia fotografou uma porta às 09:17 e o Tom, outra às 09:34. No teste, dei as mesmas coordenadas aos recibos **03** e **07**. Contar os pontos do mapa deixaria uma entrega de fora.
 
-Selecione o Tom para ver os quatro registros dele. A Lia tem seis e a Eva ainda não registrou nenhum. O total da equipe continua em dez.
+Selecione o Tom e busque o recibo **10**. Troque para a Lia sem limpar a busca. A foto some do mapa. Os totais do dia continuam em seis entregas da Lia, quatro do Tom e nenhuma da Eva.
 
 ## E se o celular enviar a mesma foto duas vezes?
 
-Imagine que o servidor salvou a foto, mas o sinal caiu antes de o recibo chegar ao celular. Quem está na calçada ainda precisa saber se pode seguir para a próxima casa.
+Imagine que o servidor salvou a foto, mas o sinal caiu antes de o recibo chegar. Quem está na calçada ainda precisa saber se pode seguir para a próxima casa.
 
-Antes do envio, o servidor gera um identificador para aquela tentativa. Se o celular repetir a tentativa, recebe o recibo original, com a mesma hora. Mesmo depois da meia-noite, a entrega continua no dia certo. Dá para testar o reenvio no mapa.
+Dei um identificador a cada tentativa. Se o celular repetir o envio com o mesmo identificador, o servidor devolve o recibo original com a mesma hora. Volte a selecionar o Tom e use **reenviar** no recibo 10. O total da equipe continua em dez.
+
+Se alguém tentar registrar a mesma foto como uma nova entrega, o servidor recusa a duplicata. Cada foto conta uma vez por dia, no horário de Phoenix, mesmo que duas pessoas a enviem.
 
 ## O histórico no celular
 
-Simulei uma jornada com quatro pessoas e cinquenta entregas por pessoa. Se o celular baixasse o histórico inteiro depois de cada entrega, leria um recibo na primeira, dois na segunda e assim por diante até cinquenta. Para a equipe, seriam **5.100 leituras**.
+Simulei uma jornada com quatro pessoas e cinquenta entregas por pessoa. Se cada celular baixasse o histórico inteiro após cada entrega, leria um recibo na primeira, dois na segunda e assim por diante até cinquenta. Para a equipe, seriam **5.100 leituras**.
 
-Passei a incluir em cada confirmação o identificador do recibo anterior. Se o celular já tem aquele recibo, o servidor só precisa devolver o novo. Com uma gravação a mais por entrega, medi **200 leituras de recibos** no mesmo ensaio. Se a sequência se perde ou o dia muda, o celular pede a lista completa.
+Passei a incluir em cada confirmação o identificador do recibo anterior. Se o celular já tem aquele recibo, só precisa buscar o novo. Com uma gravação a mais por entrega, medi **200 leituras de recibos** no mesmo ensaio.
 
 ## O que falta conferir na rua
 
-Publiquei o app de campo para o piloto e integrei o relatório ao painel que já tinha feito para outro negócio do cliente. Separei as permissões, os registros e as fotos das duas empresas. Quem está na rua vê só o próprio histórico.
+Com minha conta de administrador, conferi o relatório e a lista da equipe. Também restaurei os dez recibos de teste e as imagens em uma cópia isolada. Os totais por pessoa bateram com os do relatório.
 
-Com minha conta de administrador, abri o relatório e a lista da equipe. Em um teste separado na nuvem, restaurei recibos, fotos e miniaturas em uma cópia isolada e conferi os totais por pessoa.
-
-Falta o dono confirmar o próprio acesso. O teste de campo será comparar os recibos gerados nos celulares da equipe com uma contagem independente das entregas numa rota real.
+O projeto segue em **piloto**. Falta comparar os recibos nos celulares da equipe com uma contagem independente das entregas em uma rota real.
