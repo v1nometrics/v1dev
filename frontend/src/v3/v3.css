@@ -228,6 +228,8 @@ a.row:hover h3,.entry:hover h3{text-decoration:underline;text-decoration-thickne
 .cover h1{margin-block:clamp(14px,3svh,34px);font-weight:400}
 .cover h1 .full{display:block;font:450 clamp(23px,2.2vw,39px)/1.12 var(--sans);letter-spacing:-.038em;max-width:21em;margin-top:.8em;text-wrap:balance}
 .cover .lead{max-width:33em}
+.cover .demo-link{margin-top:12px}
+#demo,#products{scroll-margin-top:84px}
 .cover .print{grid-column:8/13;justify-self:end;width:min(100%,51svh,580px)}
 .kicker .who-mark{display:inline-flex;align-items:center;gap:8px}
 /* A área de clique precisa ficar acima da segunda linha e da caixa do título grande. */
@@ -496,7 +498,7 @@ body:has(dialog[open]){overflow:hidden}
   #toc{display:none}
   #chapters{display:block}
   .story{grid-column:1/13;font-size:18px;line-height:1.62}
-  .story h2,.story h3{scroll-margin-top:118px}
+  .story h2,.story h3,#demo{scroll-margin-top:118px}
   .path li{grid-template-columns:minmax(0,1fr)}
   .path .when,.path .what{grid-column:auto}
   .path .when{flex-direction:row-reverse;justify-content:space-between;margin-bottom:6px}
@@ -763,6 +765,14 @@ body:has(dialog[open]){overflow:hidden}
 .running{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px var(--gut)}
 .running a{display:block;border-top:1px dotted var(--line);padding-top:16px}
 .running .thumb{display:block}
+.running.products small{max-width:none;text-wrap:pretty}
+.running.products{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(22px,4svh,40px)}
+@media(max-width:640px){
+ .running.products{grid-template-columns:1fr;gap:14px}
+ .products a{display:grid;grid-template-columns:76px 1fr;column-gap:16px;align-items:center}
+ .products .thumb{grid-row:span 2}
+ .running.products strong{margin-top:0}
+}
 .running svg{width:min(100%,104px);stroke-width:1.15}
 .running strong{display:block;margin-top:12px;font:450 clamp(18px,1.4vw,25px)/1.2 var(--sans);letter-spacing:-.032em}
 .running a:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}

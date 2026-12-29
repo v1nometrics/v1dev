@@ -78,6 +78,9 @@ export function V3WorkPage({
                 <span className="full"><Translated text={w.ask} /></span>
               </h1>
               <p className="lead"><Translated text={project.summary} /></p>
+              {"demo" in w && (
+                <a className="link demo-link" href="#demo">{w.demo} ↓</a>
+              )}
               {study && (
                 <>
                   <nav id="capitulos" className="ch-index" aria-label={c.ui.chaptersNav}>

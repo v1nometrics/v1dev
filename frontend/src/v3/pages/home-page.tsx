@@ -42,7 +42,7 @@ export function V3HomePage({
   const bulletinLinks = [
     pageHref(locale, "readme"),
     areaHref(locale, "sip"),
-    workHref(locale, "prospeccao-proprietarios"),
+    pageHref(locale, "agora") + "#products",
     workHref(locale, "timbr"),
   ];
 

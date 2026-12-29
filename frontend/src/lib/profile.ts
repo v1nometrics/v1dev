@@ -10,19 +10,19 @@ export const nowItems: Record<Locale, string[]> = {
   es: [
     "estudiando el máster en economics with data science en la universidad de alicante",
     "dirigiendo el equipo de sip en los proyectos de 2027",
-    "construyendo, para una gestora de inmuebles en ee. uu., un captador de leads con ia que encuentra propietarios",
+    "mantengo tres productos que desarrollé para dos empresas de estados unidos",
     "divirtiéndome con timbr, mi notch para audiófilos en macos, en beta abierta",
   ],
   "pt-BR": [
     "mestrando em economics with data science na universidad de alicante",
     "liderando o time da sip em novos projetos para 2027",
-    "construindo, para uma gestora de imóveis nos eua, um coletor de leads com ia que encontra proprietários",
+    "cuidando de três produtos que desenvolvi para duas empresas nos eua",
     "me divertindo com o timbr, meu notch audiófilo para macos, no beta aberto",
   ],
   en: [
     "master’s student in economics with data science at the university of alicante",
     "leading the sip team on new projects for 2027",
-    "building, for a us property manager, an ai lead engine that finds property owners",
+    "maintaining three products i built for two us businesses",
     "having fun with timbr, my audiophile notch for macos, in open beta",
   ],
 };
@@ -76,7 +76,7 @@ const places: Record<Locale, PathItem[]> = {
       org: "independente",
       role: "produtos próprios e projetos para clientes",
       mark: "v1",
-      note: "mantenho o timbr, meu mixer de áudio de código aberto para macos. nos eua, desenvolvi a prospecção de proprietários com ia e o onboarding de imóveis para uma gestora. para outra empresa, criei o Door Hanger Tracker, um piloto para a equipe assumir a divulgação de porta em porta.",
+      note: "fiz o timbr para controlar o áudio do meu mac. nos eua, desenvolvi o Owner Outreach e o Property Onboarding para uma gestora de aluguéis por temporada. para uma empresa de lavagem sob pressão, criei o Door Hanger Tracker, um piloto de divulgação de porta em porta.",
       href: "/lab/timbr",
     },
     {
@@ -132,7 +132,7 @@ const places: Record<Locale, PathItem[]> = {
       org: "independiente",
       role: "productos propios y proyectos para clientes",
       mark: "v1",
-      note: "mantengo timbr, mi mezclador de audio de código abierto para macos. para una gestora de estados unidos desarrollé una herramienta de ia que localiza propietarios y un sistema de alta de inmuebles. para otra empresa creé Door Hanger Tracker, un piloto para que su propio equipo se encargue del reparto de publicidad puerta a puerta.",
+      note: "creé timbr para controlar el sonido de mi mac. en estados unidos desarrollé Owner Outreach y Property Onboarding para una gestora de alquileres vacacionales. para una empresa de limpieza a presión creé Door Hanger Tracker, un piloto de reparto de publicidad puerta a puerta.",
       href: "/lab/timbr",
     },
     {
@@ -188,7 +188,7 @@ const places: Record<Locale, PathItem[]> = {
       org: "independent",
       role: "my own products and client work",
       mark: "v1",
-      note: "i maintain timbr, my open-source audio mixer for macos. for a us property manager, i built an ai tool to find owners and a workflow to onboard their homes. i also built Door Hanger Tracker, a pilot for a pressure washing company bringing door-to-door distribution in-house.",
+      note: "i built timbr to control the audio on my mac. in the us, i developed Owner Outreach and Property Onboarding for a vacation rental manager. for a pressure washing company, i built Door Hanger Tracker, a pilot for bringing door-to-door distribution in-house.",
       href: "/lab/timbr",
     },
     {
@@ -260,4 +260,4 @@ export const stack: { key: string; label: Record<Locale, string>; items: string[
 ];
 
 /** Lab projects highlighted on the home page, in this order. */
-export const featuredProjectSlugs = ["sip-stance", "sip-central-pesquisas", "tcc-pim", "timbr", "saep"];
+export const featuredProjectSlugs = ["sip-stance", "sip-central-pesquisas", "tcc-pim", "timbr", "saep", "prospeccao-proprietarios"];

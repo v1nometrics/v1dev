@@ -53,7 +53,7 @@ test("all 3 locales define complete v3 copy, works, areas, and Infocus/Nacional 
     }
     assert.equal(nowItems[locale].length, c.now.actions.length, `${locale} now items and actions differ`);
     assert.ok(c.ui.strip.includes(String(trail.length)), `${locale} strip count is not ${trail.length}`);
-    assert.ok(c.now.client && c.now.clientNote && c.now.clientLink, `${locale} missing client project copy`);
+    assert.ok(c.now.client && c.now.clientNote, `${locale} missing client project copy`);
     const entries = pathItems[locale];
     const infocus = entries.find((e) => e.mark === "infocus");
     const nacional = entries.find((e) => e.mark === "nacional");
@@ -104,4 +104,17 @@ test("the GitHub calendar and article dates use the same month names across engi
   assert.equal(formatDay("2026-09-01", "en"), "1 sep 2026");
   assert.equal(formatDay("2026-09-01", "es"), "1 sep 2026");
   assert.equal(formatDay("2026-09-01", "pt-BR"), "1 de set de 2026");
+});
+
+test("each client product has a localized demonstration in the same order as the Lab", () => {
+  for (const locale of locales) {
+    const c = copyFor(locale);
+    const demos = trail.filter(({ slug }) => {
+      const w = c.works[slug];
+      return "demo" in w && w.demo;
+    });
+    assert.deepEqual(demos.map(({ slug }) => slug), [
+      "prospeccao-proprietarios", "operacao-anuncios", "door-hanger-tracker",
+    ]);
+  }
 });

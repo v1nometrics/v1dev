@@ -178,14 +178,15 @@ export function V3Shell({
       if (rail.firstElementChild) stripObserver.observe(rail.firstElementChild);
     }
 
-    // Scroll to hash target smoothly on Lab area links (#g-sip or legacy #lab-sip)
+    // Honor the target’s sticky header offset on direct links and locale changes.
     if (window.location.hash) {
       const rawId = window.location.hash.slice(1);
       const id = rawId.startsWith("lab-") ? "g-" + rawId.slice(4) : rawId;
       const target = document.getElementById(id);
       if (target) {
         requestAnimationFrame(() => {
-          const y = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 60);
+          const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 60;
+          const y = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
           window.scrollTo({ top: y, behavior: "instant" });
         });
       }

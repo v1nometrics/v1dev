@@ -149,8 +149,9 @@ export function V3NowPage({
         </div>
       </Section>
 
-      {/* Client project */}
+      {/* Client products */}
       <Section
+        id="products"
         label={c.now.client}
         cls="task"
         rail={
@@ -161,19 +162,22 @@ export function V3NowPage({
           </p>
         }
       >
-        <div className="doing">
-          <div className="thumb">
-            <ProjectMark slug="prospeccao-proprietarios" />
-          </div>
-          <div className="what">
-            <p className="big">{nowList[2]}</p>
-            <p className="detail-now">{c.now.clientNote}</p>
-          </div>
-        </div>
-        <div className="links">
-          <Link className="link" href={workHref(locale, "prospeccao-proprietarios")}>
-            {c.now.clientLink} →
-          </Link>
+        <p className="big">{nowList[2]}</p>
+        <p className="detail-now">{c.now.clientNote}</p>
+        <div className="running products">
+          {ordered.map((p) => {
+            const w = c.works[p.slug as WorkSlug];
+            if (!("demo" in w)) return null;
+            return (
+              <Link key={p.slug} href={workHref(locale, p.slug) + "#demo"} data-work={p.slug}>
+                <span className="thumb" data-morph="">
+                  <ProjectMark slug={p.slug} />
+                </span>
+                <strong>{p.title}</strong>
+                <small>{w.demo}&nbsp;→</small>
+              </Link>
+            );
+          })}
         </div>
       </Section>
 

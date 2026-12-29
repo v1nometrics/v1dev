@@ -96,3 +96,40 @@ test("every published reader has Spanish content with matching chapter anchors",
     }
   }
 });
+
+test("the public inventory and the listing workflow remain discoverable by product and local terms", () => {
+  for (const [locale, outreach, onboarding] of [
+    ["pt-BR", "prospecção de proprietários", "onboarding de imóveis"],
+    ["en", "property owner prospecting", "listing operations"],
+    ["es", "captación de propietarios", "alta de inmuebles"],
+  ] as const) {
+    const index = getSearchIndex(locale);
+    for (const [slug, name, term] of [
+      ["prospeccao-proprietarios", "Owner Outreach", outreach],
+      ["operacao-anuncios", "Property Onboarding", onboarding],
+    ]) {
+      const project = getProjectBySlug(slug, locale);
+      assert.equal(project?.status, "production");
+      for (const query of [name, term]) {
+        assert.equal(searchItems(query, index, locale)[0]?.path, "/lab/" + slug, query);
+      }
+    }
+  }
+});
+
+test("client case studies link only to public portfolio pages in the reader’s language", () => {
+  for (const locale of ["pt-BR", "en", "es"] as const) {
+    const index = getSearchIndex(locale);
+    for (const slug of ["prospeccao-proprietarios", "operacao-anuncios", "door-hanger-tracker"]) {
+      const project = getProjectBySlug(slug, locale);
+      assert.ok(project);
+      assert.equal(project.links.length, 0);
+      assert.doesNotMatch(project.content, /https?:\/\/|mailto:|data:image/i);
+      for (const [, href] of project.content.matchAll(/\]\(([^)]+)\)/g)) {
+        const path = plainPath(href);
+        assert.equal(href, localPath(locale, path));
+        assert.ok(index.some(item => item.path === path), href);
+      }
+    }
+  }
+});
