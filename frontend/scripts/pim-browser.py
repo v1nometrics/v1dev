@@ -1,4 +1,4 @@
-"""Check the study cover, the link to the employment experiment and the Lab return.
+"""Check the study cover, relative efficiency comparison, employment link and Lab return.
 
 Run against a production build, e.g. python scripts/pim-browser.py http://localhost:3000
 Use the same Playwright environment as the PIM repository's browser tests.
@@ -45,6 +45,12 @@ def check(browser, base, locale, width):
         if speculative:
             raise AssertionError(f"Study cover prefetched {len(speculative)} route requests")
 
+        targets = page.locator(".pim-cover button, .pim-paths button")
+        assert targets.evaluate_all("""buttons => buttons.every(button => {
+            const rect = button.getBoundingClientRect()
+            return rect.width >= 36 && rect.height >= 36
+        })"""), f"Small comparison control at {locale}, {width}px"
+
         debate = page.locator("#debate")
         page.locator('.study-access a[href="#debate"]').click()
         expect(debate.locator(".st-lede").first).to_be_in_viewport()
@@ -78,6 +84,24 @@ def check(browser, base, locale, width):
         ):
             raise AssertionError(f"Unexpected employment experiment link in {locale}")
 
+        # One subsector, two frontiers. Keep the six-year mean distinct from 2023.
+        page.locator('#perfis a[href="#comparar"]').click()
+        comparison = page.locator("#comparar")
+        gap = comparison.locator(".pim-paths button").nth(1)
+        expect(gap).to_be_in_viewport()
+        gap.click()
+        pickers = comparison.locator("select")
+        expect(pickers.first).to_have_value("Ótico")
+        rows = comparison.locator(".pim-measure")
+        decimal = "." if locale == "en" else ","
+        pole = rows.nth(0).locator(".pim-score").first
+        cluster = rows.nth(3).locator(".pim-score").first
+        expect(pole).to_contain_text(f"0{decimal}383")
+        expect(cluster).to_contain_text(f"1{decimal}000")
+        pickers.last.select_option("2023")
+        expect(pole).to_contain_text(f"0{decimal}371")
+        expect(cluster).to_contain_text(f"1{decimal}000")
+
         target = f"{prefix}/lab#g-academico"
         expect(area).to_have_attribute("href", target)
         area.click()
@@ -104,6 +128,6 @@ if __name__ == "__main__":
             else pw.chromium.launch(channel="chrome" if args.chrome else None)
         )
         for locale in ("pt-BR", "en", "es"):
-            for width in (1360, 390):
+            for width in (1360, 390, 320):
                 check(browser, args.site.rstrip("/"), locale, width)
         browser.close()

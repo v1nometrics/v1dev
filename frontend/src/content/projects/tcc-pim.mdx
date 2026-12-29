@@ -1,5 +1,5 @@
 ---
-title: "Eficiência dos incentivos fiscais no Polo Industrial de Manaus"
+title: "Análise de eficiência relativa no Polo Industrial de Manaus"
 group: "academico"
 org: "UFPB · ciências econômicas"
 role: "autor · orientação Prof. Dr. Aléssio Tony Cavalcanti de Almeida"
@@ -8,7 +8,21 @@ period: "2025 — 2026"
 order: 1
 layout: "study"
 stack: ["DEA (BCC/CCR)", "metafronteira", "Malmquist global", "k-means", "Python", "HiGHS"]
-summary: "O Brasil prorrogou os incentivos até 2073. O que exigir de indústrias tão diferentes? De 2018 a 2023, a eficiência média de escala foi de 14,5% no Eletroeletrônico e 95,9% no Têxtil."
+summary: "Medi a eficiência relativa de 23 subsetores com a análise envoltória de dados (DEA). De 2018 a 2023, a eficiência média de escala foi de 14,5% no Eletroeletrônico e de 95,9% no Têxtil."
+keywords:
+  - "análise envoltória de dados"
+  - "eficiência técnica"
+  - "eficiência de escala"
+  - "incentivos fiscais"
+  - "Zona Franca de Manaus"
+  - "ZFM"
+  - "ICMS"
+  - "produtividade total dos fatores"
+  - "política industrial"
+  - "clusterização"
+  - "hiato tecnológico"
+  - "heterogeneidade produtiva"
+  - "avaliação de políticas públicas"
 metrics:
   - value: "23"
     label: "subsetores industriais"
@@ -35,11 +49,11 @@ links:
 
 <Lede>
 
-O Brasil abre mão de bilhões em impostos só para mudar fábricas de endereço?
+A Zona Franca pode ter feito bem a Manaus e ainda assim custar caro demais?
 
 </Lede>
 
-Foi essa crítica à Zona Franca de Manaus que me levou ao TCC. Eu discordo do “só”. Uma vaga transferida de São Paulo para Manaus vale zero na conta de empregos novos no Brasil. Experimente dizer às duas famílias que nada mudou. Mudar a geografia do emprego é um dos objetivos da política regional.
+“O Brasil abre mão de bilhões em impostos só para mudar fábricas de endereço?” Foi essa crítica à Zona Franca de Manaus que me levou ao TCC. Eu discordo do “só”. Uma vaga transferida de São Paulo para Manaus vale zero na conta de empregos novos no Brasil. Experimente dizer às duas famílias que nada mudou. Mudar a geografia do emprego é um dos objetivos da política regional.
 
 <Note>
 
@@ -108,7 +122,9 @@ A [Superintendência da Zona Franca de Manaus (SUFRAMA)](https://www.gov.br/sufr
 
 O erro, para mim, é usar a importância do polo para justificar de uma vez só todos os incentivos que ele recebe.
 
-Os dados não me dizem quantos empregos existiriam sem a Zona Franca. Mas permitem comparar 23 subsetores do polo. Com o mesmo investimento e a mesma restituição de ICMS, quais deles poderiam faturar mais e empregar mais gente ao mesmo tempo?
+Mesmo uma fábrica eficiente pode receber um incentivo de que não precisava. Talvez ela instalasse a mesma linha em Manaus e contratasse as mesmas pessoas sem o benefício. Os dados da SUFRAMA não me dizem o que aconteceria nesse caso.
+
+Meu [objetivo no TCC](https://v1nometrics.github.io/tcc-pim-resultados/originais/tcc-ufpb-2026.pdf#page=17) foi medir a **eficiência relativa** dos 23 subsetores do polo. Quais deles poderiam faturar mais e empregar mais gente ao mesmo tempo, sem aumentar o investimento nem a restituição do imposto estadual, o ICMS?
 
 </Side>
 </Split>
@@ -116,22 +132,22 @@ Os dados não me dizem quantos empregos existiriam sem a Zona Franca. Mas permit
 
 <PimPath />
 
-<Chapter id="eficiencia" n="01" label="Eficiência e escala" title="Na fronteira, mas em que escala?">
+<Chapter id="eficiencia" n="01" label="Eficiência relativa e escala" title="Eficiente em relação a quem?">
 
 <Split>
 <Side>
 
 <Lede>
 
-Uma fábrica pode ser eficiente e o subsídio que ela recebe, dispensável. Imagine que, mesmo sem o incentivo, ela instalaria a mesma linha de produção em Manaus e contrataria as mesmas pessoas.
+Usei os próprios subsetores do polo como referência. De 2018 a 2023, cinco atingiram a fronteira técnica todos os anos. Foram Diversos, Duas Rodas, Eletroeletrônico, Madeireiro e Têxtil.
 
 </Lede>
 
-As duas linhas da capa medem a eficiência de escala. Os 14,5% do Eletroeletrônico não significam que se desperdiçaram 85,5% do incentivo. Comparei cada subsetor duas vezes, mudando a forma de levar em conta o tamanho da operação.
+A fronteira representa a melhor prática que observei em cada ano. Usei a **análise envoltória de dados (DEA)** para comparar cada subsetor com combinações dos seus pares. Em **67 das 137 observações**, nenhuma combinação conseguia aumentar faturamento e emprego na mesma proporção sem exigir mais investimento ou mais restituição de ICMS. Nesses casos, o escore foi 1. Dando o mesmo peso a cada subsetor, cheguei a uma eficiência técnica média de **81,7%**.
 
-A análise envoltória de dados (DEA) compara faturamento e emprego com o investimento e o ICMS restituído. Em **67 das 137 observações**, nenhuma combinação dos pares conseguia ampliar os dois resultados na mesma proporção com esses recursos.
+Até aqui, admiti retornos variáveis de escala (VRS). Refiz a conta com retornos constantes (CRS), permitindo que a produção variasse na mesma proporção que os recursos usados pelos pares.
 
-Com retornos variáveis (VRS), a comparação admite diferenças de porte. Com retornos constantes (CRS), ela pergunta o que seria possível se a produção pudesse variar na mesma proporção que os insumos.
+Veja o Eletroeletrônico e o Têxtil no comparador. Os dois marcaram 1 em eficiência técnica com VRS nos seis anos. A **eficiência de escala** média foi de 14,5% no primeiro e de 95,9% no segundo. Seria um erro concluir que o Eletroeletrônico desperdiçou 85,5% do incentivo.
 
 <Note>
 
@@ -154,9 +170,9 @@ A tabela 7 do TCC e o anexo B do artigo registram **13,8%** para o Eletroeletrô
 
 ### E se mudarmos os pares de comparação?
 
-Com os dados do caderno de dezembro de 2023, Couros e Similares marcou 0,224 tanto diante do polo quanto dentro do próprio cluster naquele ano. Havia pares com resultados melhores mesmo entre os de perfil semelhante.
+Comparei o Ótico primeiro com os subsetores de perfil produtivo semelhante, seu *cluster*, e depois com o polo inteiro. Em 2023, ele marcou **1 no cluster e 0,371 no polo**. Mantive o investimento, o ICMS restituído, o faturamento e o emprego exatamente iguais. Só mudei quem podia servir de referência.
 
-O Ótico passou de 0,371 a 1. Toda a distância aparece ao ampliar a comparação para o polo. No Químico, mudar a referência explica parte da diferença.
+Em Couros e Similares, o escore ficou em 0,224 nas duas comparações. Mesmo entre os subsetores de perfil parecido, havia quem conseguisse resultados melhores. No Químico, a escolha dos pares explica parte da distância. Usei o caderno de dezembro de 2023 nos três casos.
 
 [Examinar os 23 escores de 2023 no painel ↗](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=dea&ano=2023#dados)
 
@@ -174,7 +190,7 @@ O Ótico passou de 0,371 a 1. Toda a distância aparece ao ampliar a comparaçã
 
 ### E com 2024 e 2025?
 
-Refiz as duas comparações com os anos novos do caderno de outubro de 2026, mantendo os grupos do TCC. Eletroeletrônico, Têxtil e Duas Rodas continuaram na fronteira técnica. A eficiência média ficou em **0,838** nos dois anos, contra 0,840 em 2021–2023 na mesma edição.
+Refiz as duas comparações com os anos novos do caderno de outubro de 2026, mantendo os clusters do TCC. Eletroeletrônico, Têxtil e Duas Rodas continuaram na fronteira técnica. A eficiência técnica média dos 23 subsetores foi de **0,838** em 2024–2025, contra 0,840 em 2021–2023 na mesma edição.
 
 A escala ainda responde pela maior parte da distância: **86%**, contra 81% no TCC. A eficiência de escala média caiu de 0,475 em 2021–2023 para 0,382. Antes de ler isso como piora, procurei quem passou a servir de referência. Com 49 empregados e restituição quase nula em 2024, Brinquedos passou a ser a referência de escala de 18 dos outros 22 subsetores. Sem Brinquedos e Couros, a escala média dos demais deixa de cair, e a parcela da escala fica em 79%.
 
@@ -239,9 +255,11 @@ O k-means usa investimento e salários por trabalhador e ICMS restituído por re
 
 ### Quem eu escolho para comparar com o Ótico?
 
-O Ótico alcançou a fronteira do cluster intensivo em capital nos seis anos. Diante do polo, sua eficiência média caiu para 0,383. Quis saber quanto disso dependia dos cinco subsetores que lhe faziam companhia.
+De 2018 a 2023, a eficiência técnica média do Ótico foi de **100% dentro do cluster intensivo em capital e de 38,3% diante do polo**. No [comparador](#comparar), escolha “Hiato tecnológico” e compare a linha “No cluster” com “Técnica · VRS”.
 
-Dividi o escore de cada subsetor diante do polo pelo escore dentro do cluster. Essa razão de hiato tecnológico (TGR) vale 1 quando os dois coincidem. Mantive o Ótico e testei todos os quintetos possíveis entre os outros 20 candidatos. O quinteto do estudo ficou entre os **534 que deram o menor resultado**. No Químico, o cluster real ficou perto da média das alternativas.
+A fronteira do polo reúne as possibilidades de produção de todos os clusters. É a **metafronteira**. Dividi o escore de cada subsetor diante dela pelo escore dentro do próprio cluster. Essa razão de hiato tecnológico (TGR) vale 1 quando os dois coincidem.
+
+Quanto do resultado do Ótico depende dos cinco subsetores que lhe fazem companhia? Mantive o Ótico e testei todos os quintetos possíveis entre os outros 20 candidatos. O quinteto do estudo ficou entre os **534 que deram o menor resultado**. No Químico, o cluster real ficou perto da média das alternativas.
 
 </Side>
 <Visual>
@@ -325,7 +343,9 @@ TCC · pp. 40–43 e 51 · figura 16 &nbsp;/&nbsp; Artigo · seções 5.2, 5.3 e
 
 <Lede>
 
-Entre 2018 e 2023, a produtividade cresceu **1,6% por transição anual** na média geométrica dos 23 subsetores. Para comparar os seis anos, usei no artigo uma única fronteira de produção. No TCC eu havia obtido uma queda de 16,6%. De onde veio a diferença?
+Um subsetor pode aumentar a produtividade e ainda assim ficar mais longe da fronteira se os pares avançarem mais depressa. Para acompanhar a **produtividade total dos fatores**, usei no artigo o índice de Malmquist global, com uma referência comum aos seis anos.
+
+De 2018 a 2023, o ganho foi de **1,6% por transição anual** na média geométrica dos 23 subsetores. No TCC eu havia obtido uma queda de 16,6%. De onde veio a diferença?
 
 </Lede>
 
@@ -493,17 +513,17 @@ Artigo · tabela 1 e seções 4.1 e 5.1 &nbsp;/&nbsp; [Rubricas federais · PDF 
 
 <Lede>
 
-Se uma fábrica automatiza a linha, fatura mais e emprega menos gente, pode ter feito um ótimo negócio. E o estado que abriu mão do imposto?
+Em 2024 e 2025, o Mobiliário ficou atrás dos pares do próprio cluster. O Ótico atingiu a fronteira do seu cluster. No primeiro caso, eu investigaria os processos de produção. No segundo, o acesso à tecnologia.
 
 </Lede>
 
-Eu cobraria de cada setor o que justificou o incentivo. Se a promessa foi emprego, quero ver na prestação de contas quantas vagas se mantiveram, por quanto tempo e com que salário. Se foi inovação, qual tecnologia a equipe de Manaus passou a dominar depois de cumprir a obrigação de investir em pesquisa?
+A análise de eficiência relativa orientou minha proposta no artigo. Eu acompanharia o desempenho de cada perfil produtivo com os dados que a SUFRAMA já publica. Repeti a avaliação em 2024 e 2025 com os clusters do TCC. A escala continuou respondendo pela maior parte da distância até a fronteira.
 
-Se um setor ficar abaixo da meta, cabe ao governo explicar em público por que vale a pena manter o benefício nas mesmas condições.
+Que resultado justifica a renúncia fiscal? Se uma fábrica automatiza a linha, fatura mais e emprega menos gente, pode ter feito um ótimo negócio. E o estado que abriu mão do imposto?
 
-No artigo, propus acompanhar os resultados por perfil produtivo com os dados que a SUFRAMA já publica. Repeti a avaliação com 2024 e 2025, mantendo os clusters do TCC. A escala continua respondendo pela maior parte da distância. Alguns subsetores ficam atrás dos pares do próprio cluster. Outros alcançam a fronteira do cluster, mas não a do polo.
+Se a promessa foi emprego, quero ver quantas vagas se mantiveram, por quanto tempo e com que salário. Se foi inovação, qual tecnologia a equipe de Manaus passou a dominar? Se um setor ficar abaixo da meta, cabe ao governo explicar em público por que vale a pena manter o benefício nas mesmas condições.
 
-Eu acompanharia a média do polo junto com o número de subsetores que aceleraram. Depois de 2023, o ritmo médio aumentou e só 11 dos 23 ganharam velocidade. A próxima pergunta é se esse avanço se espalha quando entra mais um ano completo de dados.
+Eu acompanharia também quantos subsetores ganharam ritmo. Depois de 2023, a produtividade média do polo cresceu mais depressa, mas só 11 dos 23 aceleraram.
 
 <Note>
 
@@ -565,15 +585,15 @@ Leia o [TCC, UFPB, 2026 (PDF, 73 páginas) ↓](https://v1nometrics.github.io/tc
 
 <Method title="Desenho avaliativo">
 
-A pergunta central é quanto faturamento e emprego cada subsetor alcançou com o investimento e o incentivo estadual disponíveis.
+A análise de eficiência relativa compara o faturamento e o emprego de cada subsetor com o que seus pares conseguiram no mesmo ano, dados o investimento e a restituição de ICMS.
 
 É uma avaliação **ex post** que combina análise de eficiência, avaliação de resultados e dados administrativos. **Não é uma avaliação de impacto.** O desenho é observacional e não há variação exógena nos incentivos, então ele não estima contrafactual nem efeito causal. Três perguntas avaliativas organizam o trabalho:
 
-1. Em que medida os subsetores diferem na eficiência relativa de conversão?
+1. Quanto os subsetores diferem na eficiência com que convertem investimento e ICMS restituído em faturamento e emprego?
 2. As diferenças são distância à melhor prática do próprio perfil, hiato entre fronteiras de clusters, ou inadequação de escala?
 3. Como a produtividade evoluiu entre 2018 e 2023, e qual componente explica a variação: eficiência pura, escala ou deslocamento da melhor prática?
 
-Com 2024 e 2025, as três perguntas têm resposta nos anos novos. As duas primeiras usam fronteiras anuais e os grupos formados entre 2018 e 2023.
+Com 2024 e 2025, as três perguntas têm resposta nos anos novos. As duas primeiras usam fronteiras anuais e os clusters formados entre 2018 e 2023.
 
 </Method>
 

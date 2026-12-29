@@ -11,8 +11,8 @@ const en: Copy = {
   works: {
     "tcc-pim": {
       word: "manaus",
-      ask: "could the free trade zone have helped Manaus and still cost Brazil too much?",
-      rule: "i compared 23 subsectors with the best practice observed among them, measured how much of the gap comes from scale and tracked productivity through 2025.",
+      ask: "which industries in the Manaus Free Trade Zone turn investment and tax incentives into revenue and jobs most efficiently?",
+      rule: "efficient compared with whom? optical averaged 100% technical efficiency within its cluster and 38.3% against the entire industrial pole.",
       then: "on my mac, i wanted to turn down a call without touching the music. that’s how timbr started.",
       near: ["the note on writing the equation before the code"],
       caption: "each line is one of the 23 subsectors. the dot shows how close it came to the best practice, 2018 to 2023 on average. five sit on the frontier, the solid line, and the dashed line marks the mean of 81.7%. move the pointer to read one.",
@@ -146,7 +146,7 @@ const en: Copy = {
     },
   },
   chapters: {
-    "tcc-pim": "five of the 23 subsectors i studied reached the technical frontier every year from 2018 to 2023. among them, scale efficiency was 14.5% in electronics and 95.9% in textiles.",
+    "tcc-pim": "i used data envelopment analysis (DEA) to measure the relative efficiency of 23 subsectors from 2018 to 2023. five reached the technical frontier every year.",
     saep: "every day, the system reads more than 35,000 public records and brings together texts that say the same thing in other words.",
     "sip-stance": "from january to october 2026, we classified 1,210,360 comments. today, only 2.3% go to the llm in sentiment analysis.",
     timbr: "timbr lives in the notch: a mixer, an equaliser and a record of the path the sound takes.",
@@ -289,7 +289,7 @@ const en: Copy = {
     onPage: "on this page",
     sections: { about: "about me", path: "career", method: "how i work", stack: "stack", activity: "github", languages: "languages" },
     story: [
-      ["i am from joão pessoa. while studying economics at the federal university of paraíba, ufpb, i spent a year as an economist intern at cinep, the state development company. in ", { to: "/lab/tcc-pim", text: "my undergraduate thesis" }, ", i tested whether a sector’s technology changes how we measure its efficiency. for example, the optical subsector averaged 100% efficiency against its peers and 38.3% against the whole industrial pole."],
+      ["i am from joão pessoa. while studying economics at the federal university of paraíba, ufpb, i spent a year as an economist intern at cinep, the state development company. in ", { to: "/lab/tcc-pim", text: "my undergraduate thesis" }, ", i looked at how the choice of peers affects measured efficiency. the optical subsector reached its cluster’s frontier all six years. against the entire manaus industrial pole, its technical efficiency averaged 38.3%."],
       ["before cinep, i worked at a digital product launch company in são paulo and co-founded nacional media in joão pessoa, a programmatic media agency for local businesses. running it meant other people's salaries depended on my decisions, and that taught me more about managing than any course. it happened as i was starting university, just before economics and data science took over."],
       ["then i joined innovatis, a consultancy that secures public funding and runs government projects. there, the question came from whoever needed to fund a project. an amendment and a programme could describe the same thing in different words. i built a ", { to: "/lab/saep", text: "search that brought the two texts together" }, " and showed the team where each result came from. that year i was named ", { to: "https://www.linkedin.com/posts/v1torres_fecho-2025-com-um-sentimento-forte-de-gratid%C3%A3o-share-7408542747587997697-ETth/", text: "employee of the year" }, ", by a vote of the whole company combined with performance criteria."],
       ["i was innovatis’s first data scientist. as demand for analysis grew, i built the data team and took on technical leadership. i also helped plan fieldwork, moved our services to a private aws network and automated deployments so we could ", { to: "/lab/infra-aws", text: "go back to a known version" }, "."],
@@ -323,7 +323,7 @@ const en: Copy = {
     restLabel: "and also",
     pairs: ["econometrics", "machine learning", "microeconomics", "macroeconomics"],
     rest: ["advanced programming in python", "data management and analysis", "mathematics", "master’s thesis"],
-    studyLinks: ["write the model before the code", "the research i did before coming"],
+    studyLinks: ["write the model before the code", "relative efficiency in industrial manaus"],
     work: "work",
     company: "santana inteligência política",
     workNote: "from march to october 2026, we delivered 679 reports and briefings to nine candidate teams. the four systems behind that work are still in production.",

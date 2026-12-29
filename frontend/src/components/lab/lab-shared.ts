@@ -66,7 +66,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       role: "b.sc. in economics · federal university of paraíba (ufpb)",
       period: period("ufpb", "en"),
       mark: "ufpb",
-      note: "empirical economics and policy evaluation in joão pessoa, where econometric rigor shaped how i frame data problems. includes my undergraduate thesis on tax-incentive efficiency across 23 subsectors of the manaus industrial pole, before moving to spain for my master’s in economics with data science at the university of alicante.",
+      note: "i studied empirical economics and policy evaluation at the federal university of paraíba in joão pessoa. my thesis compared how 23 subsectors of the manaus industrial pole turned investment and tax incentives into revenue and jobs. i later extended the analysis through 2025.",
     },
     independente: {
       name: "independent",
@@ -102,7 +102,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       role: "bacharelado em ciências econômicas · ufpb",
       period: period("ufpb", "pt-BR"),
       mark: "ufpb",
-      note: "economia empírica e avaliação de políticas públicas na universidade federal da paraíba, em joão pessoa, base de como estruturo problemas de dados. reúne meu tcc sobre a eficiência dos incentivos fiscais em 23 subsetores do polo industrial de manaus, antes da mudança para o mestrado em economics with data science na universidad de alicante.",
+      note: "na universidade federal da paraíba, em joão pessoa, estudei economia empírica e avaliação de políticas públicas. no tcc, comparei como 23 subsetores do polo industrial de manaus convertem investimento e incentivos fiscais em faturamento e emprego. depois, estendi a pesquisa até 2025.",
     },
     independente: {
       name: "independente",
@@ -138,7 +138,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       role: "grado en economía · universidad federal de paraíba (ufpb)",
       period: period("ufpb", "es"),
       mark: "ufpb",
-      note: "economía empírica y evaluación de políticas públicas en joão pessoa, la base con la que planteo problemas de datos. reúne mi tesis de grado sobre la eficiencia de los incentivos fiscales en 23 subsectores del polo industrial de manaus, antes de mudarme a españa para cursar el máster en economics with data science en la universidad de alicante.",
+      note: "estudié economía empírica y evaluación de políticas públicas en la universidad federal de paraíba, en joão pessoa. en mi trabajo de fin de grado comparé cómo 23 subsectores del polo industrial de manaus convierten la inversión y los incentivos fiscales en facturación y empleo. después amplié el análisis con datos hasta 2025.",
     },
     independente: {
       name: "independiente",

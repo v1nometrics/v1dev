@@ -871,7 +871,7 @@ body:has(dialog[open]){overflow:hidden}
 .pim-compare,.pim-audit{scroll-margin-top:88px;container-type:inline-size}
 .pim-board{background:#101820;color:#fbfaf2;padding:clamp(16px,4cqw,36px);--blue:#96d3ff}
 .pim-paths,.pim-pickers{display:flex;flex-wrap:wrap;gap:6px 24px}
-.pim-paths button{color:#bdcad5;border-bottom:1px solid transparent}
+.pim-paths button{min-width:36px;color:#bdcad5;border-bottom:1px solid transparent}
 .pim-paths button[aria-pressed=true],.pim-paths button:hover{color:var(--blue);border-color:currentColor}
 .pim-board :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .pim-pickers{margin:24px 0 16px}
@@ -1023,7 +1023,7 @@ body:has(dialog[open]){overflow:hidden}
 .cover[data-work=tcc-pim] .area{min-height:36px}
 .pim-cover{background:#101820;color:#fbfaf2;padding:5.75cqw;display:flex;flex-direction:column;justify-content:space-between;font:clamp(11px,3.2cqw,17px)/1.36 var(--mono);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
 .pc-head{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid #536473;padding-bottom:1.75cqw}
-.pc-head button{min-height:36px;color:#96d3ff;text-decoration:underline;text-underline-offset:4px}
+.pc-head button{min-width:36px;min-height:36px;text-align:right;color:#96d3ff;text-decoration:underline;text-underline-offset:4px}
 .pc-head button[aria-pressed=true]{color:#bdcad5;text-decoration:none}
 .pc-values{display:flex;justify-content:space-between;align-items:flex-end;margin-top:3cqw}
 .pc-values>div:first-of-type,.pc-plot g:first-of-type{color:#96d3ff}
@@ -1032,6 +1032,10 @@ body:has(dialog[open]){overflow:hidden}
 .pc-values div:last-child>span::before{content:"■"}
 .pc-values strong{display:block;font:480 13.4cqw/1.12 var(--sans);font-variant-numeric:tabular-nums;margin-top:1.8cqw;letter-spacing:-.065em}
 .pc-plot{position:relative;display:grid;grid-template-columns:repeat(6,1fr);height:46%;min-height:0;margin:3cqw 0 3cqw 3em}
+/* Give each of the six years a 36px target on the narrowest cover. */
+@container (max-width:282px){
+  .pc-plot{margin-inline:calc(3em - 8px) -8px}
+}
 .pc-axis{position:absolute;inset:0 100% 8cqw auto;width:3em;font-size:max(11px,.95em);color:#bdcad5;pointer-events:none}
 .pc-axis span{position:absolute;right:.45em;transform:translateY(-50%)}
 .pc-plot svg{position:absolute;width:100%;height:calc(100% - 8cqw);inset:0;pointer-events:none;fill:currentColor}

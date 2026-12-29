@@ -12,7 +12,7 @@ A ordem editorial, os tons, as ligações laterais e os caminhos moram em `front
 |---|---|---|
 | sip | monitoramento, comentários, pesquisas, relatórios | o trabalho atual, da coleta à entrega |
 | innovatis | emendas (saep), rotas, acesso, nuvem | a formação da equipe de dados e a infraestrutura |
-| pesquisa | manaus | a base em economia e o estudo de seis anos |
+| pesquisa | manaus | a análise de eficiência relativa no polo industrial, de 2018 a 2023, e a extensão até 2025 |
 | independente | timbr, leads, onboarding, porta a porta | produtos próprios e trabalho para duas empresas nos EUA, ambas anônimas |
 | colaborações | trecho, rasc | ferramentas criadas por outras pessoas |
 
@@ -69,7 +69,7 @@ Em cada projeto, a capa e a ficha têm a cor do trabalho; o texto volta ao papel
 Feitas com dados ou números reais:
 
 - **atlântico**: globo em tinta pontilhada sobre papel, no estilo das miniaturas; mesmos pontos de terra (`public/atlantic-land.bin`); joão pessoa e alicante nas coordenadas reais, com país ao lado.
-- **manaus**: eficiência técnica (DEA, VRS, média 2018–2023) dos 23 subsetores, ordenados contra a fronteira de 100%. Mostra a média (81,8%, linha tracejada) e quantos estão na fronteira (6/23). Os pontos correm até o valor com a rolagem; o ponteiro lê um subsetor. Cores pelos clusters do k-means.
+- **manaus** mostra na home a eficiência técnica relativa dos 23 subsetores (DEA, VRS, média de 2018 a 2023). A linha tracejada marca a média de 81,7% e cinco subsetores atingem a fronteira nos seis anos. As cores indicam os clusters do k-means. Na capa do estudo, o gráfico compara a eficiência de escala do Eletroeletrônico e do Têxtil, dois desses cinco subsetores.
 - **comentários**: 1.000 pontos, 23 em destaque (2,3%). A posição é decorativa.
 - **relatórios**: 679 folhas, uma por relatório ou ronda entregue. No corpo, `ReportSnapshots` simula três perfis com o mesmo saldo semanal e trajetórias diferentes. Os dados do exercício são fictícios. Toque, clique ou use as setas com foco no gráfico para comparar dias.
 

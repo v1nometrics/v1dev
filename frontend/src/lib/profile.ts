@@ -68,7 +68,7 @@ const places: Record<Locale, PathItem[]> = {
     {
       org: "ufpb",
       role: "bacharelado em ciências econômicas",
-      note: "no tcc, estudei a eficiência de 23 subsetores do polo industrial de manaus em transformar incentivos fiscais e investimentos em faturamento e empregos",
+      note: "no tcc, medi a eficiência relativa de 23 subsetores do polo industrial de manaus na conversão de investimento e incentivos fiscais em faturamento e emprego.",
       href: "/lab/tcc-pim",
       mark: "ufpb",
     },
@@ -125,7 +125,7 @@ const places: Record<Locale, PathItem[]> = {
       org: "ufpb · universidad federal de paraíba",
       role: "grado en economía",
       mark: "ufpb",
-      note: "en mi trabajo de fin de grado estudié la eficiencia con la que 23 subsectores industriales de manaus transforman los incentivos fiscales y la inversión en facturación y empleo",
+      note: "en mi trabajo de fin de grado medí la eficiencia relativa de 23 subsectores del polo industrial de manaus al convertir la inversión y los incentivos fiscales en facturación y empleo.",
       href: "/lab/tcc-pim",
     },
     {
@@ -181,7 +181,7 @@ const places: Record<Locale, PathItem[]> = {
       org: "ufpb · federal university of paraíba",
       role: "bachelor’s degree in economics",
       mark: "ufpb",
-      note: "for my thesis, i studied how efficiently 23 manufacturing subsectors in the manaus industrial district used tax incentives and investment to generate revenue and jobs",
+      note: "for my thesis, i measured the relative efficiency of 23 subsectors of the manaus industrial pole in turning investment and tax incentives into revenue and jobs.",
       href: "/lab/tcc-pim",
     },
     {

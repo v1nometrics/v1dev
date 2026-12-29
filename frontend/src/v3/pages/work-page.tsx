@@ -31,9 +31,9 @@ export function V3WorkPage({
   const c = copyFor(locale);
   const study = project.layout === "study";
   const chapters = {
-    "pt-BR": ["escala", "perfis", "produtividade", "incentivos", "conclusões", "método"],
-    en: ["scale", "profiles", "productivity", "incentives", "conclusions", "method"],
-    es: ["escala", "perfiles", "productividad", "incentivos", "conclusiones", "método"],
+    "pt-BR": ["eficiência", "perfis", "produtividade", "incentivos", "conclusões", "método"],
+    en: ["efficiency", "profiles", "productivity", "incentives", "conclusions", "method"],
+    es: ["eficiencia", "perfiles", "productividad", "incentivos", "conclusiones", "método"],
   }[locale];
   const chapterIds = ["eficiencia", "perfis", "produtividade", "dados", "conclusoes", "metodo"];
   const chartHint = {

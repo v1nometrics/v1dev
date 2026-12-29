@@ -1,5 +1,5 @@
 ---
-title: "Tax-incentive efficiency in the Manaus Industrial Pole"
+title: "Relative efficiency analysis of the Manaus Industrial Pole"
 group: "academico"
 org: "UFPB · economics"
 role: "author · advised by Prof. Dr. Aléssio Tony Cavalcanti de Almeida"
@@ -8,7 +8,22 @@ period: "2025 — 2026"
 order: 1
 layout: "study"
 stack: ["DEA (BCC/CCR)", "metafrontier", "global Malmquist", "k-means", "Python", "HiGHS"]
-summary: "Brazil extended the tax breaks through 2073. What should it ask in return from industries that differ so much? From 2018 to 2023, scale efficiency averaged 14.5% in Electronics and 95.9% in Textiles."
+summary: "I used data envelopment analysis (DEA) to measure the relative efficiency of 23 subsectors. From 2018 to 2023, scale efficiency averaged 14.5% in Electronics and 95.9% in Textiles."
+keywords:
+  - "data envelopment analysis"
+  - "technical efficiency"
+  - "scale efficiency"
+  - "tax incentives"
+  - "tax breaks"
+  - "Manaus Free Trade Zone"
+  - "ZFM"
+  - "ICMS"
+  - "total factor productivity"
+  - "industrial policy"
+  - "clustering"
+  - "technology gap"
+  - "production heterogeneity"
+  - "policy evaluation"
 metrics:
   - value: "23"
     label: "industrial subsectors"
@@ -35,11 +50,11 @@ links:
 
 <Lede>
 
-Does Brazil give up billions in tax revenue just to move factories from one state to another?
+Could the free trade zone have helped Manaus and still cost Brazil too much?
 
 </Lede>
 
-That criticism of the Manaus Free Trade Zone led me to my thesis. I take issue with “just”. Move a job from São Paulo to Manaus and Brazil gains zero jobs. Try telling the two families that nothing has changed. Shifting where people can find work is one of the aims of regional policy.
+“Does Brazil give up billions in tax revenue just to move factories from one state to another?” That criticism of the Manaus Free Trade Zone led me to my thesis. I take issue with “just”. Move a job from São Paulo to Manaus and Brazil gains zero jobs. Try telling the two families that nothing has changed. Shifting where people can find work is one of the aims of regional policy.
 
 <Note>
 
@@ -108,7 +123,9 @@ The auditors sampled seven cases in which officials set or revised manufacturing
 
 I think it’s a mistake to treat the importance of the industrial hub as a blanket justification for every tax break it receives.
 
-The data can’t tell me how many jobs would exist without the zone. They do let me compare 23 industrial subsectors. Given the same investment and state tax refunds, which ones could have earned more revenue and employed more people at the same time?
+Even an efficient factory might receive a tax break it never needed. Perhaps it would have installed the same production line in Manaus and hired the same people without it. SUFRAMA’s data can’t tell me what would have happened in that case.
+
+My [aim in the thesis (PT)](https://v1nometrics.github.io/tcc-pim-resultados/originais/tcc-ufpb-2026.pdf#page=17) was to measure the **relative efficiency** of the 23 subsectors. For each subsector, I asked whether it could have earned more revenue and employed more people at the same time without any increase in investment or refunds of ICMS, a Brazilian state tax on goods and services.
 
 </Side>
 </Split>
@@ -116,22 +133,22 @@ The data can’t tell me how many jobs would exist without the zone. They do let
 
 <PimPath />
 
-<Chapter id="eficiencia" n="01" label="Efficiency and scale" title="On the frontier, but at what scale?">
+<Chapter id="eficiencia" n="01" label="Relative efficiency and scale" title="Efficient compared with whom?">
 
 <Split>
 <Side>
 
 <Lede>
 
-An efficient factory may well be getting a tax break it doesn’t need. Suppose it would have installed the same production line in Manaus and hired the same people without it.
+I used the subsectors of the Manaus Industrial Pole itself as the benchmark. Five reached the technical frontier every year from 2018 to 2023. They were Miscellaneous, Two-wheelers, Electronics, Timber and Textiles.
 
 </Lede>
 
-The two lines on the cover show scale efficiency. The 14.5% for Electronics doesn’t mean it wasted the other 85.5% of its tax breaks. I compared each subsector twice, changing how I accounted for the size of the operation.
+The frontier represents the best practice I observed each year. I used **data envelopment analysis (DEA)** to compare each subsector with combinations of its peers. In **67 of 137 observations**, no combination could raise revenue and employment by the same proportion without requiring more investment or a larger ICMS refund. Those observations scored 1. Giving each subsector equal weight, I found a mean technical efficiency of **81.7%**.
 
-Data envelopment analysis (DEA) compares revenue and jobs against investment and ICMS rebates. ICMS is a Brazilian state tax on goods and services. In **67 of 137 observations**, no mix of peers could increase both outputs proportionally with those resources.
+That comparison allows for variable returns to scale (VRS). I ran it again under constant returns to scale (CRS), allowing each peer’s output to vary in proportion to its inputs.
 
-With variable returns (VRS), the comparison allows for differences in size. With constant returns (CRS), it asks what would be possible if output could change in the same proportion as inputs.
+Compare Electronics with Textiles. Both scored 1 for technical efficiency under VRS in all six years. Yet **scale efficiency** averaged 14.5% in Electronics and 95.9% in Textiles. It would be a mistake to conclude that Electronics wasted 85.5% of its tax breaks.
 
 <Note>
 
@@ -154,9 +171,9 @@ Table 7 of the thesis and Annex B of the paper report **13.8%** for Electronics.
 
 ### What changes when we change the peers?
 
-Using the December 2023 edition, Leather Goods scored 0.224 for that year both against the entire industrial pole and within its own cluster. Even peers with similar profiles achieved better results.
+I first compared Optical with subsectors that had similar production profiles, its *cluster*, and then with the whole industrial pole. In 2023, Optical scored **1 within its cluster and 0.371 against the pole**. I kept its investment, ICMS refund, revenue and employment figures exactly the same. All I changed was which peers could serve as benchmarks.
 
-Optical went from 0.371 to 1. The gap appeared only when the comparison included the entire pole. In Chemicals, the choice of peers explains only part of the gap.
+Leather Goods scored 0.224 in both comparisons. Even among subsectors with similar profiles, some achieved better results. In Chemicals, the choice of peers explains part of the gap. I used the December 2023 edition for all three cases.
 
 [Examine the 23 scores for 2023 on the panel (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=dea&ano=2023#dados)
 
@@ -174,7 +191,7 @@ Optical went from 0.371 to 1. The gap appeared only when the comparison included
 
 ### What about 2024 and 2025?
 
-I repeated both comparisons with the two new years in the October 2026 edition, keeping the thesis clusters. Electronics, Textiles and Two-wheelers stayed on the technical frontier. Mean efficiency was **0.838** in both years, against 0.840 for 2021–2023 in the same edition.
+I repeated both comparisons with the two new years in the October 2026 edition, keeping the thesis clusters. Electronics, Textiles and Two-wheelers stayed on the technical frontier. Technical efficiency across the 23 subsectors averaged **0.838** in 2024–2025, compared with 0.840 in 2021–2023 in the same edition.
 
 Scale still accounts for most of the distance: **86%**, against 81% in the thesis. Mean scale efficiency fell from 0.475 in 2021–2023 to 0.382. Before reading that as a decline, I checked which peers set the benchmark. With 49 employees and almost no ICMS refund in 2024, Toys became the scale benchmark for 18 of the other 22 subsectors. Without Toys and Leather Goods, the others’ mean scale efficiency stops falling, and the scale share drops to 79%.
 
@@ -239,9 +256,11 @@ The three ratios are investment and payroll per worker, and refunded ICMS per re
 
 ### Who should I compare Optical with?
 
-Optical reached the frontier of its capital-intensive group in all six years. Its mean efficiency fell to 0.383 when I compared it with the entire industrial pole. How much did the choice of five peers matter?
+From 2018 to 2023, technical efficiency in Optical averaged **100% within the capital-intensive cluster and 38.3% against the entire industrial pole**. In the [comparison tool](#comparar), select “Technology gap” and compare “Within cluster” with “Technical · VRS”.
 
-I divided each subsector’s efficiency against the whole pole by its efficiency within its group. This technology gap ratio (TGR) equals 1 when the scores coincide. I kept Optical in place and tried every way to choose five of the other 20 candidates. The study group was **one of 534 that gave the lowest ratio**. For Chemicals, the original peers gave a ratio close to the average across all choices.
+The frontier for the whole pole encompasses the production possibilities of all the clusters. This is the **metafrontier**. I divided each subsector’s score against it by its score within its own cluster. This technology gap ratio (TGR) equals 1 when the scores coincide.
+
+How much did the choice of five peers matter for Optical? I kept Optical in place and tried every way to choose five of the other 20 candidates. The original set of peers was **one of 534 that gave the lowest ratio**. For Chemicals, the original peers gave a ratio close to the average across all choices.
 
 </Side>
 <Visual>
@@ -325,7 +344,9 @@ Thesis · pp. 40–43 and 51 · figure 16 &nbsp;/&nbsp; Paper · sections 5.2, 5
 
 <Lede>
 
-From 2018 to 2023, productivity grew by a geometric mean of **1.6% per annual transition** across 23 subsectors. In the paper I used one production frontier for all six years. My thesis had reported a 16.6% decline. What accounts for the difference?
+A subsector can become more productive and still fall further behind the frontier if its peers improve faster. To track **total factor productivity** in the paper, I used the global Malmquist index, with a common benchmark for all six years.
+
+From 2018 to 2023, the geometric mean gain across the 23 subsectors was **1.6% per annual transition**. My thesis had reported a 16.6% decline. What accounts for the difference?
 
 </Lede>
 
@@ -493,17 +514,17 @@ Paper · Table 1 and sections 4.1 and 5.1 &nbsp;/&nbsp; [Federal items · PDF pp
 
 <Lede>
 
-If a factory automates its production line, brings in more revenue and employs fewer people, it may have made a sound investment. Was it a good deal for the state that gave up the tax revenue?
+In 2024 and 2025, Furniture lagged behind its peers within its own cluster. Optical reached its cluster’s frontier. For Furniture, I would look into production processes. For Optical, I would investigate access to technology.
 
 </Lede>
 
-I would judge each industry by the promise that earned it the tax break. If the promise was jobs, I want to see the employment figures, how long the jobs lasted and what they paid. If it was innovation, what technology did the team in Manaus learn to use or develop by meeting its research spending requirement?
+The relative efficiency analysis informed the proposal in my paper. I would track performance by production profile using the data SUFRAMA already publishes. I repeated the assessment for 2024 and 2025, keeping the thesis clusters. Scale still accounted for most of the distance to the frontier.
 
-When an industry falls short of its target, the government should have to explain publicly why it’s worth keeping the tax break on the same terms.
+What outcome justifies the tax break? If a factory automates its production line, brings in more revenue and employs fewer people, it may have made a sound investment. Was it a good deal for the state that gave up the tax revenue?
 
-In the paper I proposed tracking outcomes by production profile, using the data SUFRAMA already publishes. I repeated the assessment for 2024 and 2025, keeping the thesis clusters. Scale still accounts for most of the gap. Some subsectors trail the peers in their own cluster. Others reach their cluster’s frontier but not the pole’s.
+If the promise was jobs, I want to know how many lasted, for how long and at what pay. If it was innovation, what technology did the team in Manaus learn to use or develop? When an industry falls short of its target, the government should explain publicly why it’s worth keeping the tax break on the same terms.
 
-I would track the average alongside the number of subsectors where growth accelerated. After 2023, average growth picked up while only 11 of 23 subsectors gained speed. The next full year of data will let us test whether that acceleration spreads.
+I would also track how many subsectors picked up speed. Average productivity growth accelerated after 2023, but only 11 of the 23 subsectors saw faster growth.
 
 <Note>
 
@@ -565,7 +586,7 @@ Read the [thesis, UFPB, 2026 (PDF, 73 pages, PT) ↓](https://v1nometrics.github
 
 <Method title="Evaluation design">
 
-The central question is how much revenue and employment each subsector achieved with its available investment and state tax incentive.
+The relative efficiency analysis compares each subsector’s revenue and employment with what its peers achieved in the same year, given its investment and ICMS refund.
 
 It is an **ex post** evaluation combining efficiency analysis, outcome evaluation and administrative data. **It is not an impact evaluation.** The design is observational and there is no exogenous variation in the incentives, so it estimates neither a counterfactual nor a causal effect. Three evaluation questions organise the work:
 

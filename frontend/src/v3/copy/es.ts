@@ -11,8 +11,8 @@ const es: Copy = {
   works: {
     "tcc-pim": {
       word: "manaus",
-      ask: "¿puede la Zona Franca haber beneficiado a Manaus y aun así salirle demasiado cara a Brasil?",
-      rule: "comparé 23 subsectores con la mejor práctica observada entre ellos, medí cuánto de la distancia viene de la escala y seguí la productividad hasta 2025.",
+      ask: "¿qué industrias de la Zona Franca de Manaus convierten la inversión y los incentivos fiscales en facturación y empleo con mayor eficiencia?",
+      rule: "¿eficiente en comparación con quién? la eficiencia técnica media de Óptica fue del 100 % en su propio clúster y del 38,3 % frente al conjunto del polo.",
       then: "en mi mac quería bajar el volumen de una llamada sin tocar la música. así nació timbr.",
       near: ["la nota sobre escribir la ecuación antes del código"],
       caption: "cada línea es uno de los 23 subsectores. el punto muestra cuánto se acercó a la mejor práctica, en promedio de 2018 a 2023. cinco están en la frontera, la línea continua, y la línea discontinua marca la media de 81,7%. pasa el puntero para leer uno.",
@@ -146,7 +146,7 @@ const es: Copy = {
     },
   },
   chapters: {
-    "tcc-pim": "cinco de los 23 subsectores que estudié alcanzaron la frontera técnica cada año entre 2018 y 2023. entre ellos, la eficiencia de escala fue del 14,5\u00a0% en electrónica y del 95,9\u00a0% en el textil.",
+    "tcc-pim": "usé el análisis envolvente de datos (DEA) para medir la eficiencia relativa de 23 subsectores entre 2018 y 2023. cinco alcanzaron la frontera técnica los seis años.",
     saep: "cada día, el sistema lee más de 35.000 registros públicos y acerca textos que dicen lo mismo con otras palabras.",
     "sip-stance": "de enero a octubre de 2026 clasificamos 1.210.360 comentarios. hoy, solo el 2,3% pasa por el llm en el análisis de sentimiento.",
     timbr: "timbr vive en el notch: un mezclador, un ecualizador y el registro del camino del sonido.",
@@ -289,7 +289,7 @@ const es: Copy = {
     onPage: "en esta página",
     sections: { about: "quién soy", path: "trayectoria", method: "cómo trabajo", stack: "stack", activity: "github", languages: "idiomas" },
     story: [
-      ["soy de joão pessoa. mientras estudiaba economía en la universidad federal de paraíba, la ufpb, pasé un año como economista en prácticas en cinep, la compañía de desarrollo del estado. en ", { to: "/lab/tcc-pim", text: "mi trabajo de fin de grado" }, ", estudié cómo cambia la medición de la eficiencia según la tecnología de cada sector. por ejemplo, la eficiencia media del subsector óptico fue del 100 % dentro de su grupo y del 38,3 % frente al conjunto del polo."],
+      ["soy de joão pessoa. mientras estudiaba economía en la universidad federal de paraíba, la ufpb, pasé un año como economista en prácticas en cinep, la compañía de desarrollo del estado. en ", { to: "/lab/tcc-pim", text: "mi trabajo de fin de grado" }, ", estudié cómo influye la elección de los pares en la medida de la eficiencia. el subsector de óptica alcanzó la frontera de su clúster los seis años. frente al conjunto del polo industrial de manaus, su eficiencia técnica media fue del 38,3 %."],
       ["antes de cinep, pasé por una empresa de lanzamientos digitales en são paulo y cofundé en joão pessoa nacional media, una agencia de publicidad programática para empresas locales. allí, el sueldo de otras personas dependía de mis decisiones, y eso me enseñó más sobre gestión que cualquier curso. fue cuando empezaba la universidad, poco antes de que la economía y la ciencia de datos lo ocuparan todo."],
       ["después entré en innovatis, una consultora que capta fondos públicos y ejecuta proyectos gubernamentales. allí, la pregunta venía de quien necesitaba financiar un proyecto. una enmienda y un programa podían describir lo mismo con palabras distintas. construí una ", { to: "/lab/saep", text: "búsqueda que acercaba los dos textos" }, " y mostraba al equipo de dónde salía cada resultado. ese año me eligieron ", { to: "https://www.linkedin.com/posts/v1torres_fecho-2025-com-um-sentimento-forte-de-gratid%C3%A3o-share-7408542747587997697-ETth/", text: "empleado del año" }, ", en una votación de toda la empresa sumada a criterios de desempeño."],
       ["en innovatis, fui el primer científico de datos de la empresa. al crecer la demanda de análisis, formé el equipo de datos y asumí la dirección técnica. también ayudé a planificar el trabajo de campo, llevé nuestros servicios a una red propia en aws y automaticé los despliegues para poder ", { to: "/lab/infra-aws", text: "volver a una versión conocida" }, "."],
@@ -323,7 +323,7 @@ const es: Copy = {
     restLabel: "y además",
     pairs: ["econometría", "machine learning", "microeconomía", "macroeconomía"],
     rest: ["programación avanzada en python", "gestión y análisis de datos", "matemáticas", "trabajo de fin de máster"],
-    studyLinks: ["escribir el modelo antes del código", "la investigación que hice antes de venir"],
+    studyLinks: ["escribir el modelo antes del código", "eficiencia relativa en el polo de manaus"],
     work: "trabajo",
     company: "santana inteligência política",
     workNote: "de marzo a octubre de 2026 entregamos 679 informes y resúmenes a nueve equipos de candidatos. los cuatro sistemas que sostienen ese trabajo siguen en producción.",

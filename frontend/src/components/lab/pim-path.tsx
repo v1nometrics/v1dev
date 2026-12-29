@@ -9,7 +9,7 @@ const copy = {
     heading: "Como a pesquisa avançou",
     edition: "Citar a edição 2026.3",
     steps: [
-      ["TCC · UFPB · 2026", "Escala", "No TCC, comparei 23 subsetores entre 2018 e 2023. Por que a eficiência de escala variava tanto entre subsetores na fronteira técnica?"],
+      ["TCC · UFPB · 2026", "Eficiência relativa", "Comparei 23 subsetores de 2018 a 2023. Como o Eletroeletrônico e o Têxtil podiam empatar em eficiência técnica e ficar tão distantes em eficiência de escala?"],
       ["Artigo · 2026", "Produtividade", "Para acompanhar a mudança de um ano para outro, usei a mesma referência nos seis anos. Assim pude comparar 114 transições."],
       ["Nota · dez. 2026", "Revisões", "Comparei 33 cadernos da SUFRAMA para medir quanto os resultados do TCC dependem da edição dos dados."],
       ["Extensão · dez. 2026", "Novos anos", "Com 2024 e 2025 completos, refiz as perguntas do TCC. Também investiguei quem puxou a aceleração da produtividade e quanto a resposta depende da medida de emprego."],
@@ -22,7 +22,7 @@ const copy = {
     parts: {
       title: "De onde vem a distância?",
       legend: "Parcela média da distância até a fronteira CRS",
-      keys: ["dentro do grupo", "entre grupos", "escala"],
+      keys: ["dentro do cluster", "entre clusters", "escala"],
       rows: ["TCC · 2018–2023", "Caderno de out. 2026 · 2021–2023", "Caderno de out. 2026 · 2024–2025", "2024–2025 sem Brinquedos e Couros"],
       caption: "Em cada subsetor e ano, o escore CRS é o produto das três parcelas. Em logaritmos, elas somam a distância total. Cada subsetor tem o mesmo peso.",
       data: "Abrir as parcelas em CSV",
@@ -51,7 +51,7 @@ const copy = {
     heading: "How the research evolved",
     edition: "Cite edition 2026.3 (PT)",
     steps: [
-      ["Thesis · UFPB · 2026", "Scale", "I compared 23 subsectors from 2018 to 2023. Electronics and Textiles reached the frontier every year. Why did their scale efficiency differ so much?"],
+      ["Thesis · UFPB · 2026", "Relative efficiency", "I compared 23 subsectors from 2018 to 2023. How could Electronics and Textiles tie on technical efficiency yet differ so much in scale efficiency?"],
       ["Paper · 2026", "Productivity", "I used one benchmark for all six years to track changes from one year to the next. That gave me 114 annual transitions to compare."],
       ["Note · Dec 2026", "Revisions", "I compared 33 editions of SUFRAMA’s statistics to measure how much the thesis results depend on the data edition."],
       ["Extension · Dec 2026", "Two more years", "With full data for 2024 and 2025, I asked the thesis questions again. I also looked at which subsectors drove faster growth and how the definition of employment affected the answer."],
@@ -64,7 +64,7 @@ const copy = {
     parts: {
       title: "Where does the distance come from?",
       legend: "Average share of the distance to the CRS frontier",
-      keys: ["within the group", "between groups", "scale"],
+      keys: ["within the cluster", "between clusters", "scale"],
       rows: ["Thesis · 2018–2023", "Oct 2026 edition · 2021–2023", "Oct 2026 edition · 2024–2025", "2024–2025 without Toys and Leather Goods"],
       caption: "For each subsector and year, the CRS score is the product of the three components. In logarithms, they add up to the total distance. Each subsector has equal weight.",
       data: "Open the shares (CSV, PT)",
@@ -93,7 +93,7 @@ const copy = {
     heading: "Cómo avanzó la investigación",
     edition: "Citar la edición 2026.3 (PT)",
     steps: [
-      ["Tesis · UFPB · 2026", "Escala", "Comparé 23 subsectores de 2018 a 2023. Electrónica y Textil alcanzaron la frontera cada año. ¿Por qué era tan distinta su eficiencia de escala?"],
+      ["Tesis · UFPB · 2026", "Eficiencia relativa", "Comparé 23 subsectores entre 2018 y 2023. ¿Cómo podían Electrónica y Textil empatar en eficiencia técnica y diferir tanto en eficiencia de escala?"],
       ["Artículo · 2026", "Productividad", "Para seguir los cambios de un año a otro, usé la misma referencia durante los seis años. Así pude comparar 114 transiciones."],
       ["Nota · dic. 2026", "Revisiones", "Comparé 33 ediciones de las estadísticas de la SUFRAMA para medir cuánto dependen los resultados de la tesis de la edición de los datos."],
       ["Extensión · dic. 2026", "Dos años más", "Con los datos completos de 2024 y 2025, volví a plantear las preguntas de la tesis. También estudié qué subsectores impulsaron la aceleración y cómo influye la definición de empleo."],
@@ -106,7 +106,7 @@ const copy = {
     parts: {
       title: "¿De dónde viene la distancia?",
       legend: "Parte media de la distancia hasta la frontera CRS",
-      keys: ["dentro del grupo", "entre grupos", "escala"],
+      keys: ["dentro del clúster", "entre clústeres", "escala"],
       rows: ["Tesis · 2018–2023", "Edición de oct. 2026 · 2021–2023", "Edición de oct. 2026 · 2024–2025", "2024–2025 sin Juguetes ni Artículos de cuero"],
       caption: "En cada subsector y año, la puntuación CRS es el producto de los tres componentes. En logaritmos, suman la distancia total. Cada subsector tiene el mismo peso.",
       data: "Abrir los componentes en CSV (PT)",

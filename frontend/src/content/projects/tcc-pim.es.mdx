@@ -1,5 +1,5 @@
 ---
-title: "Eficiencia de los incentivos fiscales en el polo industrial de Manaus"
+title: "Análisis de eficiencia relativa en el Polo Industrial de Manaus"
 group: "academico"
 org: "UFPB · economía"
 role: "autor · tutor: Prof. Dr. Aléssio Tony Cavalcanti de Almeida"
@@ -7,8 +7,23 @@ status: "completed"
 period: "2025 — 2026"
 order: 1
 layout: "study"
-stack: ["DEA (BCC/CCR)", "metafrontier", "global Malmquist", "k-means", "Python", "HiGHS"]
-summary: "Brasil prorrogó los incentivos hasta 2073. ¿Qué debería exigir a cambio a industrias tan distintas? Entre 2018 y 2023, la eficiencia media de escala fue del 14,5 % en Electrónica y del 95,9 % en Textil."
+stack: ["DEA (BCC/CCR)", "metafrontera", "Malmquist global", "k-means", "Python", "HiGHS"]
+summary: "Medí la eficiencia relativa de 23 subsectores con el análisis envolvente de datos (DEA). Entre 2018 y 2023, la eficiencia media de escala fue del 14,5 % en Electrónica y del 95,9 % en Textil."
+keywords:
+  - "análisis envolvente de datos"
+  - "eficiencia técnica"
+  - "eficiencia de escala"
+  - "incentivos fiscales"
+  - "Zona Franca de Manaus"
+  - "ZFM"
+  - "ICMS"
+  - "productividad total de los factores"
+  - "política industrial"
+  - "clústeres"
+  - "brecha tecnológica"
+  - "heterogeneidad productiva"
+  - "evaluación de políticas públicas"
+  - "metafrontier"
 metrics:
   - value: "23"
     label: "subsectores industriales"
@@ -35,11 +50,11 @@ links:
 
 <Lede>
 
-¿Renuncia Brasil a recaudar miles de millones de reales solo para trasladar fábricas de un estado a otro?
+¿Puede la Zona Franca haber beneficiado a Manaus y aun así salirle demasiado cara a Brasil?
 
 </Lede>
 
-Esa crítica a la Zona Franca de Manaus me llevó a escribir mi trabajo de fin de grado. Discrepo de ese «solo». Si un puesto de trabajo se traslada de São Paulo a Manaus, el saldo de empleos nuevos en Brasil es cero. A ver quién les dice a las dos familias que nada ha cambiado. Redistribuir el empleo por el territorio es uno de los objetivos de la política regional.
+«¿Renuncia Brasil a recaudar miles de millones de reales solo para trasladar fábricas de un estado a otro?». Esa crítica a la Zona Franca de Manaus me llevó a escribir mi trabajo de fin de grado. Discrepo de ese «solo». Si un puesto de trabajo se traslada de São Paulo a Manaus, el saldo de empleos nuevos en Brasil es cero. A ver quién les dice a las dos familias que nada ha cambiado. Redistribuir el empleo por el territorio es uno de los objetivos de la política regional.
 
 <Note>
 
@@ -108,7 +123,9 @@ La [Superintendencia de la Zona Franca de Manaus (PT)](https://www.gov.br/sufram
 
 A mi juicio, el error está en usar la importancia del polo para justificar de una vez todos los incentivos que recibe.
 
-Los datos no me dicen cuántos empleos habría sin la Zona Franca. Sí me permiten comparar 23 subsectores del polo. Con la misma inversión y la misma devolución del ICMS, ¿cuáles podrían haber facturado más y empleado a más personas a la vez?
+Incluso una fábrica eficiente puede recibir un incentivo que no necesitaba. Quizá habría instalado la misma línea en Manaus y contratado a las mismas personas sin la ayuda. Los datos de la SUFRAMA no me dicen qué habría ocurrido en ese caso.
+
+Mi [objetivo en la tesis (PT)](https://v1nometrics.github.io/tcc-pim-resultados/originais/tcc-ufpb-2026.pdf#page=17) fue medir la **eficiencia relativa** de los 23 subsectores. Para cada subsector me pregunté si habría podido facturar más y dar empleo a más personas a la vez sin aumentar la inversión ni la devolución del ICMS, un impuesto estatal brasileño.
 
 </Side>
 </Split>
@@ -116,22 +133,22 @@ Los datos no me dicen cuántos empleos habría sin la Zona Franca. Sí me permit
 
 <PimPath />
 
-<Chapter id="eficiencia" n="01" label="Eficiencia y escala" title="En la frontera, pero ¿a qué escala?">
+<Chapter id="eficiencia" n="01" label="Eficiencia relativa y escala" title="¿Eficiente en comparación con quién?">
 
 <Split>
 <Side>
 
 <Lede>
 
-Una fábrica puede ser eficiente y el incentivo que recibe, prescindible. Imaginemos que, incluso sin la ayuda, habría instalado la misma línea de producción en Manaus y contratado a las mismas personas.
+Tomé como referencia los propios subsectores del polo. Cinco alcanzaron la frontera técnica todos los años entre 2018 y 2023. Fueron Diversos, Vehículos de dos ruedas, Electrónica, Madera y Textil.
 
 </Lede>
 
-Las dos líneas de la portada muestran la eficiencia de escala. El 14,5 % de Electrónica no significa que malgastara el 85,5 % restante del incentivo. Comparé cada subsector dos veces, cambiando la forma de tener en cuenta el tamaño de la operación.
+La frontera representa la mejor práctica que observé cada año. Usé el **análisis envolvente de datos (DEA)** para comparar cada subsector con combinaciones de sus pares. En **67 de las 137 observaciones**, ninguna combinación permitía aumentar la facturación y el empleo en la misma proporción sin exigir más inversión o una mayor devolución del ICMS. En esos casos, la puntuación fue 1. Al dar el mismo peso a cada subsector, obtuve una eficiencia técnica media del **81,7 %**.
 
-El análisis envolvente de datos (DEA) compara facturación y empleo con la inversión y las devoluciones del ICMS, un impuesto estatal brasileño. En **67 de las 137 observaciones**, ninguna combinación de pares permitía aumentar ambos resultados en la misma proporción con esos recursos.
+Hasta aquí admití rendimientos variables a escala (VRS). Repetí el cálculo con rendimientos constantes a escala (CRS), permitiendo que la producción de cada referencia variara en la misma proporción que los recursos.
 
-Con rendimientos variables (VRS), la comparación admite diferencias de tamaño. Con rendimientos constantes (CRS), pregunta qué sería posible si la producción pudiera variar en la misma proporción que los insumos.
+Fíjate en Electrónica y Textil en el comparador. Ambos obtuvieron un 1 en eficiencia técnica con VRS los seis años. La **eficiencia de escala** media fue del 14,5 % en Electrónica y del 95,9 % en Textil. Sería un error concluir que Electrónica malgastó el 85,5 % del incentivo.
 
 <Note>
 
@@ -154,9 +171,9 @@ La tabla 7 de la tesis y el anexo B del artículo indican un **13,8 %** para El
 
 ### ¿Qué cambia al elegir otros pares?
 
-Con los datos de la edición de diciembre de 2023, Artículos de cuero obtuvo 0,224 ese año tanto frente al polo como dentro de su propio grupo. Incluso entre sus pares de perfil similar había mejores resultados.
+Comparé Óptica primero con los subsectores de perfil productivo similar, su *clúster*, y después con el polo entero. En 2023, Óptica obtuvo **1 en su clúster y 0,371 frente al polo**. Mantuve las mismas cifras de inversión, devolución del ICMS, facturación y empleo. Solo cambié qué subsectores podían servir de referencia.
 
-Óptica pasó de 0,371 a 1. La brecha solo aparece al ampliar la comparación al polo entero. En Química, el cambio de referencia explica parte de la diferencia.
+Artículos de cuero obtuvo 0,224 en ambas comparaciones. Incluso entre los subsectores con un perfil similar, algunos consiguieron mejores resultados. En Química, la elección de los pares explica parte de la brecha. Usé la edición de diciembre de 2023 en los tres casos.
 
 [Examinar las 23 puntuaciones de 2023 en el panel (PT) ↗](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=dea&ano=2023#dados)
 
@@ -174,7 +191,7 @@ Con los datos de la edición de diciembre de 2023, Artículos de cuero obtuvo 0,
 
 ### ¿Y con 2024 y 2025?
 
-Repetí las dos comparaciones con los años nuevos de la edición de octubre de 2026 y mantuve los grupos de la tesis. Electrónica, Textil y Dos ruedas siguieron en la frontera técnica. La eficiencia media fue **0,838** en ambos años, frente a 0,840 en 2021–2023 en la misma edición.
+Repetí las dos comparaciones con los dos años nuevos de la edición de octubre de 2026 y mantuve los clústeres de la tesis. Electrónica, Textil y Vehículos de dos ruedas siguieron en la frontera técnica. La eficiencia técnica media de los 23 subsectores fue de **0,838** en 2024–2025, frente a 0,840 en 2021–2023 en la misma edición.
 
 La escala sigue explicando la mayor parte de la distancia: **86%**, frente al 81% de la tesis. La eficiencia de escala media bajó de 0,475 en 2021–2023 a 0,382. Antes de leerlo como un deterioro, busqué quién servía de referencia. Con 49 empleados y una devolución de ICMS casi nula en 2024, Juguetes pasó a ser la referencia de escala de 18 de los otros 22 subsectores. Sin Juguetes ni Artículos de cuero, la escala media de los demás deja de caer y la parte de la escala baja al 79%.
 
@@ -239,9 +256,11 @@ El agrupamiento utiliza inversión y salarios por trabajador e ICMS devuelto por
 
 ### ¿Con quién comparar el subsector de Óptica?
 
-Óptica alcanzó la frontera del grupo intensivo en capital durante los seis años. Frente al conjunto del polo, su eficiencia media bajó a 0,383. Quise averiguar cuánto pesaba la elección de los otros cinco subsectores.
+Entre 2018 y 2023, la eficiencia técnica media de Óptica fue del **100 % en el clúster intensivo en capital y del 38,3 % frente al conjunto del polo**. En el [comparador](#comparar), elige «Brecha tecnológica» y compara «En el clúster» con «Técnica · VRS».
 
-Dividí la eficiencia de cada subsector frente al polo por su eficiencia dentro del grupo. Esta razón de brecha tecnológica (TGR) vale 1 cuando ambas coinciden. Mantuve a Óptica en el grupo y probé todas las formas de elegir a cinco de los otros 20 candidatos. El grupo del estudio fue **uno de los 534 que dieron el mínimo**. En Química, el grupo original quedó cerca de la media de las alternativas.
+La frontera del polo reúne las posibilidades de producción de todos los clústeres. Es la **metafrontera**. Dividí la puntuación de cada subsector frente a ella por su puntuación dentro del propio clúster. Esta razón de brecha tecnológica (TGR) vale 1 cuando ambas coinciden.
+
+¿Cuánto depende el resultado de Óptica de los otros cinco subsectores? Mantuve a Óptica y probé todas las formas de elegir a cinco de los otros 20 candidatos. La combinación del estudio fue **una de las 534 que dieron el mínimo**. En Química, el resultado original quedó cerca de la media de las alternativas.
 
 </Side>
 <Visual>
@@ -325,7 +344,9 @@ Trabajo · pp. 40–43 y 51 · figura 16 &nbsp;/&nbsp; Artículo · secciones 5.
 
 <Lede>
 
-De 2018 a 2023, la productividad de los 23 subsectores creció un **1,6 % por transición anual** en media geométrica. En el artículo usé una sola frontera de producción para los seis años. En la tesis había obtenido una caída del 16,6 %. ¿A qué se debe la diferencia?
+Un subsector puede aumentar su productividad y aun así alejarse de la frontera si sus pares avanzan más deprisa. Para seguir la **productividad total de los factores**, en el artículo usé el índice de Malmquist global, con una referencia común para los seis años.
+
+Entre 2018 y 2023, la media geométrica del crecimiento de los 23 subsectores fue del **1,6 % por transición anual**. En la tesis había obtenido una caída del 16,6 %. ¿A qué se debe la diferencia?
 
 </Lede>
 
@@ -493,17 +514,17 @@ Artículo · tabla 1 y secciones 4.1 y 5.1 &nbsp;/&nbsp; [Partidas federales · 
 
 <Lede>
 
-Si una fábrica automatiza la línea de producción, factura más y emplea a menos personas, quizá haya hecho un buen negocio. ¿Y el estado que renunció a recaudar el impuesto?
+En 2024 y 2025, Muebles quedó por detrás de sus pares del mismo clúster. Óptica alcanzó la frontera del suyo. En el primer caso, investigaría los procesos de producción. En el segundo, el acceso a la tecnología.
 
 </Lede>
 
-A cada sector le exigiría lo que justificó el incentivo. Si la promesa era empleo, al rendir cuentas quiero saber cuántos puestos se mantuvieron, cuánto duraron y con qué salario. Si era innovación, ¿qué tecnología llegó a dominar el equipo de Manaus tras cumplir su obligación de invertir en investigación?
+El análisis de eficiencia relativa orientó mi propuesta en el artículo. Seguiría los resultados por perfil productivo con los datos que la SUFRAMA ya publica. Repetí la evaluación en 2024 y 2025 con los clústeres de la tesis. La escala siguió explicando la mayor parte de la distancia hasta la frontera.
 
-Cuando un sector incumple su objetivo, el Gobierno debería explicar en público por qué merece la pena mantener el incentivo en las mismas condiciones.
+¿Qué resultado justifica el incentivo fiscal? Si una fábrica automatiza la línea de producción, factura más y emplea a menos personas, quizá haya hecho un buen negocio. ¿Y el estado que renunció a recaudar el impuesto?
 
-En el artículo propuse seguir los resultados por perfil productivo con los datos que la SUFRAMA ya publica. Repetí la evaluación con 2024 y 2025 y mantuve los clústeres de la tesis. La escala sigue explicando la mayor parte de la distancia. Algunos subsectores quedan por detrás de sus pares del mismo clúster. Otros alcanzan la frontera del clúster, pero no la del polo.
+Si la promesa era empleo, quiero saber cuántos puestos se mantuvieron, cuánto duraron y con qué salario. Si era innovación, ¿qué tecnología llegó a dominar el equipo de Manaus? Cuando un sector incumple su objetivo, el Gobierno debería explicar en público por qué merece la pena mantener el incentivo en las mismas condiciones.
 
-Seguiría la media del polo junto con el número de subsectores que aceleraron. Después de 2023, el ritmo medio aumentó y solo 11 de los 23 crecieron más deprisa. Con otro año completo de datos podremos comprobar si la aceleración se extiende a más subsectores.
+También seguiría el número de subsectores que aceleraron. Después de 2023, la productividad media del polo creció más deprisa, pero solo 11 de los 23 subsectores mejoraron su ritmo.
 
 <Note>
 
@@ -565,11 +586,15 @@ Lea la [tesis, UFPB, 2026 (PDF, 73 páginas, PT) ↓](https://v1nometrics.github
 
 <Method title="Diseño de la evaluación">
 
-La pregunta central es cuánta facturación y empleo logró cada subsector con la inversión y el incentivo estatal disponibles.
+El análisis de eficiencia relativa compara la facturación y el empleo de cada subsector con lo que consiguieron sus pares ese mismo año, dados la inversión y el importe de la devolución del ICMS.
 
-Planteé tres preguntas. ¿Qué subsectores se acercan a la frontera de producción? ¿Cuánto de la distancia observada se explica por la tecnología disponible en cada clúster? ¿Qué parte del cambio de productividad se debe a la eficiencia, a la escala o al desplazamiento de la frontera?
+Es una evaluación **ex post** con datos administrativos. El diseño es observacional y carece de variación exógena en los incentivos, por lo que no permite estimar su efecto causal. Planteé tres preguntas.
 
-Con 2024 y 2025, las tres preguntas tienen respuesta en los años nuevos. Las dos primeras usan fronteras anuales y los grupos formados entre 2018 y 2023.
+1. ¿Cuánto difieren los subsectores en su eficiencia relativa al convertir los recursos en facturación y empleo?
+2. ¿Qué parte de la distancia corresponde a la mejor práctica del propio perfil, a la brecha entre las fronteras de los clústeres o a la escala?
+3. ¿Cómo evolucionó la productividad entre 2018 y 2023 y qué componente explica el cambio? ¿La eficiencia pura, la escala o el desplazamiento de la frontera?
+
+Con 2024 y 2025, las tres preguntas tienen respuesta en los años nuevos. Las dos primeras usan fronteras anuales y los clústeres formados entre 2018 y 2023.
 
 </Method>
 

@@ -43,6 +43,19 @@ test("language switches round-trip the full site without consuming similar prefi
   assert.equal(plainPath("/en"), "/");
 });
 
+test("the Manaus study is searchable by its research question, method and tax policy", () => {
+  for (const [locale, ...terms] of [
+    ["pt-BR", "analise de eficiencia relativa", "análise envoltória de dados", "incentivos fiscais", "Zona Franca de Manaus", "eficiencia de escala"],
+    ["en", "relative efficiency analysis", "data envelopment analysis", "tax incentives", "Manaus Free Trade Zone", "scale efficiency"],
+    ["es", "analisis de eficiencia relativa", "análisis envolvente de datos", "incentivos fiscales", "Zona Franca de Manaus", "eficiencia de escala"],
+  ] as const) {
+    const index = getSearchIndex(locale);
+    for (const query of [...terms, "DEA PIM", "ZFM", "Malmquist"]) {
+      assert.ok(searchItems(query, index, locale).some(item => item.path === "/lab/tcc-pim"), query);
+    }
+  }
+});
+
 test("the field pilot is discoverable by product name, local headline and former search terms", () => {
   for (const [locale, ...terms] of [
     ["pt-BR", "porta a porta", "divulgação de porta em porta", "panfletos"],
