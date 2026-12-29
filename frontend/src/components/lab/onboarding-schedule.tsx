@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import type { Locale } from "@/i18n";
 import { photoStatus } from "./onboarding";
+import { useDemoReady } from "./use-demo-ready";
 import styles from "./onboarding-schedule.module.css";
 
 const labels = {
@@ -106,6 +107,7 @@ function Scene({ event }: { event: "clean" | "shoot" | "gallery" }) {
 }
 
 export function OnboardingSchedule({ locale }: { locale: Locale }) {
+  const ready = useDemoReady();
   const t = labels[locale];
   const group = useId();
   const [clean, setClean] = useState<number | null>(null);
@@ -114,7 +116,7 @@ export function OnboardingSchedule({ locale }: { locale: Locale }) {
   const events = status === "early" ? ["shoot", "clean", "gallery"] as const : ["clean", "shoot", "gallery"] as const;
 
   return (
-    <figure id="demo" tabIndex={-1} data-onboarding="" className={styles.figure}>
+    <figure id="demo" tabIndex={-1} aria-busy={!ready} data-onboarding="" className={styles.figure}>
       <figcaption className={styles.caption}>
         <span>{t.day}</span>
         <span>{t.local}</span>
@@ -123,7 +125,7 @@ export function OnboardingSchedule({ locale }: { locale: Locale }) {
         <span id={group}>{t.choose}</span>
         {options.map(minutes => (
           <label key={minutes ?? "missing"}>
-            <input type="radio" name={group} value={minutes === null ? "missing" : clock(minutes)}
+            <input type="radio" disabled={!ready} name={group} value={minutes === null ? "missing" : clock(minutes)}
               checked={clean === minutes} onChange={() => setClean(minutes)} />
             {minutes === null ? t.unknown : clock(minutes)}
           </label>

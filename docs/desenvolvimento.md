@@ -105,6 +105,8 @@ Cada página aponta para uma imagem em `public/share/v3/` (o TCC tem uma por idi
 
 Cada chamada `demo` no texto da capa em `src/v3/copy/` também aparece em `/now#products`. O destino é a figura `#demo` do projeto no mesmo idioma. As três demonstrações usam dados locais, sem credenciais, endereços ou chamadas aos sistemas dos clientes.
 
+Um link direto para `#demo` pode abrir antes de o JavaScript carregar. O HTML inicial traz os resultados e os controles desabilitados. A figura passa de `aria-busy="true"` para `false` quando aceita comandos. Os testes de navegador aguardam esse sinal antes do primeiro toque.
+
 O teste de anonimato em `src/lib/search.test.ts` confere os rótulos das empresas e detecta referências externas no conteúdo, nos metadados e no índice. A variável local opcional `PRIVATE_CASE_TERMS` permite conferir termos adicionais, um por linha, sem gravá-los no repositório.
 
 No Owner Outreach, ao atualizar `src/components/lab/outreach.ts`, conferir a data e os horários em `outreach-inventory.tsx`, as métricas e os textos nas três versões do MDX. Contar anúncios distintos separadamente dos imóveis da planilha. Os imóveis recuperados do histórico já entram no total. Manter verificados e prováveis separados em cada faixa de nota.

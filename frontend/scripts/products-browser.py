@@ -106,6 +106,8 @@ def check(browser, base, locale, width):
             page.locator('.cover a[href="#demo"]').click()
             figure = page.locator(f"figure#demo[{marker}]")
             expect(figure).to_be_in_viewport()
+            # A cover link can reach the demo before the JS for its controls has loaded.
+            expect(figure).to_have_attribute("aria-busy", "false", timeout=20000)
             fits(page, figure)
             if marker == "data-onboarding":
                 check_schedule(figure, touch)

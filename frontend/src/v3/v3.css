@@ -230,6 +230,7 @@ a.row:hover h3,.entry:hover h3{text-decoration:underline;text-decoration-thickne
 .cover .lead{max-width:33em}
 .cover .demo-link{margin-top:12px}
 #demo,#products{scroll-margin-top:84px}
+#demo[aria-busy=true] :is(button,input,label){cursor:progress;opacity:.6}
 .cover .print{grid-column:8/13;justify-self:end;width:min(100%,51svh,580px)}
 .kicker .who-mark{display:inline-flex;align-items:center;gap:8px}
 /* A área de clique precisa ficar acima da segunda linha e da caixa do título grande. */

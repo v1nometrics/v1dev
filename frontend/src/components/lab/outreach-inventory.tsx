@@ -3,6 +3,7 @@
 import { useId, useState, type KeyboardEvent } from "react";
 import type { Locale } from "@/i18n";
 import { inventory, type Rating } from "./outreach";
+import { useDemoReady } from "./use-demo-ready";
 import styles from "./outreach-inventory.module.css";
 
 const labels = {
@@ -39,6 +40,7 @@ function switchRating(event: KeyboardEvent<HTMLDivElement>) {
 }
 
 export function OutreachInventory({ locale }: { locale: Locale }) {
+  const ready = useDemoReady();
   const pattern = useId();
   const t = labels[locale];
   const [rating, setRating] = useState<Rating>("all");
@@ -47,14 +49,14 @@ export function OutreachInventory({ locale }: { locale: Locale }) {
   const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 });
 
   return (
-    <figure id="demo" tabIndex={-1} data-outreach="" className={styles.figure}>
+    <figure id="demo" tabIndex={-1} aria-busy={!ready} data-outreach="" className={styles.figure}>
       <figcaption className={styles.caption}>
         <span>{t.source}</span>
         <time dateTime="2026-12-29">{t.date}</time>
       </figcaption>
       <div role="group" aria-label={t.filter} className={styles.filters} onKeyDown={switchRating}>
         {(["all", "priority"] as const).map(value => (
-          <button key={value} type="button" data-rating={value} aria-pressed={value === rating}
+          <button key={value} type="button" disabled={!ready} data-rating={value} aria-pressed={value === rating}
             onClick={() => setRating(value)}>
             {t[value]}
           </button>

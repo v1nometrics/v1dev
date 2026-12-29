@@ -101,6 +101,7 @@ def check(browser, base, locale, width):
         expect(page.locator('[property="og:title"]')).to_have_attribute("content", PRODUCT)
         figure = page.locator("figure[data-door-hangers]")
         expect(figure).to_be_visible()
+        expect(figure).to_have_attribute("aria-busy", "false", timeout=20000)
         expect(page.locator(".stamp[aria-current]")).to_have_attribute("href", project)
         expect(page.locator("#prev")).to_have_attribute("href", prefix + "/lab/operacao-anuncios")
         expect(page.locator("#next")).to_have_attribute("href", prefix + "/lab/trecho-coletor")

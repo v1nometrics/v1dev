@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import type { Locale } from "@/i18n";
 import { people, receipts, replay, stops, type Receipt } from "./door-hangers";
+import { useDemoReady } from "./use-demo-ready";
 import styles from "./door-hanger-map.module.css";
 
 const labels = {
@@ -101,6 +102,7 @@ function move(event: KeyboardEvent<HTMLDivElement>) {
 }
 
 export function DoorHangerMap({ locale }: { locale: Locale }) {
+  const ready = useDemoReady();
   const t = labels[locale];
   const search = useRef<HTMLInputElement>(null);
   const [rows, setRows] = useState(receipts);
@@ -137,14 +139,14 @@ export function DoorHangerMap({ locale }: { locale: Locale }) {
   }
 
   return (
-    <figure id="demo" tabIndex={-1} data-door-hangers="" className={styles.figure}>
+    <figure id="demo" tabIndex={-1} aria-busy={!ready} data-door-hangers="" className={styles.figure}>
       <figcaption className={styles.caption}>
         <span>{t.sample}</span>
         <span>{t.daily}</span>
       </figcaption>
       <div role="group" aria-label={t.filter} className={styles.filters} onKeyDown={move}>
         {(["all", ...people] as const).map(name => (
-          <button type="button" key={name} data-person={name} aria-pressed={name === person}
+          <button type="button" disabled={!ready} key={name} data-person={name} aria-pressed={name === person}
             onClick={() => { setPerson(name); choose(0); }}>
             {name === "all" ? t.all : name}
             <b>{name === "all" ? rows.length : rows.filter(row => row.person === name).length}</b>
@@ -154,7 +156,7 @@ export function DoorHangerMap({ locale }: { locale: Locale }) {
       <div className={styles.lookup}>
         <label>
           {t.search}
-          <input type="search" inputMode="numeric" autoComplete="off" placeholder="01–10"
+          <input type="search" disabled={!ready} inputMode="numeric" autoComplete="off" placeholder="01–10"
             ref={search} data-receipt-search="" value={query} onChange={event => findReceipt(event.target.value)}
             onKeyDown={event => {
               if (event.key === "Escape" && query) {
@@ -163,7 +165,7 @@ export function DoorHangerMap({ locale }: { locale: Locale }) {
               }
             }} />
         </label>
-        <button type="button" tabIndex={0} data-clear-search="" disabled={!query} onClick={clearSearch}>
+        <button type="button" disabled={!ready || !query} tabIndex={0} data-clear-search="" onClick={clearSearch}>
           {t.clear}
         </button>
         <span data-visible="" aria-live="polite" aria-atomic="true">
@@ -178,7 +180,7 @@ export function DoorHangerMap({ locale }: { locale: Locale }) {
             const ids = group.map(row => row.id).join(" ");
             const names = group.map(row => `${t.receipt} ${row.id}, ${row.person}`).join(" · ");
             return (
-              <button type="button" key={ids} className={styles.pin} data-stop={ids}
+              <button type="button" disabled={!ready} key={ids} className={styles.pin} data-stop={ids}
                 aria-label={group.length > 1 ? `${group.length} ${t.entries} · ${names}` : names}
                 aria-pressed={point === i} onClick={() => choose(i)}
                 style={{ left: x / 5 + "%", top: y / 3.1 + "%" }}>
@@ -199,7 +201,7 @@ export function DoorHangerMap({ locale }: { locale: Locale }) {
               <div>
                 <span>{t.receipt} {row.id}</span>
                 <b>{row.person} · {row.time}</b>
-                <button type="button" tabIndex={0} aria-label={`${t.send} ${row.id}`} onClick={() => resend(row)}>
+                <button type="button" disabled={!ready} tabIndex={0} aria-label={`${t.send} ${row.id}`} onClick={() => resend(row)}>
                   <span aria-hidden="true">↻ </span>{t.send}
                 </button>
               </div>
