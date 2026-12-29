@@ -1,5 +1,5 @@
 ---
-title: "Alta de inmuebles para una gestora en EE. UU."
+title: "Property Onboarding"
 group: "independente"
 org: "cliente · gestora de inmuebles en EE. UU."
 role: "desarrollo integral"
@@ -7,35 +7,47 @@ status: "production"
 period: "2026"
 order: 3
 stack: ["Python", "React", "Cloud Run", "Firestore", "IAP", "OpenRouter", "Guesty", "Breezeway", "PriceLabs"]
-summary: "Una casa nueva pasa del contrato firmado por el propietario a estar disponible para reservar en las plataformas en un solo flujo guiado, con la IA escribiendo los textos y nada publicado sin comprobación."
+summary: "Desarrollé el panel que usa el equipo para preparar una vivienda de alquiler vacacional. Desde ahí programa el mantenimiento y la limpieza, revisa las fotos y decide cuándo publicar el anuncio."
+keywords: ["alta de inmuebles", "alquiler vacacional", "gestión de anuncios", "limpieza", "fotografía"]
 metrics:
   - value: "10"
-    label: "etapas, cada una desbloqueada por la anterior"
-  - value: "3"
-    label: "marcas en el mismo flujo"
-  - value: "900+"
-    label: "pruebas de backend"
+    label: "pasos que coordina el equipo por vivienda"
+  - value: "50"
+    label: "campos verificados en un borrador real"
+  - value: "40"
+    label: "fotos en orden en ese mismo borrador"
 ---
 
-## El flujo
+## Una casa, dos agendas
 
-Un propietario nuevo entra por un formulario firmado. El sistema transforma las respuestas en los datos que necesita la plataforma de gestión y, a partir de ahí, siguen diez etapas de coordinación, cada una desbloqueada por la anterior: revisión de la unidad, mantenimiento, limpieza de preparación, fotos, textos, precios dinámicos y aprobación final, entre otras. El equipo trabaja en un solo panel, y lo que el sistema todavía no hace queda visible como tarea pendiente con responsable.
+Cuando el propietario firma el contrato, la gestora tiene que preparar la vivienda para recibir huéspedes y el anuncio para aceptar reservas. Una reparación puede retrasar la limpieza. Mientras tanto, quien redacta el anuncio ya puede empezar a trabajar.
 
-## Dónde entra la IA
+Reuní ambas tareas en la ficha de cada inmueble. El equipo comprueba las respuestas del propietario y abre un borrador en Guesty, donde la empresa gestiona sus anuncios. Desde el mismo panel elige quién irá a la vivienda y envía las tareas a través de Breezeway.
 
-El nombre y la descripción del inmueble los escribe un modelo de lenguaje a partir de los datos confirmados de la vivienda, y después una persona los revisa y aprueba. Las credenciales y los campos sensibles nunca vienen del formulario ni del modelo: se escriben a mano.
+## ¿A qué hora estuvo allí el fotógrafo?
 
-## Decisiones
+Imagina que a las 16:00 el equipo ya ha elegido la portada y ha aprobado el orden de las fotos. El fotógrafo dice que terminó la sesión a las 13:30. Para registrar la visita, aún falta saber cuándo terminó la limpieza.
 
-<Callout type="decision" title="Nada está publicado sin comprobación">
-El lanzamiento hace una lectura previa, publica en los canales conectados, abre el calendario y después lee lo que recibió cada canal. Solo una lectura comprobada cuenta como publicado.
-</Callout>
+Cambia la hora de la limpieza en este **día simulado** y fíjate en lo que ocurre con la sesión de las 13:30.
 
-- **Control de revisiones**: dos personas que editan la misma vivienda no se sobrescriben. Un guardado hecho sobre una revisión antigua se rechaza.
-- **Sincronización que se detiene y se reanuda**: el envío del inmueble a la plataforma se puede cancelar y reanudar sin repetir trabajo.
-- **Producción y formación separadas**: el equipo aprende en el mismo flujo sin riesgo de publicar un inmueble de prueba.
-- **Un flujo, tres marcas**: la marca es la de la empresa que firmó el contrato con el propietario. Define el logo y los textos, y se bloquea tras la primera automatización.
-- **Acceso por identidad (IAP)**: las herramientas internas no quedan expuestas a internet.
-- **Pruebas como contrato**: más de 900 pruebas de backend protegen las integraciones, que es justo donde el flujo se rompe.
+<OnboardingSchedule />
 
-El mismo cliente usa también un [captador de leads con IA](/es/lab/prospeccao-proprietarios) que construí para encontrar a los próximos propietarios.
+Separé la aprobación de la galería del registro de la visita. Quien registra la visita indica la hora real y explica cómo verificó que el trabajo había terminado. El fotógrafo puede empezar en cuanto termine la limpieza, incluso ese mismo día.
+
+## Cómo uso la IA para redactar el anuncio
+
+A partir de los datos que ha confirmado el equipo, la IA propone un nombre y redacta una primera versión de la descripción. La persona responsable coteja el texto con la ficha, lo edita y lo aprueba. Si el propietario ha dejado una pregunta en lugar de una respuesta, le toca al equipo aclarar la duda.
+
+## El borrador que parecía incompleto
+
+El 21 de diciembre de 2026, el panel aún mostraba como pendiente la configuración inicial de un anuncio. Guesty había abreviado una palabra de la dirección y el equipo ya había actualizado las condiciones comerciales. Repetir la configuración podía borrar trabajo aprobado.
+
+Hice que el sistema consultara el mismo borrador sin modificarlo. Comprobé **50 campos personalizados** y **40 fotos** en el orden aprobado, incluida la portada. El equipo pudo seguir con el anuncio original. Si el número de la vivienda no coincide, el panel muestra ambas direcciones para que alguien las revise.
+
+## ¿Cuándo se puede reservar?
+
+En aquella comprobación, el calendario seguía cerrado y no había ningún canal conectado. Tras la aprobación final, el equipo decide cuándo publicar. El panel verifica el anuncio y pide a Guesty que lo publique en los canales conectados y abra el calendario. Después consulta el resultado.
+
+La confirmación de Guesty por sí sola no garantiza que el huésped ya pueda reservar en cada plataforma. Si falta conectar un canal, el equipo avisa a quien administra la integración.
+
+También desarrollé [Owner Outreach](/es/lab/prospeccao-proprietarios) para la misma gestora. El equipo lo utiliza para encontrar propietarios antes de firmar el contrato.

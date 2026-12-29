@@ -1,49 +1,61 @@
 ---
-title: "Coletor de leads com IA que encontra proprietários"
+title: "Owner Outreach"
 group: "independente"
 org: "cliente · gestora de imóveis nos EUA"
-role: "engenharia de ia e dados, ponta a ponta"
-status: "development"
+role: "engenharia de IA e dados"
+status: "production"
 period: "2026"
 order: 2
-stack: ["Python", "LLMs de visão", "OpenRouter", "Cloud Run Jobs", "Firestore", "Google Sheets", "Slack", "Playwright"]
-summary: "Toda manhã a equipe recebe uma lista de proprietários para abordar, cada um ligado a uma casa conferida. Quando a evidência não basta, o sistema deixa a casa de fora em vez de chutar."
+stack: ["Python", "OpenRouter", "Cloud Run Jobs", "Firestore", "Google Sheets", "Slack", "Playwright"]
+summary: "O ponto no mapa de um anúncio de aluguel por temporada pode cair na casa ao lado. Cruzei fotos, mapas e registros públicos para que a equipe saiba quais imóveis já identificou e quais ainda precisa conferir."
+keywords: ["coletor de leads", "prospecção de proprietários", "visão computacional", "computer vision", "LLMs de visão"]
 metrics:
-  - value: "4"
-    label: "cadastros de condado conectados"
-  - value: "≥ 95%"
-    label: "limite inferior de acerto exigido para escalar"
-  - value: "540+"
-    label: "testes de backend"
+  - value: "4.597"
+    label: "imóveis verificados · 29/12/2026"
+  - value: "2.709"
+    label: "imóveis prováveis · 29/12/2026"
+  - value: "6"
+    label: "mercados nos EUA"
 ---
 
-## O problema
+## De quem é a casa da foto?
 
-O cliente cresce assinando com proprietários que já alugam a casa nas plataformas de aluguel. A página da casa na plataforma não diz de quem ela é: o endereço fica escondido e o pino no mapa pode errar por dezenas de metros. Escrever para a pessoa errada custa dinheiro e reputação.
+Uma gestora nos Estados Unidos procura novos clientes entre proprietários que já alugam suas casas por temporada. O anúncio mostra a fachada, o quintal e, às vezes, até o número da casa. O endereço completo costuma ficar escondido.
 
-## Como funciona
+Fiz o sistema procurar os lotes em volta do ponto no mapa, ler o número da casa nas fotos e cruzar essa pista com o cadastro do condado e as licenças de aluguel. Uma foto da piscina, por exemplo, ajuda pouco se o vizinho também tem uma.
 
-1. **Coleta.** Uma rotina agendada coleta as casas que entraram nas plataformas, as de maior receita, em cada mercado.
-2. **Candidatos.** Em volta do pino aproximado, o sistema procura lotes do cadastro do condado num anel de 30 a 165 metros. Quatro mercados estão conectados: Arizona, Colorado, Carolina do Norte e os 67 condados da Flórida.
-3. **Confirmação.** Um modelo de visão compara as fotos da plataforma com imagens de cada endereço candidato. Um modelo mais barato faz a triagem e um mais forte faz a comparação. Se nenhum candidato vence com clareza, a casa fica de fora e o motivo é registrado.
-4. **Proprietário.** Com o lote e a unidade confirmados, o nome do proprietário vem do registro do condado. Quem já é cliente sai da lista antes de qualquer gasto.
-5. **Contato.** Só então a consulta de contato é paga, dentro de um orçamento mensal e com cache, para nunca pagar duas vezes pelo mesmo proprietário.
-6. **Entrega.** A equipe recebe uma planilha com três abas: leads qualificados, a corrida inteira e os canais. As campanhas por e-mail e SMS, com consentimento, param quando alguém responde e passam a conversa para o Slack.
+## O que acontece se eu tirar a casa certa?
 
-## Onde entram estatística e economia
+Separei nove anúncios de endereços conhecidos. Para cada um, mostrei a dois modelos de visão as fotos do anúncio e imagens aéreas de seis lotes. Depois troquei o lote certo por outro vizinho e repeti o teste.
 
-<Callout type="decision" title="Precisão antes de volume">
-Antes de escalar, cada método de identificação precisa mostrar, numa amostra nova, limite inferior de Wilson a 95% de pelo menos 95%. Na prática, isso quer dizer 73 acertos em 73, sem um erro.
-</Callout>
+Com a casa certa entre as opções, os dois modelos acertaram os mesmos sete casos. Sem ela, **os dois erraram no mesmo anúncio**. Cada um aceitou um lote quando deveria ter recusado todas as opções. Nas chamadas com resposta válida, um modelo custou 2,72 vezes o que custou o outro. Mantive o mais barato.
 
-- **Custo contra acerto**: numa comparação de modelos para a conferência visual, um custava 2,7 vezes mais e acertou os mesmos 7 de 9. Ficou o mais barato.
-- **O funil em números**: nas primeiras coletas, 82 de 350 casas chegaram a lote confirmado com proprietário. Nesse ritmo, e se metade dos proprietários virar contato, 3.000 contatos por mês exigiriam cerca de 25.600 casas novas. É um cenário a medir, não uma promessa.
-- **Um proprietário conta uma vez**: o mesmo e-mail ou telefone em outro dia, ou em outro imóvel, é marcado como repetido. Nome igual sozinho não junta dois proprietários.
-- **Revisão às cegas**: para medir o método sem viés, a tela de revisão pode esconder a pré-seleção do sistema e o raciocínio dele.
-- **Pagar só no fim**: nenhuma consulta de contato começa enquanto a identificação ainda roda, e a retomada depois de uma falha nunca cobra duas vezes.
+Passei a mostrar primeiro só o lote indicado no mapa e a pedir ao modelo que procure diferenças em relação às fotos. Depois, ele compara o lote com os cinco vizinhos mais próximos, duas vezes, em ordens diferentes. O mesmo lote precisa vencer as duas comparações sem contradições. Essa regra só vale para pontos exatos.
 
-## Onde está
+## Quanto da lista ainda precisa de conferência?
 
-Dezembro de 2026. O painel de prospecção está em produção e a entrega diária automática passou nos testes locais. O aceite fica aberto até um piloto com contatos reais, limitado a 15 casas, fechar de ponta a ponta.
+Às 15h UTC de 29 de dezembro de 2026, contei **139.927 anúncios distintos** em seis mercados dos EUA. Desses, **69.727** tinham passado pela triagem no mapa ou pela análise das coletas. Até aquele momento, havia registro de análise de fotos em **37.810 anúncios**. A leitura automática de um número na fachada também entra nessa conta. Mesmo que o sistema examine dez fotos de um anúncio, ele conta uma vez.
 
-Fica ao lado do [onboarding de imóveis](/pt-BR/lab/operacao-anuncios) que construí para o mesmo cliente.
+Já a planilha das 13h16 UTC reunia **7.306 imóveis**. Uma casa pode aparecer em vários anúncios. Em 7.219 desses imóveis, encontrei registro de análise das fotos.
+
+Antes de incluir uma linha, confiro se o anúncio ou o lote já aparece em alguma das duas listas. Nos **verificados**, consegui associar o anúncio ao endereço e à unidade. Nos **prováveis**, ainda falta confirmar esse vínculo.
+
+A equipe dá prioridade aos anúncios com nota até **4,8**. Aplique esse filtro e veja quantos imóveis ainda precisam de confirmação.
+
+<OutreachInventory />
+
+## Como recuperei 651 imóveis
+
+O sistema analisava fotos de anúncios antigos na nuvem, mas só publicava os resultados das coletas correntes. O que eu encontrava no histórico dependia de uma importação à parte.
+
+Programei uma rotina no Cloud Run para retomar leituras interrompidas e outra para atualizar a planilha. Se a atualização falhar, a próxima execução encontra o imóvel já salvo e tenta de novo, sem duplicar a linha. Os **651 imóveis** recuperados do histórico já fazem parte dos 7.306 da planilha completa.
+
+## Quando alguém responde
+
+O registro do condado informa quem é o titular do imóvel. Como um proprietário pode ter várias casas, agrupo os registros por nome e endereço postal para evitar abordagens repetidas.
+
+Antes de consultar telefones e e-mails, a equipe aprova a seleção de proprietários. Depois de conferir os contatos e o texto, decide se inicia os envios.
+
+Em 28 de dezembro, fiz um teste interno com três proprietários fictícios. Um e-mail real e o lembrete chegaram à mesma conversa. Ao ler a resposta, o sistema interrompeu os próximos envios e encaminhou a mensagem ao Slack com a identificação do imóvel. Nenhum proprietário real recebeu a campanha.
+
+Para a mesma gestora, construí o [Property Onboarding](/pt-BR/lab/operacao-anuncios), que a equipe usa depois da assinatura do contrato.

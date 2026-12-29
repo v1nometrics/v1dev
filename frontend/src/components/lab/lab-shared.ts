@@ -73,7 +73,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       role: "own products & client engineering",
       period: period("v1", "en"),
       mark: "v1",
-      note: "i built timbr for my mac. for a us property manager, i built tools to find owners and get their homes ready for bookings. for a pressure washing company, i built an app that puts the crew’s delivery photos on a map.",
+      note: "i made timbr for my mac. the other three projects grew out of conversations with a us business owner. for his property management company, i built tools to find owners and onboard homes. at his other company, the crew wanted to take over door hanger distribution and check each delivery.",
     },
     colaboracao: {
       name: "collaborations",
@@ -109,7 +109,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       role: "produtos próprios e engenharia para clientes",
       period: period("v1", "pt-BR"),
       mark: "v1",
-      note: "fiz o timbr para o meu mac. para uma gestora de imóveis nos eua, criei ferramentas para encontrar proprietários e preparar as casas para receber reservas. para uma empresa de lavagem sob pressão, fiz o app que liga as fotos da equipe de rua ao mapa de entregas.",
+      note: "o timbr nasceu no meu mac. os outros três projetos começaram em conversas com um empresário nos eua. para a gestora de imóveis, fiz a prospecção de proprietários e o onboarding das casas. na outra empresa, a equipe queria assumir a distribuição de panfletos e conferir as entregas.",
     },
     colaboracao: {
       name: "colaborações",
@@ -145,7 +145,7 @@ export const groupCopy: Record<Locale, Record<ProjectGroup, GroupCopy>> = {
       role: "productos propios e ingeniería para clientes",
       period: period("v1", "es"),
       mark: "v1",
-      note: "creé timbr para mi mac. para una gestora inmobiliaria de estados unidos desarrollé herramientas para localizar propietarios y preparar las viviendas para las reservas. para una empresa de limpieza a presión creé una aplicación que sitúa las fotos del reparto en un mapa.",
+      note: "creé timbr para mi mac. los otros tres proyectos nacieron de conversaciones con un empresario de estados unidos. para su gestora inmobiliaria desarrollé herramientas de captación de propietarios y alta de viviendas. en su otra empresa, el equipo quería asumir el reparto de publicidad y comprobar las entregas.",
     },
     colaboracao: {
       name: "colaboraciones",

@@ -1,41 +1,53 @@
 ---
-title: "Onboarding de imóveis para uma gestora nos EUA"
+title: "Property Onboarding"
 group: "independente"
 org: "cliente · gestora de imóveis nos EUA"
-role: "engenharia ponta a ponta"
+role: "engenharia de ponta a ponta"
 status: "production"
 period: "2026"
 order: 3
 stack: ["Python", "React", "Cloud Run", "Firestore", "IAP", "OpenRouter", "Guesty", "Breezeway", "PriceLabs"]
-summary: "Uma casa nova vai do contrato assinado pelo proprietário a disponível para reserva nas plataformas num fluxo guiado só, com a IA escrevendo o texto e nada indo ao ar sem conferência."
+summary: "Desenvolvi o painel que a equipe usa para preparar uma casa de temporada. Nele, a gestora agenda a manutenção e a limpeza, revisa as fotos e decide quando publicar o anúncio."
+keywords: ["onboarding de imóveis", "aluguel por temporada", "operação de anúncios", "limpeza", "fotografia"]
 metrics:
   - value: "10"
-    label: "etapas, cada uma liberada pela anterior"
-  - value: "3"
-    label: "marcas no mesmo fluxo"
-  - value: "900+"
-    label: "testes de backend"
+    label: "etapas de coordenação por imóvel"
+  - value: "50"
+    label: "campos conferidos em um rascunho real"
+  - value: "40"
+    label: "fotos em ordem no mesmo rascunho"
 ---
 
-## O fluxo
+## Uma casa, duas agendas
 
-Um proprietário novo entra por um formulário assinado. O sistema transforma as respostas nos dados que a plataforma de gestão exige e, a partir daí, seguem dez etapas de coordenação, cada uma liberada pela anterior: vistoria da unidade, manutenção, limpeza de preparação, fotos, texto, precificação dinâmica e aprovação final, entre outras. A equipe trabalha num painel só, e o que o sistema ainda não faz fica visível como pendência com responsável.
+Quando o proprietário assina o contrato, a gestora precisa preparar a casa para receber hóspedes e o anúncio para receber reservas. Na casa, um reparo pode atrasar a limpeza. Enquanto isso, quem escreve o anúncio já pode adiantar o texto.
 
-## Onde entra a IA
+Reuni os dois trabalhos na ficha de cada imóvel. A equipe confere os dados do formulário do proprietário e abre um rascunho no Guesty, onde a gestora administra os anúncios. No mesmo painel, escolhe quem vai fazer cada visita e envia as tarefas pelo Breezeway.
 
-O nome e a descrição do imóvel são escritos por um modelo de linguagem a partir dos dados confirmados do imóvel, e depois revisados e aprovados por uma pessoa. Credenciais e campos sensíveis nunca vêm do formulário nem do modelo: são digitados à mão.
+## A que horas o fotógrafo esteve lá?
 
-## Decisões
+Imagine que às 16h a equipe já escolheu a capa e aprovou a ordem das fotos. O fotógrafo informou que terminou a sessão às 13h30. Para registrar a visita, ainda falta saber quando a limpeza terminou.
 
-<Callout type="decision" title="Nada está no ar sem conferência">
-O lançamento faz uma leitura prévia, publica nos canais conectados, abre o calendário e depois lê de volta o que cada canal recebeu. Só uma leitura de volta conferida conta como publicado.
-</Callout>
+Mude o horário da limpeza neste **dia simulado** e veja o que acontece com a sessão das 13h30.
 
-- **Controle de revisão**: duas pessoas editando o mesmo imóvel não sobrescrevem uma à outra. Um salvamento feito sobre uma revisão antiga é recusado.
-- **Sincronização que para e retoma**: o envio do imóvel para a plataforma pode ser cancelado e retomado sem repetir trabalho.
-- **Produção e treino separados**: a equipe aprende no mesmo fluxo sem risco de publicar um imóvel de teste.
-- **Um fluxo, três marcas**: a marca é a da empresa que assinou o contrato com o proprietário. Ela define logo e texto e trava depois da primeira automação.
-- **Acesso por identidade (IAP)**: as ferramentas internas não ficam expostas na internet.
-- **Testes como contrato**: mais de 900 testes de backend protegem as integrações, que são justamente onde o fluxo quebra.
+<OnboardingSchedule />
 
-O mesmo cliente usa também um [coletor de leads com IA](/pt-BR/lab/prospeccao-proprietarios) que construí para encontrar os próximos proprietários.
+Separei a aprovação da galeria do registro da visita. Quem registra a visita informa o horário real e explica como verificou que o serviço foi feito. A sessão pode acontecer assim que a limpeza termina, até no mesmo dia.
+
+## Como uso IA na redação do anúncio
+
+A partir dos dados que a equipe confirmou, a IA sugere um nome e escreve uma primeira versão da descrição. A pessoa responsável compara o texto com a ficha, edita e aprova. Se o proprietário deixou uma pergunta no lugar de uma resposta, cabe à equipe esclarecer a dúvida.
+
+## O rascunho que parecia incompleto
+
+Em 21 de dezembro de 2026, um anúncio ainda aparecia no painel com a configuração inicial pendente. O Guesty tinha abreviado uma palavra no endereço e o rascunho já tinha recebido ajustes comerciais. Repetir a configuração poderia apagar trabalho aprovado.
+
+Fiz o sistema consultar o mesmo rascunho sem gravar nada nele. Conferi **50 campos personalizados** e **40 fotos** na ordem aprovada, inclusive a capa. A equipe pôde seguir com o anúncio original. Se o número da unidade divergir, o painel mostra os dois endereços para alguém conferir.
+
+## Quando dá para reservar?
+
+Naquela conferência, o calendário continuava fechado e nenhum canal estava conectado. Depois da aprovação final, a equipe decide quando publicar. O painel confere o anúncio e pede ao Guesty que o publique nos canais conectados e abra o calendário. Em seguida, consulta o resultado.
+
+A confirmação do Guesty, sozinha, não garante que o hóspede já consiga reservar em cada plataforma. Se falta conectar um canal, a pendência fica com quem administra a integração.
+
+Para a mesma gestora, desenvolvi o [Owner Outreach](/pt-BR/lab/prospeccao-proprietarios), que a equipe usa antes do contrato para encontrar proprietários.

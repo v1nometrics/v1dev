@@ -1,49 +1,61 @@
 ---
-title: "AI lead engine that finds property owners"
+title: "Owner Outreach"
 group: "independente"
 org: "client · US property manager"
-role: "ai and data engineering, end to end"
-status: "development"
+role: "AI and data engineering"
+status: "production"
 period: "2026"
 order: 2
-stack: ["Python", "Vision LLMs", "OpenRouter", "Cloud Run Jobs", "Firestore", "Google Sheets", "Slack", "Playwright"]
-summary: "Every morning the team gets a list of owners to approach, each one tied to a verified house. When the evidence is not enough, the system leaves the house out instead of guessing."
+stack: ["Python", "OpenRouter", "Cloud Run Jobs", "Firestore", "Google Sheets", "Slack", "Playwright"]
+summary: "The map pin on a vacation rental listing can land on the house next door. I matched photos against maps and public records so the team can see which homes it has identified and which ones still need a closer look."
+keywords: ["lead collector", "AI lead engine", "property owner prospecting", "property owner outreach", "computer vision", "vision LLMs"]
 metrics:
-  - value: "4"
-    label: "county registries connected"
-  - value: "≥ 95%"
-    label: "lower bound of accuracy required to scale"
-  - value: "540+"
-    label: "backend tests"
+  - value: "4,597"
+    label: "verified homes · Dec 29, 2026"
+  - value: "2,709"
+    label: "likely matches · Dec 29, 2026"
+  - value: "6"
+    label: "US markets"
 ---
 
-## The problem
+## Who owns the house in the photo?
 
-The client grows by signing owners who already rent out their homes on the platforms. A listing does not say whose house it is: the address is hidden and the pin on the map can be tens of metres off. Writing to the wrong person costs money and reputation.
+A US property manager looks for new clients among people who already rent out their homes to vacationers. A listing shows the front of the house, the backyard and sometimes even the house number. The full address usually stays hidden.
 
-## How it works
+I built the system to find parcels around the pin, read house numbers in photos and check them against county records and rental licenses. A picture of a pool, for instance, tells us little if the neighbors have one too.
 
-1. **Collection.** A scheduled job collects the new high-revenue listings in each market.
-2. **Candidates.** Around the approximate pin, the system searches a ring of 30 to 165 metres for parcels in the county registry. Four markets are connected: Arizona, Colorado, North Carolina and all 67 counties in Florida.
-3. **Confirmation.** A vision model compares the listing photos with imagery of each candidate address. A cheaper model does the triage and a stronger one does the comparison. If no candidate clearly wins, the listing is left out and the reason is recorded.
-4. **Owner.** With the parcel and the unit confirmed, the owner's name comes from the county record. Current clients are excluded before anything is paid for.
-5. **Contact.** Only then is the contact lookup paid for, within a monthly budget and through a cache, so the same owner is never paid for twice.
-6. **Delivery.** The team receives a spreadsheet with three tabs: qualified leads, the whole run and the channels. Email and SMS campaigns, with consent, stop when someone replies and hand the conversation over to Slack.
+## What if I leave out the right house?
 
-## Where statistics and economics come in
+I picked nine listings with known addresses. For each one, I gave two vision models the listing photos and aerial views of six parcels. Then I replaced the correct parcel with another nearby one and ran the test again.
 
-<Callout type="decision" title="Precision before volume">
-Before scaling, each identification method has to show, on a fresh sample, a Wilson 95% lower bound of at least 95%. In practice that means 73 right out of 73, without a single error.
-</Callout>
+With the right house in the lineup, both models got the same seven cases right. With it missing, **both made a mistake on the same listing**. Each accepted a parcel when it should have rejected all six. For calls that returned a valid response, one model cost 2.72 times as much as the other. I kept the cheaper one.
 
-- **Cost against accuracy**: in a comparison of models for the visual check, one cost 2.7 times more and got the same 7 of 9 right. The cheaper one stayed.
-- **The funnel in numbers**: in the first collections, 82 of 350 listings reached a confirmed parcel with an owner. At that rate, and if half the owners turn into a contact, 3,000 contacts a month would take about 25,600 new listings. That is a scenario to be measured, not a promise.
-- **An owner counts once**: the same email or phone on another day, or on another property, is marked as a repeat. A matching name alone does not merge two owners.
-- **Blind review**: to measure the method without bias, the review screen can hide the system's pre-selection and its reasoning.
-- **Pay only at the end**: a contact lookup is never started while identification is still running, and resuming after a failure never charges twice.
+I now show the model just the parcel under the pin and ask it to look for differences from the listing photos. Then it compares the parcel with its five nearest neighbors, twice, in different orders. The same parcel has to win both times with no conflicting evidence. I use this rule only when the listing provides an exact location.
 
-## Where it stands
+## How much of the list still needs a closer look?
 
-December 2026. The outreach panel is in production and the automatic daily delivery has passed its local tests. Acceptance stays open until a pilot with real contacts, capped at 15 listings, reconciles end to end.
+At 15:00 UTC on December 29, 2026, I counted **139,927 distinct listings** across six US markets. Of those, **69,727** had gone through geographic screening or been analyzed in earlier collections. By then, **37,810 listings** had a record of photo review. That includes automated checks for house numbers. A listing counts once even if the system reviewed ten photos.
 
-It sits next to the [property onboarding](/lab/operacao-anuncios) I built for the same client.
+The 13:16 UTC spreadsheet contained **7,306 homes**. One home can appear in several listings. I found records of photo checks for 7,219 of those homes.
+
+Before adding a row, I check both lists for the same listing or parcel. For **verified** homes, I’ve matched the listing to an address and unit. For **likely matches**, we still need to confirm that link.
+
+The team starts with listings rated **4.8 or lower**. Apply that filter to see how many homes still need confirmation.
+
+<OutreachInventory />
+
+## How I recovered 651 homes
+
+The system reviewed archived listing photos in the cloud, but it only published results from current collections. The findings from the archive required a separate import.
+
+I set up one Cloud Run job to resume interrupted reviews and another to update the spreadsheet. If the update fails, the next run finds the saved home and tries again without duplicating the row. The **651 homes** I recovered from the archive are already part of the 7,306 homes in the full spreadsheet.
+
+## When someone replies
+
+The county record names the owner. Since one person can own several homes, I group records by name and mailing address to avoid approaching the same person twice.
+
+The team approves the list of owners before looking up phone numbers or email addresses. Once they’ve checked the contact details and the message, they decide whether to start sending.
+
+On December 28, I ran an internal test with three fictional owners. A real email and its follow-up arrived in the same thread. When the system read the reply, it stopped further emails and sent the message to Slack with the property details. No real owner received the campaign.
+
+I also built [Property Onboarding](/lab/operacao-anuncios) for the same team to use once the owner signs the contract.

@@ -1,0 +1,110 @@
+.figure {
+  container-type: inline-size;
+  font: 400 var(--small)/1.5 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+  border-block: 1px solid var(--ink);
+  padding-block: 14px;
+}
+.figure .caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.controls {
+  display: grid;
+  grid-template-columns: 2fr 1.35fr 1fr 1fr;
+  border-block: 1px dotted var(--line);
+}
+.controls > span { align-self: center; padding: 8px 8px 8px 0 }
+.controls label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px;
+  border-left: 1px dotted var(--line);
+  cursor: pointer;
+}
+.controls input {
+  appearance: auto;
+  width: 15px;
+  height: 15px;
+  min-height: 0;
+  border: 0;
+  flex: none;
+  cursor: pointer;
+  margin: 0;
+  accent-color: currentColor;
+  scroll-margin-block: 130px 40px;
+}
+.controls label:hover { background: var(--wash) }
+.controls label:has(:checked) { background: var(--ink); color: var(--paper) }
+.controls label:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: -5px }
+.controls input:focus-visible { outline: none; box-shadow: none }
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-block: 20px;
+}
+.event { display: grid; align-content: start; text-align: center; text-wrap: balance }
+.event svg { width: 94%; margin: 0 auto }
+.event:first-child svg { margin-left: 0 }
+.event:last-child svg { margin-right: 0 }
+.point {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-block: 16px 8px;
+}
+.point::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  border-top: 1px dotted var(--mute);
+}
+.event:first-child .point::before { left: 50%; width: 50% }
+.event:last-child .point::before { right: 50%; width: 50% }
+.point::after {
+  content: "";
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ink);
+}
+.event:has(.unknown) .point::after { background: var(--paper) }
+.event time, .unknown {
+  display: grid;
+  place-items: center;
+  min-height: 30px;
+}
+.event time { font: 460 clamp(18px, 4cqi, 25px)/1.2 var(--sans); letter-spacing: -.04em }
+.unknown { color: var(--mute) }
+.event > span:last-child { padding-inline: 3px }
+.outcome {
+  border-top: 1px dotted var(--line);
+  padding-top: 12px;
+  color: var(--mute);
+  min-height: calc(3em + 13px);
+}
+@container (max-width: 600px) {
+  .controls { grid-template-columns: 1.55fr 1fr 1fr }
+  .controls > span { grid-column: 1 / -1; border-bottom: 1px dotted var(--line) }
+  .controls label:first-of-type { border: 0 }
+  .controls label { gap: 5px }
+  .outcome { min-height: calc(4.5em + 13px) }
+}
+@container (max-width: 350px) {
+  .controls label { flex-direction: column; min-height: 56px }
+  .event time, .unknown { min-height: 36px }
+  .outcome { min-height: calc(6em + 13px) }
+}
+@media (forced-colors: active) {
+  .controls label:has(:checked) { text-decoration: underline }
+}
