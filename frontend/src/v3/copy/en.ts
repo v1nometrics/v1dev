@@ -104,7 +104,7 @@ const en: Copy = {
       ask: "how do you find out who owns a house, without writing to the wrong person?",
       rule: "when the evidence is not enough, it abstains and says why. paying for a contact comes last.",
       then: "the same client, at the other end: once an owner signs, the house has to go live.",
-      near: ["the other system for the same client"],
+      near: ["the other system for the same client", "how I tested whether a model could recognize a house from photos"],
       caption: "each dot is a house new on the platforms. a ring searches the parcels around the pin; only the one that matches lights up and becomes a row on the sheet.",
       alt: "dots for houses; rings search around some of them and a few become rows in a list",
     },
@@ -171,10 +171,12 @@ const en: Copy = {
     readme: "who i am and how i got here",
   },
   reads: {
+    "a-casa-que-apaguei-da-imagem": "the property list these comparisons help build.",
     "ia-como-pipeline": "the audio app where i use ci to enforce design decisions.",
     "llms-nao-tornam-pipelines-obsoletos": "the system behind the article.",
   },
   bridges: {
+    "ia-como-pipeline": "next, how I choose the models that help me write and test code.",
     selic: "i went back to an old econometrics assignment. could i forecast Brazil’s benchmark interest rate better than someone who always guessed “no change”?",
     "llms-nao-tornam-pipelines-obsoletos": "in the next article, i explain how i decide which comments need a language model.",
     fallback: "the next one carries on the conversation.",

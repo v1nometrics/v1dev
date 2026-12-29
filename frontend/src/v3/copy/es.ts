@@ -104,7 +104,7 @@ const es: Copy = {
       ask: "¿cómo saber de quién es una casa sin escribir a la persona equivocada?",
       rule: "cuando la evidencia no basta, se abstiene y dice por qué. pagar por el contacto va al final.",
       then: "el mismo cliente, en el otro extremo: cuando el propietario firma, la casa tiene que publicarse.",
-      near: ["el otro sistema para el mismo cliente"],
+      near: ["el otro sistema para el mismo cliente", "cómo comprobé si un modelo podía reconocer una casa por sus fotos"],
       caption: "cada punto es una casa nueva en las plataformas. el anillo busca las parcelas alrededor del pin; solo la que coincide se enciende y pasa a ser una fila de la hoja.",
       alt: "puntos de casas; anillos buscan alrededor de algunos y pocos se convierten en filas de una lista",
     },
@@ -171,10 +171,12 @@ const es: Copy = {
     readme: "quién soy y trayectoria",
   },
   reads: {
+    "a-casa-que-apaguei-da-imagem": "la lista de viviendas que elaboro con estas comparaciones.",
     "ia-como-pipeline": "la aplicación de audio en la que uso el ci para preservar las decisiones de diseño.",
     "llms-nao-tornam-pipelines-obsoletos": "el sistema detrás del texto.",
   },
   bridges: {
+    "ia-como-pipeline": "en el siguiente artículo cuento cómo elijo los modelos que me ayudan a escribir y probar código.",
     selic: "en la universidad me preocupó una caída del R². volví al código para comprobar qué pasó con los errores.",
     "llms-nao-tornam-pipelines-obsoletos": "en el siguiente artículo explico cómo decido qué comentarios necesitan pasar por un modelo de lenguaje.",
     fallback: "el siguiente texto continúa la conversación.",
