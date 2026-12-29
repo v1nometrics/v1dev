@@ -4,7 +4,7 @@ Quero que um visitante entenda o trabalho de quem usa cada produto e consiga tes
 
 ## Abordagem
 
-A revisão apenas de texto deixaria duas páginas sem uma experiência comparável ao mapa da terceira. Os vídeos de demonstração são úteis em apresentações ao cliente, mas alguns identificam as empresas e outros mostram uma versão anterior do produto. A escolha foi combinar a edição do texto com um exemplo interativo em cada página. Os três exemplos funcionam localmente, com teclado e toque, sem chamar nenhum serviço do cliente. Manter as duas empresas anônimas e o rascunho do blog privado.
+A revisão apenas de texto deixaria duas páginas sem uma experiência comparável ao mapa da terceira. Os vídeos de demonstração são úteis em apresentações ao cliente, mas alguns identificam as empresas e outros mostram uma versão anterior do produto. A escolha foi combinar a edição do texto com um exemplo interativo em cada página. Os três exemplos funcionam localmente, com teclado e toque, sem chamar nenhum serviço do cliente. Manter as duas empresas anônimas e preservar o rascunho local do blog. O ensaio sobre reconhecimento visual, publicado em paralelo, está ligado ao Owner Outreach.
 
 ## O que se pode conferir
 

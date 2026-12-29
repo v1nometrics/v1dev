@@ -96,9 +96,17 @@ As [marcas dos projetos](src/components/identity/project-mark.tsx) usam uma áre
 
 A ilustração do Atlântico usa uma projeção ortográfica e uma malha de pontos sobre [Natural Earth Land em escala 1:50 milhões](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/), em [domínio público](https://www.naturalearthdata.com/about/terms-of-use/). Os pontos de [João Pessoa](https://www.geonames.org/3397277/joao-pessoa.html) e [Alicante](https://www.geonames.org/2521978/alicante.html) usam a mesma projeção do mapa. O arco representa a mudança de cidade. Os relógios usam `America/Fortaleza` e `Europe/Madrid`. O horário do dispositivo do visitante só é comparado com eles, sem geolocalização e sem IP, então VPN e proxy não interferem e nada afirma onde a pessoa está. Se o horário coincidir com uma das cidades, o terceiro relógio some: o relógio da cidade ganha o subtítulo `seu horário` (`your time`, `tu hora`) logo abaixo — sem fundo sólido sobre o globo — e o pino recebe um anel pulsante. Se for diferente, aparece o relógio `você` com a linha pontilhada. Os separadores dos relógios e o anel do pino piscam em fase com o cursor da marca, num ciclo de 1,22 s. A faixa de marcas externa tem um brilho que avança de marca em marca (passos de 3°, 60 s por volta), com a mesma espessura e o mesmo comprimento das marcas estáticas, para ficar em harmonia com elas. Os horários se atualizam a cada minuto com a página visível.
 
+### Produtos para clientes
+
+Na capa, um verbo indica o que o leitor pode experimentar. A ação reaparece ao lado da marca em `/now#products`. A figura `#demo` recebe o foco abaixo da navegação fixa. Preservar a ordem do Lab e os nomes dos produtos nos três idiomas.
+
+No **Owner Outreach**, o filtro muda o universo exibido nos dois grupos. O primeiro conta anúncios. A barra proporcional se refere apenas aos imóveis da planilha. A área cheia indica os verificados e a pontilhada mostra os prováveis. As duas partes trazem o total por escrito.
+
+No **Property Onboarding**, as ilustrações e as horas se movem juntas. O leitor pode deixar a limpeza sem registro ou situá-la antes ou depois da sessão de fotos. As opções de horário funcionam com teclado e toque. A legenda explica o efeito da escolha mesmo sem as ilustrações.
+
 ### Door Hanger Tracker
 
-O nome do produto se mantém nos três idiomas. A capa usa “porta a porta”, “door to door” e “puerta a puerta”. A pergunta trata da decisão de assumir a distribuição que a empresa terceirizava. Os números da simulação ficam junto ao mapa no artigo, onde o marcador com 2 permite abrir os recibos 03 e 07. As ilustrações substituem as fotos da operação. Cada marcador tem uma área de toque de 44 px e aceita teclado. O filtro inclui a pessoa com zero registros. O estado `pilot` e a legenda da simulação devem continuar visíveis até que novas evidências justifiquem uma atualização.
+O nome do produto se mantém nos três idiomas. A capa usa “porta a porta”, “door to door” e “puerta a puerta”. A pergunta trata da decisão de assumir a distribuição que a empresa terceirizava. Os números da simulação ficam junto ao mapa no artigo, onde o marcador com 2 permite abrir os recibos 03 e 07. As ilustrações substituem as fotos da operação. Cada marcador tem uma área de toque de 44 px e aceita teclado. O filtro inclui a pessoa com zero registros. A busca pelo número do recibo respeita a pessoa selecionada e mantém os totais do dia. O estado `pilot` e a legenda da simulação devem continuar visíveis até que novas evidências justifiquem uma atualização.
 
 ### Nota sobre a Selic
 

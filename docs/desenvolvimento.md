@@ -101,15 +101,32 @@ Cada página aponta para uma imagem em `public/share/v3/` (o TCC tem uma por idi
 - Nota: `selic`
 - Trabalhos: os 15 listados em `src/v3/story.ts`
 
+## Conferência dos três produtos
+
+Cada chamada `demo` no texto da capa em `src/v3/copy/` também aparece em `/now#products`. O destino é a figura `#demo` do projeto no mesmo idioma. As três demonstrações usam dados locais, sem credenciais, endereços ou chamadas aos sistemas dos clientes.
+
+No Owner Outreach, ao atualizar `src/components/lab/outreach.ts`, conferir a data e os horários em `outreach-inventory.tsx`, as métricas e os textos nas três versões do MDX. Contar anúncios distintos separadamente dos imóveis da planilha. Os imóveis recuperados do histórico já entram no total. Manter verificados e prováveis separados em cada faixa de nota.
+
+No Property Onboarding, conferir que a ordem na linha do tempo muda com a hora da limpeza. A aprovação da galeria continua independente e a visita pode ocorrer no mesmo dia.
+
+Com o build em execução em `localhost` e Playwright para Python, rodar em `frontend/` os comandos abaixo. Eles cobrem as nove páginas de projeto, seus metadados, as demonstrações e os caminhos pela home, Agora, Lab e Readme em 320, 390 e 1360 px.
+
+```sh
+python3 scripts/products-browser.py http://localhost:3000
+python3 scripts/products-browser.py http://localhost:3000 --engine webkit
+python3 scripts/products-browser.py http://localhost:3000 --engine firefox
+```
+
 ## Conferência do Door Hanger Tracker
 
 `/lab/door-hanger-tracker` aparece em Independente com o estado `pilot`. O título do produto é o mesmo nos três idiomas. O campo opcional `keywords` no MDX mantém a busca pelos nomes locais anteriores. Os dez recibos de demonstração ficam em `src/components/lab/door-hangers.ts`. O mapa e a capa usam a mesma distribuição fictícia. A página funciona sem acesso ao aplicativo de campo, à câmera ou ao GPS.
 
-Com um build local em execução e Playwright para Python, rodar em `frontend/` os comandos abaixo. Eles verificam os três idiomas em 320, 390 e 1360 px, a seleção do ponto duplo, os filtros e os reenvios.
+Com um build local em execução e Playwright para Python, rodar em `frontend/` os comandos abaixo. Eles verificam os três idiomas em 320, 390 e 1360 px, a seleção do ponto duplo, a busca por recibo, os filtros e os reenvios.
 
 ```sh
 python3 scripts/door-hangers-browser.py http://localhost:3000
 python3 scripts/door-hangers-browser.py http://localhost:3000 --engine webkit
+python3 scripts/door-hangers-browser.py http://localhost:3000 --engine firefox
 ```
 
 ## Desenvolvimento
