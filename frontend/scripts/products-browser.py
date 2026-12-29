@@ -121,6 +121,9 @@ def check(browser, base, locale, width):
             fits(page, figure)
             assert urlsplit(page.url).path == prefix + path
         visit("/")
+        # Let the home page attach its navigation handlers before following the bulletin.
+        # An earlier browser navigation cancels pending Next.js chunks on Firefox.
+        page.wait_for_function("() => !!document.getElementById('progress')?.style.transform")
         featured = page.locator('.highlights [data-work="prospeccao-proprietarios"]')
         expect(featured).to_have_attribute("href", prefix + "/lab/prospeccao-proprietarios")
         assert "4597" in "".join(c for c in featured.inner_text() if c.isdigit())
